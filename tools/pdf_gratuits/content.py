@@ -530,3 +530,118 @@ D.append(dict(slug='messages-courts-pro',date='2026-12-08',title="9 messages pro
 <tr><td><b>I'm running late</b><span class="pr">🔊 aïm reu-ning léït</span><span class="fr2">je suis en retard</span></td><td><b>I'm afraid…</b><span class="pr">🔊 aïm eu-fréïd</span><span class="fr2">je crains que… (poli)</span></td></tr>
 <tr><td><b>Just following up</b><span class="pr">🔊 djeust fo-lo-ing eup</span><span class="fr2">je reviens vers toi</span></td><td><b>I'll get back to you</b><span class="pr">🔊 aïl guèt bèk tou you</span><span class="fr2">je te recontacte</span></td></tr></table>
 <h2>✍️ À toi !</h2><p>Écris un message à ton collègue Mike pour lui dire que tu as 15 minutes de retard.</p><p class="mu">Exemple : Hi Mike, sorry, I'm running 15 minutes late. I'll be there soon.</p>'''))
+ps1='''<h2>1️⃣ Verbes réguliers : on ajoute -ed</h2><div class="ex2">work → work<b>ed</b> · play → play<b>ed</b> · watch → watch<b>ed</b><br>live → live<b>d</b> (déjà un -e) · study → stud<b>ied</b> · stop → stop<b>ped</b></div>
+<p>🔊 Le <b>-ed</b> se prononce de 3 façons :</p><table>
+<tr><td><b>« t »</b> après k, p, s, ch, sh</td><td class="fr">worked (weurkt) · stopped (stopt) · watched (wotcht)</td></tr>
+<tr><td><b>« d »</b> après les autres sons</td><td class="fr">played (pléïd) · lived (livd) · called (kôld)</td></tr>
+<tr><td><b>« id »</b> seulement après t et d</td><td class="fr">wanted (won-tid) · needed (nî-did)</td></tr></table>
+<h2>2️⃣ Verbes irréguliers : à apprendre par cœur</h2><div class="ex2">go → <b>went</b> · see → <b>saw</b> · have → <b>had</b> · buy → <b>bought</b> · eat → <b>ate</b> · come → <b>came</b></div>
+<h2>3️⃣ Négation et question : avec DID</h2><table>
+<tr><td>➕ I <b>worked</b> yesterday.</td><td class="fr">J'ai travaillé hier.</td></tr>
+<tr><td>➖ I <b>didn't work</b> yesterday.</td><td class="fr">Je n'ai pas travaillé hier.</td></tr>
+<tr><td>❓ <b>Did</b> you <b>work</b> yesterday?</td><td class="fr">As-tu travaillé hier ?</td></tr></table>
+<p>⚠️ Après <b>did / didn't</b>, le verbe revient à la base : <span style="color:#B83A35;text-decoration:line-through">I didn't went</span> → <b>I didn't go</b>.<br>Mots-indices : <i>yesterday, last week, last year, two days ago, in 2020</i>.</p>'''
+ps2='''<h2>✍️ À toi de jouer !</h2><p>Mets le verbe au passé :</p><table>
+<tr><td class="n">1</td><td>I (visit) my aunt in Boston last summer.</td></tr><tr><td class="n">2</td><td>She (go) to the cinema yesterday.</td></tr>
+<tr><td class="n">3</td><td>We (not / watch) the match last night.</td></tr><tr><td class="n">4</td><td>(you / call) Peter this morning?</td></tr>
+<tr><td class="n">5</td><td>They (study) English two years ago.</td></tr><tr><td class="n">6</td><td>He (buy) a new car last month.</td></tr>
+<tr><td class="n">7</td><td>I (not / eat) breakfast today.</td></tr><tr><td class="n">8</td><td>The film (start) at 8 p.m.</td></tr></table>
+<p class="mu">Réponses : 1. visited · 2. went · 3. didn't watch · 4. Did you call · 5. studied · 6. bought · 7. didn't eat · 8. started</p>
+<h2>📖 Lis ce petit texte au passé</h2><div class="ex2">Last Saturday, I <b>woke up</b> late. I <b>had</b> breakfast and I <b>called</b> my friend Kate. We <b>went</b> to the market and we <b>bought</b> some fruit. In the evening, we <b>watched</b> a film. I <b>didn't go</b> to bed early! 😄</div>
+<h2>🗣️ À toi !</h2><p>Raconte ton dernier week-end en 4 phrases : <i>Last weekend, I…</i></p>'''
+D.append(dict(slug='past-simple',date='2026-12-09',title="Parler au passé",sub="la mini-leçon du prétérit (past simple)",emoji='📜',
+ tip="Le past simple sert à raconter une action terminée dans le passé : hier, la semaine dernière, en 2020… C'est le temps des histoires !",p1=ps1,p2=ps2))
+emo=[("😊","happy","hè-pi","heureux"),("😢","sad","sèd","triste"),("😠","angry","èn-gri","en colère"),("😴","tired","taï-eurd","fatigué"),("😨","scared","skèrd","effrayé"),("🤩","excited","ik-saï-tid","impatient, enthousiaste"),("😬","nervous","neur-veuss","nerveux, stressé"),("😟","worried","weu-rid","inquiet"),("😮","surprised","seur-praïzd","surpris"),("🥱","bored","bord","qui s'ennuie"),("🏅","proud","praoud","fier"),("😒","jealous","djè-leuss","jaloux"),
+("🙈","shy","chaï","timide"),("🥺","lonely","lon-li","seul, isolé"),("😌","relaxed","ri-lèkst","détendu"),("🤯","stressed","strèst","stressé"),("😞","disappointed","di-seu-poïn-tid","déçu"),("🙏","grateful","gréït-foul","reconnaissant"),("😕","confused","keun-fyouzd","perdu, confus"),("😳","embarrassed","im-bè-reust","gêné"),("😣","upset","eup-sèt","contrarié, bouleversé"),("🧘","calm","kâm","calme"),("😤","annoyed","eu-noïd","agacé"),("😍","in love","in leuv","amoureux")]
+D.append(dict(slug='emotions-anglais',date='2026-12-10',title="Dire ce que tu ressens",sub="24 mots pour parler de tes émotions",emoji='😊',
+ tip="Chaque soir, dis en anglais comment tu te sens : « Today, I feel… ». En une semaine, ces mots seront à toi !",
+ p1=voct(emo),p2='''<h2>⚠️ Le grand piège : -ED ou -ING ?</h2><table>
+<tr><td><b>I'm bored.</b><span class="fr2">Je m'ennuie. (ce que je ressens)</span></td><td><b>It's boring.</b><span class="fr2">C'est ennuyeux. (la cause)</span></td></tr>
+<tr><td><b>I'm tired.</b><span class="fr2">Je suis fatigué.</span></td><td><b>It's tiring.</b><span class="fr2">C'est fatigant.</span></td></tr>
+<tr><td><b>I'm interested.</b><span class="fr2">Ça m'intéresse.</span></td><td><b>It's interesting.</b><span class="fr2">C'est intéressant.</span></td></tr>
+<tr><td><b>I'm excited.</b><span class="fr2">J'ai hâte !</span></td><td><b>It's exciting.</b><span class="fr2">C'est passionnant.</span></td></tr></table>
+<p>💡 <b>-ed</b> = ce que tu ressens · <b>-ing</b> = ce qui provoque le sentiment. « I'm boring » veut dire… « je suis ennuyeux » 😅</p>
+<h2>🗣️ Les phrases utiles</h2><table>
+<tr><td><b>How are you feeling?</b><span class="pr">🔊 haou âr you fî-ling ?</span></td><td class="fr">Comment te sens-tu ?</td></tr>
+<tr><td><b>I feel a bit tired.</b><span class="pr">🔊 aï fîl eu bit taï-eurd</span></td><td class="fr">Je me sens un peu fatigué.</td></tr>
+<tr><td><b>I'm so happy for you!</b><span class="pr">🔊 aïm so hè-pi for you !</span></td><td class="fr">Je suis si content pour toi !</td></tr>
+<tr><td><b>Don't worry!</b><span class="pr">🔊 dont weu-ri !</span></td><td class="fr">Ne t'inquiète pas !</td></tr></table>
+<h2>✍️ -ed ou -ing ?</h2><p>1. This film is (bored / boring). · 2. I'm (interested / interesting) in music. · 3. She is (excited / exciting) about her trip.</p><p class="mu">Réponses : boring · interested · excited</p>'''))
+bk=[("Clerk","Good morning. How can I help you?","goud mor-ning. haou kèn aï hèlp you ?","Bonjour. Comment puis-je vous aider ?"),
+("Sophie","Good morning. I'd like to open a bank account.","goud mor-ning. aïd laïk tou o-peun eu bènk eu-kaount","Bonjour. Je voudrais ouvrir un compte bancaire."),
+("Clerk","Of course. A current account or a savings account?","ov korss. eu keu-reunt eu-kaount or eu séï-vingz eu-kaount ?","Bien sûr. Un compte courant ou un compte épargne ?"),
+("Sophie","A current account, please. What do you need?","eu keu-reunt eu-kaount, plîz. wot dou you nîd ?","Un compte courant. De quoi avez-vous besoin ?"),
+("Clerk","Your passport and a proof of address, like a recent bill.","yor pâss-port ènd eu prouf ov eu-drèss, laïk eu rî-seunt bil","Votre passeport et un justificatif de domicile, comme une facture récente."),
+("Sophie","Here they are. When will I get my card?","hîr zéï âr. wèn wil aï guèt maï kârd ?","Les voici. Quand vais-je recevoir ma carte ?"),
+("Clerk","In about five working days, with your PIN code.","in eu-baout faïv weur-king déïz, wiz yor pin kod","Dans environ cinq jours ouvrés, avec votre code PIN."),
+("Sophie","Can I transfer money online?","kèn aï trèns-feur meu-ni on-laïn ?","Puis-je faire des virements en ligne ?"),
+("Clerk","Yes, with our mobile app. I'll help you set it up.","yèss, wiz aour mo-baïl èp. aïl hèlp you sèt it eup","Oui, avec notre appli. Je vais vous aider à l'installer."),
+("Sophie","Perfect. Thank you for your help!","peur-fikt. ssènk you for yor hèlp !","Parfait. Merci pour votre aide !"),
+("Clerk","You're welcome. Have a nice day!","yor wèl-keum. hèv eu naïss déï !","Je vous en prie. Bonne journée !")]
+D.append(dict(slug='dialogue-banque',date='2026-12-11',title="À la banque",sub="un dialogue complet, avec la prononciation",emoji='🏦',
+ tip="Lis le dialogue à deux : une personne fait Sophie, l'autre fait l'employé de banque. Puis échangez les rôles !",
+ p1=diat(bk[:6]),p2=diat(bk[6:])+'''<h2>📌 Les mots à retenir</h2><table>
+<tr><td><b>to withdraw</b> (wiz-drô) = retirer</td><td><b>to deposit</b> (di-po-zit) = déposer</td></tr>
+<tr><td><b>a cash machine / ATM</b> (éï-tî-èm) = un distributeur</td><td><b>the balance</b> (bè-leunss) = le solde</td></tr>
+<tr><td><b>a transfer</b> (trèns-feur) = un virement</td><td><b>fees</b> (fîz) = les frais</td></tr>
+<tr><td><b>a loan</b> (lon) = un prêt</td><td><b>to save money</b> (séïv meu-ni) = économiser</td></tr></table>
+<h2>✍️ Traduis en anglais</h2><p>1. Je voudrais retirer de l'argent. · 2. Quel est mon solde ? · 3. Y a-t-il des frais ?</p><p class="mu">Réponses : 1. I'd like to withdraw some money. · 2. What's my balance? · 3. Are there any fees?</p>'''))
+nb='''<h2>⚠️ Le piège n°1 : 13 ou 30 ?</h2><p>Tout est dans l'accent : <b>-TEEN</b> se dit long et fort à la fin, <b>-ty</b> est court.</p><table class="vb"><tr><th></th><th>-teen (13 à 19)</th><th>-ty (30 à 90)</th></tr>
+<tr><td class="n">3</td><td><b>13</b> thirteen <span class="pr">🔊 seur-TÎN</span></td><td><b>30</b> thirty <span class="pr">🔊 SEUR-ti</span></td></tr>
+<tr><td class="n">4</td><td><b>14</b> fourteen <span class="pr">🔊 for-TÎN</span></td><td><b>40</b> forty <span class="pr">🔊 FOR-ti</span></td></tr>
+<tr><td class="n">5</td><td><b>15</b> fifteen <span class="pr">🔊 fif-TÎN</span></td><td><b>50</b> fifty <span class="pr">🔊 FIF-ti</span></td></tr>
+<tr><td class="n">6</td><td><b>16</b> sixteen <span class="pr">🔊 siks-TÎN</span></td><td><b>60</b> sixty <span class="pr">🔊 SIKS-ti</span></td></tr>
+<tr><td class="n">7</td><td><b>17</b> seventeen <span class="pr">🔊 sè-veun-TÎN</span></td><td><b>70</b> seventy <span class="pr">🔊 SÈ-veun-ti</span></td></tr>
+<tr><td class="n">8</td><td><b>18</b> eighteen <span class="pr">🔊 éï-TÎN</span></td><td><b>80</b> eighty <span class="pr">🔊 ÉÏ-ti</span></td></tr>
+<tr><td class="n">9</td><td><b>19</b> nineteen <span class="pr">🔊 naïn-TÎN</span></td><td><b>90</b> ninety <span class="pr">🔊 NAÏN-ti</span></td></tr></table>
+<p>Et aussi : <b>11</b> eleven (i-lè-veun) · <b>12</b> twelve (twèlv) · <b>20</b> twenty (twèn-ti) · <b>21</b> twenty-one</p>
+<h2>💯 Les grands nombres</h2><table>
+<tr><td><b>100</b> a hundred <span class="pr">🔊 eu heun-dreud</span></td><td><b>1,000</b> a thousand <span class="pr">🔊 eu ssaou-zeund</span></td></tr>
+<tr><td><b>250</b> two hundred <u>and</u> fifty <span class="pr">🔊 tou heun-dreud ènd fif-ti</span></td><td><b>1,000,000</b> a million <span class="pr">🔊 eu mi-lyeun</span></td></tr></table>
+<p>⚠️ Pas de -s : <b>two hundred</b>, <b>five thousand</b> (jamais <i>two hundreds</i>).</p>'''
+nb2='''<h2>🔎 Virgule ou point ? C'est l'inverse du français !</h2><div class="ex2"><b>1,500</b> = mille cinq cents (one thousand five hundred)<br><b>2.5</b> = deux virgule cinq (two <b>point</b> five)</div>
+<h2>📞 Dire un numéro de téléphone</h2><p>On dit les chiffres <b>un par un</b>. Le <b>0</b> se dit « oh » (o), et deux chiffres pareils : <b>double</b>.</p>
+<div class="ex2">07 55 81 → <b>oh seven, double five, eight one</b><br>🔊 o sè-veun, deu-beul faïv, éït weun</div>
+<h2>💷 Dire un prix</h2><table>
+<tr><td><b>£4.99</b></td><td class="fr">four ninety-nine / four pounds ninety-nine</td></tr>
+<tr><td><b>$25</b></td><td class="fr">twenty-five dollars</td></tr>
+<tr><td><b>€3.50</b></td><td class="fr">three euros fifty</td></tr></table>
+<h2>📅 Dire une année</h2><p>On coupe en deux : <b>1999</b> = nineteen ninety-nine · <b>2026</b> = twenty twenty-six · <b>2005</b> = two thousand and five</p>
+<h2>✍️ Écris en lettres</h2><p>1. 15 · 2. 50 · 3. 300 · 4. 1,200 · 5. 3.5</p><p class="mu">Réponses : 1. fifteen · 2. fifty · 3. three hundred · 4. one thousand two hundred · 5. three point five</p>'''
+D.append(dict(slug='nombres-anglais',date='2026-12-12',title="Les nombres en anglais",sub="13 ou 30 ? prix, téléphone, années…",emoji='💯',
+ tip="Les nombres sont partout : prix, heures, numéros, dates. Entraîne-toi à lire à voix haute les prix et les numéros que tu vois dans la journée !",p1=nb,p2=nb2))
+xm=[("🎄","Christmas tree","kriss-meuss trî","sapin de Noël"),("🎁","present / gift","prè-zeunt / guift","cadeau"),("🎅","Father Christmas","fâ-zeur kriss-meuss","le Père Noël (UK)"),("🎅","Santa Claus","sèn-teu klôz","le Père Noël (US)"),("⭐","star","stâr","étoile"),("🕯️","candle","kèn-deul","bougie"),("✨","decorations","dè-ko-réï-cheunz","décorations"),("💡","lights","laïts","guirlandes lumineuses"),("🔔","bell","bèl","cloche"),("👼","angel","éïn-djeul","ange"),("❄️","snow","sno","neige"),("🦌","reindeer","réïn-dîr","renne"),
+("🌙","Christmas Eve","kriss-meuss îv","la veille de Noël (24)"),("☀️","Christmas Day","kriss-meuss déï","le jour de Noël (25)"),("🥂","New Year's Eve","nyou yîrz îv","la Saint-Sylvestre"),("🎆","fireworks","faï-eur-weurks","feux d'artifice"),("💌","card","kârd","carte de vœux"),("🎀","to wrap","tou rèp","emballer"),("🎉","to celebrate","tou sè-li-bréït","fêter"),("🦃","turkey","teur-ki","dinde"),("🎶","carol","kè-reul","chant de Noël"),("👨‍👩‍👧","family","fè-mi-li","famille")]
+D.append(dict(slug='noel-en-anglais',date='2026-12-13',title="Noël en anglais",sub="22 mots + les vœux à envoyer",emoji='🎄',
+ tip="Cette année, envoie tes vœux de Noël et de Nouvel An en anglais : tes amis vont être surpris ! Les modèles sont en page 2.",
+ p1=voct(xm),p2='''<h2>🎉 Les vœux à connaître</h2><table>
+<tr><td><b>Merry Christmas!</b><span class="pr">🔊 mè-ri kriss-meuss !</span></td><td class="fr">Joyeux Noël !</td></tr>
+<tr><td><b>Happy New Year!</b><span class="pr">🔊 hè-pi nyou yîr !</span></td><td class="fr">Bonne année !</td></tr>
+<tr><td><b>Happy holidays! / Season's greetings!</b><span class="pr">🔊 hè-pi ho-li-déïz ! / sî-zeunz grî-tingz !</span></td><td class="fr">Joyeuses fêtes !</td></tr>
+<tr><td><b>All the best for 2027!</b><span class="pr">🔊 ôl zeu bèst for twèn-ti twèn-ti sè-veun !</span></td><td class="fr">Tous mes vœux pour 2027 !</td></tr>
+<tr><td><b>Thank you for the lovely present.</b><span class="pr">🔊 ssènk you for zeu leuv-li prè-zeunt</span></td><td class="fr">Merci pour ce joli cadeau.</td></tr></table>
+<h2>💌 Le modèle de carte à copier</h2><div class="ex2">Dear Emily,<br>Merry Christmas and a Happy New Year! 🎄<br>I hope 2027 brings you joy, good health and success.<br>Thank you for your friendship this year.<br>Lots of love,<br>Your name</div>
+<p class="mu">⚠️ « Merry » s'utilise seulement avec Christmas. Pour le Nouvel An, on dit toujours <b>Happy</b> New Year.</p>
+<h2>✍️ Traduis en anglais</h2><p>1. Joyeux Noël à toi et à ta famille ! · 2. Bonne année 2027 !</p><p class="mu">Réponses : 1. Merry Christmas to you and your family! · 2. Happy New Year 2027!</p>'''))
+vy=[("very good","excellent","èk-seu-leunt","excellent"),("very bad","terrible","tè-ri-beul","horrible"),("very big","huge","hyoudj","énorme"),("very small","tiny","taï-ni","minuscule"),("very tired","exhausted","ig-zôs-tid","épuisé"),("very happy","delighted","di-laï-tid","ravi"),("very hungry","starving","stâr-ving","affamé"),("very cold","freezing","frî-zing","glacial"),("very hot","boiling","boï-ling","brûlant"),("very beautiful","gorgeous","gor-djeuss","magnifique"),
+("very funny","hilarious","hi-lè-ri-euss","hilarant"),("very scared","terrified","tè-ri-faïd","terrifié"),("very angry","furious","fyou-ri-euss","furieux"),("very clean","spotless","spot-leuss","impeccable"),("very interesting","fascinating","fè-si-néï-ting","passionnant"),("very tasty","delicious","di-li-cheuss","délicieux")]
+def vyt(rows,s):
+    h='<table>'
+    for k,(a,b,pr,fr) in enumerate(rows): h+=f'<tr><td class="n">{s+k}</td><td><span class="bad">{a}</span><b>{b}</b><span class="pr">🔊 {pr}</span></td><td class="fr">{fr}</td></tr>'
+    return h+'</table>'
+D.append(dict(slug='remplacer-very',date='2026-12-14',title="Arrête de dire « very »",sub="16 mots plus forts pour parler comme un natif",emoji='🚀',
+ tip="« Very good », « very big »… c'est correct, mais ça fait débutant. Remplace « very + adjectif » par UN seul mot fort et ton anglais monte d'un niveau !",
+ p1=vyt(vy[:9],1),p2=vyt(vy[9:],10)+'''<h2>⚠️ La règle d'or</h2><p>Ces mots sont déjà « très » forts : on ne dit <b>jamais</b> <span style="color:#B83A35;text-decoration:line-through">very exhausted</span>. Pour insister, on utilise <b>absolutely</b> (èb-seu-lout-li) ou <b>really</b> (rî-li) :</p>
+<div class="ex2">The food was <b>absolutely delicious</b>! · I'm <b>really exhausted</b> today.</div>
+<h2>✍️ Remplace « very »</h2><p>1. The house is very big. · 2. I'm very hungry. · 3. The film was very funny. · 4. It's very cold today.</p><p class="mu">Réponses : 1. huge · 2. starving · 3. hilarious · 4. freezing</p>'''))
+mt1=[("Let's get started.","lèts guèt stâr-tid","Commençons."),("Thank you all for coming.","ssènk you ôl for keu-ming","Merci à tous d'être venus."),("The aim of this meeting is to…","zi éïm ov ziss mî-ting iz tou","Le but de cette réunion est de…")]
+mt2=[("In my opinion, …","in maï o-pi-nyeun","À mon avis, …"),("I agree with you.","aï eu-grî wiz you","Je suis d'accord avec toi."),("I'm not sure I agree.","aïm not chour aï eu-grî","Je ne suis pas sûr d'être d'accord."),("That's a good point.","zèts eu goud poïnt","C'est une bonne remarque.")]
+mt3=[("Could you repeat that, please?","koud you ri-pît zèt, plîz ?","Pourriez-vous répéter ?"),("What do you mean by…?","wot dou you mîn baï ?","Qu'entendez-vous par… ?"),("Sorry to interrupt, but…","so-ri tou in-teu-reupt, beut","Désolé de vous interrompre, mais…"),("Can I add something?","kèn aï èd seum-ssing ?","Puis-je ajouter quelque chose ?")]
+mt4=[("Let's sum up.","lèts seum eup","Résumons."),("So, the next step is…","so, zeu nèkst stèp iz","Donc, la prochaine étape est…"),("Who is going to do this?","hou iz go-ing tou dou ziss ?","Qui va s'en occuper ?"),("Let's meet again next week.","lèts mît eu-guèn nèkst wîk","Revoyons-nous la semaine prochaine."),("Thanks, everyone.","ssènks, è-vri-weun","Merci à tous.")]
+D.append(dict(slug='reunion-en-anglais',date='2026-12-15',title="La réunion en anglais",sub="16 phrases pour participer sans stress",emoji='👥',
+ tip="En réunion, pas besoin de longs discours : quelques phrases bien choisies suffisent pour donner ton avis, poser une question ou conclure.",
+ p1='<h2>🚀 Ouvrir la réunion</h2>'+table(mt1)+'<h2>💬 Donner son avis</h2>'+table(mt2,start=4)+'<h2>❓ Demander, clarifier</h2>'+table(mt3,start=8),
+ p2='<h2>✅ Conclure</h2>'+table(mt4,start=12)+'''<h2>📌 Les mots à retenir</h2><table>
+<tr><td><b>the agenda</b> (eu-djèn-deu) = l'ordre du jour</td><td><b>the minutes</b> (mi-nits) = le compte rendu</td></tr>
+<tr><td><b>to postpone</b> (post-pon) = reporter</td><td><b>a deadline</b> (dèd-laïn) = une date limite</td></tr></table>
+<h2>🎬 Mini-dialogue</h2><div class="ex2">👨‍💼 <b>Mr Harris:</b> Let's get started. The aim of this meeting is to plan the new project.<br>👩‍💼 <b>Emily:</b> In my opinion, we need more time.<br>👨 <b>David:</b> I agree with you. Can I add something? The deadline is too short.<br>👨‍💼 <b>Mr Harris:</b> That's a good point. Let's meet again next week. Thanks, everyone.</div>'''))

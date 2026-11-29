@@ -36,6 +36,13 @@ B={
 "quiz-pieges":("Quiz : 15 pièges","évites-tu ces erreurs ?",["🧠 15 questions A, B, C","❌ Les erreurs des francophones","📊 Ton score à la fin","💡 Les 3 règles à retenir"]),
 "routine-20-verbes":("Ma journée en anglais","20 verbes de la routine",["⏰ wake up, get up…","🚌 Aller au travail","🗣️ First, then, finally","🔊 Prononciation en français"]),
 "messages-courts-pro":("9 messages pros","les modèles à copier",["⏳ « I'm running late »","❌ Annuler, reporter","📩 Relancer, remercier","🔊 Prononciation en français"]),
+"past-simple":("Parler au passé","la mini-leçon du past simple",["📜 worked, played, wanted…","🔊 Les 3 sons du -ed","❓ Did / didn't expliqués","✍️ Exercice + réponses"]),
+"emotions-anglais":("Dire ce que tu ressens","24 mots pour tes émotions",["😊 happy, proud, worried…","⚠️ bored ou boring ?","🗣️ « How are you feeling? »","🔊 Prononciation en français"]),
+"dialogue-banque":("À la banque","un dialogue complet en anglais",["🏦 Ouvrir un compte","💳 La carte, le code PIN","💸 Virement, retrait, frais","🔊 Prononciation en français"]),
+"nombres-anglais":("Les nombres en anglais","13 ou 30 ? prix, téléphone…",["⚠️ thirteen ou thirty ?","💯 hundred, thousand…","📞 Dire un numéro","💷 Les prix et les années"]),
+"noel-en-anglais":("Noël en anglais","22 mots + les vœux",["🎄 Le vocabulaire de Noël","🎉 Merry Christmas!","💌 Le modèle de carte","🔊 Prononciation en français"]),
+"remplacer-very":("Arrête de dire « very »","16 mots plus forts",["🚀 very big → huge","😋 very tasty → delicious","⚠️ La règle d'or","✍️ Exercice + réponses"]),
+"reunion-en-anglais":("La réunion en anglais","16 phrases sans stress",["🚀 Ouvrir la réunion","💬 Donner ton avis","❓ Demander, clarifier","🔊 Prononciation en français"]),
 }
 import sys
 NEW=sys.argv[1:] or list(B)

@@ -243,5 +243,54 @@
   "title": "9 messages pros",
   "sub": "s'excuser, annuler, relancer… les modèles à copier",
   "emoji": "💬"
+ },
+ {
+  "slug": "past-simple",
+  "date": "2026-12-09",
+  "title": "Parler au passé",
+  "sub": "la mini-leçon du prétérit (past simple)",
+  "emoji": "📜"
+ },
+ {
+  "slug": "emotions-anglais",
+  "date": "2026-12-10",
+  "title": "Dire ce que tu ressens",
+  "sub": "24 mots pour parler de tes émotions",
+  "emoji": "😊"
+ },
+ {
+  "slug": "dialogue-banque",
+  "date": "2026-12-11",
+  "title": "À la banque",
+  "sub": "un dialogue complet, avec la prononciation",
+  "emoji": "🏦"
+ },
+ {
+  "slug": "nombres-anglais",
+  "date": "2026-12-12",
+  "title": "Les nombres en anglais",
+  "sub": "13 ou 30 ? prix, téléphone, années…",
+  "emoji": "💯"
+ },
+ {
+  "slug": "noel-en-anglais",
+  "date": "2026-12-13",
+  "title": "Noël en anglais",
+  "sub": "22 mots + les vœux à envoyer",
+  "emoji": "🎄"
+ },
+ {
+  "slug": "remplacer-very",
+  "date": "2026-12-14",
+  "title": "Arrête de dire « very »",
+  "sub": "16 mots plus forts pour parler comme un natif",
+  "emoji": "🚀"
+ },
+ {
+  "slug": "reunion-en-anglais",
+  "date": "2026-12-15",
+  "title": "La réunion en anglais",
+  "sub": "16 phrases pour participer sans stress",
+  "emoji": "👥"
  }
 ]
