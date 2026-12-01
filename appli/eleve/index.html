@@ -148,7 +148,7 @@ function check(code,fresh){
 }
 function enter(me){
   var pid=/^(a1a2|b1b2|fr1)$/.test(me.prog)?me.prog:'a1a2';
-  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=3';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
+  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=4';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
   if(!P.welcomed){P.welcomed=1;save();send({etape:'connexion',lecon:''})}
@@ -355,7 +355,7 @@ function sPron(L,b){
 }
 function sOral(L,b){
   checkStep(L,b,'oral','🗣️ Expression orale','Réponds à voix haute, en classe ou à la maison avec quelqu\'un.',
-    '<div class="model" style="border-left-color:var(--a)">'+L.oral.map(function(p,i){return '<div style="padding:4px 0"><b>'+(i+1)+'.</b> '+esc(p)+'</div>'}).join('')+'</div>',
+    '<div class="model" style="border-left-color:var(--a)">'+L.oral.map(function(p,i){return '<div style="padding:5px 0"><b>'+(i+1)+'.</b> '+esc(p)+(L.oralEn?'<br><i class="muted">🇬🇧 '+esc(L.oralEn[i])+'</i>':'')+'</div>'}).join('')+'</div>',
     ['J\'ai fait toute l\'expression orale.']);
 }
 function sTrous(L,b){
@@ -374,7 +374,7 @@ function sTrous(L,b){
 }
 function sDevoir(L,b){
   var x=lp(L.id), wa='https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent('Bonjour Coach Winner, voici mon devoir écrit de la '+lname(L)+' : ');
-  b.innerHTML='<div class="card"><h3>📝 Devoir écrit et note vocale</h3><p>'+esc(L.devoir)+'</p><div class="model"><b>Exemple :</b><br>'+esc(L.exemple)+'</div>'+
+  b.innerHTML='<div class="card"><h3>📝 Devoir écrit et note vocale</h3><p>'+esc(L.devoir)+'</p>'+(L.devoirEn?'<p class="muted"><i>🇬🇧 '+esc(L.devoirEn)+'</i></p>':'')+'<div class="model"><b>Exemple :</b><br>'+esc(L.exemple)+'</div>'+
   '<textarea id="wt" style="min-height:150px" placeholder="Écris ton texte en français ici…">'+esc(x.wt||'')+'</textarea>'+
   '<a class="btn b-g" id="wsend" href="#" target="_blank" rel="noopener">📤 Envoyer mon texte à Coach Winner</a>'+
   '<label class="check"><input type="checkbox" id="c1"'+(x.dv1?' checked':'')+'><span>J\'ai envoyé mon texte pour correction.</span></label>'+
