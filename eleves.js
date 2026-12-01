@@ -1,0 +1,12 @@
+/* =====================================================================
+   WINNERS' ENGLISH CENTER : CODES DES ÉLÈVES (espace élève de l'appli)
+   Chaque élève a un code personnel. Ici, les codes sont « cryptés »
+   (empreinte) pour que personne ne puisse les lire dans ce fichier.
+   Coach Winner peut aussi ajouter des élèves dans son Google Sheet,
+   onglet « Élèves » : Code | Nom | Programme | Email | Actif (oui/non).
+   Programmes disponibles : a1a2 (Beginner A1-A2).
+   ===================================================================== */
+window.ELEVES = [
+  // Code de démonstration pour Coach Winner : WEC-TEST-A1
+  { h: "35e23c698049f826aa1667316b270ebe4992470fcbdde8781647ff35ad34fc1a", nom: "Coach Winner (test)", prog: "a1a2", email: "" }
+];

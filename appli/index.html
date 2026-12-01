@@ -207,6 +207,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <!-- ======================= ACCUEIL ======================= -->
 <section class="view on" id="v-home">
   <div class="install hidden" id="installBar"><span style="font-size:26px">📲</span><div><b>Installe l'appli</b><span style="font-size:13px">Sur ton écran d'accueil, en 1 clic</span></div><button onclick="installer()">Installer</button></div>
+  <a href="appli/eleve/" class="card" style="display:flex;align-items:center;gap:12px;text-decoration:none;border:2px solid var(--a)"><span style="font-size:30px">🎓</span><span style="flex:1"><b style="display:block">Mon espace élève</b><span class="muted">Déjà inscrit(e) ? Ton cours, tes audios et tes exercices</span></span><span style="font-size:20px">→</span></a>
   <div id="homeProg"></div>
   <div class="card gam" id="gamCard"></div>
   <div class="grid">
@@ -381,6 +382,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 
 <!-- ======================= PLUS ======================= -->
 <section class="view" id="v-plus">
+  <a class="menu" href="appli/eleve/" style="text-decoration:none"><i>🎓</i><span>Mon espace élève<small>Cours, audios et exercices des inscrits</small></span></a>
   <button class="menu" onclick="go('videos')"><i>🎬</i><span>Vidéos<small>Nos apprenants en action</small></span></button>
   <button class="menu" onclick="go('galerie')"><i>🖼️</i><span>Galerie<small>Cours, sorties, remises d'attestations</small></span></button>
   <button class="menu" onclick="go('agenda')"><i>📅</i><span>Agenda<small>Les dates à retenir</small></span></button>
