@@ -12,6 +12,8 @@ window.ELEVES = [
   { h: "43158d1552b976af00dbf4a640aa31e9b14c98d9811a4c91486b85597fa54d29", nom: "Coach Winner (test B1-B2)", prog: "b1b2", email: "" },
   // Code de démonstration Français Niveau 1 : WEC-TEST-FR
   { h: "abd3a53aeb70bb21712cb8396c8a8253b1b40ec87e97e8cc9ca92da824183cd5", nom: "Coach Winner (test Français)", prog: "fr1", email: "" },
+  // Code de démonstration Français Niveau 2 : WEC-TEST-FR2
+  { h: "44efd364e3ab3415b4fb1ce9f15129b6fd9fd9072fae304039f9172df72d329c", nom: "Coach Winner (test French 2)", prog: "fr2", email: "" },
   // Code de démonstration pour un collègue : WEC-DEMO-A1
   { h: "01c69b61fa8b3101c740a6c0e07a0ec33250732fdf1e1c97528b95b43ebe41fc", nom: "Invité (démo)", prog: "a1a2", email: "" },
   { h: "35e23c698049f826aa1667316b270ebe4992470fcbdde8781647ff35ad34fc1a", nom: "Coach Winner (test)", prog: "a1a2", email: "" }

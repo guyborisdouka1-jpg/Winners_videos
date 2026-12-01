@@ -78,7 +78,7 @@ audio{width:100%;margin:8px 0}
 
 <script src="programmes.js"></script>
 <script src="wec.js"></script>
-<script src="eleves.js?v=4"></script>
+<script src="eleves.js?v=5"></script>
 <script>
 (function(){
 var C=window.CENTRE||{}, APP=document.getElementById('app');
@@ -147,7 +147,7 @@ function check(code,fresh){
   }).catch(function(){login('Ton navigateur est trop ancien pour l\'espace élève. Ouvre l\'appli avec Chrome.')});
 }
 function enter(me){
-  var pid=/^(a1a2|b1b2|fr1)$/.test(me.prog)?me.prog:'a1a2';
+  var pid=/^(a1a2|b1b2|fr1|fr2)$/.test(me.prog)?me.prog:'a1a2';
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=4';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
@@ -390,7 +390,7 @@ function sDevoir(L,b){
 }
 function sRep(L,b){
   checkStep(L,b,'rep','🎧 Écoute et répétition audio','Écoute l\'audio autant de fois que nécessaire. Répète chaque phrase à voix haute, en imitant la prononciation, le rythme et l\'intonation.',
-    '<audio controls preload="none" src="'+esc(L.audio)+'"></audio><div class="model" style="border-left-color:var(--a)">'+L.rep.map(function(p){return '<div style="padding:4px 0">• '+esc(p)+'</div>'}).join('')+'</div>',
+    '<audio controls preload="none" src="'+esc(L.audio)+'"></audio>'+(L.reptext?'<p class="muted">Follow the text while you listen, then read it out loud with the same pronunciation, rhythm and intonation.</p><div class="model" style="border-left-color:var(--a);line-height:1.7">'+esc(L.reptext)+'</div>':'<div class="model" style="border-left-color:var(--a)">'+L.rep.map(function(p){return '<div style="padding:4px 0">• '+esc(p)+'</div>'}).join('')+'</div>'),
     ['J\'ai écouté l\'audio et répété chaque phrase.']);
 }
 
