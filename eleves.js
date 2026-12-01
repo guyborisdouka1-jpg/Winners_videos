@@ -8,5 +8,7 @@
    ===================================================================== */
 window.ELEVES = [
   // Code de démonstration pour Coach Winner : WEC-TEST-A1
+  // Code de démonstration pour un collègue : WEC-DEMO-A1
+  { h: "01c69b61fa8b3101c740a6c0e07a0ec33250732fdf1e1c97528b95b43ebe41fc", nom: "Invité (démo)", prog: "a1a2", email: "" },
   { h: "35e23c698049f826aa1667316b270ebe4992470fcbdde8781647ff35ad34fc1a", nom: "Coach Winner (test)", prog: "a1a2", email: "" }
 ];
