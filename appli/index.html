@@ -582,9 +582,9 @@ const appUrl=location.origin+location.pathname;
 /* ---------- programme du moment ---------- */
 function programmeDuMoment(){
   const now=new Date(), L=window.PROGRAMMES||[];
-  const ouverts=L.filter(p=>D0(p.afficherDes)<=now&&now<=D1(p.inscriptions[1])).sort((a,b)=>D0(a.cours[0])-D0(b.cours[0]));
+  const ouverts=L.filter(p=>!p.masquer&&D0(p.afficherDes)<=now&&now<=D1(p.inscriptions[1])).sort((a,b)=>D0(a.cours[0])-D0(b.cours[0]));
   if(ouverts.length){const p=ouverts[0];return {p,phase:now<D0(p.inscriptions[0])?'bientot':'inscriptions'}}
-  const enCours=L.filter(p=>D1(p.inscriptions[1])<now&&now<=D1(p.cours[1]));
+  const enCours=L.filter(p=>!p.masquer&&D1(p.inscriptions[1])<now&&now<=D1(p.cours[1]));
   if(enCours.length)return {p:enCours[0],phase:'encours'};
   return {p:null,phase:'aucun'};
 }
@@ -600,8 +600,8 @@ appliquerCouleurs();
 function carteProg(compteur){
   if(!P||!OUVERT){
     const enc=PM.phase==='encours';
-    return '<div class="card promo"><h2 style="margin-bottom:4px">'+(enc?(P.emoji||'🎓')+' '+esc(P.nom)+' : en cours':'🎓 Prochaine session bientôt')+'</h2>'+
-      '<p>'+(enc?'Les inscriptions sont closes pour ce programme.':'Un nouveau programme arrive.')+' Laisse ton numéro : tu seras <b>prévenu(e) en premier</b> de la prochaine session.</p>'+
+    return '<div class="card promo"><h2 style="margin-bottom:4px">'+(enc?(P.emoji||'🎓')+' '+esc(P.nom)+' : en cours':'🚀 Cohorte 2027 : inscriptions bientôt')+'</h2>'+
+      '<p>'+(enc?'Les inscriptions sont closes pour ce programme.':'<b>Anglais général</b> et <b>anglais business</b>, en petit groupe à Cocody ou en ligne. Les places sont limitées.')+' Laisse ton numéro : tu seras <b>prévenu(e) en premier</b> de la prochaine session.</p>'+
       '<button class="btn b-a" onclick="go(\'promo\')">Me prévenir de la prochaine session →</button></div>';
   }
   return '<div class="card promo"><h2 style="margin-bottom:4px">'+(P.emoji||'')+' '+esc(P.nom)+'</h2>'+

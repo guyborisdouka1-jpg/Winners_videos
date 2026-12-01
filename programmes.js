@@ -46,6 +46,7 @@ window.CENTRE = {
 window.PROGRAMMES = [
   {
     id: "noel-2026",
+    masquer: true,                              // promo terminée : n'apparaît plus sur le site ni dans l'appli
     lien: "promo-noel",                         // lien publicitaire du site : …/site/#promo-noel
     nom: "PROMO ANGLAIS NOËL",
     emoji: "🎄",
