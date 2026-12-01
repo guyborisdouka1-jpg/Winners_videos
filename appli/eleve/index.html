@@ -435,7 +435,7 @@ function printSheet(L){
    '.w{display:inline-block;background:#FFF2CC;border-radius:8px;padding:2px 9px;margin:3px 3px 0 0}.ln{border-bottom:1.5px solid #bbb;height:30px}'+
    '.foot{margin-top:26px;border:2px solid #F2B33D;border-radius:16px;padding:14px 16px;display:flex;gap:16px;align-items:center;break-inside:avoid;background:#FFF9E8}'+
    '.foot img{width:86px;height:86px}.foot .t{flex:1;font-size:13.5px}.foot b{color:#2F3480}.qr{text-align:center;font-size:11px;color:#5E6080}'+
-   '.np{display:block;margin:0 auto 10px;padding:12px 20px;font-size:16px;border:0;border-radius:12px;background:#2F3480;color:#fff;cursor:pointer}@media print{.np{display:none}}'+
+   '.p2{break-before:page;display:flex;flex-direction:column;min-height:255mm}.p2 .foot{margin-top:auto}.rd{background:#F5F5FA;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:10px}.rd p{margin:0 0 6px}.tf{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #ddd;font-size:14px}.tf span{white-space:nowrap;color:#5E6080}.np{display:block;margin:0 auto 10px;padding:12px 20px;font-size:16px;border:0;border-radius:12px;background:#2F3480;color:#fff;cursor:pointer}@media print{.np{display:none}}'+
    '</style></head><body><div class="page"><button class="np" onclick="print()">🖨️ Imprimer / Enregistrer en PDF</button>'+
    '<div class="top"><img src="'+O+'/logo.png" alt=""><div><p>WINNERS\' ENGLISH CENTER · '+esc(lname(L)).toUpperCase()+'</p><h1>'+esc(L.title)+'</h1></div></div>'+
    '<div class="who"><span>Name :</span><span>Date :</span></div>';
@@ -443,9 +443,12 @@ function printSheet(L){
    voc.map(function(v,i){return '<div>'+(i+1)+'. '+esc(v[0])+'<span class="ans"></span></div>'}).join('')+'</div><div>'+
    fo.map(function(vi,k){return '<div><b style="color:#B83A35">'+LET[k]+'.</b> '+esc(voc[vi][1])+'</div>'}).join('')+'</div></div></div>';
   h+=sec(2,'#B83A35','Grammar','Entoure la bonne réponse.')+gram.map(function(it,i){return '<div class="g">'+(i+1)+'. '+esc(it[0])+'<br>'+it[1].map(function(o){return '<span class="o">'+esc(o)+'</span>'}).join('')+'</div>'}).join('')+'</div>';
-  if(ss.length)h+=sec(3,'#E09A12','Word order','Remets les mots dans l\'ordre et écris la phrase.')+ss.map(function(x,i){return '<div class="g">'+(i+1)+'. '+shuffle(x.split(/\s+/)).map(function(wd){return '<span class="w">'+esc(wd)+'</span>'}).join('')+'<div class="ln"></div></div>'}).join('')+'</div>';
-  h+=sec(ss.length?4:3,'#1f9d55','Writing','Écris 3 phrases sur toi en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
-  h+='<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace élève Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div>'+
+  h+='<div class="p2">';var n=3, longTxt=L.reading.paras.join(' ').split(/\s+/).length+12*L.reading.paras.length>175;
+  if(ss.length&&!longTxt)h+=sec(n++,'#E09A12','Word order','Remets les mots dans l\'ordre et écris la phrase.')+ss.slice(0,2).map(function(x,i){return '<div class="g">'+(i+1)+'. '+shuffle(x.split(/\s+/)).map(function(wd){return '<span class="w">'+esc(wd)+'</span>'}).join('')+'<div class="ln"></div></div>'}).join('')+'</div>';
+  h+=sec(n++,'#2F3480','Reading : '+esc(L.reading.title),'Lis le texte, puis coche True (vrai) ou False (faux).')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+
+   (L.tf||[]).map(function(t,i){return '<div class="tf">'+(i+1)+'. '+esc(t[0])+'<span>☐ True &nbsp; ☐ False</span></div>'}).join('')+'</div>';
+  h+=sec(n++,'#1f9d55','Writing','Écris 3 phrases sur toi en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
+  h+='<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace élève Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>'+
    '</div></body></html>';
   w.document.open();w.document.write(h);w.document.close();
 }
