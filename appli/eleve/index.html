@@ -78,7 +78,7 @@ audio{width:100%;margin:8px 0}
 
 <script src="programmes.js"></script>
 <script src="wec.js"></script>
-<script src="eleves.js"></script>
+<script src="eleves.js?v=2"></script>
 <script src="cours/a1a2/data.js"></script>
 <script>
 (function(){
@@ -125,12 +125,15 @@ function login(err){
   document.getElementById('go').onclick=function(){check(inp.value)};
   inp.onkeydown=function(e){if(e.key==='Enter')check(inp.value)};
 }
-function check(code){
+function check(code,fresh){
   code=norm(code); if(!code)return;
   var btn=document.getElementById('go'); btn.disabled=true; btn.textContent='Vérification…';
   sha(code).then(function(h){
     var f=(window.ELEVES||[]).filter(function(e){return e.h===h})[0];
     if(f)return enter({code:code,nom:f.nom,prog:progId(f.prog),email:f.email||''});
+    if(!fresh){/* liste des codes peut-être ancienne sur ce téléphone : on la recharge */
+      return fetch('eleves.js?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){try{(0,eval)(t)}catch(e){}check(code,true)}).catch(function(){check(code,true)});
+    }
     if(!window.WEC)return login('Code incorrect. Vérifie-le avec Coach Winner.');
     var done=false;
     WEC.load('Élèves',function(rows,cached){
