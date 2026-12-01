@@ -414,41 +414,42 @@ function sExtra(L,b,sub){
   }
 }
 
-/* ---------- Fiche d'exercices à imprimer ---------- */
+/* ---------- Fiche d'exercices à imprimer : courte, aérée, en couleurs ---------- */
 function printSheet(L){
-  var fo=frOrder(L), site='winnersenglishcenter.com', tel=C.telAffiche||'07 67 03 72 84';
+  var O=location.origin, site='winnersenglishcenter.com', tel=C.telAffiche||'07 67 03 72 84';
   var w=window.open('','_blank'); if(!w){alert('Autorise les fenêtres pour imprimer la fiche.');return}
-  var line='<div style="border-bottom:1px solid #999;height:26px"></div>';
-  var head='<div class="hd"><img src="'+location.origin+'/logo.png"><div><b>WINNERS\' ENGLISH CENTER</b><br><span>Cocody Riviera Palmeraie · '+tel+' · '+site+'</span></div></div>';
-  var h='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche · '+esc(lname(L))+' · '+esc(L.title)+'</title><style>'+
-   'body{font-family:Arial,sans-serif;color:#1B1C33;margin:0;padding:24px;font-size:13.5px;line-height:1.45}h1{font-size:20px;margin:6px 0 2px;color:#2F3480}h2{font-size:15px;color:#B83A35;margin:18px 0 6px;border-bottom:2px solid #F2B33D;padding-bottom:3px}'+
-   '.hd{display:flex;gap:12px;align-items:center;border-bottom:3px solid #2F3480;padding-bottom:8px}.hd img{width:50px;height:50px}.hd span{font-size:12px;color:#5E6080}'+
-   'table{width:100%;border-collapse:collapse}td{padding:3px 6px;vertical-align:top}.opt{display:inline-block;border:1px solid #999;border-radius:4px;padding:0 6px;margin-right:6px}'+
-   '.box{border:2px solid #F2B33D;border-radius:10px;padding:12px;margin-top:18px;background:#FFF7E0}.pb{page-break-before:always}.p{position:fixed;bottom:6px;left:24px;right:24px;font-size:10.5px;color:#5E6080;text-align:center}'+
-   '@media print{.np{display:none}body{padding-bottom:36px}}@media screen{.p{position:static;margin-top:16px}}</style></head><body>'+
-   '<button class="np" onclick="print()" style="padding:10px 16px;font-size:15px;margin-bottom:12px">🖨️ Imprimer / Enregistrer en PDF</button>'+head+
-   '<h1>'+esc(lname(L))+' : '+esc(L.title)+'</h1><div style="color:#5E6080">'+esc(L.theme)+' · CEFR '+L.cefr+' · Nom : ______________________ Date : ___________</div>';
-  h+='<h2>1. Vocabulary : relie chaque mot à sa traduction</h2><table><tr><td style="width:55%">'+L.vocab.map(function(v,i){return (i+1)+'. '+esc(v[0])+' ____'}).join('<br>')+'</td><td>'+fo.map(function(vi,k){return LET[k]+'. '+esc(L.vocab[vi][1])}).join('<br>')+'</td></tr></table>';
-  h+='<h2>2. Reading : « '+esc(L.reading.title)+' »</h2>'+L.reading.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
-   '<b>A. Questions</b>'+L.reading.q.map(function(q,i){return '<p>'+(i+1)+'. '+esc(q)+'</p>'+line}).join('')+
-   '<p><b>B. True or False ?</b></p>'+(L.tf||[]).map(function(t,i){return '<p>'+(i+1)+'. '+esc(t[0])+' &nbsp; ☐ True ☐ False</p>'}).join('');
-  h+='<h2>3. Listening</h2><p>🎧 Écoute l\'audio de cette leçon dans <b>ton espace élève Winners</b> ('+site+'/appli/eleve/), puis complète :</p>'+L.gaps.map(function(g,i){return '<p>'+(i+1)+'. '+esc(g[0])+' <i>('+g[1].map(esc).join(' / ')+')</i></p>'}).join('');
-  h+='<h2>4. Grammar : '+esc(L.grammar.focus)+'</h2><p>Entoure la bonne réponse.</p>'+L.grammar.items.concat(L.extra.map(function(e){return [e[0],e[1],e[2]]})).map(function(it,i){return '<p>'+(i+1)+'. '+esc(it[0])+'<br>'+it[1].map(function(o){return '<span class="opt">'+esc(o)+'</span>'}).join('')+'</p>'}).join('');
-  h+='<h2>5. Writing</h2><p>'+esc(L.writing)+'</p>'+line+line+line+line+line+line+line+line;
-  h+='<h2>6. Speaking & homework</h2><p>'+esc(L.speaking)+'</p><p>🎬 '+esc(L.homework)+'</p>';
-  h+='<div class="box"><b>🎓 Tu veux progresser plus vite ?</b><br>Avec <b>Coach Winner</b>, tu pratiques à l\'oral dès la première séance, en petit groupe, en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation. Après le niveau A1-A2, passe au <b>niveau B1-B2</b> !<br>'+
-   '📞 '+tel+' · 🌐 '+site+' · 📲 Appli gratuite : '+site+'/appli/ · Facebook : Winners\' English Center · TikTok : @winnersenglish</div>';
-  h+='<div class="pb">'+head+'<h1>Corrigé : '+esc(lname(L))+'</h1>'+
-   '<p><b>1.</b> '+L.vocab.map(function(v,i){return (i+1)+'-'+LET[fo.indexOf(i)]}).join(' · ')+'</p>'+
-   '<p><b>2A.</b></p>'+L.reading.a.map(function(a,i){return '<p>'+(i+1)+'. '+esc(a)+'</p>'}).join('')+
-   '<p><b>2B.</b> '+(L.tf||[]).map(function(t,i){return (i+1)+'. '+(t[1]?'True':'False')}).join(' · ')+'</p>'+
-   '<p><b>3.</b> '+L.gaps.map(function(g,i){return (i+1)+'. '+esc(g[2])}).join(' · ')+'</p>'+
-   '<p><b>4.</b> '+L.grammar.items.concat(L.extra).map(function(it,i){return (i+1)+'. '+esc(it[2])}).join(' · ')+'</p>'+
-   '<p><b>5.</b> '+esc(L.writingModel)+'</p>'+
-   '<div class="box">Les audios, les exercices corrigés automatiquement et ton suivi sont dans ton espace élève : <b>'+site+'/appli/eleve/</b>. Pas encore inscrit(e) ? Découvre nos programmes sur <b>'+site+'</b> ou appelle le <b>'+tel+'</b>.</div></div>'+
-   '<div class="p">Winners\' English Center · '+tel+' · '+site+' · I speak English, and you?</div></body></html>';
+  var voc=L.vocab.slice(0,8), fo=shuffle(voc.map(function(v,i){return i}));
+  var gram=L.grammar.items.concat(L.extra.slice(0,2).map(function(e){return [e[0],e[1],e[2]]})).slice(0,6);
+  var ss=sentences(L).slice(0,3);
+  function sec(n,col,t,sub){return '<div class="sec"><div class="st"><span class="num" style="background:'+col+'">'+n+'</span><div><b>'+t+'</b><small>'+sub+'</small></div></div>'}
+  var h='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>'+esc(lname(L))+' · '+esc(L.title)+' · Exercices</title><style>'+
+   '@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#1B1C33;margin:0;font-size:15px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+   '.page{max-width:760px;margin:0 auto;padding:10px}'+
+   '.top{background:#2F3480;color:#fff;border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px}.top img{width:54px;height:54px;border-radius:50%;background:#fff}'+
+   '.top h1{margin:0;font-size:22px}.top p{margin:2px 0 0;font-size:13px;color:#F2B33D;letter-spacing:.06em}'+
+   '.who{display:flex;gap:24px;margin:14px 4px 4px;font-size:14px;color:#5E6080}.who span{flex:1;border-bottom:1.5px dotted #999;padding-bottom:2px}'+
+   '.sec{margin-top:22px;break-inside:avoid}.st{display:flex;gap:12px;align-items:center;margin-bottom:12px}.st b{display:block;font-size:17px}.st small{color:#5E6080;font-size:13px}'+
+   '.num{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}'+
+   '.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px}.match div{padding:4px 0}.ans{display:inline-block;width:34px;border-bottom:1.5px solid #2F3480;margin-left:6px}'+
+   '.g{margin:0 0 14px}.o{display:inline-block;border:1.5px solid #B83A35;color:#B83A35;border-radius:20px;padding:1px 12px;margin:6px 8px 0 0;font-size:14px}'+
+   '.w{display:inline-block;background:#FFF2CC;border-radius:8px;padding:2px 9px;margin:3px 3px 0 0}.ln{border-bottom:1.5px solid #bbb;height:30px}'+
+   '.foot{margin-top:26px;border:2px solid #F2B33D;border-radius:16px;padding:14px 16px;display:flex;gap:16px;align-items:center;break-inside:avoid;background:#FFF9E8}'+
+   '.foot img{width:86px;height:86px}.foot .t{flex:1;font-size:13.5px}.foot b{color:#2F3480}.qr{text-align:center;font-size:11px;color:#5E6080}'+
+   '.np{display:block;margin:0 auto 10px;padding:12px 20px;font-size:16px;border:0;border-radius:12px;background:#2F3480;color:#fff;cursor:pointer}@media print{.np{display:none}}'+
+   '</style></head><body><div class="page"><button class="np" onclick="print()">🖨️ Imprimer / Enregistrer en PDF</button>'+
+   '<div class="top"><img src="'+O+'/logo.png" alt=""><div><p>WINNERS\' ENGLISH CENTER · '+esc(lname(L)).toUpperCase()+'</p><h1>'+esc(L.title)+'</h1></div></div>'+
+   '<div class="who"><span>Name :</span><span>Date :</span></div>';
+  h+=sec(1,'#2F3480','Vocabulary','Écris la bonne lettre à côté de chaque mot.')+'<div class="match"><div>'+
+   voc.map(function(v,i){return '<div>'+(i+1)+'. '+esc(v[0])+'<span class="ans"></span></div>'}).join('')+'</div><div>'+
+   fo.map(function(vi,k){return '<div><b style="color:#B83A35">'+LET[k]+'.</b> '+esc(voc[vi][1])+'</div>'}).join('')+'</div></div></div>';
+  h+=sec(2,'#B83A35','Grammar','Entoure la bonne réponse.')+gram.map(function(it,i){return '<div class="g">'+(i+1)+'. '+esc(it[0])+'<br>'+it[1].map(function(o){return '<span class="o">'+esc(o)+'</span>'}).join('')+'</div>'}).join('')+'</div>';
+  if(ss.length)h+=sec(3,'#E09A12','Word order','Remets les mots dans l\'ordre et écris la phrase.')+ss.map(function(x,i){return '<div class="g">'+(i+1)+'. '+shuffle(x.split(/\s+/)).map(function(wd){return '<span class="w">'+esc(wd)+'</span>'}).join('')+'<div class="ln"></div></div>'}).join('')+'</div>';
+  h+=sec(ss.length?4:3,'#1f9d55','Writing','Écris 3 phrases sur toi en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
+  h+='<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace élève Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div>'+
+   '</div></body></html>';
   w.document.open();w.document.write(h);w.document.close();
 }
+
 
 /* ---------- Démarrage ---------- */
 var me=ls('wec_eleve');
