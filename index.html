@@ -414,9 +414,9 @@ function renderTest(){
 /* ---------- sections ---------- */
 var SECTIONS = [
  {id:(curP()||{}).lien||'promo', label:'🎄 Promo Noël', show:function(){return !!curP();}},
+ {id:'travaux', label:'🎓 Travaux d\'étudiants', show:function(){return true;}},
  {id:'activites', label:'Activités', show:function(){return list('gallery').length;}},
  {id:'test', label:'Test de niveau', show:function(){return true;}},
- {id:'travaux', label:'🎓 Travaux d\'étudiants', show:function(){return true;}},
  {id:'appli', label:'Apprendre gratuitement', show:function(){return true;}},
  {id:'videos', label:'Vidéos', show:function(){return list('videos').length;}},
  {id:'services', label:'Services', show:function(){return list('services').length;}},
