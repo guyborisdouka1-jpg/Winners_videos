@@ -83,7 +83,7 @@ audio{width:100%;margin:8px 0}
 (function(){
 var C=window.CENTRE||{}, APP=document.getElementById('app');
 var STEPS=[['voc','📖 Vocabulaire'],['read','📄 Lecture'],['listen','🎧 Écoute'],['gram','✏️ Grammaire'],['write','📝 Écriture'],['speak','🗣️ Oral & devoir'],['extra','💪 Approfondissement']];
-var STEPS_EN=STEPS, STEPS_FR=[['voc','📖 Vocabulaire'],['read','📄 Lecture'],['pron','🔊 Prononciation'],['oral','🗣️ Expression orale'],['trous','✏️ Texte à trous'],['devoir','📝 Devoir écrit'],['rep','🎧 Écoute et répétition'],['extra','💪 Approfondissement']];
+var STEPS_EN=STEPS, STEPS_FR=[['voc','📖 Vocabulary'],['read','📄 Reading'],['pron','🔊 Pronunciation'],['oral','🗣️ Speaking'],['trous','✏️ Fill in the blanks'],['devoir','📝 Written homework'],['rep','🎧 Listen and repeat'],['extra','💪 Extra practice']];
 var SL={};STEPS_EN.concat(STEPS_FR).forEach(function(s){SL[s[0]]=s[1]});
 function isFR(){return COURSE&&COURSE.type==='fr'}
 var ME=null, P=null, COURSE=null;
@@ -96,7 +96,7 @@ function progId(p){p=String(p||'').toLowerCase().replace(/[^a-z0-9]/g,'');return
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 function days(ts){return ts?Math.floor((Date.now()-ts)/864e5):999}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function lname(L){return isFR()?'Leçon '+L.lesson+' (Mois '+L.unit+')':'Unit '+L.unit+' – Lesson '+L.lesson}
+function lname(L){return isFR()?'Lesson '+L.lesson+' (Month '+L.unit+')':'Unit '+L.unit+' – Lesson '+L.lesson}
 
 /* ---------- Progression ---------- */
 function pkey(){return 'wec_prog_'+norm(ME.code)}
@@ -118,7 +118,7 @@ function totalDone(){return COURSE.lessons.reduce(function(n,L){return n+stepsDo
 
 /* ---------- Connexion ---------- */
 function login(err){
-  APP.innerHTML='<div class="card hero"><h2>🎓 Mon espace élève</h2><p class="muted">Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t\'a donné après ton inscription.</p></div>'+
+  APP.innerHTML='<div class="card hero"><h2>🎓 Mon espace élève</h2><p class="muted">Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t\'a donné après ton inscription.</p><p class="muted" style="margin-top:6px">🇬🇧 Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you.</p></div>'+
   '<div class="card"><label for="code" style="font-weight:700;display:block;margin-bottom:8px">🔑 Mon code élève</label><input id="code" autocomplete="off" autocapitalize="characters" placeholder="Ex : WEC-NOM-1234" style="text-transform:uppercase">'+
   (err?'<div class="err">'+err+'</div>':'')+'<button class="btn b-d" id="go">Entrer dans mon espace</button>'+
   '<p class="muted" style="margin-top:14px">Pas encore inscrit(e) ? <a href="./" style="font-weight:700">Découvre nos programmes</a>.</p></div>';
@@ -148,7 +148,7 @@ function check(code,fresh){
 }
 function enter(me){
   var pid=/^(a1a2|b1b2|fr1)$/.test(me.prog)?me.prog:'a1a2';
-  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=2';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
+  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=3';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
   if(!P.welcomed){P.welcomed=1;save();send({etape:'connexion',lecon:''})}
@@ -186,7 +186,7 @@ function home(){
   COURSE.lessons.forEach(function(L,i){
     if(L.unit!==u){if(u!==null)h+='</div>';u=L.unit;h+='<div class="unit"><h4>'+(isFR()?esc(L.theme):'Unit '+L.unit+' · '+esc(L.theme)+' · '+L.cefr)+'</h4>'}
     var n=stepsDone(L.id),ic=n===STEPS.length?'✅':n?'🟡':'⚪';
-    h+='<button class="les" data-i="'+i+'"><span class="ic">'+ic+'</span><span style="flex:1">'+(isFR()?'Leçon ':'Lesson ')+L.lesson+' — '+esc(L.title)+'<small>'+n+'/'+STEPS.length+' étapes</small><span class="bar2"><i style="width:'+Math.round(100*n/STEPS.length)+'%"></i></span></span></button>';
+    h+='<button class="les" data-i="'+i+'"><span class="ic">'+ic+'</span><span style="flex:1">Lesson '+L.lesson+' — '+esc(L.title)+'<small>'+n+'/'+STEPS.length+' étapes</small><span class="bar2"><i style="width:'+Math.round(100*n/STEPS.length)+'%"></i></span></span></button>';
   });
   h+='</div></div><button class="btn b-g" id="out">Se déconnecter</button>';
   APP.innerHTML=h; window.scrollTo(0,0);
@@ -207,7 +207,7 @@ function endCard(){
 /* ---------- Leçon ---------- */
 function lesson(L,step){
   var x=lp(L.id); if(!x.open){x.open=Date.now();save()}
-  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+esc(L.theme)+' · CEFR '+L.cefr+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">🖨️ Fiche d\'exercices à imprimer</button></div><div class="steps">';
+  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+(isFR()?esc(L.en):esc(L.theme)+' · CEFR '+L.cefr)+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">🖨️ Fiche d\'exercices à imprimer</button></div><div class="steps">';
   STEPS.forEach(function(s){h+='<button data-s="'+s[0]+'" class="'+(s[0]===step?'on ':'')+(x.s[s[0]]?'done':'')+'">'+(x.s[s[0]]?'✓ ':'')+s[1]+'</button>'});
   h+='</div><div id="body"></div>';
   APP.innerHTML=h; window.scrollTo(0,0);
@@ -395,7 +395,7 @@ function sRep(L,b){
 }
 
 /* ---------- Approfondissement : 4 séries ---------- */
-var XS_EN=[['g','✏️ Grammaire'],['v','📖 Vocabulaire'],['r','📄 Lecture'],['l','🎧 Écoute']], XS_FR=[['v','📖 Vocabulaire'],['r','📄 Phrases dans l\'ordre'],['l','🎧 Écoute']], XS=XS_EN;
+var XS_EN=[['g','✏️ Grammaire'],['v','📖 Vocabulaire'],['r','📄 Lecture'],['l','🎧 Écoute']], XS_FR=[['v','📖 Vocabulary'],['r','📄 Sentence order'],['l','🎧 Listening']], XS=XS_EN;
 function sentences(L){
   var all=[];L.reading.paras.forEach(function(p){(p.replace(/\b(Mr|Mrs|Ms|Dr)\./g,'$1§').match(/[^.!?]+[.!?]/g)||[]).forEach(function(s){s=s.trim().replace(/§/g,'.');var n=s.split(/\s+/).length;if(n>=5&&n<=11&&!/["“”:—]/.test(s))all.push(s)})});
   return all.slice(0,3);
@@ -496,26 +496,103 @@ function printSheet(L){
    '.foot{margin-top:26px;border:2px solid #F2B33D;border-radius:16px;padding:14px 16px;display:flex;gap:16px;align-items:center;break-inside:avoid;background:#FFF9E8}'+
    '.foot img{width:86px;height:86px}.foot .t{flex:1;font-size:13.5px}.foot b{color:#2F3480}.qr{text-align:center;font-size:11px;color:#5E6080}'+
    '.p2{break-before:page;display:flex;flex-direction:column;min-height:255mm}.p2 .foot{margin-top:auto}.rd{background:#F5F5FA;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:10px}.rd p{margin:0 0 6px}.tf{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #ddd;font-size:14px}.tf span{white-space:nowrap;color:#5E6080}.np{display:block;margin:0 auto 10px;padding:12px 20px;font-size:16px;border:0;border-radius:12px;background:#2F3480;color:#fff;cursor:pointer}@media print{.np{display:none}}'+
-   '</style></head><body><div class="page"><button class="np" onclick="print()">🖨️ Imprimer / Enregistrer en PDF</button>'+
+   '</style></head><body><div class="page"><button class="np" onclick="print()">'+(FR?'🖨️ Print / Save as PDF':'🖨️ Imprimer / Enregistrer en PDF')+'</button>'+
    '<div class="top"><img src="'+O+'/logo.png" alt=""><div><p>WINNERS\' ENGLISH CENTER · '+esc(lname(L)).toUpperCase()+'</p><h1>'+esc(L.title)+'</h1></div></div>'+
    '<div class="who"><span>Name :</span><span>Date :</span></div>';
-  h+=sec(1,'#2F3480',FR?'Vocabulaire':'Vocabulary','Écris la bonne lettre à côté de chaque mot.')+'<div class="match"><div>'+
+  h+=sec(1,'#2F3480','Vocabulary',FR?'Write the correct letter next to each word.':'Écris la bonne lettre à côté de chaque mot.')+'<div class="match"><div>'+
    voc.map(function(v,i){return '<div>'+(i+1)+'. '+esc(v[0])+'<span class="ans"></span></div>'}).join('')+'</div><div>'+
    fo.map(function(vi,k){return '<div><b style="color:#B83A35">'+LET[k]+'.</b> '+esc(voc[vi][1])+'</div>'}).join('')+'</div></div></div>';
-  if(FR)h+=sec(2,'#B83A35','Texte à trous','Complète le texte avec les mots de la banque.')+'<div class="rd"><b>Banque de mots :</b> '+shuffle(L.trous.bank).map(esc).join(' • ')+'</div><p style="line-height:2.2">'+esc(L.trous.text).replace(/______/g,'____________')+'</p></div>';
+  if(FR)h+=sec(2,'#B83A35','Fill in the blanks','Complete the text with the words from the word bank.')+'<div class="rd"><b>Word bank:</b> '+shuffle(L.trous.bank).map(esc).join(' • ')+'</div><p style="line-height:2.2">'+esc(L.trous.text).replace(/______/g,'____________')+'</p></div>';
   else h+=sec(2,'#B83A35','Grammar','Entoure la bonne réponse.')+gram.map(function(it,i){return '<div class="g">'+(i+1)+'. '+esc(it[0])+'<br>'+it[1].map(function(o){return '<span class="o">'+esc(o)+'</span>'}).join('')+'</div>'}).join('')+'</div>';
   h+='<div class="p2">';var n=3, longTxt=L.reading.paras.join(' ').split(/\s+/).length+12*L.reading.paras.length>175;
-  if(ss.length&&!longTxt)h+=sec(n++,'#E09A12',FR?'Phrases dans l\'ordre':'Word order','Remets les mots dans l\'ordre et écris la phrase.')+ss.slice(0,2).map(function(x,i){return '<div class="g">'+(i+1)+'. '+shuffle(x.split(/\s+/)).map(function(wd){return '<span class="w">'+esc(wd)+'</span>'}).join('')+'<div class="ln"></div></div>'}).join('')+'</div>';
-  if(FR)h+=sec(n++,'#2F3480','Lecture','Lis le texte, puis réponds aux questions.')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+L.reading.q.map(function(q,i){return '<div class="g" style="margin:0 0 6px">'+(i+1)+'. '+esc(q)+'<div class="ln"></div></div>'}).join('')+'</div>';
+  if(ss.length&&!longTxt)h+=sec(n++,'#E09A12',FR?'Sentence order':'Word order',FR?'Put the words in the right order and write the sentence.':'Remets les mots dans l\'ordre et écris la phrase.')+ss.slice(0,2).map(function(x,i){return '<div class="g">'+(i+1)+'. '+shuffle(x.split(/\s+/)).map(function(wd){return '<span class="w">'+esc(wd)+'</span>'}).join('')+'<div class="ln"></div></div>'}).join('')+'</div>';
+  if(FR)h+=sec(n++,'#2F3480','Reading','Read the text, then answer the questions (in French).')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+L.reading.q.map(function(q,i){return '<div class="g" style="margin:0 0 6px">'+(i+1)+'. '+esc(q)+'<div class="ln"></div></div>'}).join('')+'</div>';
   else h+=sec(n++,'#2F3480','Reading : '+esc(L.reading.title),'Lis le texte, puis coche True (vrai) ou False (faux).')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+
    (L.tf||[]).map(function(t,i){return '<div class="tf">'+(i+1)+'. '+esc(t[0])+'<span>☐ True &nbsp; ☐ False</span></div>'}).join('')+'</div>';
-  h+=sec(n++,'#1f9d55',FR?'Écriture':'Writing',FR?'Écris 3 phrases en français sur toi, en lien avec la leçon.':'Écris 3 phrases sur toi en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
-  h+='<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace élève Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>'+
+  h+=sec(n++,'#1f9d55','Writing',FR?'Write 3 sentences in French about yourself, linked to the lesson.':'Écris 3 phrases sur toi en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
+  h+=(FR?'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audio & answers</div><div class="t"><b>Answers, audio and more exercises</b> are in your Winners student space.<br>Not enrolled yet? Practise with <b>Coach Winner</b> in Cocody Riviera Palmeraie or online.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Our courses</div></div></div>':'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace élève Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>')+
    '</div></body></html>';
   w.document.open();w.document.write(h);w.document.close();
 }
 
 
+
+/* ---------- Interface en anglais pour le cours de français (apprenants anglophones) ---------- */
+var I18N=[
+["Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t'a donné après ton inscription.","Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you after you enrolled."],
+["Après chaque cours avec Coach Winner, ouvre la leçon ici et fais les exercices : c'est ce qui fixe ce que tu as appris.","After each class with Coach Winner, open the lesson here and do the exercises: that's what makes it stick."],
+["Prends 15 minutes aujourd'hui pour avancer : un petit exercice chaque jour vaut mieux qu'un gros une fois par mois.","Take 15 minutes today to move forward: a little practice every day beats a lot once a month."],
+["Réponds par écrit, puis compare avec la réponse modèle. Une réponse formulée autrement mais juste sur le fond compte comme bonne.","Write your answer, then compare it with the model answer. A different wording with the right meaning counts as correct."],
+["Écoute l'audio autant de fois que nécessaire. Répète chaque phrase à voix haute, en imitant la prononciation, le rythme et l'intonation.","Listen to the audio as many times as you need. Repeat each sentence out loud, copying the pronunciation, rhythm and intonation."],
+["Ton professeur prononce chaque phrase en cours. Répète-la à voix haute 3 fois.","Your teacher says each sentence in class. Repeat it out loud 3 times."],
+["Complète le texte avec les mots de la banque. Chaque mot ne s'utilise qu'une fois.","Complete the text with the words from the word bank. Use each word only once."],
+["Complète le texte avec les mots de la banque.","Complete the text with the words from the word bank."],
+["exercices en plus pour bien fixer la leçon. Fais-les toutes, et refais-les autant que tu veux.","extra exercises to lock in the lesson. Do them all, and redo them as often as you like."],
+["Associe chaque mot français à sa signification en anglais","Match each French word with its English meaning"],
+["Avant de commencer : essaie de deviner !","Before you start: try to guess!"],
+["en choisissant la bonne lettre.","by choosing the right letter."],
+["Corrige les lignes marquées ❌ ou ❔ puis vérifie encore. Astuce : la révision plus bas t'aide.","Fix the lines marked ❌ or ❔ and check again. Tip: the review section below can help."],
+["Corrige les trous marqués ❌ ou ❔ puis vérifie encore.","Fix the gaps marked ❌ or ❔ and check again."],
+["Tu as fait toutes les leçons et tous les exercices. C'est le moment de passer au","You have done every lesson and every exercise. Now it's time to move up to"],
+["Coach Winner t'accompagne en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation.","Coach Winner teaches in person in Cocody Riviera Palmeraie or online, with a certificate at the end of the course."],
+["pour parler avec plus d'aisance : conversations plus longues, travail, voyages, entretiens.","to speak with more ease: longer conversations, work, travel, interviews."],
+["Autres services : cours à domicile (WIN Cours à domicile), traduction, location de la salle CHIC SALLE. Site :","Other services: home tutoring (WIN Cours à domicile), translation, CHIC SALLE room rental. Website:"],
+["Code incorrect ou désactivé. Vérifie-le avec Coach Winner.","Wrong or inactive code. Please check it with Coach Winner."],
+["Code incorrect. Vérifie-le avec Coach Winner.","Wrong code. Please check it with Coach Winner."],
+["Impossible de vérifier le code pour l'instant. Vérifie ta connexion internet et réessaie.","We can't check the code right now. Check your internet connection and try again."],
+["Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.","The course could not load. Check your internet connection and try again."],
+["Pas encore inscrit(e) ?","Not enrolled yet?"],["Découvre nos programmes","See our programmes"],
+["Réponds à voix haute, en classe ou à la maison avec quelqu'un.","Answer out loud, in class or at home with someone."],
+["Touche une ligne pour voir ou cacher la traduction.","Tap a line to show or hide the translation."],
+["Écris au moins quelques phrases (15 mots minimum) avant de terminer.","Write a few sentences (at least 15 words) before you finish."],
+["J'ai envoyé ma note vocale avec le texte corrigé.","I have sent my voice note with the corrected text."],
+["J'ai envoyé mon texte pour correction.","I have sent my text for correction."],
+["J'ai écouté l'audio et répété chaque phrase.","I listened to the audio and repeated every sentence."],
+["J'ai répété chaque phrase à voix haute 3 fois.","I repeated every sentence out loud 3 times."],
+["J'ai fait toute l'expression orale.","I have done all the speaking practice."],
+["Quelle leçon as-tu faite cette semaine ?","Which lesson did you do this week?"],
+["Relis le texte et réessaie plus tard","Read the text again and try later"],
+["🔊 Écoute et répétition (prononciation)","🔊 Listen and repeat (pronunciation)"],
+["🎧 Écoute et répétition audio","🎧 Listen and repeat (audio)"],
+["📝 Devoir écrit et note vocale","📝 Written homework and voice note"],
+["📤 Envoyer mon texte à Coach Winner","📤 Send my text to Coach Winner"],
+["🖨️ Fiche d'exercices à imprimer","🖨️ Printable worksheet"],
+["Voir les programmes du niveau suivant","See next-level programmes"],
+["🏆 Bravo, tu as terminé le niveau","🏆 Well done, you have finished"],
+["Partie 2 : remets les mots dans l'ordre","Put the words in the right order"],
+["Partie 2 : écris le mot en français","Part 2: write the word in French"],
+["Partie 1 : choisis le bon mot","Part 1: choose the right word"],
+["Comment dit-on en français :","How do you say this in French:"],
+["Écoute l'audio de la leçon et complète les phrases.","Listen to the lesson audio and complete the sentences."],
+["Écris ton texte en français ici…","Write your text in French here…"],["Ta réponse en français…","Your answer in French…"],
+["Chargement de ton cours…","Loading your course…"],["Entrer dans mon espace","Enter my space"],["🔑 Mon code élève","🔑 My student code"],
+["🎓 Mon espace élève","🎓 My student space"],["MON ESPACE ÉLÈVE","MY STUDENT SPACE"],["Se déconnecter","Log out"],
+["leçon(s) terminée(s) sur","lesson(s) completed out of"],["% du cours","% of the course"],["Il te reste :","Still to do:"],
+["Étape suivante :","Next step:"],["Leçon suivante :","Next lesson:"],["Série suivante :","Next set:"],["Retour à mon cours","Back to my course"],
+["Vérifier mes réponses","Check my answers"],["Vérifier","Check"],["Voir la réponse","Show answer"],["J'avais bon","I got it right"],["À revoir","Review again"],
+["Bien joué","Well done"],["tout est juste !","all correct!"],["La bonne réponse :","Correct answer:"],["La bonne phrase :","Correct sentence:"],
+["↺ Refaire cette série","↺ Redo this set"],["↺ Recommencer","↺ Start again"],["Suivant →","Next →"],["Effacer","Clear"],
+["Étape terminée :","Step completed:"],["▶ Continuer :","▶ Continue:"],["🔔 Mes rappels","🔔 My reminders"],["📚 Mon cours","📚 My course"],
+["← Mon cours","← My course"],["🃏 Révision","🃏 Review"],["Banque de mots :","Word bank:"],["Exemple :","Example:"],["Question ","Question "],
+["Comprehension questions","Comprehension questions"],["Ça fait","It has been"],["ça fait","it has been"],[" jours !"," days!"],
+["Bonjour,","Hello,"],["étapes","steps"],["Score :","Score:"],["Appeler Coach Winner","Call Coach Winner"],["Notre page Facebook","Our Facebook page"],
+["Mois ","Month "],["Leçon ","Lesson "],["Lecture","Reading"],["Approfondissement","Extra practice"],["Vocabulaire","Vocabulary"],
+["Prononciation","Pronunciation"],["Expression orale","Speaking"],["Texte à trous","Fill in the blanks"],["Devoir écrit","Written homework"],
+["Écoute et répétition","Listen and repeat"],["Phrases dans l'ordre","Sentence order"],["Écoute","Listening"],
+["Français pour anglophones","French for English speakers"],["3 mois · 18 leçons","3 months · 18 lessons"],["← Appli","← App"],
+["Winners' English Center","Winners' English Center"],["Partie ","Part "],["(texte «","(text «"]
+];
+I18N.sort(function(a,b){return b[0].length-a[0].length});
+var I18N_SUB={'% du cours':1,'Score :':1,'étapes':1,' jours !':1,'Ça fait':1,'ça fait':1,'(texte «':1};
+function trTxt(t){if(!t)return t;var tt=t.trim();for(var i=0;i<I18N.length;i++){var k=I18N[i][0];if(k.length>=12||I18N_SUB[k]){if(t.indexOf(k)>-1)t=t.split(k).join(I18N[i][1])}else if(tt===k.trim()){return t.replace(k.trim(),I18N[i][1].trim())}}return t}
+function translateDom(root){
+  if(!isFR())return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];while(n=w.nextNode())list.push(n);
+  list.forEach(function(n){if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('.fr-content'))return;var v=trTxt(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
+  root.querySelectorAll&&root.querySelectorAll('[placeholder]').forEach(function(e){var v=trTxt(e.getAttribute('placeholder'));if(v!==e.getAttribute('placeholder'))e.setAttribute('placeholder',v)});
+}
+var _trBusy=false;
+new MutationObserver(function(){if(_trBusy||!isFR())return;_trBusy=true;try{translateDom(document.body);document.documentElement.lang='en'}finally{_trBusy=false}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* ---------- Démarrage ---------- */
 var me=ls('wec_eleve'), qc=(location.search.match(/[?&]code=([^&]+)/)||[])[1];
 if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',location.pathname)}catch(e){}
