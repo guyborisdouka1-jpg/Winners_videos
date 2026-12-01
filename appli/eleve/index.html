@@ -204,11 +204,12 @@ function endCard(){
 /* ---------- Leçon ---------- */
 function lesson(L,step){
   var x=lp(L.id); if(!x.open){x.open=Date.now();save()}
-  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+esc(L.theme)+' · CEFR '+L.cefr+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2></div><div class="steps">';
+  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+esc(L.theme)+' · CEFR '+L.cefr+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">🖨️ Fiche d\'exercices à imprimer</button></div><div class="steps">';
   STEPS.forEach(function(s){h+='<button data-s="'+s[0]+'" class="'+(s[0]===step?'on ':'')+(x.s[s[0]]?'done':'')+'">'+(x.s[s[0]]?'✓ ':'')+s[1]+'</button>'});
   h+='</div><div id="body"></div>';
   APP.innerHTML=h; window.scrollTo(0,0);
   document.getElementById('bk').onclick=home;
+  document.getElementById('pr').onclick=function(){printSheet(L)};
   APP.querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
   var on=APP.querySelector('.steps .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'});
   ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra})[step](L,document.getElementById('body'));
@@ -268,14 +269,31 @@ function openQs(box,L,step,qs,ans,onEnd){
   });
 }
 
+/* Matching comme dans le livre : chaque mot anglais (1, 2, 3…) reçoit la lettre de sa traduction (a, b, c…) */
+var LET='abcdefghijklmnopqrstuvwxyz';
+function frOrder(L){var x=lp(L.id);if(!x.fo||x.fo.length!==L.vocab.length){x.fo=shuffle(L.vocab.map(function(v,i){return i}));save()}return x.fo}
 function sVoc(L,b){
-  var h='<div class="card"><h3>📖 Vocabulary</h3><p class="muted">Lis chaque mot en anglais et essaie de deviner le sens. Touche la ligne pour voir la traduction.</p>';
-  L.vocab.forEach(function(v){h+='<div class="flash"><b>'+esc(v[0])+'</b><span class="fr h">'+esc(v[1])+'</span></div>'});
-  h+='</div><div class="card"><h3>🎯 Quiz du vocabulaire</h3><p class="muted">Choisis la bonne traduction.</p><div id="qz"></div><div id="nx"></div></div>';
+  var x=lp(L.id), fo=frOrder(L), sel=x.vm||{};
+  var h='<div class="card"><h3>📖 Vocabulary : matching</h3><p class="muted">Avant de commencer : essaie de deviner ! Relie chaque mot anglais à sa traduction française en choisissant la bonne lettre.</p>'+
+    '<div class="model" style="border-left-color:var(--a)">'+fo.map(function(vi,k){return '<div><b>'+LET[k]+'.</b> '+esc(L.vocab[vi][1])+'</div>'}).join('')+'</div>';
+  L.vocab.forEach(function(v,i){
+    h+='<div class="mrow" data-i="'+i+'" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(v[0])+'</span>'+
+      '<select style="width:72px;padding:9px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)"><option value="">—</option>'+
+      fo.map(function(vi,k){return '<option value="'+k+'"'+(String(sel[i])===String(k)?' selected':'')+'>'+LET[k]+'</option>'}).join('')+'</select><span class="mk" style="width:22px"></span></div>';
+  });
+  h+='<button class="btn b-d" id="vchk">Vérifier mes réponses</button><p class="fb" id="vres"></p><div id="nx"></div></div>'+
+    '<div class="card"><h3>🃏 Révision</h3><p class="muted">Touche une ligne pour voir ou cacher la traduction.</p>'+L.vocab.map(function(v){return '<div class="flash"><b>'+esc(v[0])+'</b><span class="fr h">'+esc(v[1])+'</span></div>'}).join('')+'</div>';
   b.innerHTML=h;
   b.querySelectorAll('.flash').forEach(function(f){f.onclick=function(){f.querySelector('.fr').classList.toggle('h')}});
-  var items=shuffle(L.vocab).map(function(v){var others=shuffle(L.vocab.filter(function(o){return o!==v})).slice(0,2).map(function(o){return o[1]});return [v[0],shuffle(others.concat([v[1]])),v[1]]});
-  mcq(document.getElementById('qz'),items,function(g,n){markStep(L,'voc',[g,n]);var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,'voc');wireNext(L,nb)});
+  b.querySelectorAll('.mrow select').forEach(function(s){s.onchange=function(){sel[s.parentNode.dataset.i]=s.value;x.vm=sel;save()}});
+  document.getElementById('vchk').onclick=function(){
+    var good=0;
+    b.querySelectorAll('.mrow').forEach(function(r){var i=+r.dataset.i,v=r.querySelector('select').value,ok=v!==''&&fo[+v]===i;if(ok)good++;
+      r.querySelector('.mk').textContent=v===''?'❔':ok?'✅':'❌'});
+    var n=L.vocab.length, res=document.getElementById('vres');
+    if(good===n){res.innerHTML='<b style="color:var(--ok)">🎉 '+good+' / '+n+' : tout est juste !</b>';markStep(L,'voc',[good,n]);var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,'voc');wireNext(L,nb)}
+    else res.innerHTML='<b>'+good+' / '+n+'</b>. Corrige les lignes marquées ❌ ou ❔ puis vérifie encore. Astuce : la révision plus bas t\'aide.';
+  };
 }
 function sRead(L,b){
   b.innerHTML='<div class="card"><h3>📄 Reading : '+esc(L.reading.title)+'</h3><div class="text">'+L.reading.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div></div>'+
@@ -317,12 +335,119 @@ function sSpeak(L,b){
   document.getElementById('c1').onchange=upd;document.getElementById('c2').onchange=upd;
   if(x.s.speak){var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,'speak');wireNext(L,nb)}
 }
-function sExtra(L,b){
-  b.innerHTML='<div class="card"><h3>💪 Approfondissement</h3><p class="muted">Des exercices en plus pour bien fixer la leçon : grammaire, écoute et vocabulaire. Tu peux les refaire autant de fois que tu veux.</p><div id="qz"></div><div id="nx"></div></div>';
-  var items=L.extra.map(function(e){return [e[0],shuffle(e[1]),e[2],e[3]]});
-  L.gaps.forEach(function(g){items.push(['🎧 Complète la phrase de l\'audio : « '+g[0]+' »',g[1],g[2],'Réécoute l\'audio de la leçon si besoin.'])});
-  shuffle(L.vocab).slice(0,4).forEach(function(v){var others=shuffle(L.vocab.filter(function(o){return o!==v})).slice(0,2).map(function(o){return o[0]});items.push(['📖 Comment dit-on en anglais : « '+v[1]+' » ?',shuffle(others.concat([v[0]])),v[0]])});
-  mcq(document.getElementById('qz'),items,function(g,n){markStep(L,'extra',[g,n]);var nb=document.getElementById('nx');nb.innerHTML='<button class="btn b-g" id="re">↺ Refaire les exercices</button>'+nextBtn(L,'extra');wireNext(L,nb);document.getElementById('re').onclick=function(){lesson(L,'extra')}});
+/* ---------- Approfondissement : 4 séries ---------- */
+var XS=[['g','✏️ Grammaire'],['v','📖 Vocabulaire'],['r','📄 Lecture'],['l','🎧 Écoute']];
+function sentences(L){
+  var all=[];L.reading.paras.forEach(function(p){(p.replace(/\b(Mr|Mrs|Ms|Dr)\./g,'$1§').match(/[^.!?]+[.!?]/g)||[]).forEach(function(s){s=s.trim().replace(/§/g,'.');var n=s.split(/\s+/).length;if(n>=5&&n<=11&&!/["“”:—]/.test(s))all.push(s)})});
+  return all.slice(0,3);
+}
+function vocVariants(en){return en.split('/').map(function(s){return s.replace(/[…?!.()]/g,'').trim().toLowerCase()}).filter(Boolean)}
+function sExtra(L,b,sub){
+  var x=lp(L.id); x.xs=x.xs||{}; sub=sub||XS.filter(function(s){return !x.xs[s[0]]}).map(function(s){return s[0]})[0]||'g';
+  var h='<div class="card"><h3>💪 Approfondissement</h3><p class="muted">4 séries d\'exercices en plus pour bien fixer la leçon. Fais-les toutes, et refais-les autant que tu veux.</p><div class="steps" style="margin-top:8px">';
+  XS.forEach(function(s){h+='<button data-x="'+s[0]+'" class="'+(s[0]===sub?'on ':'')+(x.xs[s[0]]?'done':'')+'">'+(x.xs[s[0]]?'✓ ':'')+s[1]+'</button>'});
+  h+='</div><div id="xb"></div><div id="nx"></div></div>';
+  b.innerHTML=h;
+  b.querySelectorAll('[data-x]').forEach(function(t){t.onclick=function(){sExtra(L,b,t.dataset.x)}});
+  var box=document.getElementById('xb');
+  function fin(key,g,n){
+    x.xs[key]=[g,n];save();
+    var left=XS.filter(function(s){return !x.xs[s[0]]});
+    if(!left.length){var tg=0,tn=0;XS.forEach(function(s){tg+=x.xs[s[0]][0];tn+=x.xs[s[0]][1]});markStep(L,'extra',[tg,tn])}
+    var nb=document.getElementById('nx');
+    nb.innerHTML='<button class="btn b-g" id="re">↺ Refaire cette série</button>'+(left.length?'<button class="btn b-d" id="nxs">Série suivante : '+left[0][1]+' →</button>':nextBtn(L,'extra'));
+    document.getElementById('re').onclick=function(){sExtra(L,b,key)};
+    var ns=document.getElementById('nxs'); if(ns)ns.onclick=function(){sExtra(L,b,left[0][0])}; else wireNext(L,nb);
+  }
+  if(sub==='g'){
+    box.innerHTML='<p class="muted">Grammaire de la leçon : '+esc(L.grammar.focus)+'</p><div id="qz"></div>';
+    mcq(document.getElementById('qz'),L.extra.map(function(e){return [e[0],shuffle(e[1]),e[2],e[3]]}),function(g,n){fin('g',g,n)});
+  }
+  if(sub==='v'){
+    var mc=shuffle(L.vocab).slice(0,6).map(function(v){var o=shuffle(L.vocab.filter(function(z){return z!==v})).slice(0,2).map(function(z){return z[0]});return ['Comment dit-on en anglais : « '+v[1]+' » ?',shuffle(o.concat([v[0]])),v[0]]});
+    var wr=shuffle(L.vocab.filter(function(v){return !/[…]/.test(v[0])})).slice(0,5);
+    box.innerHTML='<p class="q">Partie 1 : choisis le bon mot</p><div id="qz"></div><div id="wr" class="hidden"><p class="q">Partie 2 : écris le mot en anglais</p>'+
+      wr.map(function(v,i){return '<div class="wrr" data-i="'+i+'" style="margin-bottom:10px"><p style="margin:4px 0">'+(i+1)+'. « '+esc(v[1])+' »</p><input autocomplete="off" autocapitalize="off" spellcheck="false"><div class="fb"></div></div>'}).join('')+
+      '<button class="btn b-d" id="wchk">Vérifier</button></div>';
+    var g1=0;
+    mcq(document.getElementById('qz'),mc,function(g){g1=g;document.getElementById('wr').classList.remove('hidden')});
+    document.getElementById('wchk').onclick=function(){
+      var g2=0;
+      box.querySelectorAll('.wrr').forEach(function(r){var v=wr[+r.dataset.i],a=r.querySelector('input').value.replace(/[?!.]/g,'').trim().toLowerCase(),ok=a&&vocVariants(v[0]).some(function(z){return z===a||z.replace(/^to /,'')===a.replace(/^to /,'')});
+        if(ok)g2++;r.querySelector('.fb').innerHTML=ok?'<b style="color:var(--ok)">✔ Correct</b>':'<b style="color:var(--p)">✘ Réponse : '+esc(v[0])+'</b>'});
+      this.classList.add('hidden');fin('v',g1+g2,mc.length+wr.length);
+    };
+  }
+  if(sub==='r'){
+    var tf=L.tf||[], ss=sentences(L);
+    box.innerHTML='<p class="q">Partie 1 : vrai ou faux ? (texte « '+esc(L.reading.title)+' »)</p><div id="qz"></div><div id="ord" class="hidden"></div>';
+    var g1=0;
+    mcq(document.getElementById('qz'),tf.map(function(t){return [t[0],['True (vrai)','False (faux)'],t[1]?'True (vrai)':'False (faux)',t[2]]}),function(g,n){g1=g;order()});
+    function order(){
+      var el=document.getElementById('ord');el.classList.remove('hidden');
+      if(!ss.length){fin('r',g1,tf.length);return}
+      var i=0,g2=0;
+      function one(){
+        if(i>=ss.length){el.innerHTML='<p class="q">Remettre dans l\'ordre : '+g2+' / '+ss.length+'</p>';fin('r',g1+g2,tf.length+ss.length);return}
+        var words=ss[i].split(/\s+/),pool=shuffle(words.map(function(w,k){return k})),pick=[];
+        while(ss[i].split(/\s+/).length>1&&pool.join()===words.map(function(w,k){return k}).join())pool=shuffle(pool);
+        function draw(){
+          el.innerHTML='<p class="q">Partie 2 : remets les mots dans l\'ordre ('+(i+1)+' / '+ss.length+')</p><div class="model" style="min-height:44px">'+pick.map(function(k){return esc(words[k])}).join(' ')+'</div>'+
+          '<div>'+pool.map(function(k){return pick.indexOf(k)>-1?'':'<button class="pill w" data-k="'+k+'" style="border:0;font:inherit;font-size:15px;padding:8px 12px;cursor:pointer">'+esc(words[k])+'</button>'}).join('')+'</div>'+
+          '<div class="row"><button class="btn b-g" id="oz">Effacer</button><button class="btn b-d" id="ov"'+(pick.length<words.length?' disabled':'')+'>Vérifier</button></div><div class="fb" id="ofb"></div>';
+          el.querySelectorAll('.w').forEach(function(w){w.onclick=function(){pick.push(+w.dataset.k);draw()}});
+          document.getElementById('oz').onclick=function(){pick=[];draw()};
+          document.getElementById('ov').onclick=function(){
+            var ok=pick.map(function(k){return words[k]}).join(' ')===ss[i]; if(ok)g2++;
+            document.getElementById('ofb').innerHTML=(ok?'<b style="color:var(--ok)">✔ Correct !</b>':'<b style="color:var(--p)">✘ La bonne phrase :</b> '+esc(ss[i]))+'<button class="btn b-d" id="on">Suivant →</button>';
+            this.disabled=true;document.getElementById('on').onclick=function(){i++;one()};
+          };
+        }
+        draw();
+      }
+      one();
+    }
+  }
+  if(sub==='l'){
+    box.innerHTML='<p class="muted">Écoute l\'audio de la leçon et complète les phrases.</p><audio controls preload="none" src="'+esc(L.audio)+'"></audio><div id="qz"></div>';
+    mcq(document.getElementById('qz'),L.gaps.map(function(g){return ['« '+g[0]+' »',g[1],g[2]]}),function(g,n){fin('l',g,n)});
+  }
+}
+
+/* ---------- Fiche d'exercices à imprimer ---------- */
+function printSheet(L){
+  var fo=frOrder(L), site='winnersenglishcenter.com', tel=C.telAffiche||'07 67 03 72 84';
+  var w=window.open('','_blank'); if(!w){alert('Autorise les fenêtres pour imprimer la fiche.');return}
+  var line='<div style="border-bottom:1px solid #999;height:26px"></div>';
+  var head='<div class="hd"><img src="'+location.origin+'/logo.png"><div><b>WINNERS\' ENGLISH CENTER</b><br><span>Cocody Riviera Palmeraie · '+tel+' · '+site+'</span></div></div>';
+  var h='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche · '+esc(lname(L))+' · '+esc(L.title)+'</title><style>'+
+   'body{font-family:Arial,sans-serif;color:#1B1C33;margin:0;padding:24px;font-size:13.5px;line-height:1.45}h1{font-size:20px;margin:6px 0 2px;color:#2F3480}h2{font-size:15px;color:#B83A35;margin:18px 0 6px;border-bottom:2px solid #F2B33D;padding-bottom:3px}'+
+   '.hd{display:flex;gap:12px;align-items:center;border-bottom:3px solid #2F3480;padding-bottom:8px}.hd img{width:50px;height:50px}.hd span{font-size:12px;color:#5E6080}'+
+   'table{width:100%;border-collapse:collapse}td{padding:3px 6px;vertical-align:top}.opt{display:inline-block;border:1px solid #999;border-radius:4px;padding:0 6px;margin-right:6px}'+
+   '.box{border:2px solid #F2B33D;border-radius:10px;padding:12px;margin-top:18px;background:#FFF7E0}.pb{page-break-before:always}.p{position:fixed;bottom:6px;left:24px;right:24px;font-size:10.5px;color:#5E6080;text-align:center}'+
+   '@media print{.np{display:none}body{padding-bottom:36px}}@media screen{.p{position:static;margin-top:16px}}</style></head><body>'+
+   '<button class="np" onclick="print()" style="padding:10px 16px;font-size:15px;margin-bottom:12px">🖨️ Imprimer / Enregistrer en PDF</button>'+head+
+   '<h1>'+esc(lname(L))+' : '+esc(L.title)+'</h1><div style="color:#5E6080">'+esc(L.theme)+' · CEFR '+L.cefr+' · Nom : ______________________ Date : ___________</div>';
+  h+='<h2>1. Vocabulary : relie chaque mot à sa traduction</h2><table><tr><td style="width:55%">'+L.vocab.map(function(v,i){return (i+1)+'. '+esc(v[0])+' ____'}).join('<br>')+'</td><td>'+fo.map(function(vi,k){return LET[k]+'. '+esc(L.vocab[vi][1])}).join('<br>')+'</td></tr></table>';
+  h+='<h2>2. Reading : « '+esc(L.reading.title)+' »</h2>'+L.reading.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
+   '<b>A. Questions</b>'+L.reading.q.map(function(q,i){return '<p>'+(i+1)+'. '+esc(q)+'</p>'+line}).join('')+
+   '<p><b>B. True or False ?</b></p>'+(L.tf||[]).map(function(t,i){return '<p>'+(i+1)+'. '+esc(t[0])+' &nbsp; ☐ True ☐ False</p>'}).join('');
+  h+='<h2>3. Listening</h2><p>🎧 Écoute l\'audio de cette leçon dans <b>ton espace élève Winners</b> ('+site+'/appli/eleve/), puis complète :</p>'+L.gaps.map(function(g,i){return '<p>'+(i+1)+'. '+esc(g[0])+' <i>('+g[1].map(esc).join(' / ')+')</i></p>'}).join('');
+  h+='<h2>4. Grammar : '+esc(L.grammar.focus)+'</h2><p>Entoure la bonne réponse.</p>'+L.grammar.items.concat(L.extra.map(function(e){return [e[0],e[1],e[2]]})).map(function(it,i){return '<p>'+(i+1)+'. '+esc(it[0])+'<br>'+it[1].map(function(o){return '<span class="opt">'+esc(o)+'</span>'}).join('')+'</p>'}).join('');
+  h+='<h2>5. Writing</h2><p>'+esc(L.writing)+'</p>'+line+line+line+line+line+line+line+line;
+  h+='<h2>6. Speaking & homework</h2><p>'+esc(L.speaking)+'</p><p>🎬 '+esc(L.homework)+'</p>';
+  h+='<div class="box"><b>🎓 Tu veux progresser plus vite ?</b><br>Avec <b>Coach Winner</b>, tu pratiques à l\'oral dès la première séance, en petit groupe, en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation. Après le niveau A1-A2, passe au <b>niveau B1-B2</b> !<br>'+
+   '📞 '+tel+' · 🌐 '+site+' · 📲 Appli gratuite : '+site+'/appli/ · Facebook : Winners\' English Center · TikTok : @winnersenglish</div>';
+  h+='<div class="pb">'+head+'<h1>Corrigé : '+esc(lname(L))+'</h1>'+
+   '<p><b>1.</b> '+L.vocab.map(function(v,i){return (i+1)+'-'+LET[fo.indexOf(i)]}).join(' · ')+'</p>'+
+   '<p><b>2A.</b></p>'+L.reading.a.map(function(a,i){return '<p>'+(i+1)+'. '+esc(a)+'</p>'}).join('')+
+   '<p><b>2B.</b> '+(L.tf||[]).map(function(t,i){return (i+1)+'. '+(t[1]?'True':'False')}).join(' · ')+'</p>'+
+   '<p><b>3.</b> '+L.gaps.map(function(g,i){return (i+1)+'. '+esc(g[2])}).join(' · ')+'</p>'+
+   '<p><b>4.</b> '+L.grammar.items.concat(L.extra).map(function(it,i){return (i+1)+'. '+esc(it[2])}).join(' · ')+'</p>'+
+   '<p><b>5.</b> '+esc(L.writingModel)+'</p>'+
+   '<div class="box">Les audios, les exercices corrigés automatiquement et ton suivi sont dans ton espace élève : <b>'+site+'/appli/eleve/</b>. Pas encore inscrit(e) ? Découvre nos programmes sur <b>'+site+'</b> ou appelle le <b>'+tel+'</b>.</div></div>'+
+   '<div class="p">Winners\' English Center · '+tel+' · '+site+' · I speak English, and you?</div></body></html>';
+  w.document.open();w.document.write(h);w.document.close();
 }
 
 /* ---------- Démarrage ---------- */
