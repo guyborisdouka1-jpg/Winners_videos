@@ -56,6 +56,7 @@ textarea{min-height:110px;resize:vertical}
 .flash{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;cursor:pointer}
 .flash .fr{color:var(--muted);text-align:right}.flash .fr.h{filter:blur(5px)}
 .pill{display:inline-block;background:var(--soft);border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:2px 4px 2px 0}
+.zbook{margin:0 -4px}.zp{display:block;width:100%;height:auto;margin:0 0 10px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.15);background:#fff;cursor:zoom-in}.zov{position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}.zov img{display:block;width:230%;max-width:1400px;height:auto}.zov button{position:fixed;top:10px;right:10px;z-index:61;border:0;border-radius:20px;padding:10px 16px;background:#1B1C33;color:#fff;font-weight:700;font-size:15px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row .btn{margin-top:6px}
 audio{width:100%;margin:8px 0}
@@ -78,14 +79,19 @@ audio{width:100%;margin:8px 0}
 
 <script src="programmes.js"></script>
 <script src="wec.js"></script>
-<script src="eleves.js?v=5"></script>
+<script src="eleves.js?v=6"></script>
 <script>
 (function(){
 var C=window.CENTRE||{}, APP=document.getElementById('app');
 var STEPS=[['voc','📖 Vocabulaire'],['read','📄 Lecture'],['listen','🎧 Écoute'],['gram','✏️ Grammaire'],['write','📝 Écriture'],['speak','🗣️ Oral & devoir'],['extra','💪 Approfondissement']];
 var STEPS_EN=STEPS, STEPS_FR=[['voc','📖 Vocabulary'],['read','📄 Reading'],['pron','🔊 Pronunciation'],['oral','🗣️ Speaking'],['trous','✏️ Fill in the blanks'],['devoir','📝 Written homework'],['rep','🎧 Listen and repeat'],['extra','💪 Extra practice']];
-var SL={};STEPS_EN.concat(STEPS_FR).forEach(function(s){SL[s[0]]=s[1]});
+var STEPS_Z=[['zl','📖 Leçon & exercices'],['zx','💪 Exercices supplémentaires'],['zq','🎯 Mini-quiz vocabulaire']], STEPS_ZB=[['zb','🏆 Bilan']];
+var SL={};STEPS_EN.concat(STEPS_FR,STEPS_Z,STEPS_ZB).forEach(function(s){SL[s[0]]=s[1]});
 function isFR(){return COURSE&&COURSE.type==='fr'}
+function isZ(){return COURSE&&COURSE.type==='zero'}
+function ST(L){return isZ()?(L.kind==='bilan'?STEPS_ZB:STEPS_Z):STEPS}
+function byId(id){return COURSE.lessons.filter(function(L){return L.id===id})[0]}
+function nSteps(){return COURSE.lessons.reduce(function(n,L){return n+ST(L).length},0)}
 var ME=null, P=null, COURSE=null;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -96,13 +102,13 @@ function progId(p){p=String(p||'').toLowerCase().replace(/[^a-z0-9]/g,'');return
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 function days(ts){return ts?Math.floor((Date.now()-ts)/864e5):999}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function lname(L){return isFR()?'Lesson '+L.lesson+' (Month '+L.unit+')':'Unit '+L.unit+' – Lesson '+L.lesson}
+function lname(L){if(isZ())return (L.kind==='bilan'?'Bilan ':'Leçon ')+L.n;return isFR()?'Lesson '+L.lesson+' (Month '+L.unit+')':'Unit '+L.unit+' – Lesson '+L.lesson}
 
 /* ---------- Progression ---------- */
 function pkey(){return 'wec_prog_'+norm(ME.code)}
 function save(){P.last=Date.now();ls(pkey(),P)}
 function lp(id){P.l[id]=P.l[id]||{s:{},sc:{}};return P.l[id]}
-function stepsDone(id){var x=P.l[id];return x?STEPS.filter(function(s){return x.s[s[0]]}).length:0}
+function stepsDone(id){var x=P.l[id];return x?ST(byId(id)).filter(function(s){return x.s[s[0]]}).length:0}
 function markStep(L,step,score){
   var x=lp(L.id), first=!x.s[step];
   x.s[step]=Date.now(); if(score)x.sc[step]=score; save();
@@ -111,7 +117,7 @@ function markStep(L,step,score){
 function send(o){
   var url=C.suiviURL; if(!url)return;
   o.type='suivi';o.code=ME.code;o.nom=ME.nom;o.programme=COURSE.nom;o.email=ME.email||'';o.date=new Date().toISOString();
-  o.avancement=Math.round(100*totalDone()/(COURSE.lessons.length*STEPS.length))+'%';
+  o.avancement=Math.round(100*totalDone()/nSteps())+'%';
   try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}
 }
 function totalDone(){return COURSE.lessons.reduce(function(n,L){return n+stepsDone(L.id)},0)}
@@ -147,7 +153,7 @@ function check(code,fresh){
   }).catch(function(){login('Ton navigateur est trop ancien pour l\'espace élève. Ouvre l\'appli avec Chrome.')});
 }
 function enter(me){
-  var pid=/^(a1a2|b1b2|fr1|fr2)$/.test(me.prog)?me.prog:'a1a2';
+  var pid=/^(a1a2|b1b2|fr1|fr2|zero)$/.test(me.prog)?me.prog:'a1a2';
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=4';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
@@ -157,14 +163,14 @@ function enter(me){
 
 /* ---------- Accueil de l'espace ---------- */
 function nextStep(){
-  for(var i=0;i<COURSE.lessons.length;i++){var L=COURSE.lessons[i];for(var j=0;j<STEPS.length;j++)if(!(P.l[L.id]&&P.l[L.id].s[STEPS[j][0]]))return {L:L,s:STEPS[j][0]}}
+  for(var i=0;i<COURSE.lessons.length;i++){var L=COURSE.lessons[i];var S=ST(L);for(var j=0;j<S.length;j++)if(!(P.l[L.id]&&P.l[L.id].s[S[j][0]]))return {L:L,s:S[j][0]}}
   return null;
 }
 function reminders(){
   var out=[], d=days(P.last), first=ME.nom.split(' ')[0];
   COURSE.lessons.forEach(function(L){
-    var n=stepsDone(L.id); if(n>0&&n<STEPS.length){
-      var miss=STEPS.filter(function(s){return !P.l[L.id].s[s[0]]}).map(function(s){return s[1].replace(/^\S+ /,'')});
+    var n=stepsDone(L.id); if(n>0&&n<ST(L).length){
+      var miss=ST(L).filter(function(s){return !P.l[L.id].s[s[0]]}).map(function(s){return s[1].replace(/^\S+ /,'')});
       out.push('<div class="rem"><b>📌 '+lname(L)+' : '+esc(L.title)+'</b>Il te reste : '+esc(miss.join(', '))+'.</div>');
     }
   });
@@ -174,8 +180,8 @@ function reminders(){
   return out.slice(0,4).join('');
 }
 function home(){
-  var tot=COURSE.lessons.length*STEPS.length, dn=totalDone(), pc=Math.round(100*dn/tot), nx=nextStep();
-  var lessonsDone=COURSE.lessons.filter(function(L){return stepsDone(L.id)===STEPS.length}).length;
+  var tot=nSteps(), dn=totalDone(), pc=Math.round(100*dn/tot), nx=nextStep();
+  var lessonsDone=COURSE.lessons.filter(function(L){return stepsDone(L.id)===ST(L).length}).length;
   var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+esc(ME.nom)+' 👋</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
     (nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'</div>';
@@ -184,14 +190,14 @@ function home(){
   h+='<div class="card"><h3>📚 Mon cours</h3>';
   var u=null;
   COURSE.lessons.forEach(function(L,i){
-    if(L.unit!==u){if(u!==null)h+='</div>';u=L.unit;h+='<div class="unit"><h4>'+(isFR()?esc(L.theme):'Unit '+L.unit+' · '+esc(L.theme)+' · '+L.cefr)+'</h4>'}
-    var n=stepsDone(L.id),ic=n===STEPS.length?'✅':n?'🟡':'⚪';
-    h+='<button class="les" data-i="'+i+'"><span class="ic">'+ic+'</span><span style="flex:1">Lesson '+L.lesson+' — '+esc(L.title)+'<small>'+n+'/'+STEPS.length+' étapes</small><span class="bar2"><i style="width:'+Math.round(100*n/STEPS.length)+'%"></i></span></span></button>';
+    if(L.unit!==u){if(u!==null)h+='</div>';u=L.unit;h+='<div class="unit"><h4>'+(isFR()||isZ()?esc(L.theme):'Unit '+L.unit+' · '+esc(L.theme)+' · '+L.cefr)+'</h4>'}
+    var NS=ST(L).length,n=stepsDone(L.id),ic=n===NS?'✅':n?'🟡':'⚪';
+    h+='<button class="les" data-i="'+i+'"><span class="ic">'+ic+'</span><span style="flex:1">'+(isZ()?lname(L):'Lesson '+L.lesson)+' — '+esc(L.title)+'<small>'+n+'/'+NS+' étapes</small><span class="bar2"><i style="width:'+Math.round(100*n/NS)+'%"></i></span></span></button>';
   });
   h+='</div></div><button class="btn b-g" id="out">Se déconnecter</button>';
   APP.innerHTML=h; window.scrollTo(0,0);
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
-  APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=STEPS.filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:'voc')}});
+  APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Ta progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }
 function endCard(){
@@ -207,25 +213,25 @@ function endCard(){
 /* ---------- Leçon ---------- */
 function lesson(L,step){
   var x=lp(L.id); if(!x.open){x.open=Date.now();save()}
-  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+(isFR()?esc(L.en):esc(L.theme)+' · CEFR '+L.cefr)+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">🖨️ Fiche d\'exercices à imprimer</button></div><div class="steps">';
-  STEPS.forEach(function(s){h+='<button data-s="'+s[0]+'" class="'+(s[0]===step?'on ':'')+(x.s[s[0]]?'done':'')+'">'+(x.s[s[0]]?'✓ ':'')+s[1]+'</button>'});
+  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+(isFR()||isZ()?esc(L.en):esc(L.theme)+' · CEFR '+L.cefr)+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">'+(isZ()?'🖨️ Imprimer cette leçon':'🖨️ Fiche d\'exercices à imprimer')+'</button></div><div class="steps">';
+  ST(L).forEach(function(s){h+='<button data-s="'+s[0]+'" class="'+(s[0]===step?'on ':'')+(x.s[s[0]]?'done':'')+'">'+(x.s[s[0]]?'✓ ':'')+s[1]+'</button>'});
   h+='</div><div id="body"></div>';
   APP.innerHTML=h; window.scrollTo(0,0);
   document.getElementById('bk').onclick=home;
-  document.getElementById('pr').onclick=function(){printSheet(L)};
+  document.getElementById('pr').onclick=function(){isZ()?printZ(L):printSheet(L)};
   APP.querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
   var on=APP.querySelector('.steps .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'});
-  ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep})[step](L,document.getElementById('body'));
+  ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep,zl:sZL,zx:sZX,zq:sZQ,zb:sZB})[step](L,document.getElementById('body'));
 }
 function nextBtn(L,step){
-  var i=STEPS.findIndex(function(s){return s[0]===step});
-  if(i<STEPS.length-1)return '<button class="btn b-d nx" data-s="'+STEPS[i+1][0]+'">Étape suivante : '+STEPS[i+1][1]+' →</button>';
+  var S=ST(L),i=S.findIndex(function(s){return s[0]===step});
+  if(i<S.length-1)return '<button class="btn b-d nx" data-s="'+S[i+1][0]+'">Étape suivante : '+S[i+1][1]+' →</button>';
   var li=COURSE.lessons.indexOf(L);
   return li<COURSE.lessons.length-1?'<button class="btn b-d nxl">Leçon suivante : '+lname(COURSE.lessons[li+1])+' →</button>':'<button class="btn b-d hm">Retour à mon cours</button>';
 }
 function wireNext(L,box){
   box.querySelectorAll('.nx').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
-  box.querySelectorAll('.nxl').forEach(function(b){b.onclick=function(){var nL=COURSE.lessons[COURSE.lessons.indexOf(L)+1];lesson(nL,'voc')}});
+  box.querySelectorAll('.nxl').forEach(function(b){b.onclick=function(){var nL=COURSE.lessons[COURSE.lessons.indexOf(L)+1];lesson(nL,ST(nL)[0][0])}});
   box.querySelectorAll('.hm').forEach(function(b){b.onclick=home});
 }
 
@@ -241,7 +247,7 @@ function mcq(box,items,onEnd){
       var ok=opts[+b.dataset.k]===it[2]; if(ok)good++;
       box.querySelectorAll('.opt').forEach(function(o){if(opts[+o.dataset.k]===it[2])o.classList.add('good')});
       if(!ok)b.classList.add('bad');
-      box.querySelector('.fb').innerHTML=(ok?'<b style="color:var(--ok)">✔ Correct !</b> ':'<b style="color:var(--p)">✘ La bonne réponse : '+esc(it[2])+'.</b> ')+(it[3]?esc(it[3]):'')+'<button class="btn b-d" style="margin-top:10px">Suivant →</button>';
+      box.querySelector('.fb').innerHTML=(ok?'<b style="color:var(--ok)">✔ Correct !</b> ':'<b style="color:var(--p)">✘ La bonne réponse : '+esc(it[2])+(/[.!?]$/.test(it[2])?'':'.')+'</b> ')+(it[3]?esc(it[3]):'')+'<button class="btn b-d" style="margin-top:10px">Suivant →</button>';
       box.querySelector('.fb button').onclick=function(){delete box.dataset.lock;i++;show()};
     }});
   }
@@ -270,6 +276,38 @@ function openQs(box,L,step,qs,ans,onEnd){
     el.querySelector('.yes').onclick=function(){saved[k]=saved[k]||{};saved[k].r='y';x.ans[key]=saved;save();el.querySelector('.fb').textContent='✔ Bien joué';upd()};
     el.querySelector('.no').onclick=function(){saved[k]=saved[k]||{};saved[k].r='n';x.ans[key]=saved;save();el.querySelector('.fb').textContent='↺ Relis le texte et réessaie plus tard';upd()};
   });
+}
+
+/* ---------- English From Zero : pages du livre + corrigés ---------- */
+function zImgs(pg){return pg.map(function(p){return '<img class="zp" loading="lazy" src="cours/zero/p/'+('00'+p).slice(-3)+'.jpg" alt="Page '+p+' du livre">'}).join('')}
+function zExos(L,b,step,list,intro,title){
+  var h='<div class="card"><h3>'+title+'</h3><p class="muted">'+intro+'</p></div><div class="zbook">'+zImgs(step==='zx'?L.xpages:L.pages)+'</div>';
+  if(list.length)h+='<div class="card"><h3>✏️ Mes réponses et le corrigé</h3><p class="muted">Écris tes réponses ici (ou sur ton cahier), puis touche « Voir la réponse » et dis honnêtement si tu avais bon.</p><div id="qs"></div></div>';
+  h+='<div id="nb"></div>'; b.innerHTML=h;
+  var nb=b.querySelector('#nb');
+  b.querySelectorAll('.zp').forEach(function(im){im.onclick=function(){var o=document.createElement('div');o.className='zov';o.innerHTML='<button>✕ Fermer</button><img src="'+im.getAttribute('src')+'" alt="">';o.querySelector('button').onclick=function(){o.remove()};document.body.appendChild(o)}});
+  function fin(g,n){markStep(L,step,[g,n]);nb.innerHTML='<div class="card"><p class="q">Score : '+g+' / '+n+(g===n?' 🎉':'')+'</p></div>'+nextBtn(L,step);wireNext(L,nb)}
+  if(list.length)openQs(b.querySelector('#qs'),L,step,list.map(function(e){return (step==='zb'?'Partie ':'Exercice ')+e[0]+(e[1]?' · '+e[1]:'')}),list.map(function(e){return e[2]}),fin);
+  b.querySelectorAll('.oq .q').forEach(function(q){q.textContent=q.textContent.replace(/^\d+\. /,'')});
+  b.querySelectorAll('.oq textarea').forEach(function(t){t.placeholder='Mes réponses : a) … b) … c) …'});
+  if(!list.length||lp(L.id).s[step]){nb.innerHTML=(list.length?'':'<button class="btn b-ok" id="ok">✅ J\'ai terminé cette étape</button>')+nextBtn(L,step);var ok=nb.querySelector('#ok');if(ok)ok.onclick=function(){markStep(L,step);ok.remove()};wireNext(L,nb)}
+}
+function sZL(L,b){zExos(L,b,'zl',L.ex,'Lis la leçon à voix haute en suivant la prononciation en rouge (la syllabe en MAJUSCULES se dit plus fort). Fais les exercices au fur et à mesure. Touche une page pour l\'agrandir.','📖 '+esc(L.title))}
+function sZX(L,b){zExos(L,b,'zx',L.sx,'Fais ces exercices sans regarder la leçon, puis corrige-toi avec les réponses en bas de la page.','💪 Exercices supplémentaires')}
+function sZB(L,b){zExos(L,b,'zb',L.ex,'Fais ce bilan sans regarder les leçons, puis vérifie tes réponses en bas. Si tu as moins de la moitié, relis les leçons de cette partie.','🏆 '+esc(L.theme))}
+function sZQ(L,b){
+  var i=COURSE.lessons.indexOf(L), pool=L.vocab.slice();
+  for(var j=i-1;j>=0&&pool.length<8;j--)pool=pool.concat(shuffle(COURSE.lessons[j].vocab).slice(0,8-pool.length));
+  var items=shuffle(pool).slice(0,8), all=COURSE.lessons.slice(0,i+1).reduce(function(a,x){return a.concat(x.vocab)},[]);
+  var qs=items.map(function(v){var o=shuffle(all.filter(function(z){return z[0]!==v[0]})).slice(0,2).map(function(z){return z[0]});return ['Comment dit-on en anglais : « '+v[2]+' » ?',shuffle(o.concat([v[0]])),v[0],'Prononciation : '+v[1]]});
+  b.innerHTML='<div class="card"><h3>🎯 Mini-quiz vocabulaire</h3><p class="muted">'+(L.vocab.length<8?'Les mots de cette leçon et quelques révisions des leçons précédentes. ':'')+'Choisis la bonne réponse, puis lis la prononciation à voix haute.</p><div id="qz"></div></div><div id="nb"></div>';
+  mcq(b.querySelector('#qz'),qs,function(g,n){markStep(L,'zq',[g,n]);var nb=b.querySelector('#nb');nb.innerHTML='<button class="btn b-g" id="re">↺ Refaire le quiz</button>'+nextBtn(L,'zq');nb.querySelector('#re').onclick=function(){lesson(L,'zq')};wireNext(L,nb)});
+}
+function printZ(L){
+  var w=window.open('','_blank'); if(!w){toast('Autorise les fenêtres pour imprimer');return}
+  var base=location.href.replace(/appli\/eleve\/.*$/,'');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>English From Zero · '+esc(lname(L))+'</title><base href="'+base+'"><style>@page{size:A4;margin:0}body{margin:0}img{display:block;width:210mm;height:296mm;object-fit:contain;page-break-after:always}</style></head><body>'+zImgs(L.pages.filter(function(p){return p>5}).concat(L.xpages)).replace(/loading="lazy" /g,'')+'<script>window.onload=function(){setTimeout(function(){print()},400)}<\/script></body></html>');
+  w.document.close();
 }
 
 /* Matching comme dans le livre : chaque mot anglais (1, 2, 3…) reçoit la lettre de sa traduction (a, b, c…) */
