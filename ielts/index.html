@@ -106,6 +106,11 @@ mark{background:#ffe066;color:#111}mark.nt{background:#9fe0ff;border-bottom:2px 
 .aud{border:1px solid #c9ced8;border-radius:4px;padding:10px 12px;margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .aud input[type=range]{width:120px}
 @media(max-width:800px){.xbody{grid-template-columns:1fr;overflow:auto}.xbody>div{overflow:visible}.xbody>div:first-child{border-right:0;border-bottom:3px solid #c9ced8}.bands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.xfoot{flex-wrap:wrap;justify-content:flex-end;gap:6px;padding:6px}
+.xfoot .qns{position:relative;flex:1 1 100%;order:-1;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:3px 2px 6px;min-width:0}
+.xfoot .qn,.xfoot .pt{flex:none}.xfoot .pt{margin-left:6px}
+.xtop{gap:6px;padding:4px 8px;flex-wrap:wrap}.xtop img{width:28px;height:28px}.xtop .xb{padding:4px 8px;font-size:13px;min-height:32px}.xtime{font-size:13px;min-width:90px}
+.xinstr{padding:8px 12px;font-size:.95em}.xbody>div{padding:12px 14px}}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.count{text-align:left}.bands{grid-template-columns:repeat(2,minmax(0,1fr))}.bd.all{grid-column:1/-1}.xcand span{display:none}}
 @media(prefers-reduced-motion:no-preference){.card.click{transition:transform .15s}.card.click:hover{transform:translateY(-2px)}}
 </style>
@@ -469,7 +474,7 @@ function runTest(c,key,s){const ex=shell(s.code,c.instr);const vals={},flags={};
  else xb.innerHTML=`<div class="xpass">${c.passage}</div><div>${qs}</div>`;
  xf.innerHTML=`<div class="qns">${plist.map(p=>`<span class="pt">Part ${p}</span>${Object.keys(pOf).filter(n=>pOf[n]===p).map(n=>`<button class="qn" data-n="${n}" aria-label="Question ${n}">${n}</button>`).join("")}`).join('<span style="width:10px"></span>')}</div>
   <label class="rev"><input type="checkbox" id="rv">Review</label><button class="xb" id="pv" aria-label="Question précédente">◀</button><button class="xb" id="nx" aria-label="Question suivante">▶</button><button class="xb pri" id="sub">Submit</button>`;
- const upd=()=>{xf.querySelectorAll(".qn").forEach(b=>{const n=+b.dataset.n;b.classList.toggle("ans",!!(vals[n]&&String(vals[n]).trim()));b.classList.toggle("cur",n===cur);b.classList.toggle("flag",!!flags[n])});
+ const upd=()=>{xf.querySelectorAll(".qn").forEach(b=>{const n=+b.dataset.n;b.classList.toggle("ans",!!(vals[n]&&String(vals[n]).trim()));b.classList.toggle("cur",n===cur);b.classList.toggle("flag",!!flags[n])});const cb=xf.querySelector(".qn.cur");if(cb&&cb.parentElement.scrollWidth>cb.parentElement.clientWidth){const q=cb.parentElement;q.scrollLeft=cb.offsetLeft-q.clientWidth/2}
   ex.querySelectorAll(".qi").forEach(q=>q.classList.toggle("cur",q.id==="q"+cur));xf.querySelector("#rv").checked=!!flags[cur];
   if(c.parts){const p=pOf[cur];ex.querySelector(".xinstr").innerHTML=`<b>Part ${p}</b>${esc(c.parts[p]||"")}`}};
  const goQ=n=>{cur=Math.max(1,Math.min(total,n));const el=ex.querySelector("#q"+cur);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});const f=el.querySelector("input,select");f&&f.focus({preventScroll:true})}upd()};
