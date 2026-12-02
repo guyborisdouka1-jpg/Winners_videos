@@ -111,6 +111,7 @@ mark{background:#ffe066;color:#111}mark.nt{background:#9fe0ff;border-bottom:2px 
 .xfoot .qn,.xfoot .pt{flex:none}.xfoot .pt{margin-left:6px}
 .xtop{gap:6px;padding:4px 8px;flex-wrap:wrap}.xtop img{width:28px;height:28px}.xtop .xb{padding:4px 8px;font-size:13px;min-height:32px}.xtime{font-size:13px;min-width:90px}
 .xinstr{padding:8px 12px;font-size:.95em}.xbody>div{padding:12px 14px}}
+[hidden]{display:none!important}
 .xtabs{display:none}
 @media(max-width:800px){.xtabs{display:flex;gap:6px;padding:6px 10px;background:#eef0f4;border-bottom:1px solid #d5d9e2}.xtabs .xb{flex:1}
 .xbody[data-t="0"]>div:nth-child(2),.xbody[data-t="1"]>div:nth-child(1){display:none}.xbody[data-t]>div:first-child{border-bottom:0}}
@@ -482,7 +483,7 @@ function runTest(c,key,s){const ex=shell(s.code,c.instr);const vals={},flags={};
  const upd=()=>{xf.querySelectorAll(".qn").forEach(b=>{const n=+b.dataset.n;b.classList.toggle("ans",!!(vals[n]&&String(vals[n]).trim()));b.classList.toggle("cur",n===cur);b.classList.toggle("flag",!!flags[n])});const cb=xf.querySelector(".qn.cur");if(cb&&cb.parentElement.scrollWidth>cb.parentElement.clientWidth){const q=cb.parentElement;q.scrollLeft=cb.offsetLeft-q.clientWidth/2}
   ex.querySelectorAll(".qi").forEach(q=>q.classList.toggle("cur",q.id==="q"+cur));xf.querySelector("#rv").checked=!!flags[cur];
   if(c.parts){const p=pOf[cur];ex.querySelector(".xinstr").innerHTML=`<b>Part ${p}</b>${esc(c.parts[p]||"")}`}};
- const goQ=n=>{cur=Math.max(1,Math.min(total,n));if(innerWidth<=800&&xb.dataset.t==="0")setTab("1");const el=ex.querySelector("#q"+cur);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});const f=el.querySelector("input,select");f&&f.focus({preventScroll:true})}upd()};
+ const goQ=n=>{cur=Math.max(1,Math.min(total,n));let sw=false;if(innerWidth<=800&&xb.dataset.t==="0"){setTab("1");sw=true}const el=ex.querySelector("#q"+cur);if(el){el.scrollIntoView({block:"center",behavior:sw?"auto":"smooth"});const f=el.querySelector("input,select");f&&f.focus({preventScroll:true})}upd()};
  xb.addEventListener("input",e=>{const q=e.target.dataset.q;if(!q)return;vals[q]=e.target.value;cur=+q;upd()});
  xb.addEventListener("change",e=>{const q=e.target.dataset.q;if(!q)return;vals[q]=e.target.value;cur=+q;upd()});
  xb.addEventListener("focusin",e=>{const q=e.target.dataset&&e.target.dataset.q;if(q){cur=+q;upd()}});
