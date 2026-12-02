@@ -106,7 +106,7 @@ function render(){
   APP.querySelectorAll('.acc').forEach(function(a){a.onclick=function(e){e.preventDefault();if(a.dataset.v==='non'&&!confirm('Bloquer l\'accès de cet étudiant à son espace ?'))return;a.textContent='⏳…';
     jsonp(C.suiviURL+'?action=acces&key='+encodeURIComponent(KEY)+'&code='+encodeURIComponent(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
 }
-var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
+var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
 function addForm(){
   var b=document.getElementById('addf');
   b.innerHTML='<div class="card"><h2>➕ Nouvel étudiant</h2><p class="muted">L\'appli crée son code personnel. Tu n\'as plus qu\'à lui envoyer le message tout prêt.</p><form id="af"><input name="nom" placeholder="Nom et prénom" required style="margin-top:8px"><select name="prog" required style="margin-top:8px"><option value="">Son cours…</option>'+PROGS.map(function(p){return'<option value="'+p[0]+'">'+p[1]+'</option>'}).join('')+'</select><input name="tel" type="tel" placeholder="Téléphone WhatsApp (facultatif)" style="margin-top:8px"><button class="btn b-d">Créer le code</button><button type="button" class="btn b-g" id="ac">Annuler</button></form></div>';

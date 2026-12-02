@@ -159,7 +159,7 @@ function check(code,fresh){
   }).catch(function(){login('Ton navigateur est trop ancien pour l\'espace étudiant. Ouvre l\'appli avec Chrome.')});
 }
 function enter(me){
-  var pid=/^(a1a2|b1b2|fr1|fr2|zero)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
+  var pid=/^(a1a2|b1b2|fr1|fr2|zero|pro)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=5';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
@@ -220,7 +220,7 @@ function home(){
   h+='<div class="card"><h3>📚 Mon cours</h3>';
   var u=null;
   COURSE.lessons.forEach(function(L,i){
-    if(L.unit!==u){if(u!==null)h+='</div>';u=L.unit;h+='<div class="unit"><h4>'+(isFR()||isZ()?esc(L.theme):'Unit '+L.unit+' · '+esc(L.theme)+' · '+L.cefr)+'</h4>'}
+    if(L.unit!==u){if(u!==null)h+='</div>';u=L.unit;h+='<div class="unit"><h4>'+(isFR()||isZ()?esc(L.theme):'Unit '+L.unit+' · '+esc(L.theme)+(L.cefr?' · '+L.cefr:''))+'</h4>'}
     var NS=ST(L).length,n=stepsDone(L.id),ic=n===NS?'✅':n?'🟡':'⚪';
     h+='<button class="les" data-i="'+i+'"><span class="ic">'+ic+'</span><span style="flex:1">'+(isZ()?lname(L):'Lesson '+L.lesson)+' — '+esc(L.title)+'<small>'+n+'/'+NS+' étapes</small><span class="bar2"><i style="width:'+Math.round(100*n/NS)+'%"></i></span></span></button>';
   });
@@ -244,7 +244,7 @@ function endCard(){
 /* ---------- Leçon ---------- */
 function lesson(L,step){
   var x=lp(L.id); if(!x.open){x.open=Date.now();save()}
-  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+(isFR()||isZ()?esc(L.en):esc(L.theme)+' · CEFR '+L.cefr)+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">'+(isZ()?'🖨️ Imprimer cette leçon':'🖨️ Fiche d\'exercices à imprimer')+'</button></div><div class="steps">';
+  var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+(isFR()||isZ()?esc(L.en):esc(L.theme)+(L.cefr?' · CEFR '+L.cefr:''))+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">'+(isZ()?'🖨️ Imprimer cette leçon':'🖨️ Fiche d\'exercices à imprimer')+'</button></div><div class="steps">';
   ST(L).forEach(function(s){h+='<button data-s="'+s[0]+'" class="'+(s[0]===step?'on ':'')+(x.s[s[0]]?'done':'')+'">'+(x.s[s[0]]?'✓ ':'')+s[1]+'</button>'});
   h+='</div><div id="body"></div>';
   APP.innerHTML=h; window.scrollTo(0,0);
@@ -440,7 +440,7 @@ function sVoc(L,b){
       fo.map(function(vi,k){return '<option value="'+k+'"'+(String(sel[i])===String(k)?' selected':'')+'>'+LET[k]+'</option>'}).join('')+'</select><span class="mk" style="width:22px"></span></div>';
   });
   h+='<button class="btn b-d" id="vchk">Vérifier mes réponses</button><p class="fb" id="vres"></p><div id="nx"></div></div>'+
-    '<div class="card"><h3>🃏 Révision</h3><p class="muted">Touche une ligne pour voir ou cacher '+(COURSE.defs?'la définition':'la traduction')+'.</p>'+L.vocab.map(function(v){return '<div class="flash"><b>'+esc(v[0])+'</b><span class="fr h">'+esc(v[1])+'</span></div>'}).join('')+'</div>';
+    '<div class="card"><h3>🃏 Révision</h3><p class="muted">Touche une ligne pour voir ou cacher '+(COURSE.defs?'la définition':'la traduction')+'.</p>'+L.vocab.map(function(v){return '<div class="flash"><b>'+esc(v[0])+'</b><span class="fr h">'+esc(v[1])+'</span></div>'}).join('')+'</div>'+(L.phrases?'<div class="card"><h3>💼 Boîte à phrases : à utiliser dès demain</h3><p class="muted">Lis chaque phrase à voix haute en suivant la prononciation en rouge (la syllabe en MAJUSCULES se dit plus fort).</p>'+L.phrases.map(function(p){return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(p[0])+'</b><div style="color:#B83A35;font-size:14px">🔊 '+esc(p[1])+'</div><div class="muted">'+esc(p[2])+'</div></div>'}).join('')+'</div>':'');
   b.innerHTML=h;
   b.querySelectorAll('.flash').forEach(function(f){f.onclick=function(){f.querySelector('.fr').classList.toggle('h')}});
   b.querySelectorAll('.mrow select').forEach(function(s){s.onchange=function(){sel[s.parentNode.dataset.i]=s.value;x.vm=sel;save()}});
@@ -467,7 +467,7 @@ function sListen(L,b){
   openQs(document.getElementById('oq'),L,'listen',L.listening.q,L.listening.a,function(g,n){markStep(L,'listen',[g,n]);var nb=document.getElementById('nx');if(!nb.innerHTML){nb.innerHTML=nextBtn(L,'listen');wireNext(L,nb)}});
 }
 function sGram(L,b){
-  b.innerHTML='<div class="card"><h3>✏️ Grammar : '+esc(L.grammar.focus)+'</h3><p class="muted">Choisis la bonne réponse.</p><div id="qz"></div><div id="nx"></div></div>';
+  b.innerHTML='<div class="card"><h3>✏️ Grammar : '+esc(L.grammar.focus)+'</h3>'+(L.grammar.rule?'<div class="model">'+L.grammar.rule+'</div>':'')+'<p class="muted">Choisis la bonne réponse.</p><div id="qz"></div><div id="nx"></div></div>'+(L.piege?'<div class="card"><h3>⚠️ Les pièges des francophones</h3>'+L.piege.map(function(p){return '<p><s style="color:#B83A35">❌ '+esc(p[0])+'</s><br><b style="color:#17663a">✅ '+esc(p[1])+'</b><br><span class="muted">'+esc(p[2])+'</span></p>'}).join('')+'</div>':'');
   mcq(document.getElementById('qz'),L.grammar.items.map(function(i){return [i[0],i[1],i[2]]}),function(g,n){markStep(L,'gram',[g,n]);var nb=document.getElementById('nx');nb.innerHTML=(g<n?'<button class="btn b-g" id="re">↺ Recommencer</button>':'')+nextBtn(L,'gram');wireNext(L,nb);var re=document.getElementById('re');if(re)re.onclick=function(){lesson(L,'gram')}});
 }
 function sWrite(L,b){

@@ -4,9 +4,11 @@
    (empreinte) pour que personne ne puisse les lire dans ce fichier.
    Coach Winner peut aussi ajouter des élèves dans son Google Sheet,
    onglet « Élèves » : Code | Nom | Programme | Email | Actif (oui/non).
-   Programmes disponibles : zero (English From Zero), a1a2 (Beginner A1-A2), b1b2, fr1, fr2.
+   Programmes disponibles : zero (English From Zero), a1a2 (Beginner A1-A2), b1b2, pro (Professional English), fr1, fr2.
    ===================================================================== */
 window.ELEVES = [
+  // Professional English (anglais pro) : WEC-TEST-PRO
+  { h: "cbb27bbb090657c99e1c1572198650cc0a6be046bf308c78d9edfaafea675162", nom: "Coach Winner (test Anglais pro)", prog: "pro", email: "" },
   // Code de démonstration pour Coach Winner : WEC-TEST-A1
   // Code de démonstration B1-B2 pour Coach Winner : WEC-TEST-B1
   { h: "43158d1552b976af00dbf4a640aa31e9b14c98d9811a4c91486b85597fa54d29", nom: "Coach Winner (test B1-B2)", prog: "b1b2", email: "" },
