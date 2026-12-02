@@ -142,6 +142,11 @@ function check(code,fresh){
     if(!fresh){/* liste des codes peut-être ancienne sur ce téléphone : on la recharge */
       return fetch('eleves.js?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){try{(0,eval)(t)}catch(e){}check(code,true)}).catch(function(){check(code,true)});
     }
+    if(C.suiviURL&&!window.__sv){window.__sv=1;var n='sv'+Date.now(),sc=document.createElement('script'),fin=false;
+      window[n]=function(d){fin=true;delete window[n];sc.remove();if(d&&d.ok)enter({code:code,nom:d.nom||'Étudiant',prog:progId(d.prog),email:d.email||''});else{window.__sv=2;check(code,true)}};
+      sc.onerror=function(){if(!fin){fin=true;window.__sv=2;check(code,true)}};sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(code)+'&callback='+n;document.body.appendChild(sc);
+      setTimeout(function(){if(!fin){fin=true;window.__sv=2;check(code,true)}},15000);return}
+    window.__sv=0;
     if(!window.WEC)return login('Code incorrect. Vérifie-le avec Coach Winner.');
     var done=false;
     WEC.load('Élèves',function(rows,cached){

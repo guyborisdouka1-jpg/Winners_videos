@@ -82,7 +82,7 @@ function render(){
   var V=L.filter(function(s){return(!F.c||s.cours===F.c)&&(!F.q||(s.nom+' '+s.tel+' '+s.code).toLowerCase().indexOf(F.q.toLowerCase())>=0)});
   V.sort(function(a,b){if(F.s==='nom')return String(a.nom).localeCompare(b.nom);if(F.s==='av')return parseFloat(b.av)-parseFloat(a.av);
     var ja=a.last?+a.jours:9999,jb=b.last?+b.jours:9999;return jb-ja});
-  var h='<div class="kpis"><div class="kpi"><b>'+k.tot+'</b><span>étudiants</span></div><div class="kpi g"><b>'+k.g+'</b><span>actifs (≤ 3 j)</span></div><div class="kpi o"><b>'+k.o+'</b><span>à relancer (4-6 j)</span></div><div class="kpi r"><b>'+k.r+'</b><span>décrochés / pas commencé</span></div></div>';
+  var h='<button class="btn b-d" id="add" style="margin:0 0 12px">➕ Ajouter un étudiant (créer son code)</button><div id="addf"></div><div class="kpis"><div class="kpi"><b>'+k.tot+'</b><span>étudiants</span></div><div class="kpi g"><b>'+k.g+'</b><span>actifs (≤ 3 j)</span></div><div class="kpi o"><b>'+k.o+'</b><span>à relancer (4-6 j)</span></div><div class="kpi r"><b>'+k.r+'</b><span>décrochés / pas commencé</span></div></div>';
   h+='<div class="tools"><select id="fc"><option value="">Tous les cours</option>'+Object.keys(cours).sort().map(function(c){return'<option'+(F.c===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select><select id="fs"><option value="retard"'+(F.s==='retard'?' selected':'')+'>Les plus en retard d\'abord</option><option value="av"'+(F.s==='av'?' selected':'')+'>Les plus avancés d\'abord</option><option value="nom"'+(F.s==='nom'?' selected':'')+'>Par nom</option></select><input id="fq" placeholder="🔎 Chercher un nom" value="'+esc(F.q)+'"></div>';
   if(!V.length)h+='<div class="card empty">'+(L.length?'Aucun étudiant pour ce filtre.':'Aucun étudiant pour l\'instant. Ils apparaîtront ici dès qu\'ils auront rempli leur fiche dans l\'espace étudiant.')+'</div>';
   V.forEach(function(s,i){var e=etat(s),av=parseFloat(s.av)||0,ph=wa(s.tel),pr=(s.nom||'').split(' ')[0];
@@ -93,7 +93,7 @@ function render(){
       '<div class="muted"><b>'+esc(s.av||'0%')+'</b> du cours'+(s.lecon?' · '+esc(s.lecon)+(s.etape?' · '+esc(ET[s.etape]||s.etape):''):'')+(s.score?' · dernière note : <b>'+esc(s.score)+'</b>':'')+'</div>'+
       '<div class="det"><p>📞 '+esc(s.tel||'—')+(s.email?' · ✉️ '+esc(s.email):'')+'</p>'+(s.objectif?'<p>🎯 Objectif : '+esc(s.objectif)+'</p>':'')+(s.inscrit?'<p>🗓️ Inscrit le '+esc(s.inscrit)+'</p>':'')+'<p class="muted">Code : '+esc(s.code)+(s.rappels==='non'?' · rappels coupés':'')+'</p>'+
       (ph?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent('Bonjour '+pr+', c\'est Coach Winner 👋 Je vois que tu en es à '+(s.av||'0%')+' de ton cours. Où en es-tu cette semaine ? Ton espace : https://winnersenglishcenter.com/appli/student/')+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+ph+'">📞 Appeler</a></div>':'')+
-      '<p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
+      '<p style="margin-top:10px"><a href="#" class="acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+';font-weight:700">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer son accès (ex. : n\'a pas payé)')+'</a>'+(s.acces==='non'?' <span class="muted">· accès bloqué</span>':'')+'</p><p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
   });
   h+='<button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
@@ -101,7 +101,29 @@ function render(){
   document.getElementById('fs').onchange=function(){F.s=this.value;render()};
   var q=document.getElementById('fq');q.oninput=function(){F.q=this.value;var p=q.selectionStart;render();var n=document.getElementById('fq');n.focus();n.setSelectionRange(p,p)};
   document.getElementById('rf').onclick=function(){load()};
+  document.getElementById('add').onclick=addForm;
   APP.querySelectorAll('.st').forEach(function(el){el.onclick=function(e){if(e.target.closest('a'))return;el.classList.toggle('open')}});
+  APP.querySelectorAll('.acc').forEach(function(a){a.onclick=function(e){e.preventDefault();if(a.dataset.v==='non'&&!confirm('Bloquer l\'accès de cet étudiant à son espace ?'))return;a.textContent='⏳…';
+    jsonp(C.suiviURL+'?action=acces&key='+encodeURIComponent(KEY)+'&code='+encodeURIComponent(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
+}
+var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
+function addForm(){
+  var b=document.getElementById('addf');
+  b.innerHTML='<div class="card"><h2>➕ Nouvel étudiant</h2><p class="muted">L\'appli crée son code personnel. Tu n\'as plus qu\'à lui envoyer le message tout prêt.</p><form id="af"><input name="nom" placeholder="Nom et prénom" required style="margin-top:8px"><select name="prog" required style="margin-top:8px"><option value="">Son cours…</option>'+PROGS.map(function(p){return'<option value="'+p[0]+'">'+p[1]+'</option>'}).join('')+'</select><input name="tel" type="tel" placeholder="Téléphone WhatsApp (facultatif)" style="margin-top:8px"><button class="btn b-d">Créer le code</button><button type="button" class="btn b-g" id="ac">Annuler</button></form></div>';
+  document.getElementById('ac').onclick=function(){b.innerHTML=''};
+  var f=document.getElementById('af');
+  f.onsubmit=function(e){e.preventDefault();var nom=f.nom.value.trim(),prog=f.prog.value,tel=f.tel.value.trim(),bt=f.querySelector('button');bt.disabled=true;bt.textContent='⏳ Création…';
+    jsonp(C.suiviURL+'?action=add&key='+encodeURIComponent(KEY)+'&nom='+encodeURIComponent(nom)+'&prog='+prog+'&tel='+encodeURIComponent(tel),function(d){
+      if(!d||!d.ok){bt.disabled=false;bt.textContent='Créer le code';alert('Création impossible. Vérifie ta connexion et réessaie.');return}
+      var link='https://winnersenglishcenter.com/appli/student/?code='+d.code, pr=nom.split(' ')[0], en=/^fr/.test(prog);
+      var msg=en?('Hello '+pr+'! Welcome to Winners\' English Center 🎉\n\nYour personal student space is ready: lessons, audio, exercises and your course book.\n\n👉 Open it here: '+link+'\n🔑 Your code: '+d.code+'\n\nKeep this code. See you soon!\nCoach Winner'):('Bonjour '+pr+' ! Bienvenue chez Winners\' English Center 🎉\n\nTon espace étudiant est prêt : tes leçons, tes exercices corrigés et ton livre de cours.\n\n👉 Ouvre-le ici : '+link+'\n🔑 Ton code personnel : '+d.code+'\n\nGarde bien ce code. À très vite !\nCoach Winner');
+      var ph=wa(tel);
+      b.innerHTML='<div class="card" style="border:2px solid var(--ok)"><h2>✅ Code créé</h2><p>'+esc(nom)+' · '+esc(PROGS.filter(function(p){return p[0]===prog})[0][1])+'</p><p style="font-size:22px;font-weight:800;letter-spacing:.04em;margin:10px 0">'+esc(d.code)+'</p><p class="muted">Message à lui envoyer :</p><div style="white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:10px;font-size:14px">'+esc(msg)+'</div>'+
+        '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(ph||'')+'?text='+encodeURIComponent(msg)+'">💬 Envoyer sur WhatsApp</a><button class="btn b-g" id="cp">📋 Copier le message</button><button class="btn b-g" id="ok2">Terminé</button></div>';
+      document.getElementById('cp').onclick=function(){try{navigator.clipboard.writeText(msg);this.textContent='✅ Copié'}catch(e){}};
+      document.getElementById('ok2').onclick=function(){load()};
+    });
+  };
 }
 document.getElementById('out').onclick=function(e){e.preventDefault();ls('wec_coach',null);KEY='';DATA=null;this.style.display='none';login()};
 KEY=ls('wec_coach')||''; if(KEY)load(); else login();
