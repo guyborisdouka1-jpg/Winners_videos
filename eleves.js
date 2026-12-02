@@ -7,6 +7,8 @@
    Programmes disponibles : zero (English From Zero), a1a2 (Beginner A1-A2), b1b2, pro (Professional English), fr1, fr2.
    ===================================================================== */
 window.ELEVES = [
+  // Coach Winner : accès à TOUS les programmes (mode Coach) : WEC-COACH
+  { h: "5a147aee9e7b2d5d31cac64b382517bea9b0efddcd20bb3786c9963ce0723019", nom: "Coach Winner", prog: "a1a2", email: "", coach: true },
   // Professional English (anglais pro) : WEC-TEST-PRO
   { h: "cbb27bbb090657c99e1c1572198650cc0a6be046bf308c78d9edfaafea675162", nom: "Coach Winner (test Anglais pro)", prog: "pro", email: "" },
   // Code de démonstration pour Coach Winner : WEC-TEST-A1

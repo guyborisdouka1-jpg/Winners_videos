@@ -81,7 +81,7 @@ audio{width:100%;margin:8px 0}
 
 <script src="programmes.js"></script>
 <script src="wec.js"></script>
-<script src="eleves.js?v=6"></script>
+<script src="eleves.js?v=7"></script>
 <script>
 (function(){
 var C=window.CENTRE||{}, APP=document.getElementById('app');
@@ -107,7 +107,7 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function lname(L){if(isZ())return (L.kind==='bilan'?'Bilan ':'Leçon ')+L.n;return isFR()?'Lesson '+L.lesson+' (Month '+L.unit+')':'Unit '+L.unit+' – Lesson '+L.lesson}
 
 /* ---------- Progression ---------- */
-function pkey(){return 'wec_prog_'+norm(ME.code)}
+function pkey(){return 'wec_prog_'+norm(ME.code)+(ME.coach?'_'+window.PID:'')}
 function save(){P.last=Date.now();ls(pkey(),P)}
 function lp(id){P.l[id]=P.l[id]||{s:{},sc:{}};return P.l[id]}
 function stepsDone(id){var x=P.l[id];return x?ST(byId(id)).filter(function(s){return x.s[s[0]]}).length:0}
@@ -117,7 +117,7 @@ function markStep(L,step,score){
   if(first){toast('✅ Étape terminée : '+SL[step].replace(/^\S+ /,''));send({etape:step,lecon:lname(L),score:score?score[0]+' sur '+score[1]:''})}
 }
 function send(o){
-  var url=C.suiviURL; if(!url)return;
+  var url=C.suiviURL; if(!url||ME.coach)return;
   o.type=o.type||'suivi';o.code=ME.code;o.nom=(P.profil&&P.profil.nom)||ME.nom;o.programme=COURSE.nom;o.email=(P.profil&&P.profil.email)||ME.email||'';o.date=new Date().toISOString();
   o.avancement=Math.round(100*totalDone()/nSteps())+'%';
   try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}
@@ -139,7 +139,7 @@ function check(code,fresh){
   var btn=document.getElementById('go'); btn.disabled=true; btn.textContent='Vérification…';
   sha(code).then(function(h){
     var f=(window.ELEVES||[]).filter(function(e){return e.h===h})[0];
-    if(f)return enter({code:code,nom:f.nom,prog:progId(f.prog),email:f.email||''});
+    if(f)return enter({code:code,nom:f.nom,prog:progId(f.prog),email:f.email||'',coach:!!f.coach});
     if(!fresh){/* liste des codes peut-être ancienne sur ce téléphone : on la recharge */
       return fetch('eleves.js?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){try{(0,eval)(t)}catch(e){}check(code,true)}).catch(function(){check(code,true)});
     }
@@ -164,6 +164,7 @@ function enter(me){
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=6';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
+  if(me.coach&&!P.profil){P.profil={nom:'Coach Winner'};P.ps=1;P.welcomed=1;save()}
   if(!P.profil&&me.inscrit){P.profil={nom:me.nom,email:me.email,tel:me.tel||''};P.ps=1;P.welcomed=1;save()}
   if(!P.profil){profil(true);return}
   if(C.suiviURL&&!P.ps){P.ps=1;save();send({type:'profil',tel:P.profil.tel,formule:P.profil.formule,objectif:P.profil.objectif})}
@@ -218,7 +219,7 @@ function home(){
   var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+esc((P.profil&&P.profil.nom)||ME.nom)+' 👋</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
     (nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a><p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':'À lire sur ton téléphone ou à télécharger quand tu veux.')+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
-  var r=reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
+  var r=ME.coach?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
   h+=progCard();
   if(!nx)h+=endCard();
   h+='<div class="card"><h3>📚 Mon cours</h3>';
@@ -231,7 +232,7 @@ function home(){
   h+='</div></div><button class="btn b-g" id="out">Se déconnecter</button>';
   APP.innerHTML=h; window.scrollTo(0,0);
   document.getElementById('mi').onclick=function(e){e.preventDefault();profil(false)};
-  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else lockedProg(el.dataset.p)}});
+  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Ta progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
@@ -244,9 +245,9 @@ var PROGS_ALL=[
   ['fr1','🇫🇷','French 1','Français pour anglophones, niveau 1','French for English speakers, level 1'],
   ['fr2','🇫🇷','French 2','Français pour anglophones, niveau 2','French for English speakers, level 2']];
 function progCard(){
-  var E=isFR(), h='<div class="card"><h3>'+(E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(E?'Your programme is open. To join another one, contact Coach Winner.':'Ton programme est ouvert. Pour suivre un autre programme, contacte Coach Winner.')+'</p>';
+  var E=isFR(), h='<div class="card"'+(ME.coach?' style="border:2px solid var(--a)"':'')+'><h3>'+(ME.coach?'🧑‍🏫 Mode Coach : tous les programmes':E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(ME.coach?'Touche un programme pour l\'ouvrir et le vérifier.':E?'Your programme is open. To join another one, contact Coach Winner.':'Ton programme est ouvert. Pour suivre un autre programme, contacte Coach Winner.')+'</p>';
   PROGS_ALL.forEach(function(p){var mine=p[0]===window.PID;
-    h+='<div class="prog'+(mine?' mine':'')+'" data-p="'+p[0]+'"><span class="pi">'+p[1]+'</span><span style="flex:1"><b>'+esc(p[2])+'</b><small>'+esc(E?p[4]:p[3])+'</small></span><span class="pt">'+(mine?(E?'✅ My programme':'✅ Mon programme'):'🔒')+'</span></div>';});
+    h+='<div class="prog'+(mine?' mine':'')+'" data-p="'+p[0]+'"><span class="pi">'+p[1]+'</span><span style="flex:1"><b>'+esc(p[2])+'</b><small>'+esc(E?p[4]:p[3])+'</small></span><span class="pt">'+(mine?(ME.coach?'👁️ Ouvert':E?'✅ My programme':'✅ Mon programme'):(ME.coach?'Ouvrir →':'🔒'))+'</span></div>';});
   return h+'</div>';
 }
 function lockedProg(id){
