@@ -111,6 +111,9 @@ mark{background:#ffe066;color:#111}mark.nt{background:#9fe0ff;border-bottom:2px 
 .xfoot .qn,.xfoot .pt{flex:none}.xfoot .pt{margin-left:6px}
 .xtop{gap:6px;padding:4px 8px;flex-wrap:wrap}.xtop img{width:28px;height:28px}.xtop .xb{padding:4px 8px;font-size:13px;min-height:32px}.xtime{font-size:13px;min-width:90px}
 .xinstr{padding:8px 12px;font-size:.95em}.xbody>div{padding:12px 14px}}
+.xtabs{display:none}
+@media(max-width:800px){.xtabs{display:flex;gap:6px;padding:6px 10px;background:#eef0f4;border-bottom:1px solid #d5d9e2}.xtabs .xb{flex:1}
+.xbody[data-t="0"]>div:nth-child(2),.xbody[data-t="1"]>div:nth-child(1){display:none}.xbody[data-t]>div:first-child{border-bottom:0}}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.count{text-align:left}.bands{grid-template-columns:repeat(2,minmax(0,1fr))}.bd.all{grid-column:1/-1}.xcand span{display:none}}
 @media(prefers-reduced-motion:no-preference){.card.click{transition:transform .15s}.card.click:hover{transform:translateY(-2px)}}
 </style>
@@ -325,7 +328,7 @@ function dashboard(s,p){const r=results();
   return `<div class="card sec"><span class="tag">${sec.tag}</span><h3>${sec.name}</h3>${ns.length?`<div class="series">${chips}</div><p class="small mute">${nd} sur ${ns.length} terminée${nd>1?"s":""} · de nouvelles séries s'ajoutent chaque semaine</p>`:`<p class="small mute">${sec.soon}</p>`}</div>`}).join("");
  app.innerHTML=`<section class="hero"><div style="position:relative;z-index:1"><h1>Bonjour ${esc(p.name)}</h1>
   <p style="margin:0;opacity:.95">IELTS <b>${MOD[s.module]}</b> sur ordinateur · Objectif : band <b>${fb(s.target)}</b>${s.aim?` · visé à l'entraînement : <b>${fb(s.aim)}</b>`:""}</p>
-  <p class="small" style="margin:.4em 0 0;opacity:.75">Accès valable encore ${dl} jour${dl>1?"s":""} · <a href="#profil" style="color:#fff">Modifier mon profil</a></p></div>
+  <p class="small" style="margin:.4em 0 0;opacity:.75">${s.type==="demo"?"Version de démonstration":`Accès valable encore ${dl} jour${dl>1?"s":""}`} · <a href="#profil" style="color:#fff">Modifier mon profil</a></p></div>
   <div class="count">${exam!==null&&exam>=0?`<b>J-${exam}</b><span class="small">avant votre examen</span>`:`<span class="small">Ajoutez la date de votre examen<br>pour voir le compte à rebours</span>`}</div></section>
  <div class="bands">${tiles}</div>
  <div class="grid">${cards}</div>
@@ -471,13 +474,15 @@ function runTest(c,key,s){const ex=shell(s.code,c.instr);const vals={},flags={};
  const plist=[...new Set(Object.values(pOf))];
  const isL=!!c.audio,src=isL?AUDIO[c.audio]:"";
  if(isL){xb.className="xbody one";xb.innerHTML=`<div>${src?`<div class="aud"><button class="xb pri" id="play">▶ Start audio</button><label style="margin:0;display:flex;gap:6px;align-items:center;font-weight:400">Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="0.9"></label><span id="ast" class="small"></span><audio id="au" src="${esc(src)}" preload="auto"></audio></div>`:`<div class="aud" style="border-color:#BE282A"><b>Audio en cours de production.</b> Vous pouvez découvrir les questions ; l'enregistrement sera ajouté très bientôt.</div>`}${qs}</div>`}
- else xb.innerHTML=`<div class="xpass">${c.passage}</div><div>${qs}</div>`;
+ else{xb.innerHTML=`<div class="xpass">${c.passage}</div><div>${qs}</div>`;xb.dataset.t="0";const tb=document.createElement("div");tb.className="xtabs";tb.innerHTML=`<button class="xb pri" data-t="0">📄 Text</button><button class="xb" data-t="1">❓ Questions</button>`;xb.before(tb);
+  tb.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.t)))}
+ function setTab(t){if(!ex.querySelector(".xtabs"))return;xb.dataset.t=t;ex.querySelectorAll(".xtabs button").forEach(b=>b.classList.toggle("pri",b.dataset.t===t));xb.scrollTop=0}
  xf.innerHTML=`<div class="qns">${plist.map(p=>`<span class="pt">Part ${p}</span>${Object.keys(pOf).filter(n=>pOf[n]===p).map(n=>`<button class="qn" data-n="${n}" aria-label="Question ${n}">${n}</button>`).join("")}`).join('<span style="width:10px"></span>')}</div>
   <label class="rev"><input type="checkbox" id="rv">Review</label><button class="xb" id="pv" aria-label="Question précédente">◀</button><button class="xb" id="nx" aria-label="Question suivante">▶</button><button class="xb pri" id="sub">Submit</button>`;
  const upd=()=>{xf.querySelectorAll(".qn").forEach(b=>{const n=+b.dataset.n;b.classList.toggle("ans",!!(vals[n]&&String(vals[n]).trim()));b.classList.toggle("cur",n===cur);b.classList.toggle("flag",!!flags[n])});const cb=xf.querySelector(".qn.cur");if(cb&&cb.parentElement.scrollWidth>cb.parentElement.clientWidth){const q=cb.parentElement;q.scrollLeft=cb.offsetLeft-q.clientWidth/2}
   ex.querySelectorAll(".qi").forEach(q=>q.classList.toggle("cur",q.id==="q"+cur));xf.querySelector("#rv").checked=!!flags[cur];
   if(c.parts){const p=pOf[cur];ex.querySelector(".xinstr").innerHTML=`<b>Part ${p}</b>${esc(c.parts[p]||"")}`}};
- const goQ=n=>{cur=Math.max(1,Math.min(total,n));const el=ex.querySelector("#q"+cur);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});const f=el.querySelector("input,select");f&&f.focus({preventScroll:true})}upd()};
+ const goQ=n=>{cur=Math.max(1,Math.min(total,n));if(innerWidth<=800&&xb.dataset.t==="0")setTab("1");const el=ex.querySelector("#q"+cur);if(el){el.scrollIntoView({block:"center",behavior:"smooth"});const f=el.querySelector("input,select");f&&f.focus({preventScroll:true})}upd()};
  xb.addEventListener("input",e=>{const q=e.target.dataset.q;if(!q)return;vals[q]=e.target.value;cur=+q;upd()});
  xb.addEventListener("change",e=>{const q=e.target.dataset.q;if(!q)return;vals[q]=e.target.value;cur=+q;upd()});
  xb.addEventListener("focusin",e=>{const q=e.target.dataset&&e.target.dataset.q;if(q){cur=+q;upd()}});
