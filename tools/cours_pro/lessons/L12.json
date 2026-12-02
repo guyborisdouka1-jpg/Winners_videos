@@ -1,0 +1,117 @@
+{
+ "n": 12,
+ "id": "u08l1",
+ "unit": 8,
+ "lesson": 1,
+ "title": "Numbers, Prices, Dates and Simple Reports",
+ "vocab": [
+  ["to increase / to go up", "augmenter"],
+  ["to decrease / to go down", "diminuer / baisser"],
+  ["to rise (rose, risen)", "monter / augmenter"],
+  ["to fall (fell, fallen)", "baisser / chuter"],
+  ["slightly", "légèrement"],
+  ["sharply", "fortement / brusquement"],
+  ["steadily", "régulièrement / progressivement"],
+  ["to remain stable", "rester stable"],
+  ["figures", "chiffres / résultats"],
+  ["percentage", "pourcentage"],
+  ["sales", "ventes / chiffre d'affaires"],
+  ["target", "objectif (chiffré)"]
+ ],
+ "phrases": [
+  ["Sales increased by ten percent.", "SÈÏLZ in-KRIST baï TÈN peur-SÈNT", "Les ventes ont augmenté de dix pour cent."],
+  ["Costs fell slightly last month.", "KOSTS FÈL SLAÏT-li last MEUNS", "Les coûts ont légèrement baissé le mois dernier."],
+  ["The price is fifteen pounds fifty.", "zeu PRAÏS iz fif-TIN PAOUNDZ FIF-ti", "Le prix est de quinze livres cinquante."],
+  ["The meeting is on the twenty-first of March.", "zeu MI-ting iz on zeu TWÈN-ti FEURST ov MARTCH", "La réunion a lieu le vingt et un mars."],
+  ["Our target is two hundred thousand euros.", "aour TAR-guit iz TOU HEUN-dreud SAOU-zeund IOU-roz", "Notre objectif est de deux cent mille euros."],
+  ["As you can see on this chart, profits rose steadily.", "èz iou kèn SI on zis TCHART, PRO-fits ROZ STÈ-di-li", "Comme vous le voyez sur ce graphique, les bénéfices ont augmenté régulièrement."]
+ ],
+ "reading": {
+  "title": "Quarterly Report – Greenfield Coffee",
+  "paras": [
+   "This report gives the main results of Greenfield Coffee for the third quarter (July to September). Overall, it was a positive quarter. Total sales rose by nine percent to 1.2 million New Zealand dollars. Our six cafés in Auckland performed very well, and sales there increased sharply in August thanks to the new breakfast menu. This is our best quarter since the company opened in 2019, and the number of customers also went up slightly.",
+   "However, not all the figures were good. Sales in our two Wellington cafés fell slightly, by three percent, because of building work in the street near the main café. Staff costs also went up, as we hired four new baristas in July. On the other hand, the price of coffee beans remained stable, and online orders grew steadily every month, from 2,100 in July to 2,600 in September.",
+   "Recommendations: we suggest launching the breakfast menu in Wellington in October. We also recommend a small price increase of twenty cents on large drinks from 1 November. Our target for the next quarter is sales of 1.3 million dollars.\n\nPrepared by Sophie Walker, Operations Manager, 6 October"
+  ],
+  "q": [
+   "Which period does the report cover?",
+   "By how much did total sales rise?",
+   "Why did sales increase sharply in Auckland in August?",
+   "Why did sales fall in Wellington?",
+   "What is the target for the next quarter?"
+  ],
+  "a": [
+   "The third quarter, from July to September.",
+   "By nine percent, to 1.2 million New Zealand dollars.",
+   "Thanks to the new breakfast menu.",
+   "Because of building work in the street near the main café.",
+   "Sales of 1.3 million dollars."
+  ]
+ },
+ "listening": {
+  "title": "The Monthly Sales Update",
+  "speaker": "Andrew Taylor, Sales Manager",
+  "script": "Good afternoon, everyone. Here is the sales update for October. Overall, it was a good month. Let me give you the main figures. Total sales rose to two hundred and forty thousand pounds. That's an increase of six percent compared to September. Online sales increased sharply, by fifteen percent, thanks to our new website. Sales in our shops, however, fell slightly, by two percent. The weather was very wet, so fewer people came into town. In Scotland, sales remained stable, at about thirty-five thousand pounds. The bad news is that our costs went up too. Delivery costs rose by eight percent, mainly because of fuel prices. So our profit decreased a little. For November, we expect sales to rise steadily before Christmas. Our target is two hundred and sixty thousand pounds. I'll send the full report by Friday the fourteenth. Any questions?",
+  "q": [
+   "What were the total sales in October?",
+   "Why did online sales increase sharply?",
+   "Why did sales in the shops fall slightly?",
+   "Why did delivery costs rise?",
+   "What is the target for November?"
+  ],
+  "a": [
+   "Two hundred and forty thousand pounds (£240,000).",
+   "Thanks to the new website.",
+   "Because the weather was very wet, so fewer people came into town.",
+   "Mainly because of fuel prices.",
+   "Two hundred and sixty thousand pounds (£260,000)."
+  ]
+ },
+ "grammar": {
+  "focus": "Décrire une évolution (hausse, baisse)",
+  "rule": "Pour décrire une évolution : <b>increase / rise / go up</b> (augmenter) et <b>decrease / fall / go down</b> (baisser). Ajoute un adverbe pour la vitesse : <b>slightly</b> (légèrement), <b>steadily</b> (régulièrement), <b>sharply</b> (fortement) : <i>Online sales rose sharply.</i> Avec un chiffre, <b>by</b> donne la différence et <b>to</b> le résultat final : <i>Sales increased by 6% to £240,000.</i> Attention aux verbes irréguliers : <i>rise → rose, fall → fell</i>.",
+  "items": [
+   ["Last month, sales ___ by five percent.", ["rose", "rised", "raised"], "rose"],
+   ["Costs went up ___, by only one percent.", ["slightly", "sharply", "slight"], "slightly"],
+   ["It was a very bad month: profits fell ___.", ["sharply", "slightly", "sharp"], "sharply"],
+   ["Sales increased ___ 10% to £50,000.", ["by", "of", "to"], "by"],
+   ["Our prices ___ stable last year.", ["remained", "rose", "fell"], "remained"],
+   ["The number of clients ___ from 200 to 180 last quarter.", ["fell", "rose", "increased"], "fell"]
+  ]
+ },
+ "piege": [
+  ["Sales have augmented of 10%.", "Sales have increased by 10%.", "« Augmenter » se dit « increase », « rise » ou « go up » (« augment » ne s'utilise pas pour les chiffres). Et « de 10 % » se dit « by 10% », pas « of »."],
+  ["The price is 3,50 euros and we sold 1.200 units.", "The price is 3.50 euros and we sold 1,200 units.", "En anglais, c'est l'inverse du français : un point pour les décimales (3.50, « three euros fifty ») et une virgule pour les milliers (1,200)."]
+ ],
+ "writing": "Écris un court rapport mensuel (80 à 120 mots) pour ton responsable : donne trois chiffres clés de ton service (ventes, coûts, clients…), décris leur évolution avec des verbes et des adverbes (rose slightly, fell sharply…), explique une raison et fais une recommandation.",
+ "writingModel": "Subject: Monthly report – customer service, May\n\nHi Graham,\n\nHere are the main figures for May.\n\nThe number of calls rose sharply, by twenty percent, to 3,600. This was mainly because of the new price list. However, the average waiting time fell slightly, from four minutes to three and a half minutes, thanks to our two new staff members. Customer complaints remained stable at about forty.\n\nRecommendation: I suggest updating the FAQ page on our website, because many customers ask the same questions about the new prices.\n\nBest regards,\nNatalie",
+ "writingNotes": "Vérifier : des chiffres bien écrits (point pour les décimales, virgule pour les milliers), au moins trois verbes d'évolution au past simple (rose, fell, remained), des adverbes corrects (slightly, sharply), l'usage de « by » et « to », une raison (because of / thanks to) et une recommandation claire.",
+ "speaking": "Activité en binôme « dictée de graphique ». Chaque élève reçoit un graphique simple (ventes sur six mois) que l'autre ne voit pas. L'élève A décrit son graphique mois par mois (In January, sales were… In February, they rose slightly…), l'élève B dessine le graphique. Comparez ensuite les deux graphiques, puis inversez les rôles.",
+ "speakingNotes": "Vérifier la prononciation des chiffres (fifteen / fifty, thirteen / thirty), des dates (the third of March) et des prix (fifteen pounds fifty). Contrôler les formes irrégulières rose / fell et l'usage des adverbes. Corriger « augmented » et « of 10% ».",
+ "homework": "Enregistre une vidéo d'une minute : présente les chiffres d'un mois pour ton entreprise (réels ou inventés). Donne au moins quatre chiffres (un prix, un pourcentage, une date, un total), décris les hausses et les baisses et termine par l'objectif du mois suivant.",
+ "tf": [
+  ["Total sales rose by nine percent in the third quarter.", true, "« Total sales rose by nine percent to 1.2 million New Zealand dollars. »"],
+  ["Sales in Wellington increased sharply.", false, "They fell slightly, by three percent."],
+  ["The price of coffee beans remained stable.", true, "« the price of coffee beans remained stable »."],
+  ["The report recommends a price increase on all drinks.", false, "Only on large drinks (twenty cents)."]
+ ],
+ "extra": [
+  ["Sales went ___ by 4% in May.", ["up", "on", "over"], "up", "Augmenter = to go up ; baisser = to go down."],
+  ["Prices ___ sharply last year.", ["rose", "raised", "rised"], "rose", "Rise est irrégulier : rise → rose → risen."],
+  ["The number of complaints ___ slightly in June.", ["fell", "felt", "falled"], "fell", "Fall est irrégulier : fall → fell → fallen (« felt » vient de « feel »)."],
+  ["Our ___ for next year is £1 million in sales.", ["target", "objective of", "aim to"], "target", "Un objectif chiffré = a target."],
+  ["Online orders grew ___ every month.", ["steadily", "steady", "steadying"], "steadily", "Pour qualifier un verbe, on utilise l'adverbe : steadily."],
+  ["Profit increased ___ £30,000 to £35,000.", ["from", "of", "since"], "from", "De… à… = from… to…"],
+  ["Fifty percent is the same as ___.", ["a half", "a middle", "a demi"], "a half", "50 % = a half (la moitié)."],
+  ["We say 1,500 like this: one thousand five ___.", ["hundred", "hundreds", "cents"], "hundred", "Hundred et thousand ne prennent pas de « s » après un nombre."],
+  ["Please send me last month's ___: I need the numbers for the report.", ["figures", "digits", "faces"], "figures", "Les chiffres (résultats) = the figures."],
+  ["The meeting is on the ___ of May.", ["third", "three", "thirdly"], "third", "Pour les dates, on utilise les nombres ordinaux : the third of May."]
+ ],
+ "gaps": [
+  ["Total sales rose to two hundred and forty ____ pounds.", ["thousand", "hundred", "million"], "thousand"],
+  ["Online sales increased ____, by fifteen percent", ["sharply", "slightly", "steadily"], "sharply"],
+  ["Sales in our shops, however, fell ____, by two percent.", ["slightly", "sharply", "steadily"], "slightly"],
+  ["In Scotland, sales remained ____, at about thirty-five thousand pounds.", ["stable", "steady", "still"], "stable"],
+  ["Our ____ is two hundred and sixty thousand pounds.", ["target", "budget", "profit"], "target"]
+ ]
+}

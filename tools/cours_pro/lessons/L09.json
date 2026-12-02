@@ -1,0 +1,117 @@
+{
+ "n": 9,
+ "id": "u05l2",
+ "unit": 5,
+ "lesson": 2,
+ "title": "Online Meetings",
+ "vocab": [
+  ["to mute / to be on mute", "couper son micro / être en sourdine"],
+  ["to unmute", "réactiver son micro"],
+  ["screen", "écran"],
+  ["to share your screen", "partager son écran"],
+  ["agenda", "ordre du jour"],
+  ["chat", "la messagerie (le chat) de la réunion"],
+  ["to join a meeting", "rejoindre une réunion"],
+  ["background noise", "bruit de fond"],
+  ["connection", "connexion"],
+  ["to raise your hand", "lever la main (demander la parole)"],
+  ["meeting link", "lien de la réunion"],
+  ["frozen", "figé (image bloquée)"]
+ ],
+ "phrases": [
+  ["Can everyone hear me?", "kèn ÈV-ri-weun HIR mi?", "Est-ce que tout le monde m'entend ?"],
+  ["Sorry, I was on mute.", "SO-ri, aï woz on MIOUT", "Pardon, mon micro était coupé."],
+  ["Can you see my screen?", "kèn iou SI maï SKRIN?", "Vous voyez mon écran ?"],
+  ["You're breaking up. Could you repeat that, please?", "iour BRÈÏ-king EUP. koud iou ri-PIT zèt, pliz?", "Ça coupe. Pourriez-vous répéter, s'il vous plaît ?"],
+  ["Let me share my screen.", "lèt mi CHÈR maï SKRIN", "Je vais partager mon écran."],
+  ["I'm afraid I have to leave at eleven.", "aïm eu-FRÈÏD aï HÈV tou LIV èt i-LÈ-veun", "Désolé(e), je dois partir à onze heures."]
+ ],
+ "reading": {
+  "title": "Our New Rules for Online Meetings",
+  "paras": [
+   "At Brightwater Software, our team works in three cities: Bristol, Cardiff and Belfast. Because of this, most of our meetings now take place on Microsoft Teams. Online meetings are practical, but they are often too long, and people sometimes forget the basic rules. So, from next Monday, everyone must follow these simple guidelines.",
+   "Before the meeting, the organiser must send the agenda and the meeting link at least one day in advance. All participants should test their microphone and camera before the call. You don't have to turn on your camera for every internal meeting, but you have to switch it on when we meet a client. During the meeting, please stay on mute when you are not speaking, and use the chat or the raise hand button if you want to speak.",
+   "Finally, meetings mustn't last more than forty-five minutes. If there is a problem with your connection, you don't have to wait for help: just send a message in the chat and join the meeting again. After every meeting, one person has to write a short summary and send it to everyone. Thank you for your help!\n\nKaren Doyle, Office Manager"
+  ],
+  "q": [
+   "Why do most of the team's meetings take place online?",
+   "What must the organiser send, and when?",
+   "When do you have to switch on your camera?",
+   "What is the maximum length of a meeting?",
+   "What has to happen after every meeting?"
+  ],
+  "a": [
+   "Because the team works in three cities: Bristol, Cardiff and Belfast.",
+   "The agenda and the meeting link, at least one day in advance.",
+   "When the team meets a client.",
+   "Forty-five minutes.",
+   "One person has to write a short summary and send it to everyone."
+  ]
+ },
+ "listening": {
+  "title": "Opening an Online Meeting",
+  "speaker": "Fiona Campbell, Team Leader",
+  "script": "Good morning, everyone, and thank you for joining. Can everybody hear me? Lucy, can you hear me? Great, thanks. And can you all see my screen? Perfect. Before we start, just a few quick rules. Please stay on mute when you're not speaking, because there's a lot of background noise. You don't have to turn on your camera, but it's nice to see faces, so you should switch it on if you can. If you want to speak, please use the raise hand button or write in the chat. We must finish at eleven, because some of you have to join another call. So, here's the agenda for today. First, Mark will give us an update on the Glasgow project. Then we'll look at the new holiday plan. Finally, we'll have ten minutes for questions. Oh, and I'm recording this meeting, so you don't have to take notes. Right, Mark, over to you.",
+  "q": [
+   "What does Fiona check at the start of the meeting?",
+   "Why should people stay on mute?",
+   "Is it necessary to turn on the camera?",
+   "Why must the meeting finish at eleven?",
+   "Why don't people have to take notes?"
+  ],
+  "a": [
+   "She checks that everybody can hear her and can see her screen.",
+   "Because there's a lot of background noise.",
+   "No, it isn't necessary, but she would like people to switch it on if they can.",
+   "Because some people have to join another call.",
+   "Because she is recording the meeting."
+  ]
+ },
+ "grammar": {
+  "focus": "Must, have to, don't have to, should",
+  "rule": "<b>Must</b> et <b>have to</b> expriment une obligation : <i>You must send the agenda. I have to leave at eleven.</i> <b>Don't have to</b> veut dire « ce n'est pas nécessaire » (<i>You don't have to turn on your camera.</i>), alors que <b>mustn't</b> veut dire « c'est interdit » (<i>You mustn't be late.</i>). <b>Should</b> sert à donner un conseil : <i>You should test your microphone.</i>",
+  "items": [
+   ["It's not necessary: you ___ turn on your camera.", ["don't have to", "mustn't", "should"], "don't have to"],
+   ["It's a good idea: you ___ test your microphone before the call.", ["should", "don't have to", "mustn't"], "should"],
+   ["The client is waiting. We ___ start on time.", ["must", "don't have to", "shouldn't"], "must"],
+   ["Sorry, I ___ leave early today. I have a doctor's appointment.", ["have to", "has to", "must to"], "have to"],
+   ["Tom ___ send the summary after the meeting.", ["has to", "have to", "must to"], "has to"],
+   ["Don't worry, the meeting is recorded. You ___ take notes.", ["don't have to", "mustn't to", "must"], "don't have to"]
+  ]
+ },
+ "piege": [
+  ["Wait, I'll check my agenda.", "Wait, I'll check my diary / my calendar.", "Faux ami : en anglais, « agenda » veut dire « l'ordre du jour » d'une réunion. Ton agenda personnel, c'est « my diary » (UK) ou « my calendar »."],
+  ["You mustn't come to the meeting, it's optional.", "You don't have to come to the meeting, it's optional.", "« Mustn't » = c'est interdit. Pour dire « tu n'es pas obligé », on utilise « don't have to »."]
+ ],
+ "writing": "Écris un email (80 à 120 mots) pour inviter ton équipe à une réunion en ligne : date, heure, lien, ordre du jour en trois points et deux ou trois règles (micro, caméra, chat). Utilise must, have to, don't have to et should.",
+ "writingModel": "Subject: Online team meeting – Thursday 10 am\n\nHello everyone,\n\nOur next team meeting is on Thursday at 10 am on Teams. Here is the link: [meeting link].\n\nAgenda:\n1. Update on the Glasgow project (Mark)\n2. The new holiday plan\n3. Questions\n\nA few rules: please join five minutes early and test your microphone. You don't have to turn on your camera, but you should switch it on if possible. Please stay on mute when you are not speaking. We must finish at 11, because some of you have another call.\n\nThank you, and see you on Thursday.\n\nBest regards,\nFiona",
+ "writingNotes": "Vérifier : un objet clair avec la date et l'heure, le lien, un ordre du jour numéroté, au moins trois modaux bien utilisés (must / have to / don't have to / should) sans « to » après must et should, et une formule finale polie.",
+ "speaking": "Simulation de réunion en ligne en groupes de quatre (en classe : dos à dos, ou en vrai sur Teams/Zoom). Un(e) élève est le chef d'équipe : il/elle ouvre la réunion, vérifie le son et l'écran, donne les règles et l'ordre du jour. Les autres reçoivent une carte « problème » (micro coupé, connexion qui coupe, image figée, doit partir tôt) et doivent réagir avec les bonnes phrases.",
+ "speakingNotes": "Vérifier : Can everyone hear me? / Can you see my screen? / Sorry, I was on mute. / You're breaking up. Contrôler la différence entre « mustn't » et « don't have to ». Le chef d'équipe doit annoncer l'ordre du jour avec First / Then / Finally.",
+ "homework": "Enregistre une vidéo d'une minute : tu ouvres une réunion en ligne. Accueille les participants, vérifie le son et l'écran, donne deux règles (avec must / should / don't have to) et présente l'ordre du jour en trois points.",
+ "tf": [
+  ["The Brightwater team works in four cities.", false, "It works in three cities: Bristol, Cardiff and Belfast."],
+  ["The organiser must send the agenda at least one day before the meeting.", true, "« the organiser must send the agenda and the meeting link at least one day in advance »."],
+  ["You must always turn on your camera.", false, "You don't have to turn it on for internal meetings, only when you meet a client."],
+  ["After each meeting, someone has to send a short summary.", true, "« one person has to write a short summary and send it to everyone »."]
+ ],
+ "extra": [
+  ["Sorry, I was ___ mute.", ["on", "in", "at"], "on", "Être en sourdine = to be on mute."],
+  ["Can you ___ your screen, please?", ["share", "divide", "part"], "share", "Partager son écran = to share your screen."],
+  ["Let's look at the first point on the ___.", ["agenda", "diary", "order"], "agenda", "L'ordre du jour = the agenda."],
+  ["Your image is ___. Can you turn your camera off and on again?", ["frozen", "freezing", "cold"], "frozen", "Image bloquée = frozen (participe passé de freeze)."],
+  ["Please send me the meeting ___.", ["link", "line", "lien"], "link", "Le lien de la réunion = the meeting link."],
+  ["You ___ be late: the CEO is joining the call.", ["mustn't", "don't have to", "doesn't have to"], "mustn't", "C'est interdit / à éviter absolument → mustn't."],
+  ["Friday is a holiday, so she ___ work.", ["doesn't have to", "mustn't", "don't have to"], "doesn't have to", "Pas obligé → doesn't have to (3e personne : doesn't)."],
+  ["You ___ test your camera before an important call.", ["should", "should to", "shoulds"], "should", "Conseil → should + verbe à la base, sans « to »."],
+  ["Do you ___ join the meeting at nine?", ["have to", "must", "has to"], "have to", "À la question, on utilise « Do you have to…? »."],
+  ["There's a lot of background ___. Can you mute, please?", ["noise", "voice", "song"], "noise", "Le bruit de fond = background noise."]
+ ],
+ "gaps": [
+  ["And can you all see my ____?", ["screen", "camera", "chat"], "screen"],
+  ["Please stay on ____ when you're not speaking", ["mute", "camera", "line"], "mute"],
+  ["If you want to speak, please use the raise hand button or write in the ____.", ["chat", "agenda", "email"], "chat"],
+  ["So, here's the ____ for today.", ["agenda", "link", "screen"], "agenda"],
+  ["Oh, and I'm recording this meeting, so you don't have to take ____.", ["notes", "photos", "calls"], "notes"]
+ ]
+}

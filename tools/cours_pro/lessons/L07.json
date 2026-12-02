@@ -1,0 +1,116 @@
+{
+ "n": 7,
+ "id": "u04l2",
+ "unit": 4,
+ "lesson": 2,
+ "title": "Requests, Reminders and Apologies",
+ "vocab": [
+  ["reminder", "relance / rappel"],
+  ["to follow up on", "relancer / faire le suivi de"],
+  ["order", "commande"],
+  ["delivery", "livraison"],
+  ["delay", "retard"],
+  ["to be late", "être en retard"],
+  ["to apologise", "s'excuser"],
+  ["apology", "excuses"],
+  ["inconvenience", "désagrément / gêne"],
+  ["to confirm", "confirmer"],
+  ["invoice", "facture"],
+  ["as soon as possible (ASAP)", "dès que possible"]
+ ],
+ "phrases": [
+  ["This is a friendly reminder about invoice 2093.", "ZIS iz eu FRÈND-li ri-MAÏN-deur eu-BAOUT IN-voïss TOUÈN-ti naïn-ti SRI", "Ceci est un petit rappel concernant la facture 2093."],
+  ["I'm writing to follow up on my email of 3 May.", "aïm RAÏ-ting tou FO-lo eup on maï I-mèïl ov zeu SEURD ov MÈÏ", "Je vous écris pour faire suite à mon email du 3 mai."],
+  ["Unfortunately, the order is late.", "eun-FOR-tcheu-neut-li, zi OR-deur iz LÈÏT", "Malheureusement, la commande est en retard."],
+  ["I'm very sorry for the delay.", "aïm VÈ-ri SO-ri for zeu di-LÈÏ", "Je suis vraiment désolé(e) pour le retard."],
+  ["We apologise for any inconvenience.", "oui eu-PO-leu-djaïz for È-ni in-keun-VI-ni-euns", "Nous vous prions de nous excuser pour la gêne occasionnée."],
+  ["Could you confirm the delivery date, please?", "koud iou keun-FEURM zeu di-LI-veu-ri DÈÏT, PLIZ", "Pourriez-vous confirmer la date de livraison, s'il vous plaît ?"]
+ ],
+ "reading": {
+  "title": "Two Emails About a Late Payment",
+  "paras": [
+   "Subject: Reminder – Invoice 2093. Dear Mr Taylor, I hope you are well. This is a friendly reminder that invoice 2093 for £1,450 was due on 30 April. Unfortunately, we have not received your payment yet. In addition, invoice 2101 for £620 is due next week. Could you please check this with your finance team and confirm the payment date? I have attached a copy of both invoices. Thank you in advance. Kind regards, Fiona Shaw, Accounts Department, Clearview Printing, Glasgow.",
+   "Subject: RE: Reminder – Invoice 2093. Dear Ms Shaw, Thank you for your email, and please accept our apologies for the delay. We changed our accounting software last month and, as a result, some payments were not sent on time. However, the problem is now solved. Our bank sent your payment this morning, so you should receive it within two days. We will also pay invoice 2101 on time next week. Thank you for your patience, and we apologise for any inconvenience. We are always very happy with your printing services. Best regards, Paul Taylor, Office Manager, Riverside Dental Clinic."
+  ],
+  "q": [
+   "Why does Fiona write to Mr Taylor?",
+   "How much is invoice 2093?",
+   "What does Fiona ask Mr Taylor to do?",
+   "Why was the payment late?",
+   "When should Clearview Printing receive the payment?"
+  ],
+  "a": [
+   "Because invoice 2093 was due on 30 April and she has not received the payment yet.",
+   "£1,450.",
+   "To check with his finance team and confirm the payment date.",
+   "Because the clinic changed its accounting software, and as a result some payments were not sent on time.",
+   "Within two days."
+  ]
+ },
+ "listening": {
+  "title": "A Late Delivery",
+  "speaker": "Amanda Fisher, Operations Manager at Blue Ridge Cafes",
+  "script": "Hi, this is Amanda Fisher from Blue Ridge Cafes in Atlanta. I'm calling about our order number four five two seven. We ordered sixty coffee machines on the third of May, and you promised delivery by last Friday. Unfortunately, we haven't received anything yet. In addition, I sent you two emails this week, but nobody replied. As a result, we can't open our new cafe on Monday as planned. I understand that problems happen. However, I really need a clear answer today. Oh, wait, I can see your email now. Thank you for your apology, Mr Hughes. So the machines are arriving tomorrow morning, and you're offering free installation. That's great, thank you. Therefore, we can still open on Monday. Could you call me back to confirm the delivery time? My number is four zero four, five five five, zero one eight two. Thanks, bye.",
+  "q": [
+   "Who is calling, and from which company?",
+   "What did her company order, and when?",
+   "What is the consequence of the late delivery?",
+   "What does the supplier offer in his email?",
+   "What does Amanda ask Mr Hughes to do?"
+  ],
+  "a": [
+   "Amanda Fisher, from Blue Ridge Cafes in Atlanta.",
+   "Sixty coffee machines, on the third of May (order 4527).",
+   "They can't open their new cafe on Monday as planned.",
+   "Delivery tomorrow morning and free installation.",
+   "To call her back to confirm the delivery time."
+  ]
+ },
+ "grammar": {
+  "focus": "Les mots de liaison",
+  "rule": "Les mots de liaison rendent ton message clair et professionnel. <b>However</b> (cependant) introduit une opposition ; <b>therefore</b> et <b>as a result</b> (donc, par conséquent) une conséquence ; <b>in addition</b> (de plus) une information supplémentaire ; <b>unfortunately</b> (malheureusement) une mauvaise nouvelle. On les place souvent en début de phrase, suivis d'une virgule : <i>The order is late. However, it will arrive tomorrow.</i>",
+  "items": [
+   ["We sent the parcel on Monday. ___, it hasn't arrived yet.", ["However", "Therefore", "In addition"], "However"],
+   ["The truck broke down. ___, the delivery is late.", ["As a result", "However", "In addition"], "As a result"],
+   ["Thank you for your offer. ___, we cannot accept it at the moment.", ["Unfortunately", "In addition", "As a result"], "Unfortunately"],
+   ["The machines are late. ___, the invoice is wrong.", ["In addition", "However", "Therefore"], "In addition"],
+   ["Your order arrived late. ___, we are offering you a 10% discount.", ["Therefore", "However", "Unfortunately"], "Therefore"],
+   ["I sent two reminders. ___, nobody answered.", ["However", "As a result", "In addition"], "However"]
+  ]
+ },
+ "piege": [
+  ["I'm sorry for the retard.", "I'm sorry for the delay.", "Retard = « delay » (ou « late » : the order is late). Attention : « retard » est un mot très insultant en anglais, à ne jamais utiliser !"],
+  ["I relaunch you about my order.", "I'm following up on my order.", "« Relancer quelqu'un » ne se traduit pas par « relaunch ». On dit « to follow up on », « to chase », ou on envoie « a reminder »."]
+ ],
+ "writing": "Écris un email de relance (80 à 120 mots) à un fournisseur dont la livraison est en retard. Rappelle la commande (numéro, date), explique la conséquence du retard, demande une nouvelle date de livraison et reste poli. Utilise au moins trois mots de liaison (unfortunately, however, as a result, in addition, therefore).",
+ "writingModel": "Subject: Order 4527 – delivery reminder\n\nDear Mr Hughes,\n\nI am writing to follow up on our order number 4527 for sixty coffee machines. You confirmed delivery for Friday 10 May. Unfortunately, we have not received the machines yet. As a result, we cannot open our new cafe as planned. In addition, nobody has replied to my two emails this week.\n\nI understand that delays can happen. However, I need a clear answer today. Could you please confirm the new delivery date as soon as possible?\n\nThank you in advance.\n\nKind regards,\nAmanda Fisher\nBlue Ridge Cafes",
+ "writingNotes": "Vérifier : un objet avec le numéro de commande, le rappel des faits, au moins trois mots de liaison bien placés (suivis d'une virgule), une demande polie (Could you please…?), un ton ferme mais jamais agressif, une formule de fin.",
+ "speaking": "Jeu de rôle téléphonique « la livraison en retard ». L'élève A est un client mécontent : sa commande a une semaine de retard. L'élève B travaille au service client : il s'excuse, explique la raison (as a result…) et propose une solution (however… / in addition…). A accepte poliment les excuses. Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier : les excuses (I'm very sorry for the delay / We apologise for any inconvenience), au moins deux mots de liaison, un ton calme des deux côtés, une conclusion claire (nouvelle date, confirmation par email). Corriger immédiatement « retard » → « delay ».",
+ "homework": "Enregistre une vidéo d'une minute : tu laisses un message vocal à un fournisseur pour une commande en retard. Donne ton nom, ton entreprise, le numéro de commande, le problème et ta demande. Utilise au moins trois mots de liaison.",
+ "tf": [
+  ["Invoice 2093 was due on 30 April.", true, "« invoice 2093 for £1,450 was due on 30 April »."],
+  ["Fiona's email is rude.", false, "It is polite: « a friendly reminder », « Could you please… », « Thank you in advance »."],
+  ["Riverside Dental Clinic changed its bank last month.", false, "It changed its accounting software."],
+  ["Mr Taylor promises to pay invoice 2101 on time.", true, "« We will also pay invoice 2101 on time next week. »"]
+ ],
+ "extra": [
+  ["Our supplier was late. ___, we missed the deadline.", ["As a result", "However", "In addition"], "As a result", "Conséquence → As a result."],
+  ["The hotel is expensive. ___, it is very far from the office.", ["In addition", "Therefore", "However"], "In addition", "On ajoute un autre point négatif → In addition."],
+  ["I called the supplier twice. ___, nobody answered.", ["Unfortunately", "Therefore", "In addition"], "Unfortunately", "Mauvaise nouvelle → Unfortunately."],
+  ["The price is high. ___, the quality is excellent.", ["However", "Therefore", "As a result"], "However", "Opposition → However."],
+  ["The office is closed on Monday. ___, we will deliver on Tuesday.", ["Therefore", "However", "In addition"], "Therefore", "Conséquence logique → Therefore."],
+  ["I'm very sorry for the ___.", ["delay", "retard", "late"], "delay", "Le retard = the delay (jamais « retard »)."],
+  ["This is a friendly ___ about your invoice.", ["reminder", "remember", "relaunch"], "reminder", "Une relance / un rappel = a reminder."],
+  ["We ___ for any inconvenience.", ["apologise", "excuse", "sorry"], "apologise", "« Nous nous excusons » = We apologise (pas « we excuse »)."],
+  ["Could you ___ the new delivery date?", ["confirm", "confirming", "to confirm"], "confirm", "Could you + verbe à la base."],
+  ["We received your ___ for 50 chairs yesterday.", ["order", "command", "commission"], "order", "Une commande = an order (pas « command »)."]
+ ],
+ "gaps": [
+  ["you promised ____ by last Friday.", ["delivery", "delay", "order"], "delivery"],
+  ["Unfortunately, we haven't ____ anything yet.", ["received", "receive", "receiving"], "received"],
+  ["In addition, I sent you two ____ this week, but nobody replied.", ["emails", "machines", "cafes"], "emails"],
+  ["As a ____, we can't open our new cafe on Monday as planned.", ["result", "reminder", "delay"], "result"],
+  ["Thank you for your ____, Mr Hughes.", ["apology", "delay", "order"], "apology"]
+ ]
+}

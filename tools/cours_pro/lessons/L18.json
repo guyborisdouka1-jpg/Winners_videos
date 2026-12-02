@@ -1,0 +1,117 @@
+{
+ "n": 18,
+ "id": "u12l2",
+ "unit": 12,
+ "lesson": 2,
+ "title": "Final Project: Interview and Presentation",
+ "vocab": [
+  ["elevator pitch", "présentation éclair (de soi)"],
+  ["to be promoted", "être promu(e)"],
+  ["achievement", "réussite / réalisation"],
+  ["skill", "compétence"],
+  ["candidate", "candidat(e)"],
+  ["recruiter", "recruteur / recruteuse"],
+  ["to apply for", "postuler à"],
+  ["position", "poste"],
+  ["experience", "expérience (professionnelle)"],
+  ["audience", "public / auditoire"],
+  ["slide", "diapositive"],
+  ["to sum up", "pour résumer"]
+ ],
+ "phrases": [
+  ["Could you tell me more about the position?", "koud iou TÈL mi MOR eu-BAOUT zeu po-ZI-cheun", "Pourriez-vous m'en dire plus sur le poste ?"],
+  ["What are the next steps in the process?", "ouot ar zeu NÈKST STÈPS in zeu PRO-sèss", "Quelles sont les prochaines étapes du processus ?"],
+  ["In my last job, I managed a team of five.", "in maï LAST DJOB, aï MÈ-nidjd eu TIM ov FAÏV", "Dans mon dernier poste, j'ai encadré une équipe de cinq personnes."],
+  ["My main strength is that I'm organised.", "maï MÈÏN STRÈNGTH iz zat aïm OR-gueu-naïzd", "Mon principal point fort, c'est que je suis organisé(e)."],
+  ["Thank you for listening. Are there any questions?", "THÈNK iou for LI-seu-ning. ar zèr È-ni KOUÈS-tcheunz", "Merci de votre attention. Avez-vous des questions ?"],
+  ["Thank you for your time. I look forward to hearing from you.", "THÈNK iou for ior TAÏM. aï LOUK FOR-oueurd tou HI-ring freum iou", "Merci pour votre temps. Dans l'attente de votre réponse."]
+ ],
+ "reading": {
+  "title": "From Job Seeker to Team Leader",
+  "paras": [
+   "Two years ago, Natalie Brown was looking for a new job. She updated her CV and her LinkedIn profile with strong action verbs, and she applied for a position as Marketing Assistant at Evergreen Foods in Vancouver. A week later, the recruiter, Andrew Scott, called her and invited her to an interview.",
+   "Natalie prepared carefully. She practised her answer to \"Tell me about yourself\" and found three examples of her strengths. The interview had two parts: first, a conversation with Andrew and the Marketing Manager; then, a five-minute presentation about a new product. Natalie used simple linking words like \"First of all\" and \"To sum up\", and she spoke slowly and clearly. At the end, she asked two good questions: \"What does a typical day look like?\" and \"What are the next steps?\" The same evening, she sent a short thank-you email.",
+   "She got the job and started a month later. Since then, she has launched two successful campaigns, and last month she became Team Leader. \"My English is not perfect,\" she says, \"but it is clear and polite. That's what matters at work.\""
+  ],
+  "q": [
+   "What job did Natalie apply for?",
+   "Who invited her to an interview?",
+   "What were the two parts of the interview?",
+   "What questions did she ask at the end?",
+   "What has happened since she got the job?"
+  ],
+  "a": [
+   "Marketing Assistant at Evergreen Foods in Vancouver.",
+   "The recruiter, Andrew Scott.",
+   "A conversation with Andrew and the Marketing Manager, then a five-minute presentation about a new product.",
+   "\"What does a typical day look like?\" and \"What are the next steps?\"",
+   "She has launched two successful campaigns, and last month she became Team Leader."
+  ]
+ },
+ "listening": {
+  "title": "My Elevator Pitch",
+  "speaker": "Kevin Morgan, Customer Success Manager",
+  "script": "Hi, I'm Kevin Morgan. Nice to meet you. I've just been promoted to Customer Success Manager at Summit Software, here in Seattle. We make simple accounting software for small businesses, and we have about two thousand customers across the US and Canada. I joined the company five years ago as a support agent. Since then, I've answered thousands of customer questions, and I've trained more than thirty new team members. Last year, my team increased customer satisfaction from eighty to ninety-two percent. Now I'm in charge of a team of ten people, and I'm building a new training program for our clients. What I really enjoy is solving problems and helping people learn. I'm always happy to meet new partners, so may I give you my business card? And what about you? What do you do, and how can we help your company?",
+  "q": [
+   "What is Kevin's new job title?",
+   "What does Summit Software make?",
+   "When did Kevin join the company, and in which job?",
+   "What did his team achieve last year?",
+   "What is Kevin building at the moment?"
+  ],
+  "a": [
+   "Customer Success Manager.",
+   "Simple accounting software for small businesses.",
+   "Five years ago, as a support agent.",
+   "They increased customer satisfaction from 80% to 92%.",
+   "A new training program for their clients."
+  ]
+ },
+ "grammar": {
+  "focus": "Révision : poser des questions et rester poli",
+  "rule": "Dans une question, l'auxiliaire vient avant le sujet : <b>do / does / did</b> + verbe de base (<i>What do you do? When did you start?</i>), ou <b>be / have / can</b> (<i>Are you available? Have you worked abroad? Can you start in May?</i>). Pour être poli, on adoucit avec <b>Could you…?</b>, <b>Would you like…?</b> ou <b>May I…?</b> : <i>Could you tell me more about the team? May I ask a question?</i>",
+  "items": [
+   ["What ___ you do in your current job?", ["do", "are", "have"], "do"],
+   ["When ___ you start working here?", ["did", "do", "have"], "did"],
+   ["___ you ever worked abroad?", ["Have", "Did", "Do"], "Have"],
+   ["___ you tell me more about the position?", ["Could", "Do", "Are"], "Could"],
+   ["___ I ask a question about the team?", ["May", "Do", "Would"], "May"],
+   ["What ___ a typical day look like?", ["does", "is", "do"], "does"]
+  ]
+ },
+ "piege": [
+  ["I have 5 years of experiences.", "I have 5 years of experience.", "« Experience » au sens d'expérience professionnelle est indénombrable : pas de « s ». « Experiences » = des événements vécus."],
+  ["What is your actual job?", "What is your current job?", "Faux ami : « actual » veut dire « réel, véritable ». « Actuel » se dit « current »."]
+ ],
+ "writing": "Après un entretien d'embauche, écris un email de remerciement (80 à 120 mots) au recruteur : remercie-le, rappelle le poste, résume ton expérience et deux points forts, montre ta motivation et pose une question polie sur les prochaines étapes.",
+ "writingModel": "Subject: Thank you – Sales Coordinator interview\n\nDear Mr Scott,\n\nThank you for meeting me yesterday. I really enjoyed learning more about the Sales Coordinator position and about your team in Vancouver.\n\nAs I mentioned in the interview, I have worked in customer service for six years, and I have managed a team of four people. I am very organised, I work well under pressure, and I am always happy to learn new things.\n\nCould you let me know when you expect to make a decision? I look forward to hearing from you.\n\nKind regards,\nRyan Cooper",
+ "writingNotes": "Vérifier : un objet clair, un remerciement au past simple (Thank you for meeting me yesterday), le present perfect pour l'expérience (I have worked… for six years), deux points forts simples, une question indirecte polie (Could you let me know…?) et une formule finale (I look forward to hearing from you. Kind regards).",
+ "speaking": "Projet final, en deux parties. 1) Entretien d'embauche en binômes (environ 10 minutes chacun) : le recruteur pose six questions (Tell me about yourself. Why do you want this job? What are your strengths? What is your main achievement? Where do you see yourself in five years? Do you have any questions for us?). Le candidat répond, puis pose deux questions polies. Échangez les rôles. 2) Présentation de 2 minutes devant la classe sur ton poste, ton entreprise ou un projet : introduction, deux ou trois points avec des mots de liaison (First of all, Next, To sum up), conclusion et questions du public.",
+ "speakingNotes": "Grille d'évaluation : clarté et structure (introduction, points, conclusion), justesse des temps (present perfect pour l'expérience, past simple pour les réalisations), formes interrogatives correctes, formules de politesse, prononciation et rythme (parler lentement), contact visuel. Chaque élève du public pose au moins une question. Donner à chacun deux points forts et un conseil.",
+ "homework": "Projet vidéo final de 2 minutes. Partie 1 (environ 45 secondes) : ton elevator pitch (nom, poste, entreprise, une réussite chiffrée, ce que tu aimes dans ton travail). Partie 2 (environ 1 minute 15) : une courte présentation d'un projet ou de ton entreprise, avec introduction, deux points et conclusion (First of all… Next… To sum up…). Termine par « Thank you for watching. »",
+ "tf": [
+  ["Natalie applied for a job in Toronto.", false, "She applied for a job at Evergreen Foods in Vancouver."],
+  ["The interview included a presentation.", true, "« then, a five-minute presentation about a new product »."],
+  ["Natalie spoke very fast during her presentation.", false, "She spoke slowly and clearly."],
+  ["Natalie became Team Leader last month.", true, "« last month she became Team Leader »."]
+ ],
+ "extra": [
+  ["___ the job include travel?", ["Does", "Is", "Do"], "Does", "Question au present simple avec un sujet singulier (the job) → Does."],
+  ["How long ___ you worked in marketing?", ["have", "did", "are"], "have", "How long + present perfect : How long have you worked…?"],
+  ["___ you like a coffee before we start?", ["Would", "Do", "Will"], "Would", "Offre polie : Would you like…?"],
+  ["Thank you for your ___. I look forward to hearing from you.", ["time", "times", "timing"], "time", "Formule fixe : Thank you for your time."],
+  ["My main ___ is that I'm very organised.", ["strength", "force", "strong"], "strength", "Point fort = strength (« force » est un faux ami)."],
+  ["I'm ___ for the position of Sales Coordinator.", ["applying", "postulating", "candidating"], "applying", "Postuler à un poste = to apply for a position."],
+  ["Where ___ you see yourself in five years?", ["do", "are", "will"], "do", "Question classique d'entretien : Where do you see yourself in five years?"],
+  ["___ sum up, our project will save time and money.", ["To", "For", "In"], "To", "Pour résumer = To sum up."],
+  ["I have six years of ___ in customer service.", ["experience", "experiences", "expériences"], "experience", "Expérience professionnelle : indénombrable, sans « s »."],
+  ["Could you tell me what the next ___ are?", ["steps", "step", "stages of"], "steps", "Les prochaines étapes = the next steps (pluriel, car « are »)."]
+ ],
+ "gaps": [
+  ["I've just been ____ to Customer Success Manager at Summit Software", ["promoted", "promote", "promoting"], "promoted"],
+  ["We make simple accounting software for small ____", ["businesses", "business's", "busy"], "businesses"],
+  ["I joined the company five years ____ as a support agent.", ["ago", "since", "for"], "ago"],
+  ["Now I'm in ____ of a team of ten people", ["charge", "head", "lead"], "charge"],
+  ["may I give you my business ____?", ["card", "cart", "map"], "card"]
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "n": 6,
+ "id": "u04l1",
+ "unit": 4,
+ "lesson": 1,
+ "title": "Writing Clear Emails",
+ "vocab": [
+  ["subject line", "objet (d'un email)"],
+  ["greeting", "formule d'appel (Dear…, Hi…)"],
+  ["closing", "formule de politesse finale"],
+  ["attachment", "pièce jointe"],
+  ["to attach", "joindre (un fichier)"],
+  ["to reply", "répondre"],
+  ["to forward", "transférer"],
+  ["to copy (cc) someone", "mettre quelqu'un en copie"],
+  ["recipient", "destinataire"],
+  ["request", "demande"],
+  ["draft", "brouillon"],
+  ["inbox", "boîte de réception"]
+ ],
+ "phrases": [
+  ["Could you send me the report, please?", "koud iou SÈND mi zeu ri-PORT, PLIZ", "Pourriez-vous m'envoyer le rapport, s'il vous plaît ?"],
+  ["Would you mind checking these figures?", "woud iou MAÏND TCHÈ-king ziz FI-gueurz", "Cela vous dérangerait-il de vérifier ces chiffres ?"],
+  ["I would like to book a meeting room for Friday.", "aï woud LAÏK tou BOUK eu MI-ting roum for FRAÏ-dèï", "Je voudrais réserver une salle de réunion pour vendredi."],
+  ["I'm writing to ask about your invoice.", "aïm RAÏ-ting tou ASK eu-BAOUT ior IN-voïss", "Je vous écris au sujet de votre facture."],
+  ["Thank you in advance for your help.", "SANK iou in eud-VANSS for ior HÈLP", "Merci d'avance pour votre aide."],
+  ["I look forward to hearing from you.", "aï louk FOR-weurd tou HI-ring from iou", "Dans l'attente de votre réponse."]
+ ],
+ "reading": {
+  "title": "A Bad Email and a Good Email",
+  "paras": [
+   "Ethan Brooks started as an Admin Assistant at Lakeside Property, a property company in Auckland, two weeks ago. On his second day, he needed the new staff list from Grace, who works in Human Resources. He was in a hurry, so he wrote a very quick email with no subject line: \"Grace, send me the staff list now. I need it.\" Grace sent the list, but she was not very happy, and she told Ethan's manager.",
+   "His manager, Olivia Hart, explained the problem kindly. The email had no subject, no greeting and no \"please\", so it sounded like an order. She showed him a better version: \"Subject: Staff list request. Hi Grace, I hope you are well. Could you send me the updated staff list, please? I would like to prepare the welcome packs for our new employees. Would you mind sending it by Wednesday? Thank you in advance. Best regards, Ethan.\"",
+   "Ethan learned his lesson. Now he always reads his emails before he clicks \"Send\". He says: \"It only takes one more minute, but people answer faster and they are friendlier.\""
+  ],
+  "q": [
+   "Where does Ethan work, and what is his job?",
+   "What did Ethan need from Grace?",
+   "What was wrong with his first email?",
+   "Why does Ethan need the staff list?",
+   "What does Ethan do now before he sends an email?"
+  ],
+  "a": [
+   "He is an Admin Assistant at Lakeside Property in Auckland.",
+   "The new (updated) staff list.",
+   "It had no subject, no greeting and no « please », so it sounded like an order.",
+   "To prepare the welcome packs for the new employees.",
+   "He always reads it before he clicks « Send »."
+  ]
+ },
+ "listening": {
+  "title": "Five Rules for a Good Email",
+  "speaker": "Kevin Russell, Office Manager at Summit Insurance",
+  "script": "Hi everyone, I'm Kevin Russell, the office manager here at Summit Insurance in Seattle. Today, I'd like to share my five rules for a good professional email. Rule one: always write a clear subject line, for example, Meeting on Friday, new time. Rule two: start with a polite greeting, like Dear Ms Carter, or Hi Tom if you know the person well. Rule three: keep it short. Say what you need in the first two lines. Rule four: be polite when you ask for something. Don't write, Send me the file. Write, Could you send me the file, please? Or, Would you mind sending me the file by Thursday? And rule five: always check your email before you click send. Is the attachment there? Is the name spelled correctly? Finally, end with a simple closing, like Best regards, and your name. That's it. Thank you!",
+  "q": [
+   "Where does Kevin Russell work?",
+   "What is his first rule?",
+   "When can you write « Hi Tom » instead of « Dear Mr… »?",
+   "What polite sentences does he suggest instead of « Send me the file »?",
+   "What should you check before you click send?"
+  ],
+  "a": [
+   "At Summit Insurance in Seattle. He is the office manager.",
+   "Always write a clear subject line.",
+   "When you know the person well.",
+   "« Could you send me the file, please? » or « Would you mind sending me the file by Thursday? »",
+   "That the attachment is there and that the name is spelled correctly."
+  ]
+ },
+ "grammar": {
+  "focus": "Faire une demande polie",
+  "rule": "Pour demander poliment, évite l'impératif seul (<i>Send me the file.</i>). Utilise <b>Could you</b> + verbe : <i>Could you send me the file, please?</i> ; <b>Would you mind</b> + verbe en <b>-ing</b> : <i>Would you mind checking this?</i> ; et pour dire ce que tu veux : <b>I would like</b> + to + verbe : <i>I would like to book a room.</i>",
+  "items": [
+   ["Could you ___ me the invoice, please?", ["send", "sending", "to send"], "send"],
+   ["Would you mind ___ the meeting to 3 pm?", ["moving", "move", "to move"], "moving"],
+   ["I would like ___ a meeting with you.", ["to arrange", "arrange", "arranging"], "to arrange"],
+   ["___ you call me back this afternoon?", ["Could", "Would mind", "Do"], "Could"],
+   ["Would you mind ___ me in copy?", ["putting", "put", "to put"], "putting"],
+   ["I ___ like to ask a question about the contract.", ["would", "will", "am"], "would"]
+  ]
+ },
+ "piege": [
+  ["I would like that you send me the file.", "I would like you to send me the file.", "On ne traduit pas « que » : après « would like », on dit « you to + verbe »."],
+  ["Please find joined the document.", "Please find attached the document.", "« Ci-joint » = « attached ». « Joined » veut dire « rejoint »."]
+ ],
+ "writing": "Écris un email (80 à 120 mots) à un collègue d'un autre service pour lui demander des informations (par exemple : les chiffres de ventes du mois ou la liste des participants à une formation). Utilise un objet clair, une formule d'appel, au moins deux demandes polies (Could you…? Would you mind…?), une date limite et une formule de fin.",
+ "writingModel": "Subject: Training session – list of participants\n\nHi Rebecca,\n\nI hope you are well. I am preparing the customer service training on 14 March, and I would like to book the right room.\n\nCould you send me the list of participants from your team, please? Would you mind adding their job titles too? This will help me prepare the materials. If possible, I would like to receive the list by Friday.\n\nThank you in advance for your help. Please let me know if you have any questions.\n\nBest regards,\nMichael Grant\nTraining Coordinator",
+ "writingNotes": "Vérifier : un objet clair et précis, une formule d'appel adaptée (Hi / Dear), la raison de la demande en une phrase, Could you + verbe, Would you mind + -ing, une date limite, une formule de fin (Best regards) et une signature.",
+ "speaking": "Jeu de rôle « au bureau ». Par deux, l'élève A demande trois services à l'élève B (envoyer un fichier, déplacer une réunion, vérifier un document) avec Could you…? Would you mind…? I would like… B accepte (Sure, no problem.) ou refuse poliment (I'm sorry, I can't today, but…). Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier : -ing après Would you mind, pas de « to » après Could you, une intonation polie, « please » au bon endroit. Rappeler que pour accepter une demande « Would you mind…? », on répond « No, not at all. » (non, ça ne me dérange pas).",
+ "homework": "Enregistre une vidéo d'une minute où tu expliques à un nouveau collègue tes trois règles pour écrire un bon email professionnel, avec un exemple de demande polie pour chaque règle.",
+ "tf": [
+  ["Ethan wrote his first email on his second day.", true, "« On his second day, he needed the new staff list »."],
+  ["Grace was happy with Ethan's first email.", false, "She was not very happy, and she told Ethan's manager."],
+  ["In the better version, Ethan asks for the list by Friday.", false, "He asks for it by Wednesday."],
+  ["Olivia Hart is Ethan's manager.", true, "« His manager, Olivia Hart, explained the problem »."]
+ ],
+ "extra": [
+  ["Could you ___ me back, please?", ["call", "calling", "to call"], "call", "Could you + verbe à la base."],
+  ["Would you mind ___ the door?", ["closing", "close", "to close"], "closing", "Would you mind + verbe en -ing."],
+  ["I would like ___ about the job offer.", ["to ask", "ask", "asking"], "to ask", "I would like + to + verbe."],
+  ["The file is not in your email. Did you forget the ___?", ["attachment", "attach", "joining"], "attachment", "Pièce jointe = attachment."],
+  ["Can you ___ this email to the sales team?", ["forward", "transfer", "advance"], "forward", "Transférer un email = to forward."],
+  ["Always write a clear ___ line.", ["subject", "object", "title"], "subject", "L'objet d'un email = the subject line (pas « object »)."],
+  ["Thank you in ___ for your help.", ["advance", "before", "avance"], "advance", "Merci d'avance = Thank you in advance."],
+  ["I look forward to ___ from you.", ["hearing", "hear", "heard"], "hearing", "Après « look forward to », le verbe prend -ing."],
+  ["I would like you ___ me the figures today.", ["to send", "send", "sending"], "to send", "Would like + personne + to + verbe (jamais « would like that you… »)."],
+  ["End your email with « Kind ___ » and your name.",["regards", "regard", "salutations"], "regards", "Formule finale courante = Kind regards / Best regards."]
+ ],
+ "gaps": [
+  ["always write a clear subject ____", ["line", "title", "object"], "line"],
+  ["start with a polite ____, like Dear Ms Carter", ["greeting", "closing", "subject"], "greeting"],
+  ["Say what you need in the first two ____.", ["lines", "days", "emails"], "lines"],
+  ["Would you mind ____ me the file by Thursday?", ["sending", "send", "to send"], "sending"],
+  ["Is the ____ there?", ["attachment", "address", "greeting"], "attachment"]
+ ]
+}

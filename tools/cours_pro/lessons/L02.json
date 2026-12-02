@@ -1,0 +1,117 @@
+{
+ "n": 2,
+ "id": "u01l2",
+ "unit": 1,
+ "lesson": 2,
+ "title": "Talking About Your Job and Company",
+ "vocab": [
+  ["to be based in", "être basé(e) à / avoir son siège à"],
+  ["founder", "fondateur / fondatrice"],
+  ["employee", "salarié(e) / employé(e)"],
+  ["customer", "client(e)"],
+  ["product", "produit"],
+  ["to sell", "vendre"],
+  ["supplier", "fournisseur"],
+  ["branch", "agence / succursale"],
+  ["warehouse", "entrepôt"],
+  ["market", "marché"],
+  ["competitor", "concurrent"],
+  ["small and medium-sized businesses", "les PME"]
+ ],
+ "phrases": [
+  ["What do you do?", "wott dou iou DOU", "Que faites-vous dans la vie ? / Quel est votre métier ?"],
+  ["Where is your company based?", "wèr iz ior KEUM-pa-ni BÈÏST", "Où est basée votre entreprise ?"],
+  ["What does your company sell?", "wott deuz ior KEUM-pa-ni SÈL", "Que vend votre entreprise ?"],
+  ["How long have you worked there?", "haou LONG hav iou WEURKT zèr", "Depuis combien de temps travaillez-vous là-bas ?"],
+  ["We have about two hundred employees.", "oui hav eu-BAOUT tou HEUN-dreud im-ploï-IZ", "Nous avons environ deux cents salariés."],
+  ["Our main customers are small businesses.", "aouer MÈÏN KEUS-teu-meurz ar SMOL BIZ-nis-iz", "Nos principaux clients sont de petites entreprises."]
+ ],
+ "reading": {
+  "title": "Meeting at a Trade Fair",
+  "paras": [
+   "Last month, Emma Clarke went to a big food trade fair in Toronto. Emma is a Purchasing Officer at Brightwater Foods, a Canadian company that makes healthy snacks. On the first day, she stopped at the stand of Pacific Packaging and met Josh Bennett, one of their sales representatives.",
+   "Josh asked her a lot of questions. \"What do you do exactly?\" \"I buy packaging and raw materials for our factory,\" Emma answered. \"And where is your company based?\" \"Our head office is in Toronto, and we have a factory in Hamilton.\" \"How many people work for Brightwater?\" \"About 150 employees.\" \"Who are your main customers?\" \"Supermarkets and coffee shops, mostly in Ontario.\"",
+   "Then Emma asked her own questions. Pacific Packaging is based in Vancouver and has about 300 employees. It sells paper bags and boxes made from recycled materials, and its main competitor is a large American company. Josh has worked there for six years. Emma was very interested, because Brightwater wants to use less plastic next year. At the end of the conversation, they exchanged business cards, and Josh promised to send her a price list on Monday."
+  ],
+  "q": [
+   "What is Emma's job, and what does she buy?",
+   "Where is Brightwater Foods based?",
+   "Who are Brightwater's main customers?",
+   "What does Pacific Packaging sell?",
+   "Why was Emma very interested in Pacific Packaging?"
+  ],
+  "a": [
+   "She is a Purchasing Officer at Brightwater Foods. She buys packaging and raw materials for the factory.",
+   "Its head office is in Toronto, and it has a factory in Hamilton.",
+   "Supermarkets and coffee shops, mostly in Ontario.",
+   "Paper bags and boxes made from recycled materials.",
+   "Because Brightwater wants to use less plastic next year."
+  ]
+ },
+ "listening": {
+  "title": "Meet the Founder",
+  "speaker": "Mark Davidson, founder of Greenleaf Office Supplies",
+  "script": "Thanks for having me on the show. My name is Mark Davidson, and I'm the founder of Greenleaf Office Supplies. People often ask me, what does your company do? Well, we sell eco-friendly office products, like recycled paper, notebooks and desk furniture. Our company is based in Denver, Colorado, and we also have a small warehouse near Chicago. How long have we been in business? Twelve years now. I started the company in my garage with just two employees. Today, we have about eighty people on our staff. Who are our customers? Mostly small and medium-sized businesses, but also schools and local government offices. Our best-selling product is a recycled notebook. We sell around ten thousand every month. And what makes us different? I think it's our customer service. When a client calls, a real person answers the phone. That's very important to us.",
+  "q": [
+   "What is the name of Mark's company?",
+   "Where is the company based?",
+   "How many employees did Mark have at the start, and how many does he have now?",
+   "Who are the company's customers?",
+   "According to Mark, what makes his company different?"
+  ],
+  "a": [
+   "Greenleaf Office Supplies.",
+   "In Denver, Colorado. It also has a small warehouse near Chicago.",
+   "Two employees at the start; about eighty today.",
+   "Mostly small and medium-sized businesses, but also schools and local government offices.",
+   "Its customer service: when a client calls, a real person answers the phone."
+  ]
+ },
+ "grammar": {
+  "focus": "Poser des questions au travail",
+  "rule": "Avec un verbe ordinaire, on pose la question avec l'auxiliaire <b>do / does</b> + le verbe à la base : <i>What do you do? Where does she work?</i> Avec le verbe <b>be</b>, on inverse simplement le sujet et le verbe : <i>Where is your company based?</i> Le mot interrogatif (<b>What, Where, Who, How many, How long</b>) se place toujours en premier.",
+  "items": [
+   ["Where ___ your company based?", ["is", "does", "do"], "is"],
+   ["What ___ your company sell?", ["does", "do", "is"], "does"],
+   ["___ do you report to?", ["Who", "Where", "How many"], "Who"],
+   ["How many employees ___ you have?", ["do", "does", "are"], "do"],
+   ["What does she ___?", ["do", "does", "doing"], "do"],
+   ["Where ___ Josh work?", ["does", "do", "is"], "does"]
+  ]
+ },
+ "piege": [
+  ["What is your work?", "What do you do?", "Pour demander le métier de quelqu'un, on dit naturellement « What do you do? ». « What is your work? » est une traduction mot à mot maladroite."],
+  ["Where does your company is based?", "Where is your company based?", "On ne mélange pas « does » et « is » : avec le verbe « be », pas d'auxiliaire do / does, on inverse simplement."]
+ ],
+ "writing": "Écris un court message LinkedIn (80 à 100 mots) à un contact rencontré lors d'un salon professionnel : rappelle où vous vous êtes rencontrés, présente ton entreprise (où elle est basée, ce qu'elle vend, ses clients, nombre de salariés) et pose-lui deux questions sur son entreprise.",
+ "writingModel": "Hello Josh,\n\nIt was a pleasure to meet you at the trade fair in Toronto last week. As I mentioned, I work for Brightwater Foods. We are based in Toronto and we make healthy snacks for supermarkets and coffee shops. We have about 150 employees and a factory in Hamilton.\n\nI would like to know more about your company. What products do you sell to food companies? And how long does a delivery to Ontario usually take?\n\nI look forward to hearing from you.\n\nBest regards,\nEmma Clarke",
+ "writingNotes": "Vérifier : le rappel du contexte (It was a pleasure to meet you…), le present simple pour décrire l'entreprise (We are based… We make…), deux questions bien formées avec do / does + verbe à la base, et une formule de fin polie.",
+ "speaking": "Jeu de rôle « salon professionnel ». Par deux : l'élève A est un(e) commercial(e) qui découvre l'entreprise de l'élève B. A pose au moins cinq questions (What does your company do? Where is it based? How many employees do you have? Who are your main customers? How long have you worked there?). B répond par des phrases complètes. Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier la forme des questions (do / does + verbe à la base, inversion avec be), la prononciation de « based » (bèïst) et des réponses simples mais complètes. Encourager les petites relances : Really? That's interesting!",
+ "homework": "Enregistre une vidéo d'une minute pour présenter ton entreprise (réelle ou inventée) comme dans un podcast : ce qu'elle fait, où elle est basée, sa taille, ses clients et ce qui la rend différente. Termine par une question à ton public.",
+ "tf": [
+  ["Emma works for Pacific Packaging.", false, "She works for Brightwater Foods; Josh works for Pacific Packaging."],
+  ["Brightwater Foods has about 150 employees.", true, "« About 150 employees. »"],
+  ["Pacific Packaging is based in Toronto.", false, "It is based in Vancouver."],
+  ["Josh promised to send Emma a price list on Monday.", true, "« Josh promised to send her a price list on Monday. »"]
+ ],
+ "extra": [
+  ["What ___ your manager do?", ["does", "do", "is"], "does", "« Your manager » = he / she → does."],
+  ["Where ___ you based?", ["are", "do", "does"], "are", "Avec « based », on utilise le verbe be : Where are you based?"],
+  ["How ___ employees do you have?", ["many", "much", "long"], "many", "« Employees » se compte → How many."],
+  ["How ___ have you worked here?", ["long", "many", "time"], "long", "Pour une durée → How long."],
+  ["Our company ___ office furniture.", ["sells", "sell", "selling"], "sells", "« Our company » = it → -s au present simple."],
+  ["We buy our paper from a local ___.", ["supplier", "customer", "competitor"], "supplier", "Celui qui nous vend quelque chose = a supplier (fournisseur)."],
+  ["Our main ___ sells the same products, but they are more expensive.", ["competitor", "supplier", "founder"], "competitor", "Concurrent = competitor."],
+  ["Who ___ your main customers?", ["are", "is", "do"], "are", "« Customers » est au pluriel → are."],
+  ["The company has a ___ in Boston and another one in Dallas.", ["branch", "market", "product"], "branch", "Agence / succursale = branch."],
+  ["She is the ___ of the company: she started it in 2010.", ["founder", "employee", "customer"], "founder", "La personne qui a créé l'entreprise = the founder."]
+ ],
+ "gaps": [
+  ["Our company is ____ in Denver, Colorado", ["based", "base", "basing"], "based"],
+  ["we also have a small ____ near Chicago.", ["warehouse", "supplier", "customer"], "warehouse"],
+  ["Today, we have about eighty people on our ____.", ["staff", "products", "market"], "staff"],
+  ["Our best-selling ____ is a recycled notebook.", ["product", "customer", "founder"], "product"],
+  ["When a client calls, a real person ____ the phone.", ["answers", "answer", "answering"], "answers"]
+ ]
+}

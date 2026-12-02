@@ -1,0 +1,117 @@
+{
+ "n": 17,
+ "id": "u12l1",
+ "unit": 12,
+ "lesson": 1,
+ "title": "Review: A Busy Week at Work",
+ "vocab": [
+  ["workload", "charge de travail"],
+  ["busy", "occupé(e) / chargé(e)"],
+  ["agenda", "ordre du jour"],
+  ["minutes", "compte rendu (de réunion)"],
+  ["to follow up", "assurer le suivi / relancer"],
+  ["reminder", "rappel / relance"],
+  ["to catch up", "rattraper son retard"],
+  ["to be on track", "être dans les temps"],
+  ["to postpone", "reporter (une date)"],
+  ["priority", "priorité"],
+  ["to-do list", "liste de tâches"],
+  ["weekly update", "point hebdomadaire"]
+ ],
+ "phrases": [
+  ["I'm a bit busy right now. Can I call you back?", "aïm eu bit BI-zi raït NAO. kèn aï KOL iou BÈK", "Je suis un peu occupé(e) en ce moment. Je peux vous rappeler ?"],
+  ["I've already sent the report.", "aïv ol-RÈ-di SÈNT zeu ri-PORT", "J'ai déjà envoyé le rapport."],
+  ["We're on track for Friday's deadline.", "ouir on TRÈK for FRAÏ-dèïz DÈD-laïn", "Nous sommes dans les temps pour l'échéance de vendredi."],
+  ["I'll send you the minutes this afternoon.", "aïl SÈND iou zeu MI-nits ziss af-teur-NOUN", "Je vous enverrai le compte rendu cet après-midi."],
+  ["Let's postpone the meeting to Thursday.", "lèts post-PÔNE zeu MI-ting tou THEURZ-dèï", "Reportons la réunion à jeudi."],
+  ["Last week, I visited a client and signed a new contract.", "LAST ouik, aï VI-zi-tid eu KLAÏ-eunt ènd SAÏND eu niou KON-trakt", "La semaine dernière, j'ai rendu visite à un client et signé un nouveau contrat."]
+ ],
+ "reading": {
+  "title": "Daniel's Week at Harbourside Logistics",
+  "paras": [
+   "Daniel Price is an Operations Manager at Harbourside Logistics in Liverpool. He usually starts his day with a coffee and his emails, but last week was different. On Monday, he welcomed a new intern, Sophie, and introduced her to the team. Then he called an angry client because a delivery was three days late. He apologised, offered free delivery on the next order, and the client was happy.",
+   "On Wednesday, Daniel led the monthly meeting. Sales have increased by 7% since January, but transport costs have also risen sharply. Some colleagues wanted a new supplier; others disagreed. Daniel listened to everyone and suggested a simple solution: \"If we combine our deliveries, we will save money.\" In the end, everyone agreed, and Daniel sent the minutes the same afternoon.",
+   "On Friday, he presented the results to the directors in a short, clear presentation, and in the afternoon he interviewed two candidates for a new job in his team. This week, he is writing a report on the new delivery plan, and he is meeting the best candidate again on Thursday. He is tired, but proud. \"I have learned one thing,\" he says. \"Simple, polite English works.\""
+  ],
+  "q": [
+   "What is Daniel's job?",
+   "Why did he call a client on Monday?",
+   "What did he offer the client?",
+   "What solution did Daniel suggest in the meeting?",
+   "What is Daniel doing this week?"
+  ],
+  "a": [
+   "He is an Operations Manager at Harbourside Logistics in Liverpool.",
+   "Because a delivery was three days late and the client was angry.",
+   "Free delivery on the next order.",
+   "To combine their deliveries to save money.",
+   "He is writing a report on the new delivery plan, and he is meeting the best candidate again on Thursday."
+  ]
+ },
+ "listening": {
+  "title": "My Busy Week",
+  "speaker": "Jessica Hall, Project Coordinator",
+  "script": "Hello, I'm Jessica Hall, and I'm a Project Coordinator at Westbrook Design in Bristol. I usually have a quiet routine, but this week is really busy. On Monday, I welcomed two new colleagues and showed them around the office. On Tuesday, I had a long online meeting with our clients in Toronto, and I wrote the minutes in the evening. At the moment, I'm preparing a presentation for Friday, and I'm also answering lots of emails about the new website. So far, I've sent more than eighty emails this week! I've also called three suppliers to ask for new quotes. Tomorrow is my performance review, and I'm a bit nervous. I think I'll ask my manager for a leadership course. Don't worry, I'll take a long break at the weekend. I hope next week will be quieter. I always go walking with my family on Sundays.",
+  "q": [
+   "What is Jessica's job, and where does she work?",
+   "What did she do on Tuesday?",
+   "What is she preparing at the moment?",
+   "How many emails has she sent this week?",
+   "What will she ask her manager for?"
+  ],
+  "a": [
+   "She is a Project Coordinator at Westbrook Design in Bristol.",
+   "She had a long online meeting with clients in Toronto and wrote the minutes in the evening.",
+   "A presentation for Friday.",
+   "More than eighty.",
+   "A leadership course."
+  ]
+ },
+ "grammar": {
+  "focus": "Révision des temps principaux",
+  "rule": "<b>Present simple</b> : habitudes et vérités (<i>I usually start at 8.</i>) ; <b>present continuous</b> : maintenant ou rendez-vous fixé (<i>I'm preparing a presentation.</i>) ; <b>past simple</b> : action terminée à un moment précis (<i>On Monday, I welcomed a new intern.</i>) ; <b>present perfect</b> : bilan, sans moment précis (<i>I've sent 80 emails this week.</i>) ; <b>will</b> : décision rapide, offre ou promesse (<i>I'll call you back.</i>).",
+  "items": [
+   ["I usually ___ work at 8.30.", ["start", "am starting", "started"], "start"],
+   ["Yesterday, we ___ a new contract.", ["have signed", "signed", "sign"], "signed"],
+   ["So far this week, I ___ three suppliers.", ["called", "have called", "call"], "have called"],
+   ["Don't worry, I ___ check that for you right away.", ["will", "am", "do"], "will"],
+   ["Sorry, Daniel can't answer: he ___ a presentation right now.", ["gives", "is giving", "gave"], "is giving"],
+   ["Our sales ___ by 7% since January.", ["increased", "have increased", "increase"], "have increased"]
+  ]
+ },
+ "piege": [
+  ["I have finished the report yesterday.", "I finished the report yesterday.", "Avec un moment précis du passé (yesterday, last week, on Monday), on utilise le past simple, même si en français on dit « j'ai fini »."],
+  ["I come back to you tomorrow.", "I'll get back to you tomorrow.", "« Je reviens vers vous » ne se traduit pas mot à mot : on dit « I'll get back to you » (avec « will » pour une promesse)."]
+ ],
+ "writing": "Écris un email de « weekly update » (80 à 120 mots) à ton/ta manager. Raconte ce que tu as fait cette semaine (past simple), donne un bilan chiffré (present perfect), dis sur quoi tu travailles en ce moment (present continuous) et ce que tu feras la semaine prochaine (will). Termine poliment.",
+ "writingModel": "Subject: Weekly update – week 48\n\nHi Karen,\n\nHere is my update for this week.\n\nOn Monday, I met our new client from Ottawa and we signed a one-year contract. On Wednesday, I organised the team meeting and sent the minutes. So far, I have answered 45 customer emails, and our sales have increased by 4% this month.\n\nAt the moment, I am preparing the presentation for next Thursday. Next week, I will call our main supplier to ask for a new quote.\n\nPlease let me know if you need anything else.\n\nBest regards,\nTom Fletcher",
+ "writingNotes": "Vérifier : un objet clair, une structure en paragraphes (passé / bilan / en cours / à venir), le bon temps pour chaque idée (past simple avec un moment précis, present perfect pour le bilan, present continuous pour l'action en cours, will pour l'avenir), au moins un chiffre et une formule finale polie.",
+ "speaking": "Révision générale en groupes de trois. 1) Networking : présente-toi (poste, entreprise, responsabilités). 2) Ta semaine : raconte deux choses que tu as faites, une chose en cours et un bilan (So far, I've…). 3) Mini-réunion : votre service doit choisir entre deux solutions (nouveau fournisseur ou nouveau logiciel) ; chacun donne son avis, est d'accord ou pas poliment et fait une suggestion avec « if ». 4) Téléphone : l'un appelle, l'autre prend un message et le relit.",
+ "speakingNotes": "Vérifier la variété des temps (et leur exactitude), les formules de chaque unité (I'm in charge of…, In my opinion…, I see your point, but…, If we…, we will…, I'll call him back.), les chiffres et l'aisance générale. Noter deux points forts et une erreur fréquente par élève pour le bilan final.",
+ "homework": "Enregistre une vidéo d'une minute : « Ma semaine de travail ». Raconte deux choses que tu as faites (past simple), un bilan (So far, I've…), une tâche en cours (At the moment, I'm…) et une chose que tu feras la semaine prochaine (I'll…). Termine par une phrase positive.",
+ "tf": [
+  ["Daniel works in Liverpool.", true, "« Operations Manager at Harbourside Logistics in Liverpool »."],
+  ["Sophie is a new client.", false, "Sophie is a new intern."],
+  ["Transport costs have fallen since January.", false, "Transport costs have risen sharply."],
+  ["Daniel interviewed two candidates on Friday.", true, "« in the afternoon he interviewed two candidates »."]
+ ],
+ "extra": [
+  ["Last Friday, I ___ a presentation to the directors.", ["gave", "have given", "give"], "gave", "Moment précis du passé (last Friday) → past simple."],
+  ["I ___ here since 2021.", ["have worked", "work", "worked"], "have worked", "Avec « since » → present perfect, pas le présent."],
+  ["Hold on, I ___ put you through to Mr Lee.", ["will", "am", "do"], "will", "Décision rapide / offre au téléphone → will (I'll put you through)."],
+  ["We ___ the new website at the moment.", ["are testing", "test", "tested"], "are testing", "« At the moment » → present continuous."],
+  ["She ___ to work by train every day.", ["goes", "is going", "went"], "goes", "Habitude (every day) → present simple, avec -s."],
+  ["Could you send me the ___ of the meeting?", ["minutes", "minuts", "resume"], "minutes", "Le compte rendu d'une réunion = the minutes."],
+  ["Don't worry, we are ___ track for the deadline.", ["on", "in", "at"], "on", "Être dans les temps = to be ON track."],
+  ["Have you ___ the report yet?", ["finished", "finish", "finishing"], "finished", "Present perfect : have + participe passé (finished)."],
+  ["They ___ the meeting to Tuesday because the director was ill.", ["postponed", "retarded", "put on"], "postponed", "Reporter une réunion = to postpone (« retard » est un faux ami)."],
+  ["If we ___ more staff, we will finish on time.", ["hire", "will hire", "hired"], "hire", "Rappel du first conditional : if + present simple, will dans l'autre partie."]
+ ],
+ "gaps": [
+  ["On Monday, I ____ two new colleagues and showed them around the office.", ["welcomed", "welcome", "have welcomed"], "welcomed"],
+  ["I wrote the ____ in the evening.", ["minutes", "minute", "minuting"], "minutes"],
+  ["So far, I've ____ more than eighty emails this week!", ["sent", "send", "sending"], "sent"],
+  ["I've also called three suppliers to ask for new ____.", ["quotes", "quote", "quoting"], "quotes"],
+  ["Tomorrow is my performance ____, and I'm a bit nervous.", ["review", "revue", "view"], "review"]
+ ]
+}

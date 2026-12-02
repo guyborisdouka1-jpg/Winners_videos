@@ -1,0 +1,117 @@
+{
+ "n": 16,
+ "id": "u11l2",
+ "unit": 11,
+ "lesson": 2,
+ "title": "Business Trips and International Partners",
+ "vocab": [
+  ["business trip", "voyage d'affaires"],
+  ["flight", "vol"],
+  ["to book", "réserver"],
+  ["boarding pass", "carte d'embarquement"],
+  ["schedule / itinerary", "programme / itinéraire"],
+  ["to check in", "s'enregistrer (aéroport, hôtel)"],
+  ["jet lag", "décalage horaire (fatigue)"],
+  ["partner", "partenaire"],
+  ["accommodation", "hébergement"],
+  ["to land", "atterrir"],
+  ["expenses", "frais (note de frais)"],
+  ["local time", "heure locale"]
+ ],
+ "phrases": [
+  ["I'm flying to New York on Monday.", "aïm FLAÏ-ing tou niou IORK on MEUN-dèï", "Je prends l'avion pour New York lundi."],
+  ["I'm meeting our partners at 9 a.m.", "aïm MI-ting aoueur PART-neurz èt naïn èï-ÈM", "Je rencontre nos partenaires à 9 h."],
+  ["Could you book a hotel near the office?", "koud iou BOUK eu ho-TÈL nir zi O-fiss", "Pourriez-vous réserver un hôtel près du bureau ?"],
+  ["What time does the flight land?", "ouot TAÏM deuz zeu FLAÏT LÈND", "À quelle heure l'avion atterrit-il ?"],
+  ["Welcome to London! How was your flight?", "OUÈL-keum tou LEUN-deun! HAO ouoz ior FLAÏT", "Bienvenue à Londres ! Vous avez fait bon vol ?"],
+  ["I'm looking forward to meeting you in person.", "aïm LOU-king FOR-oueurd tou MI-ting iou in PEUR-seun", "J'ai hâte de vous rencontrer en personne."]
+ ],
+ "reading": {
+  "title": "Welcoming Our Partners from Australia",
+  "paras": [
+   "Next week, two partners from Southern Cross Energy in Melbourne are visiting Kingsbridge Engineering in Birmingham. Rebecca Lewis, the Partnerships Manager, is organising their stay. It is their first trip to the UK, so she wants everything to be perfect. She has booked two rooms at a quiet hotel and prepared a welcome pack with a map and some useful phone numbers.",
+   "Grace Taylor and Liam Walker are arriving on Sunday at 6.45 a.m., after a 22-hour flight. Rebecca knows they will have jet lag, so she is not planning any meetings on Sunday. A driver is picking them up at the airport and taking them to their hotel, ten minutes from the office. On Monday at 10 a.m., they are visiting the factory, and in the afternoon they are meeting the Technical Director.",
+   "On Tuesday, the two teams are discussing the new contract, and in the evening everyone is having dinner at a traditional British restaurant. Rebecca has also booked a short tour of Birmingham for Wednesday morning. Their flight home leaves on Wednesday at 4 p.m. \"Small details make a big difference,\" says Rebecca. \"When partners feel welcome, the business relationship is stronger.\""
+  ],
+  "q": [
+   "Where are the two partners from?",
+   "When are they arriving?",
+   "Why is Rebecca not planning any meetings on Sunday?",
+   "What are the partners doing on Monday afternoon?",
+   "What is happening on Tuesday evening?"
+  ],
+  "a": [
+   "From Southern Cross Energy in Melbourne, Australia.",
+   "On Sunday at 6.45 a.m.",
+   "Because they will have jet lag after a 22-hour flight.",
+   "They are meeting the Technical Director.",
+   "Everyone is having dinner at a traditional British restaurant."
+  ]
+ },
+ "listening": {
+  "title": "Your Trip to New York",
+  "speaker": "Oliver Bennett, Executive Assistant",
+  "script": "Morning, Helen. Here's your schedule for the New York trip. You're flying from Heathrow on Monday at ten fifteen in the morning, and you're arriving at JFK at one o'clock local time. A driver is meeting you at the airport and taking you to the Grand Park Hotel. On Monday evening, you're having dinner with Mark Russell from Bluestone Media at seven thirty. On Tuesday morning, you're visiting their office in Manhattan, and in the afternoon you're giving your presentation to their marketing team. On Wednesday, you're meeting two new partners at nine, and then you're free until the evening. You're flying back on Wednesday night at ten, so you're landing in London on Thursday morning. I've put all the details in your calendar, and your boarding pass is in your inbox. Oh, and don't forget your adapter. Have a good trip!",
+  "q": [
+   "When is Helen flying to New York, and from which airport?",
+   "Who is she having dinner with on Monday evening?",
+   "What is she doing on Tuesday afternoon?",
+   "When is she landing back in London?",
+   "Where is her boarding pass?"
+  ],
+  "a": [
+   "On Monday at ten fifteen in the morning, from Heathrow.",
+   "With Mark Russell from Bluestone Media.",
+   "She is giving her presentation to the marketing team of Bluestone Media.",
+   "On Thursday morning.",
+   "In her inbox."
+  ]
+ },
+ "grammar": {
+  "focus": "Le present continuous pour le futur programmé + on / at / in",
+  "rule": "Pour un rendez-vous ou un voyage déjà organisé (billet réservé, réunion fixée), on utilise le <b>present continuous</b> : <i>I'm flying to Boston on Monday. We're meeting the client at 3 p.m.</i> Prépositions de temps : <b>at</b> + heure (<i>at 9 a.m.</i>), <b>on</b> + jour ou date (<i>on Tuesday, on 12 May</i>), <b>in</b> + mois, année ou moment de la journée (<i>in June, in the morning</i>).",
+  "items": [
+   ["We ___ the partners on Tuesday. It's in the calendar.", ["meet", "are meeting", "meets"], "are meeting"],
+   ["Her flight lands ___ 6.45 a.m.", ["at", "on", "in"], "at"],
+   ["I'm visiting the factory ___ Monday.", ["in", "at", "on"], "on"],
+   ["They're arriving ___ the morning.", ["in", "on", "at"], "in"],
+   ["Helen ___ to New York next week: her ticket is booked.", ["is flying", "fly", "flying"], "is flying"],
+   ["The conference is ___ June.", ["on", "in", "at"], "in"]
+  ]
+ },
+ "piege": [
+  ["I'm arriving at Monday.", "I'm arriving on Monday.", "Avec un jour ou une date, on dit « on » (on Monday, on 3 May). « At » s'utilise avec l'heure : at 9 a.m."],
+  ["I lost my baggages.", "I lost my luggage.", "« Luggage » et « baggage » sont indénombrables : jamais de « s ». Pour compter, on dit « two bags » ou « two suitcases »."]
+ ],
+ "writing": "Un partenaire étranger vient visiter ton entreprise. Écris-lui un email (80 à 120 mots) pour confirmer le programme de sa visite : arrivée, transport, hôtel, réunions, repas, départ. Utilise le present continuous et les prépositions on / at / in.",
+ "writingModel": "Subject: Your visit to Leeds – programme\n\nDear Mr Fraser,\n\nWe are very happy to welcome you to Leeds next week. Here is your programme.\n\nYou are arriving on Monday at 11 a.m. Our driver, Tom, is meeting you at the airport and taking you to the Riverside Hotel. On Tuesday at 9.30, you are visiting our offices, and in the afternoon you are meeting our Sales Director. On Wednesday, we are having dinner together at 7 p.m. Your flight home leaves on Thursday morning.\n\nPlease let me know if you have any questions. I look forward to meeting you in person.\n\nKind regards,\nAmy Foster\nPartnerships Manager",
+ "writingNotes": "Vérifier : un objet clair, un message d'accueil chaleureux, le present continuous pour chaque élément du programme, les bonnes prépositions (on + jour, at + heure, in + moment de la journée), un ordre chronologique et une formule finale polie (I look forward to meeting you in person.).",
+ "speaking": "Jeu de rôle en binômes. 1) L'élève A est l'assistant(e) : avec une fiche de programme (3 jours), il/elle présente le voyage d'affaires à son/sa manager (B), qui pose des questions (What time am I…? When am I…? Where am I staying?). 2) Échangez les rôles : B accueille A à l'aéroport comme un partenaire étranger (Welcome to…! How was your flight?) et présente le programme de la visite.",
+ "speakingNotes": "Vérifier le present continuous pour les rendez-vous fixés, les prépositions on / at / in, les heures dites correctement (ten fifteen, seven thirty), et les formules d'accueil polies. Corriger les erreurs typiques : « at Monday », « in the night » (→ at night).",
+ "homework": "Enregistre une vidéo d'une minute : présente le programme d'un voyage d'affaires (réel ou imaginaire) comme si tu briefais un collègue. Donne la destination, les vols, l'hôtel et au moins trois rendez-vous avec le jour et l'heure (On Tuesday at 10 a.m., I'm meeting…).",
+ "tf": [
+  ["It is the partners' first trip to the UK.", true, "« It is their first trip to the UK »."],
+  ["The partners are arriving on Monday morning.", false, "They are arriving on Sunday at 6.45 a.m."],
+  ["Their hotel is ten minutes from the office.", true, "« their hotel, ten minutes from the office »."],
+  ["Their flight home leaves on Thursday.", false, "It leaves on Wednesday at 4 p.m."]
+ ],
+ "extra": [
+  ["I'm meeting the client ___ 3 p.m.", ["at", "on", "in"], "at", "Avec une heure précise → at."],
+  ["We're flying to Sydney ___ 14 March.", ["on", "in", "at"], "on", "Avec une date précise → on."],
+  ["Could you book a ___ to Toronto for Monday?", ["flight", "fly", "flying"], "flight", "Un vol = a flight (nom) ; to fly = voler, prendre l'avion (verbe)."],
+  ["Don't forget your ___ pass!", ["boarding", "embark", "boarding's"], "boarding", "Carte d'embarquement = boarding pass."],
+  ["I'm very tired today because of the ___.", ["jet lag", "time lag", "hour change"], "jet lag", "La fatigue due au décalage horaire = jet lag."],
+  ["What ___ you doing on Friday evening?", ["are", "do", "is"], "are", "Question au present continuous : What are you doing…?"],
+  ["They ___ dinner with the partners tomorrow evening.", ["are having", "has", "having"], "are having", "Rendez-vous organisé → present continuous : are having."],
+  ["Please keep your receipts for your ___.", ["expenses", "frais", "spendings"], "expenses", "Les frais professionnels = expenses."],
+  ["The plane lands at 2 p.m. ___ time.", ["local", "locale", "place"], "local", "Heure locale = local time."],
+  ["We're visiting the factory ___ the afternoon.", ["in", "on", "at"], "in", "Moment de la journée → in the morning / in the afternoon."]
+ ],
+ "gaps": [
+  ["You're flying from Heathrow on Monday at ten fifteen in the ____, and you're arriving at JFK at one o'clock local time.", ["morning", "evening", "afternoon"], "morning"],
+  ["A driver is ____ you at the airport and taking you to the Grand Park Hotel.", ["meeting", "meets", "met"], "meeting"],
+  ["in the afternoon you're giving your ____ to their marketing team.", ["presentation", "present", "flight"], "presentation"],
+  ["You're flying back ____ Wednesday night at ten", ["on", "in", "at"], "on"],
+  ["your boarding ____ is in your inbox.", ["pass", "card", "ticket"], "pass"]
+ ]
+}

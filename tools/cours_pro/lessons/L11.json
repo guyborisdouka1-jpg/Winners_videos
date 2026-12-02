@@ -1,0 +1,117 @@
+{
+ "n": 11,
+ "id": "u07l1",
+ "unit": 7,
+ "lesson": 1,
+ "title": "Welcoming Clients and Handling Complaints",
+ "vocab": [
+  ["complaint", "réclamation / plainte"],
+  ["to complain (about)", "se plaindre (de)"],
+  ["refund", "remboursement"],
+  ["replacement", "remplacement / article de remplacement"],
+  ["to apologise", "s'excuser / présenter ses excuses"],
+  ["inconvenience", "désagrément / gêne occasionnée"],
+  ["order", "commande"],
+  ["parcel", "colis"],
+  ["damaged", "endommagé / abîmé"],
+  ["to fix a problem", "régler un problème"],
+  ["to follow up", "assurer le suivi"],
+  ["to welcome a visitor", "accueillir un visiteur"]
+ ],
+ "phrases": [
+  ["Welcome to our office. Can I get you a coffee?", "WÈL-keum tou aour O-fis. kèn aï GUÈT iou eu KO-fi?", "Bienvenue dans nos bureaux. Je vous apporte un café ?"],
+  ["I'm very sorry for the inconvenience.", "aïm VÈ-ri SO-ri for zi in-keun-VI-nieuns", "Je suis vraiment désolé(e) pour la gêne occasionnée."],
+  ["I understand. Let me check your order.", "aï eun-deur-STÈND. lèt mi TCHÈK iour OR-deur", "Je comprends. Laissez-moi vérifier votre commande."],
+  ["I'm afraid we have sent you the wrong item.", "aïm eu-FRÈÏD wi hèv SÈNT iou zeu RONG AÏ-teum", "Je crains que nous vous ayons envoyé le mauvais article."],
+  ["We can offer you a full refund or a replacement.", "wi kèn O-feur iou eu FOUL RI-feund or eu ri-PLÈÏS-meunt", "Nous pouvons vous proposer un remboursement complet ou un remplacement."],
+  ["I'll call you back tomorrow to follow up.", "aïl KOL iou BÈK tou-MO-ro tou fo-lo EUP", "Je vous rappellerai demain pour faire le suivi."]
+ ],
+ "reading": {
+  "title": "A Complaint at the Front Desk",
+  "paras": [
+   "Pinewood Furniture is a family company in Vancouver, Canada. It has sold tables and chairs for over thirty years, and it has always been proud of its customer service. Kelly Adams has worked at the front desk for five years. Her job is to welcome visitors to the showroom, answer their questions and deal with complaints.",
+   "Last Monday, a client, Mr Bennett, came to the showroom. He was angry. \"I ordered a dining table three weeks ago. It arrived on Saturday, but one of the legs is broken!\" Kelly stayed calm. She offered him a seat and a cup of coffee, and she listened carefully without interrupting. Then she said, \"I'm very sorry for the inconvenience, Mr Bennett. Let me check your order.\"",
+   "In the system, Kelly saw that the table was damaged during the delivery. She offered two solutions: a new table or a full refund. Mr Bennett chose a new table. Since then, Kelly has called the warehouse, and the new table will arrive on Thursday. She has also sent Mr Bennett an email to confirm the delivery time. \"A complaint is a chance to keep a client,\" she says."
+  ],
+  "q": [
+   "How long has Kelly worked at the front desk?",
+   "What was the problem with Mr Bennett's table?",
+   "What did Kelly do when Mr Bennett arrived?",
+   "What two solutions did she offer?",
+   "What has Kelly done since Mr Bennett's visit?"
+  ],
+  "a": [
+   "For five years.",
+   "One of the legs was broken: the table was damaged during the delivery.",
+   "She stayed calm, offered him a seat and a cup of coffee, and listened carefully.",
+   "A new table or a full refund.",
+   "She has called the warehouse and sent Mr Bennett an email to confirm the delivery time."
+  ]
+ },
+ "listening": {
+  "title": "The Wrong Size",
+  "speaker": "Jennifer Clark, Office Manager at Oakridge Dental Clinic",
+  "script": "Hello, this is Jennifer Clark from Oakridge Dental Clinic in Denver. I'm calling about our order number four five seven two. We ordered fifty boxes of gloves, size medium, on March third. The parcel arrived yesterday, but unfortunately, you have sent us the wrong size. All the boxes are size large. We have already opened two boxes, and the gloves are too big for my staff. This is the second time this has happened this year, and I'm not very happy about it. We need the medium gloves by Friday at the latest, because we have a lot of patients next week. Could someone call me back today, please? My number is three zero three, five five five, two one eight four. I have also sent you an email with photos of the boxes. Please tell me how you are going to fix this. Thank you.",
+  "q": [
+   "What did the clinic order, and when?",
+   "What is the problem with the order?",
+   "Is this the first time there has been a problem?",
+   "When does the clinic need the medium gloves?",
+   "What has Jennifer also sent?"
+  ],
+  "a": [
+   "Fifty boxes of gloves, size medium, on March third.",
+   "The company has sent the wrong size: all the boxes are size large.",
+   "No, it is the second time this year.",
+   "By Friday at the latest.",
+   "An email with photos of the boxes."
+  ]
+ },
+ "grammar": {
+  "focus": "Present perfect ou past simple pour expliquer un problème",
+  "rule": "Le <b>past simple</b> s'utilise avec un moment précis du passé (<i>yesterday, on Monday, three weeks ago</i>) : <i>The parcel arrived yesterday.</i> Le <b>present perfect</b> (have / has + participe passé) s'utilise sans moment précis, quand le résultat compte maintenant : <i>We have received your complaint. I have already called the warehouse.</i> Pour expliquer un problème, on donne souvent le résultat au present perfect, puis les détails au past simple.",
+  "items": [
+   ["The parcel ___ the warehouse on Monday.", ["left", "has left", "leaves"], "left"],
+   ["I'm sorry, we ___ the wrong item. I can see it in the system now.", ["have sent", "send", "are sending"], "have sent"],
+   ["Mr Bennett ___ to the showroom last Monday.", ["came", "has come", "comes"], "came"],
+   ["Kelly has already ___ the warehouse.", ["called", "call", "calling"], "called"],
+   ["Three weeks ago, I ___ a table online.", ["ordered", "have ordered", "order"], "ordered"],
+   ["This is the second time this problem ___ this year.", ["has happened", "happen", "was happen"], "has happened"]
+  ]
+ },
+ "piege": [
+  ["We have received your order yesterday.", "We received your order yesterday.", "Avec un moment précis (yesterday, last week, on Monday), on utilise le past simple, même si en français on dit « nous avons reçu »."],
+  ["I want to make a reclamation.", "I want to make a complaint.", "Faux ami : une réclamation = a complaint. Le mot « reclamation » ne s'utilise pas dans ce sens en anglais."]
+ ],
+ "writing": "Tu travailles au service clients. Réponds par email (80 à 120 mots) au message de Jennifer Clark : excuse-toi, explique ce qui s'est passé (present perfect + past simple), propose une solution (remplacement ou remboursement) et dis quand tu feras le suivi.",
+ "writingModel": "Subject: Your order 4572 – wrong size\n\nDear Ms Clark,\n\nThank you for your message, and I am very sorry for the inconvenience.\n\nI have checked your order. You ordered size medium, but our warehouse sent you size large by mistake on March 10. We have already prepared fifty new boxes of medium gloves, and they left our warehouse this morning. They will arrive on Thursday. You do not have to pay for the two boxes you opened.\n\nOur driver will collect the large gloves on Thursday. I will call you on Friday to make sure everything is fine.\n\nKind regards,\nMichael Reed\nCustomer Service",
+ "writingNotes": "Vérifier : des excuses claires (I am very sorry for…), le present perfect sans indication de temps (I have checked, We have prepared) et le past simple avec un moment précis (sent on March 10, left this morning), une solution concrète, un suivi (I will call you on…), et un ton calme et professionnel.",
+ "speaking": "Jeu de rôle « client mécontent ». L'élève A est un client qui arrive à l'accueil (ou appelle) pour se plaindre : mauvaise commande, colis endommagé ou livraison en retard. L'élève B l'accueille poliment, l'écoute sans l'interrompre, s'excuse, explique le problème et propose deux solutions. Terminez par un accord et une promesse de suivi. Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier l'accueil (Welcome… / Can I get you a coffee?), l'écoute (I understand), les excuses (I'm very sorry for the inconvenience), l'opposition present perfect / past simple, et la proposition de solution (We can offer you…). Valoriser le calme et le ton poli.",
+ "homework": "Enregistre une vidéo d'une minute : tu es au service clients et tu rappelles un client mécontent (par exemple Jennifer Clark). Excuse-toi, explique ce qui s'est passé, propose une solution et dis quand tu feras le suivi.",
+ "tf": [
+  ["Pinewood Furniture is a new company.", false, "It has sold tables and chairs for over thirty years."],
+  ["Mr Bennett ordered his table three weeks ago.", true, "« I ordered a dining table three weeks ago. »"],
+  ["Kelly got angry with Mr Bennett.", false, "She stayed calm and listened carefully."],
+  ["The new table will arrive on Thursday.", true, "« the new table will arrive on Thursday »."]
+ ],
+ "extra": [
+  ["We ___ a new office in Toronto last year.", ["opened", "have opened", "open"], "opened", "« last year » = moment précis → past simple."],
+  ["Have you ___ had a problem with our service before?", ["ever", "never", "ago"], "ever", "Question au present perfect sur l'expérience : Have you ever…?"],
+  ["I'm very sorry for the ___.", ["inconvenience", "inconvenient", "disturb"], "inconvenience", "La gêne occasionnée = the inconvenience (nom)."],
+  ["Would you like a full ___ or a replacement?", ["refund", "refunding", "repay"], "refund", "Un remboursement = a refund."],
+  ["The parcel ___ two days ago.", ["arrived", "has arrived", "arrives"], "arrived", "« ago » → past simple."],
+  ["We have ___ sent you a new parcel.", ["already", "yet", "ago"], "already", "Already (déjà) se place entre have et le participe passé."],
+  ["I'd like to make a ___ about my order.", ["complaint", "reclamation", "complain"], "complaint", "Une réclamation = a complaint (nom). « Complain » est le verbe."],
+  ["Let me ___ your order number.", ["check", "control", "verify of"], "check", "Vérifier = to check. « Control » veut dire « diriger, maîtriser »."],
+  ["I ___ the manager yesterday, but she didn't answer.", ["called", "have called", "call"], "called", "« yesterday » → past simple."],
+  ["Welcome ___ Pinewood Furniture!", ["to", "at", "in"], "to", "Bienvenue à / chez = Welcome to."]
+ ],
+ "gaps": [
+  ["I'm calling about our ____ number four five seven two.", ["order", "phone", "parcel"], "order"],
+  ["The parcel arrived yesterday, but unfortunately, you have sent us the ____ size.", ["wrong", "right", "small"], "wrong"],
+  ["This is the second time this has ____ this year", ["happened", "happen", "happens"], "happened"],
+  ["We need the medium gloves by Friday at the ____", ["latest", "last", "late"], "latest"],
+  ["Please tell me how you are going to ____ this.", ["fix", "do", "make"], "fix"]
+ ]
+}

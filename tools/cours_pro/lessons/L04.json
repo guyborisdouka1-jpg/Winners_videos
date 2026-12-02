@@ -1,0 +1,117 @@
+{
+ "n": 4,
+ "id": "u03l1",
+ "unit": 3,
+ "lesson": 1,
+ "title": "Answering Common Interview Questions",
+ "vocab": [
+  ["job interview", "entretien d'embauche"],
+  ["candidate", "candidat(e)"],
+  ["recruiter", "recruteur / recruteuse"],
+  ["position", "poste"],
+  ["to hire", "embaucher"],
+  ["experience", "expérience"],
+  ["career", "carrière"],
+  ["challenge", "défi"],
+  ["reliable", "fiable"],
+  ["calm under pressure", "calme sous la pression"],
+  ["team player", "personne qui a l'esprit d'équipe"],
+  ["salary", "salaire"]
+ ],
+ "phrases": [
+  ["Thank you for inviting me today.", "SANK iou for in-VAÏ-ting mi tou-DÈÏ", "Merci de m'avoir invité(e) aujourd'hui."],
+  ["I've worked in logistics for six years.", "aïv WEURKT in lo-DJIS-tiks for SIKS YIRZ", "Je travaille dans la logistique depuis six ans."],
+  ["I've been a team leader since 2021.", "aïv BIN eu TIM LI-deur sinss TOUÈN-ti TOUÈN-ti OUEUN", "Je suis chef d'équipe depuis 2021."],
+  ["I have a lot of experience with clients.", "aï hav eu LOT ov ik-SPI-ri-euns ouiz KLAÏ-eunts", "J'ai beaucoup d'expérience avec les clients."],
+  ["I'm looking for a new challenge.", "aïm LOU-king for eu niou TCHA-lèndj", "Je cherche un nouveau défi."],
+  ["I'd love to work for a company like yours.", "aïd LEUV tou WEURK for eu KEUM-pa-ni laïk IORZ", "J'aimerais beaucoup travailler pour une entreprise comme la vôtre."]
+ ],
+ "reading": {
+  "title": "The Questions Every Recruiter Asks",
+  "paras": [
+   "Most job interviews start with the same simple questions. Recruiters want to know who you are, what you have done and why you want the job. The good news is that you can prepare your answers before the interview. Sophie Turner, a recruiter at Maple Leaf Recruitment in Ottawa, has interviewed more than 2,000 candidates. Here is her advice.",
+   "\"The first question is usually 'Tell me about yourself.' Please don't tell me your life story! Give me your current job, your experience and one or two results. For example: 'I've worked as an accountant for five years. Since 2022, I've been in charge of the payroll for 200 employees.' That's perfect: short and clear.\"",
+   "\"Next, I often ask: 'Why do you want to work for us?' Read about the company before the interview and mention something specific, like a new product or a project. Finally, I ask: 'Why should we hire you?' Talk about your skills and give a real example. And remember: smile, speak slowly, and it's fine to take a few seconds before you answer. Recruiters prefer a calm, clear answer to a fast, nervous one.\""
+  ],
+  "q": [
+   "Who is Sophie Turner?",
+   "How many candidates has she interviewed?",
+   "What should you include when you answer « Tell me about yourself »?",
+   "What should you do before the interview to answer « Why do you want to work for us? »?",
+   "What three things should candidates remember during the interview?"
+  ],
+  "a": [
+   "She is a recruiter at Maple Leaf Recruitment in Ottawa.",
+   "More than 2,000.",
+   "Your current job, your experience and one or two results.",
+   "Read about the company and mention something specific, like a new product or a project.",
+   "Smile, speak slowly, and take a few seconds before answering if necessary."
+  ]
+ },
+ "listening": {
+  "title": "Tell Me About Yourself",
+  "speaker": "James Whitaker, candidate for a Logistics Coordinator position",
+  "script": "Well, thank you for inviting me today. My name is James Whitaker, and I'm a logistics assistant. I've worked in transport and logistics for six years. I started my career at a small delivery company in Leeds, where I planned routes for our drivers. Since two thousand and twenty-two, I've worked at Northern Freight, a larger company with more than three hundred employees. In this job, I've organised deliveries for some very big clients, and I've learned to use three different tracking systems. I've also trained five new members of staff. I really enjoy solving problems and working with people. I'm calm under pressure, and my manager often says I'm very reliable. Now I'm looking for a new challenge, and I think this position as Logistics Coordinator is the perfect next step for me. I'd love to work for a company like yours.",
+  "q": [
+   "How long has James worked in transport and logistics?",
+   "What did he do in his first job in Leeds?",
+   "Since when has he worked at Northern Freight?",
+   "How many new members of staff has he trained?",
+   "What position is he applying for?"
+  ],
+  "a": [
+   "For six years.",
+   "He planned routes for the drivers of a small delivery company.",
+   "Since 2022.",
+   "Five.",
+   "Logistics Coordinator."
+  ]
+ },
+ "grammar": {
+  "focus": "Le present perfect pour parler de ton expérience (for / since)",
+  "rule": "Pour une expérience qui a commencé dans le passé et qui continue aujourd'hui, on utilise le <b>present perfect</b> (have / has + participe passé) : <i>I have worked here for three years.</i> <b>For</b> + une durée (<i>for six years, for two months</i>) ; <b>since</b> + un point de départ (<i>since 2020, since January</i>). En français on dit « je travaille ici depuis… », mais en anglais jamais <i>I work here since…</i>",
+  "items": [
+   ["I have worked in sales ___ ten years.", ["for", "since", "during"], "for"],
+   ["She has been a manager ___ 2021.", ["since", "for", "from"], "since"],
+   ["We ___ this client for five years.", ["have known", "know", "are knowing"], "have known"],
+   ["He ___ at Northern Freight since March.", ["has worked", "works", "is working"], "has worked"],
+   ["How long ___ you worked here?", ["have", "do", "are"], "have"],
+   ["I've used this software ___ January.", ["since", "for", "ago"], "since"]
+  ]
+ },
+ "piege": [
+  ["I work here since five years.", "I have worked here for five years.", "Double piège : il faut le present perfect (have worked) et « for » + une durée. « Since » s'utilise seulement avec un point de départ (since 2021)."],
+  ["I have a big experience in sales.", "I have a lot of experience in sales.", "On ne dit pas « a big experience ». L'expérience professionnelle est indénombrable : a lot of experience / solid experience."]
+ ],
+ "writing": "Prépare par écrit ta réponse à la question « Tell me about yourself » (80 à 120 mots) : ton poste actuel, depuis combien de temps tu fais ce métier (for / since), deux expériences ou résultats, une qualité et pourquoi le poste t'intéresse.",
+ "writingModel": "Thank you for inviting me today. My name is Laura Bennett and I am a customer service advisor. I have worked in customer service for seven years. Since 2021, I have worked at Coastline Energy in Bristol, where I deal with about forty customer calls a day. I have trained six new advisors, and last year I received the Best Customer Feedback award. I am patient and very organised, and I enjoy helping people. Now I am looking for a new challenge, and I would love to become a Team Leader in a company like yours.",
+ "writingNotes": "Vérifier : present perfect + for / since pour l'expérience, past simple pour un fait daté (last year I received…), une structure claire (présent → passé → futur), une réponse d'une minute maximum à l'oral, aucune information négative.",
+ "speaking": "Simulation d'entretien. Par deux : A est le recruteur, B le candidat. A pose trois questions : Tell me about yourself. How long have you worked in your current job? Why do you want to work for us? B répond en 3 ou 4 phrases à chaque question. Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier le present perfect avec for / since (jamais « I work here since… »), la contraction naturelle I've, la durée des réponses (30 à 60 secondes), le contact visuel et le sourire. Corriger « a big experience ».",
+ "homework": "Enregistre une vidéo d'une minute : ta réponse à « Tell me about yourself ». Utilise au moins deux phrases au present perfect avec for ou since. Regarde la caméra comme si c'était le recruteur.",
+ "tf": [
+  ["Sophie Turner works in Toronto.", false, "She works at Maple Leaf Recruitment in Ottawa."],
+  ["Sophie wants candidates to tell her their life story.", false, "« Please don't tell me your life story! »"],
+  ["In the example, the accountant has been in charge of the payroll since 2022.", true, "« Since 2022, I've been in charge of the payroll for 200 employees. »"],
+  ["It's fine to take a few seconds before you answer.", true, "« it's fine to take a few seconds before you answer »."]
+ ],
+ "extra": [
+  ["I've been an accountant ___ 2019.", ["since", "for", "during"], "since", "2019 est un point de départ → since."],
+  ["They have worked together ___ three years.", ["for", "since", "ago"], "for", "Trois ans est une durée → for."],
+  ["I ___ in this company since 2020.", ["have worked", "work", "am working"], "have worked", "Avec since → present perfect, jamais le présent."],
+  ["How long have you ___ a manager?", ["been", "be", "was"], "been", "Participe passé de be = been."],
+  ["She ___ more than 500 candidates.", ["has interviewed", "have interviewed", "interviewing"], "has interviewed", "She → has + participe passé."],
+  ["I have a lot of ___ in customer service.", ["experience", "experiences", "an experience"], "experience", "L'expérience professionnelle est indénombrable : pas de -s, pas de « an »."],
+  ["We would like to ___ a new accountant.", ["hire", "higher", "engage"], "hire", "Embaucher = to hire."],
+  ["The ___ interviewed ten candidates for the job.", ["recruiter", "recruit", "salary"], "recruiter", "La personne qui recrute = the recruiter."],
+  ["I'm calm ___ pressure.", ["under", "in", "on"], "under", "Sous la pression = under pressure."],
+  ["My manager says I'm very ___: I always finish my work on time.", ["reliable", "nervous", "lazy"], "reliable", "Fiable = reliable."]
+ ],
+ "gaps": [
+  ["I've worked in transport and logistics for six ____.", ["years", "days", "since"], "years"],
+  ["where I planned ____ for our drivers.", ["routes", "salaries", "interviews"], "routes"],
+  ["I've also ____ five new members of staff.", ["trained", "train", "training"], "trained"],
+  ["I'm calm under ____, and my manager often says I'm very reliable.", ["pressure", "position", "challenge"], "pressure"],
+  ["Now I'm looking for a new ____", ["challenge", "salary", "manager"], "challenge"]
+ ]
+}

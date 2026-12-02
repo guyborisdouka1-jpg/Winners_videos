@@ -1,0 +1,117 @@
+{
+ "n": 3,
+ "id": "u02l1",
+ "unit": 2,
+ "lesson": 1,
+ "title": "CV, Cover Letter and LinkedIn",
+ "vocab": [
+  ["CV (UK) / résumé (US)", "CV"],
+  ["cover letter", "lettre de motivation"],
+  ["skills", "compétences"],
+  ["achievement", "réussite / réalisation"],
+  ["work experience", "expérience professionnelle"],
+  ["education", "formation / études"],
+  ["to apply for a job", "postuler à un emploi"],
+  ["job vacancy", "poste à pourvoir / offre d'emploi"],
+  ["to manage", "gérer / diriger"],
+  ["to increase", "augmenter"],
+  ["to train", "former (quelqu'un)"],
+  ["headline", "titre (du profil LinkedIn)"]
+ ],
+ "phrases": [
+  ["I managed a team of five people.", "aï MÈ-nidjd eu TIM ov FAÏV PI-peul", "J'ai dirigé une équipe de cinq personnes."],
+  ["I increased sales by 20%.", "aï in-KRIST SÈÏLZ baï TOUÈN-ti peur-SÈNT", "J'ai augmenté les ventes de 20 %."],
+  ["I trained ten new employees.", "aï TRÈÏND TÈN niou im-ploï-IZ", "J'ai formé dix nouveaux salariés."],
+  ["I organised a training day for fifty people.", "aï OR-gueu-naïzd eu TRÈÏ-ning dèï for FIF-ti PI-peul", "J'ai organisé une journée de formation pour cinquante personnes."],
+  ["I am writing to apply for the position of Sales Assistant.", "aï am RAÏ-ting tou eu-PLAÏ for zeu po-ZI-cheun ov SÈÏLZ eu-SIS-teunt", "Je vous écris pour postuler au poste d'assistant(e) commercial(e)."],
+  ["Please find my CV attached.", "pliz FAÏND maï si-VI eu-TATCHT", "Veuillez trouver mon CV ci-joint."]
+ ],
+ "reading": {
+  "title": "Claire's LinkedIn Profile",
+  "paras": [
+   "About me: I am an Office Manager with eight years of experience in the hotel and tourism sector. I am organised, friendly and good with numbers, and I love solving problems. I am now looking for a new challenge in a larger international company, where I can use my skills and continue to learn.",
+   "Experience: I started my career in 2017 as a receptionist at the Riverside Hotel in Dublin. After two years, I became Assistant Office Manager. In this job, I managed the bookings for three meeting rooms, I trained six new receptionists and I organised a staff party for 120 people. I also helped the hotel manager to prepare the monthly budget.",
+   "In 2021, I joined Atlantic Travel Group as Office Manager. In my first year, I reduced office costs by 12% when I changed our paper and energy suppliers. I also introduced a new online booking system for our clients, and customer complaints went down by 50%. In 2023, I received the Employee of the Year award. Education: Diploma in Business Administration, Dublin Business College (2016). Languages: English (native), French (intermediate)."
+  ],
+  "q": [
+   "How many years of experience does Claire have?",
+   "What was her first job?",
+   "How many receptionists did she train?",
+   "How did she reduce office costs at Atlantic Travel Group?",
+   "What award did she receive, and when?"
+  ],
+  "a": [
+   "Eight years.",
+   "She was a receptionist at the Riverside Hotel in Dublin.",
+   "Six.",
+   "She changed the company's paper and energy suppliers.",
+   "The Employee of the Year award, in 2023."
+  ]
+ },
+ "listening": {
+  "title": "Five Tips for Your CV",
+  "speaker": "Jennifer Walsh, career coach",
+  "script": "Hi, I'm Jennifer Walsh, and I'm a career coach in Boston. Today I want to give you five quick tips for your English CV and your LinkedIn profile. Tip number one: keep it short. One or two pages is enough. Tip number two: start each line with a strong action verb, like managed, planned, trained or increased. For example, don't write, I was responsible for sales. Write, I increased sales by fifteen percent. Tip number three: use numbers wherever you can. Numbers show your results clearly. Recruiters love them. Tip number four: add a professional photo to your LinkedIn profile, and write a short headline, like Experienced Accountant or Customer Service Specialist. And tip number five: ask a friend or a colleague to check your spelling. One small mistake can make a bad first impression. Good luck with your job search, everyone!",
+  "q": [
+   "What is Jennifer Walsh's job, and where does she work?",
+   "How long should a CV be?",
+   "What should you write instead of « I was responsible for sales »?",
+   "What should you add to your LinkedIn profile?",
+   "Why should you ask someone to check your spelling?"
+  ],
+  "a": [
+   "She is a career coach in Boston.",
+   "One or two pages.",
+   "« I increased sales by fifteen percent. »",
+   "A professional photo and a short headline.",
+   "Because one small mistake can make a bad first impression."
+  ]
+ },
+ "grammar": {
+  "focus": "Le past simple pour parler de tes réussites",
+  "rule": "Pour décrire une réussite terminée (dans un CV, une lettre ou un entretien), on utilise le <b>past simple</b>. Les verbes réguliers prennent <b>-ed</b> : <i>I managed a team. I increased sales by 10%.</i> Attention aux verbes irréguliers fréquents : <i>become → became, lead → led, win → won</i>. À la forme interrogative, on utilise <b>did</b> + verbe à la base : <i>Did you manage a team?</i>",
+  "items": [
+   ["In 2020, I ___ a team of eight people.", ["managed", "manage", "have managed"], "managed"],
+   ["Last year, we ___ sales by 15%.", ["increased", "increase", "increasing"], "increased"],
+   ["In 2019, she ___ Head of Marketing.", ["became", "become", "becomed"], "became"],
+   ["In my last job, I ___ twenty new employees.", ["trained", "train", "trains"], "trained"],
+   ["He ___ the project from start to finish.", ["led", "leaded", "lead"], "led"],
+   ["Did you ___ the conference in 2022?", ["organise", "organised", "organising"], "organise"]
+  ]
+ },
+ "piege": [
+  ["I have a formation in accounting.", "I have a qualification in accounting.", "« Formation » ne se dit pas « formation » en anglais : on dit « training » (formation professionnelle), « education » (études) ou « qualification » (diplôme)."],
+  ["I postulated for the job.", "I applied for the job.", "« Postuler » = « to apply for ». En anglais, « to postulate » veut dire « émettre une hypothèse »."]
+ ],
+ "writing": "Écris le résumé « About » de ton profil LinkedIn (80 à 120 mots) : ton poste actuel, tes années d'expérience, trois réussites concrètes au past simple avec des chiffres, et le type de poste que tu recherches.",
+ "writingModel": "I am a Sales Assistant with five years of experience in the retail sector. I am reliable and organised, and I enjoy working with customers.\n\nIn my current job at Northgate Stores, I manage the online orders for our three shops in Leeds. In 2023, I increased online sales by 18% when I improved our product photos and descriptions. I also trained four new team members and organised our first customer satisfaction survey.\n\nI am now looking for a position as Sales Coordinator in an international company, where I can use my skills and continue to learn.\n\nFeel free to contact me!",
+ "writingNotes": "Vérifier : des verbes d'action au past simple (increased, trained, organised), des chiffres précis, des phrases courtes, pas de « formation » ni de « postulate », un ton positif. Le « I » est accepté sur LinkedIn ; sur un CV, on peut le supprimer (Managed a team of…).",
+ "speaking": "Travail en binôme « Parle-moi de ton CV ». Chaque élève prépare trois réussites professionnelles (ou scolaires) avec un verbe d'action et un chiffre. A présente ses réussites, B pose deux questions pour chacune (When did you do that? How did you do it?). Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier le past simple et la prononciation de -ed : on ne prononce pas « -èd » (managed = MÈ-nidjd, trained = TRÈÏND), sauf après t ou d (created, recruited). Vérifier aussi la présence de chiffres et les questions avec did + verbe à la base.",
+ "homework": "Enregistre une vidéo d'une minute : présente ton parcours professionnel comme sur ton profil LinkedIn. Cite au moins trois réussites avec des verbes d'action au past simple (managed, increased, organised, trained) et un chiffre pour chacune.",
+ "tf": [
+  ["Claire started her career at Atlantic Travel Group.", false, "She started her career as a receptionist at the Riverside Hotel in Dublin."],
+  ["She organised a staff party for 120 people.", true, "« I organised a staff party for 120 people. »"],
+  ["She reduced office costs by 20%.", false, "She reduced office costs by 12%."],
+  ["The new online booking system helped to reduce customer complaints.", true, "« customer complaints went down by 50% »."]
+ ],
+ "extra": [
+  ["I ___ a new filing system in 2021.", ["introduced", "introduce", "have introduce"], "introduced", "Date passée précise (in 2021) → past simple en -ed."],
+  ["She ___ the company in 2015.", ["joined", "joins", "join"], "joined", "Action terminée dans le passé → past simple."],
+  ["We ___ costs by 10% last year.", ["reduced", "reduce", "have reduce"], "reduced", "« Last year » → past simple."],
+  ["I am writing to ___ for the position of Office Manager.", ["apply", "postulate", "candidate"], "apply", "Postuler = to apply for."],
+  ["Please find my CV ___.", ["attached", "joined", "enclosing"], "attached", "Ci-joint = attached (« joined » est faux)."],
+  ["Did you ___ a team in your last job?", ["manage", "managed", "managing"], "manage", "Après « did », le verbe reste à la base."],
+  ["He ___ the Employee of the Year award in 2022.", ["won", "winned", "win"], "won", "Win est irrégulier : win → won."],
+  ["Teamwork and communication are important ___.", ["skills", "competences", "formations"], "skills", "Compétences = skills."],
+  ["A ___ letter explains why you want the job.", ["cover", "motivation", "covered"], "cover", "Lettre de motivation = cover letter."],
+  ["Write a short ___ under your name on LinkedIn.", ["headline", "heading", "chapter"], "headline", "Le titre sous ton nom sur LinkedIn = the headline."]
+ ],
+ "gaps": [
+  ["One or two pages is ____.", ["enough", "many", "much"], "enough"],
+  ["start each line with a strong action ____", ["verb", "number", "page"], "verb"],
+  ["Write, I increased ____ by fifteen percent.", ["sales", "pages", "photos"], "sales"],
+  ["Numbers show your ____ clearly.", ["results", "mistakes", "photos"], "results"],
+  ["One small mistake can make a bad first ____.", ["impression", "profile", "headline"], "impression"]
+ ]
+}

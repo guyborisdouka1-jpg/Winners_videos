@@ -1,0 +1,117 @@
+{
+ "n": 13,
+ "id": "u09l1",
+ "unit": 9,
+ "lesson": 1,
+ "title": "A Simple, Clear Presentation",
+ "vocab": [
+  ["presentation / talk", "présentation / exposé"],
+  ["slide", "diapositive"],
+  ["audience", "public / auditoire"],
+  ["to outline", "présenter les grandes lignes"],
+  ["key point", "point clé"],
+  ["to move on to", "passer à"],
+  ["to sum up", "résumer / pour résumer"],
+  ["benefit", "avantage / bénéfice"],
+  ["timeline", "calendrier / planning"],
+  ["chart", "graphique"],
+  ["to launch", "lancer (un produit, un projet)"],
+  ["Q&A session", "séance de questions-réponses"]
+ ],
+ "phrases": [
+  ["Today, I'd like to talk about our new project.", "tou-DÈÏ, aïd LAÏK tou TOK eu-BAOUT aour niou PRO-djèkt", "Aujourd'hui, j'aimerais vous parler de notre nouveau projet."],
+  ["My presentation is in three parts.", "maï pri-zeun-TÈÏ-cheun iz in SRI PARTS", "Ma présentation comporte trois parties."],
+  ["First of all, let's look at the figures.", "FEURST ov OL, lèts LOUK èt zeu FI-gheurz", "Tout d'abord, regardons les chiffres."],
+  ["Let me move on to the next point.", "lèt mi MOUV on tou zeu NÈKST POÏNT", "Passons au point suivant."],
+  ["To sum up, this project will save time and money.", "tou SEUM EUP, zis PRO-djèkt wil SÈÏV TAÏM ènd MEU-ni", "Pour résumer, ce projet nous fera gagner du temps et de l'argent."],
+  ["Thank you for listening. Are there any questions?", "SÈNK iou for LI-seu-ning. ar zèr È-ni KOUÈS-tcheunz?", "Merci de votre attention. Avez-vous des questions ?"]
+ ],
+ "reading": {
+  "title": "Liam's First Big Presentation",
+  "paras": [
+   "Liam O'Connor is an engineer at Clearview Energy in Dublin. Last month, his manager asked him to present a new solar panel project to the company's directors. Liam was nervous. \"I know the project very well, but speaking in front of an audience is not easy for me,\" he explains.",
+   "So he followed a simple plan. First of all, he wrote down his three key points: the problem, the solution and the cost. Next, he prepared only eight slides, with short sentences and one clear chart. He used signposting phrases to guide his audience, for example \"Let me move on to the budget\" and \"To sum up\". Then he practised his presentation three times in front of two colleagues and asked for their feedback.",
+   "On the day, the presentation took twelve minutes. At the end, the directors asked a lot of questions. When Liam didn't know an answer, he didn't panic. He simply said, \"That's a good question. I'll check and get back to you by email.\" Two weeks later, the directors approved the project. \"Preparation is the secret,\" says Liam. \"And a clear plan helps the audience and the speaker.\""
+  ],
+  "q": [
+   "What did Liam's manager ask him to do?",
+   "What were his three key points?",
+   "How many slides did he prepare?",
+   "Who did he practise with, and how many times?",
+   "What did he say when he didn't know an answer?"
+  ],
+  "a": [
+   "To present a new solar panel project to the company's directors.",
+   "The problem, the solution and the cost.",
+   "Only eight slides.",
+   "With two colleagues, three times.",
+   "\"That's a good question. I'll check and get back to you by email.\""
+  ]
+ },
+ "listening": {
+  "title": "The Click and Collect Project",
+  "speaker": "Hannah Lewis, Project Manager",
+  "script": "Good morning, everyone, and thank you for coming. My name is Hannah Lewis, and I'm the Project Manager for our new customer app. Today, I'd like to present the Click and Collect project. My talk will take about fifteen minutes, and there will be time for questions at the end. I've divided it into three parts. First of all, I'll explain why we need this project. Our customers want to order online and collect their shopping in store, and our competitors already offer this. Next, I'll show you how the app works, with a short demo. After that, I'll move on to the budget and the timeline. We plan to launch the app in Leeds and Sheffield in May. To sum up, I'll give you the three key benefits for our stores. Please keep your questions until the end. Right, let's start with the first point.",
+  "q": [
+   "What is Hannah's job?",
+   "How long will the presentation take?",
+   "Why does the company need this project?",
+   "Where and when will the app be launched?",
+   "When should the audience ask their questions?"
+  ],
+  "a": [
+   "She is the Project Manager for the new customer app.",
+   "About fifteen minutes.",
+   "Because customers want to order online and collect their shopping in store, and competitors already offer this.",
+   "In Leeds and Sheffield, in May.",
+   "At the end of the presentation."
+  ]
+ },
+ "grammar": {
+  "focus": "Guider son public : les expressions de présentation",
+  "rule": "Les <b>signposting expressions</b> sont des panneaux qui guident ton public. Pour annoncer le plan : <i>First of all… Next… After that… Finally…</i> Pour changer de partie : <i>Let me move on to… / Now let's look at…</i> Pour conclure : <i>To sum up… / In conclusion…</i> Avec elles, ta présentation reste claire, même avec un anglais simple.",
+  "items": [
+   ["___ of all, I'd like to thank you for coming.", ["First", "Firstly", "At first"], "First"],
+   ["Let me move ___ to the budget.", ["on", "in", "up"], "on"],
+   ["To ___ up, the project is cheap and fast.", ["sum", "resume", "summary"], "sum"],
+   ["I've divided my talk ___ three parts.", ["into", "by", "at"], "into"],
+   ["That's all for the first part. ___, let's look at the timeline.", ["Next", "Last", "Before"], "Next"],
+   ["___, I'll answer your questions.", ["Finally", "At last", "At the final"], "Finally"]
+  ]
+ },
+ "piege": [
+  ["At last, I'll talk about the budget.", "Finally, I'll talk about the budget.", "Pour annoncer le dernier point, « enfin » = finally. « At last » exprime le soulagement après une longue attente (« enfin ! »)."],
+  ["To resume, the project is a success.", "To sum up, the project is a success.", "Faux ami : « résumer » = to sum up / to summarise. « To resume » veut dire « reprendre » (après une pause)."]
+ ],
+ "writing": "Écris l'introduction d'une courte présentation sur un projet de ton travail (80 à 120 mots) : accueille le public, présente-toi, annonce le sujet, la durée, le plan en trois parties et le moment des questions. Utilise au moins quatre expressions de présentation.",
+ "writingModel": "Good afternoon, everyone, and thank you for coming. My name is Laura Bennett, and I work in the HR Department. Today, I'd like to present our new training programme for managers. My presentation will take about ten minutes.\n\nI've divided it into three parts. First of all, I'll explain why we need this programme. Next, I'll show you the timeline and the cost. After that, I'll move on to the three main training modules. To sum up, I'll give you the key benefits for our teams.\n\nPlease keep your questions until the end. Right, let's start with the first point.",
+ "writingNotes": "Vérifier : un accueil (thank you for coming), la présentation de l'orateur, le sujet (Today, I'd like to…), la durée, un plan en trois parties annoncé avec First of all / Next / After that / To sum up, et une phrase sur les questions. Pas de « at last » ni « to resume ».",
+ "speaking": "Chaque élève prépare une mini-présentation de deux minutes sur un projet (réel ou inventé) en trois parties, avec une seule diapositive ou une feuille. Il/elle doit utiliser les expressions de présentation pour guider le public. À la fin, chaque auditeur pose une question ; l'orateur répond ou dit « That's a good question. I'll check and get back to you. »",
+ "speakingNotes": "Vérifier la structure (introduction, trois parties, conclusion), au moins cinq expressions de présentation, un débit lent avec des pauses, le contact visuel. Valoriser la gestion des questions, même avec une réponse simple.",
+ "homework": "Enregistre une vidéo d'une minute : l'introduction d'une présentation sur un projet de ton entreprise. Accueille le public, présente-toi, annonce le sujet, la durée et ton plan en trois parties avec First of all / Next / After that / To sum up.",
+ "tf": [
+  ["Liam works for Clearview Energy in Belfast.", false, "He works in Dublin."],
+  ["Liam prepared eight slides.", true, "« he prepared only eight slides »."],
+  ["Liam practised his presentation only once.", false, "He practised it three times in front of two colleagues."],
+  ["The directors approved the project two weeks later.", true, "« Two weeks later, the directors approved the project. »"]
+ ],
+ "extra": [
+  ["Good morning, and thank you for ___.", ["coming", "come", "to come"], "coming", "Après « for », le verbe prend -ing : thank you for coming."],
+  ["Can everyone see this ___? — Yes, the chart is very clear.", ["slide", "diapositive", "slider"], "slide", "Une diapositive = a slide."],
+  ["Now let's ___ at the figures.", ["look", "see", "watch"], "look", "Regardons… = Let's look at…"],
+  ["My presentation will ___ about ten minutes.", ["take", "make", "do"], "take", "Durer (pour une présentation) = to take (ou to last)."],
+  ["I'd like to ___ my talk into three parts.", ["divide", "cut", "share"], "divide", "Diviser en = to divide into."],
+  ["If you have questions, please keep them ___ the end.", ["until", "for", "at"], "until", "Jusqu'à = until."],
+  ["___ conclusion, this app will save us time.", ["In", "At", "On"], "In", "En conclusion = In conclusion."],
+  ["That's a good question. I'll ___ back to you by email.", ["get", "come", "go"], "get", "Revenir vers quelqu'un = to get back to someone."],
+  ["The project has three key ___ for our stores.", ["benefits", "benefices", "profitings"], "benefits", "Les avantages = the benefits. « Bénéfice » financier = profit."],
+  ["Let me ___ up the main points.", ["sum", "resume", "resum"], "sum", "Résumer = to sum up."]
+ ],
+ "gaps": [
+  ["My talk will take about ____ minutes", ["fifteen", "fifty", "ten"], "fifteen"],
+  ["I've divided it into three ____.", ["parts", "points", "slides"], "parts"],
+  ["First of all, I'll ____ why we need this project.", ["explain", "show", "launch"], "explain"],
+  ["After that, I'll move on to the budget and the ____.", ["timeline", "demo", "app"], "timeline"],
+  ["We plan to ____ the app in Leeds and Sheffield in May.", ["launch", "show", "sum"], "launch"]
+ ]
+}

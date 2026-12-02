@@ -1,0 +1,117 @@
+{
+ "n": 14,
+ "id": "u10l1",
+ "unit": 10,
+ "lesson": 1,
+ "title": "Negotiating with a Supplier or a Client",
+ "vocab": [
+  ["supplier", "fournisseur"],
+  ["quote", "devis"],
+  ["discount", "remise / réduction"],
+  ["to negotiate", "négocier"],
+  ["offer", "offre / proposition"],
+  ["counter-offer", "contre-proposition"],
+  ["terms", "conditions (d'un accord)"],
+  ["delivery", "livraison"],
+  ["deadline", "date limite / échéance"],
+  ["to agree on", "se mettre d'accord sur"],
+  ["bulk order", "commande en grande quantité"],
+  ["contract", "contrat"]
+ ],
+ "phrases": [
+  ["If you order 500 units, we will give you a discount.", "if iou OR-deur faïv HEUN-dreud IOU-nits, oui oul GUIV iou eu DIS-kaount", "Si vous commandez 500 unités, nous vous accorderons une remise."],
+  ["Is this your best price?", "iz ziss ior BÈST PRAÏS", "Est-ce votre meilleur prix ?"],
+  ["Could you send us a quote?", "koud iou SÈND euss eu KOUOT", "Pourriez-vous nous envoyer un devis ?"],
+  ["We can accept that if you deliver by Friday.", "oui kèn èk-SÈPT zat if iou di-LI-veur baï FRAÏ-dèï", "Nous pouvons accepter si vous livrez d'ici vendredi."],
+  ["I'm afraid we can't go lower than that.", "aïm eu-FRÈÏD oui KANT go LO-eur zèn ZAT", "Je crains que nous ne puissions pas descendre plus bas."],
+  ["I think we have a deal.", "aï THINK oui hèv eu DIL", "Je pense que nous sommes d'accord (affaire conclue)."]
+ ],
+ "reading": {
+  "title": "Getting a Better Deal",
+  "paras": [
+   "Emma Clarke is a purchasing officer at Brightwater Hotels, a group of four hotels in Toronto. Every year, she negotiates new contracts with the company's suppliers. She always compares prices, delivery times and payment terms. This month, she needs 2,000 new towels and 800 sets of bed sheets, so she asked three suppliers for a quote.",
+   "The best quote came from Maple Textiles, but the price was still higher than her budget. Emma called the sales manager, Ryan Hughes, and made a counter-offer. \"If you lower the price by 8%, we will sign a two-year contract,\" she said. Ryan said he could not go that low, but he suggested 5%. He added another condition: \"If you pay within 30 days, we will deliver free of charge.\"",
+   "In the end, they agreed on a 6% discount, free delivery and a two-year contract. Ryan sent the new contract the same afternoon, and Emma signed it the next day. Emma was happy because she stayed within her budget, and Ryan was happy because he got a long-term client. \"A good negotiation is not a fight,\" Emma says. \"Both sides need to win something.\""
+  ],
+  "q": [
+   "What is Emma's job?",
+   "How many suppliers did she ask for a quote?",
+   "What was Emma's counter-offer?",
+   "What condition did Ryan add?",
+   "What did they finally agree on?"
+  ],
+  "a": [
+   "She is a purchasing officer at Brightwater Hotels.",
+   "Three suppliers.",
+   "If Maple Textiles lowered the price by 8%, Brightwater would sign a two-year contract.",
+   "If Emma paid within 30 days, they would deliver free of charge.",
+   "A 6% discount, free delivery and a two-year contract."
+  ]
+ },
+ "listening": {
+  "title": "An Offer from Northfield",
+  "speaker": "Mike Sullivan, Sales Manager at Northfield Office Supplies",
+  "script": "Hi Karen, this is Mike Sullivan from Northfield Office Supplies in Chicago. I'm calling about your order for printer paper and toner. I've looked at your request, and I have a good offer for you. If you order five hundred boxes of paper, we will give you a ten percent discount. If you sign a one-year contract, we'll also deliver for free every month. I know price is important for you, so I'm happy to be flexible. If you pay within thirty days, I can add another two percent. Unfortunately, we can't go lower than that. If you need the paper before the fifteenth, please let me know by Friday. Otherwise, we won't have enough stock. Could you call me back on five five five, two three four, eight nine seven zero? I'm in the office until five p.m. I look forward to working with you. Thanks, Karen. Bye.",
+  "q": [
+   "What is Mike calling about?",
+   "What discount does Karen get if she orders 500 boxes of paper?",
+   "What does Northfield offer if Karen signs a one-year contract?",
+   "What happens if Karen pays within 30 days?",
+   "Why does Karen need to answer by Friday?"
+  ],
+  "a": [
+   "Karen's order for printer paper and toner.",
+   "A ten percent discount.",
+   "Free delivery every month.",
+   "Mike can add another two percent discount.",
+   "If she needs the paper before the fifteenth, they need to know by Friday, or they won't have enough stock."
+  ]
+ },
+ "grammar": {
+  "focus": "Négocier avec « if » : le first conditional",
+  "rule": "Pour poser une condition réelle, on utilise <b>If + present simple</b>, puis <b>will + verbe</b> : <i>If you order 500 units, we will give you a 10% discount.</i> Attention : jamais de « will » après « if » ! On dit <i>If you pay today…</i> et non <i>If you will pay…</i>. On peut aussi inverser les deux parties : <i>We'll deliver for free if you sign today.</i>",
+  "items": [
+   ["If you ___ 500 units, we will give you a discount.", ["order", "will order", "ordered"], "order"],
+   ["If you pay within 30 days, we ___ free delivery.", ["offer", "will offer", "offered"], "will offer"],
+   ["We will sign the contract if you ___ the price.", ["lower", "will lower", "lowers"], "lower"],
+   ["If the delivery ___ late, we will cancel the order.", ["is", "will be", "be"], "is"],
+   ["If they don't accept our offer, we ___ another supplier.", ["contact", "will contact", "contacted"], "will contact"],
+   ["If she ___ the quote today, she will reply tomorrow.", ["receives", "will receive", "receive"], "receives"]
+  ]
+ },
+ "piege": [
+  ["Can you make me a devis?", "Can you send me a quote?", "« Devis » se dit « a quote » (ou « an estimate »). Et on « envoie » un devis : to send a quote."],
+  ["If you will order today, we will give you 5%.", "If you order today, we will give you 5%.", "Après « if », pas de « will » : on met le present simple, comme en français (« si vous commandez »)."]
+ ],
+ "writing": "Tu as reçu un devis d'un fournisseur, mais le prix est trop élevé. Écris un email (80 à 120 mots) pour remercier le fournisseur, faire une contre-proposition avec au moins deux conditions en « if » (quantité, remise, délai de livraison, paiement) et demander une réponse.",
+ "writingModel": "Subject: Your quote for office chairs\n\nDear Mr Walsh,\n\nThank you for your quote for 50 office chairs. We are very interested in your products. However, your price is a little higher than our budget.\n\nIf you give us a 10% discount, we will order 80 chairs instead of 50. In addition, if you deliver before 15 March, we will pay within 30 days.\n\nCould you let me know if these terms are acceptable? I look forward to hearing from you.\n\nBest regards,\nLaura Bennett\nPurchasing Officer, Greenfield Construction",
+ "writingNotes": "Vérifier : un objet clair, un remerciement pour le devis, une transition polie (However…), au moins deux phrases au first conditional correctes (if + présent, will + verbe, jamais « if … will »), une question finale polie (Could you let me know…?) et une formule de politesse.",
+ "speaking": "Jeu de rôle en binômes : un acheteur et un fournisseur. Chaque binôme reçoit une carte (produit, prix de départ, quantité, délai). Le fournisseur fait une offre, l'acheteur fait une contre-proposition. Chacun doit utiliser au moins trois phrases avec « if » (If you order…, we will… / We'll accept if you…). Mettez-vous d'accord, résumez l'accord (So, we agree on…), puis échangez les rôles.",
+ "speakingNotes": "Vérifier l'emploi correct du first conditional, les formules polies (I'm afraid…, Is this your best price?, Could you…?), le vocabulaire (quote, discount, delivery, terms) et la conclusion claire de l'accord (I think we have a deal.). Valoriser un ton calme et positif plutôt qu'agressif.",
+ "homework": "Enregistre une vidéo d'une minute : tu es commercial(e) et tu laisses un message à un client pour lui faire une offre. Présente-toi, rappelle le produit, propose deux conditions avec « if » (quantité, paiement, livraison) et termine en donnant ton numéro et en demandant de te rappeler.",
+ "tf": [
+  ["Brightwater Hotels is a group of four hotels in Toronto.", true, "« a group of four hotels in Toronto »."],
+  ["Emma accepted the first price from Maple Textiles.", false, "The price was higher than her budget, so she made a counter-offer."],
+  ["Ryan accepted an 8% discount immediately.", false, "He could not go that low; he suggested 5%."],
+  ["They agreed on a two-year contract.", true, "« they agreed on a 6% discount, free delivery and a two-year contract »."]
+ ],
+ "extra": [
+  ["If you ___ today, we'll deliver on Monday.", ["order", "will order", "ordering"], "order", "Après « if » → present simple, jamais « will »."],
+  ["We ___ you a 5% discount if you pay in cash.", ["give", "will give", "gave"], "will give", "La conséquence d'une condition réelle → will + verbe."],
+  ["Could you send us a ___ for 200 chairs?", ["quote", "devis", "cost"], "quote", "Un devis = a quote."],
+  ["I'm afraid we can't go ___ than that.", ["lower", "low", "lowest"], "lower", "Comparatif : go lower than = descendre plus bas que."],
+  ["If she ___ the contract, we will start in May.", ["signs", "will sign", "sign"], "signs", "Après « if » → present simple, avec -s à la 3e personne."],
+  ["The ___ is next Friday: we need the goods before then.", ["deadline", "deadtime", "limit date"], "deadline", "Date limite = deadline (pas de traduction mot à mot)."],
+  ["If you don't confirm by Friday, we ___ keep the stock for you.", ["won't", "don't", "aren't"], "won't", "Conséquence négative → won't (= will not) + verbe."],
+  ["Our ___ sells us paper and ink.", ["supplier", "furnisher", "deliverer"], "supplier", "Fournisseur = supplier (« furnisher » n'a pas ce sens)."],
+  ["I think we have a ___!", ["deal", "deals", "dealing"], "deal", "I think we have a deal = affaire conclue, nous sommes d'accord."],
+  ["We can agree ___ a price of $12 per unit.", ["on", "to", "at"], "on", "Se mettre d'accord sur quelque chose = to agree ON something."]
+ ],
+ "gaps": [
+  ["If you order five hundred boxes of paper, we will give you a ten percent ____.", ["discount", "quote", "contract"], "discount"],
+  ["If you sign a one-year contract, we'll also ____ for free every month.", ["deliver", "pay", "order"], "deliver"],
+  ["If you pay within thirty ____, I can add another two percent.", ["days", "weeks", "months"], "days"],
+  ["Unfortunately, we can't go ____ than that.", ["lower", "low", "lowest"], "lower"],
+  ["Otherwise, we won't have enough ____.", ["stock", "time", "money"], "stock"]
+ ]
+}

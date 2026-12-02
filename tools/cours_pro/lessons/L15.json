@@ -1,0 +1,117 @@
+{
+ "n": 15,
+ "id": "u11l1",
+ "unit": 11,
+ "lesson": 1,
+ "title": "Performance Review and Asking for a Promotion",
+ "vocab": [
+  ["performance review", "entretien annuel d'évaluation"],
+  ["goal", "objectif"],
+  ["target", "objectif chiffré"],
+  ["feedback", "retour / commentaires"],
+  ["strength", "point fort"],
+  ["area to improve", "point à améliorer"],
+  ["promotion", "promotion"],
+  ["pay rise (UK) / raise (US)", "augmentation de salaire"],
+  ["training course", "formation"],
+  ["to achieve", "atteindre / réaliser"],
+  ["to take on responsibility", "prendre des responsabilités"],
+  ["team leader", "chef d'équipe"]
+ ],
+ "phrases": [
+  ["I'd like to take on more responsibility.", "aïd LAÏK tou tèïk on MOR ri-spon-si-BI-li-ti", "J'aimerais prendre plus de responsabilités."],
+  ["I achieved all my targets this year.", "aï eu-TCHIVD ol maï TAR-guits ziss YIR", "J'ai atteint tous mes objectifs cette année."],
+  ["I plan to improve my presentation skills.", "aï PLÈN tou im-PROUV maï pri-zèn-TÈÏ-cheun SKILZ", "Je prévois d'améliorer mes compétences en présentation."],
+  ["I hope to become a team leader next year.", "aï HOP tou bi-KEUM eu TIM LI-deur nèkst YIR", "J'espère devenir chef d'équipe l'année prochaine."],
+  ["Could I attend a training course?", "koud aï eu-TÈND eu TRÈÏ-ning KORSS", "Pourrais-je suivre une formation ?"],
+  ["Thank you for your feedback.", "THÈNK iou for ior FID-bak", "Merci pour vos commentaires."]
+ ],
+ "reading": {
+  "title": "Ready for the Next Step",
+  "paras": [
+   "Megan O'Brien has worked as a customer service agent at Clearview Insurance in Dublin for three years. Next week, she has her annual performance review with her manager, Patrick Doyle. This year, she wants to ask for a promotion to Customer Service Team Leader.",
+   "To prepare, Megan wrote a short list of her results. She answered more than 6,000 customer calls, and her satisfaction score was 94%, the best in the team. She also trained three new colleagues and wrote a simple guide for the new booking system. She knows her weak point: she is not very confident when she speaks in meetings.",
+   "In the review, Megan plans to be clear and positive. She will say: \"I would like to take on more responsibility. I hope to lead a small team next year, and I plan to improve my public speaking skills.\" She also wants to ask for a training course in leadership. Her friend Chloe, who is a manager in another company, gave her good advice: \"Don't just ask for a promotion. Show your results first, and explain how the team will benefit.\""
+  ],
+  "q": [
+   "How long has Megan worked at Clearview Insurance?",
+   "What position does she want?",
+   "What was her customer satisfaction score?",
+   "What is her weak point?",
+   "What advice did Chloe give her?"
+  ],
+  "a": [
+   "For three years.",
+   "Customer Service Team Leader.",
+   "94%, the best in the team.",
+   "She is not very confident when she speaks in meetings.",
+   "Don't just ask for a promotion: show your results first and explain how the team will benefit."
+  ]
+ },
+ "listening": {
+  "title": "Your Annual Review",
+  "speaker": "Linda Harper, Regional Sales Manager",
+  "script": "Thanks for coming in, Jason. So, this is your annual performance review. First, I want to say that you've had a really good year. Your sales went up by twelve percent, and our clients often tell me how helpful you are. You also trained two new team members, and they're doing very well. Now, one area to improve: sometimes your reports arrive late. Next year, I'd like you to send them every Friday before noon. Let's talk about your goals. You told me you want to become a team leader. That's great. I hope to have a new position in the Denver office in the spring, and I think you could be a strong candidate. To prepare, I plan to send you on a leadership training course in March. So, what would you like to focus on next year? Take a minute to think about it, and then tell me.",
+  "q": [
+   "By how much did Jason's sales go up?",
+   "What do clients often say about Jason?",
+   "What does Jason need to improve?",
+   "What position does Jason want?",
+   "What does Linda plan to do to prepare him?"
+  ],
+  "a": [
+   "By twelve percent.",
+   "They say he is very helpful.",
+   "His reports sometimes arrive late; he must send them every Friday before noon.",
+   "He wants to become a team leader.",
+   "She plans to send him on a leadership training course in March."
+  ]
+ },
+ "grammar": {
+  "focus": "Parler de ses objectifs : would like to, want to, plan to, hope to",
+  "rule": "Pour parler de tes objectifs, utilise <b>would like to</b> (poli), <b>want to</b> (plus direct), <b>plan to</b> (c'est prévu) ou <b>hope to</b> (tu l'espères) + <b>verbe de base</b> : <i>I would like to lead a team. I plan to take a course in March.</i> Attention : toujours « to » + verbe, jamais -ing : <i>I hope to become a manager</i> (et non <i>I hope becoming</i>).",
+  "items": [
+   ["I would like ___ more responsibility.", ["to take", "taking", "take"], "to take"],
+   ["She hopes ___ a team leader next year.", ["becoming", "to become", "become"], "to become"],
+   ["We plan ___ a new office in Boston.", ["open", "to open", "opening"], "to open"],
+   ["I ___ like to attend a training course.", ["would", "will", "am"], "would"],
+   ["What do you want ___ next year?", ["to achieve", "achieve", "achieving"], "to achieve"],
+   ["He ___ to get a promotion before December.", ["hopes", "hope", "hoping"], "hopes"]
+  ]
+ },
+ "piege": [
+  ["I want an augmentation.", "I would like a pay rise.", "Une augmentation de salaire = « a pay rise » (UK) ou « a raise » (US). Et avec un manager, « I would like » est plus poli que « I want »."],
+  ["I would like to do a formation.", "I would like to attend a training course.", "« Formation » professionnelle = « training » ou « a training course ». En anglais, « formation » veut dire une forme ou une structure."]
+ ],
+ "writing": "Écris un email (80 à 120 mots) à ton/ta manager pour demander un rendez-vous afin de parler de ton évolution. Mentionne deux résultats de l'année, deux objectifs (would like to, plan to, hope to) et demande une formation ou une promotion. Propose deux créneaux.",
+ "writingModel": "Subject: Meeting request – my career development\n\nDear Ms Harper,\n\nI hope you are well. I would like to ask for a short meeting next week to discuss my career development.\n\nThis year, I achieved all my sales targets and I trained two new colleagues. I would like to take on more responsibility, and I hope to become a team leader next year. I also plan to improve my presentation skills, so I would like to attend a training course.\n\nWould Tuesday or Wednesday afternoon suit you?\n\nThank you for your time.\n\nBest regards,\nBen Turner",
+ "writingNotes": "Vérifier : un objet clair, une demande polie (I would like to ask for…), des résultats concrets au past simple, au moins deux objectifs avec « to + verbe » (would like to, plan to, hope to), un ton positif et modeste, une proposition de créneaux et une formule de politesse.",
+ "speaking": "Jeu de rôle « performance review » en binômes : un(e) manager et un(e) employé(e). L'employé(e) présente trois résultats de l'année, reconnaît un point à améliorer, annonce deux objectifs et demande une formation ou une promotion. Le/la manager donne un retour positif, un point à améliorer et répond à la demande. Puis échangez les rôles.",
+ "speakingNotes": "Vérifier l'emploi de would like to / plan to / hope to / want to + verbe (sans -ing), le past simple pour les résultats, les chiffres dits correctement, et un ton poli et confiant (Thank you for your feedback. Could I…?). Encourager l'élève à appuyer chaque demande par un résultat.",
+ "homework": "Enregistre une vidéo d'une minute comme si tu étais en entretien annuel : présente deux ou trois résultats de ton année, un point que tu veux améliorer et tes objectifs pour l'année prochaine (I would like to…, I plan to…, I hope to…). Termine par une demande polie (formation, nouvelles responsabilités ou promotion).",
+ "tf": [
+  ["Megan's manager is Patrick Doyle.", true, "« her annual performance review with her manager, Patrick Doyle »."],
+  ["Megan's satisfaction score was the lowest in the team.", false, "It was 94%, the best in the team."],
+  ["Megan wrote a guide for the new booking system.", true, "« wrote a simple guide for the new booking system »."],
+  ["Megan plans to ask for a pay rise.", false, "She wants to ask for a promotion and a training course in leadership."]
+ ],
+ "extra": [
+  ["I'd like ___ my English.", ["to improve", "improving", "improve"], "to improve", "Would like + to + verbe de base."],
+  ["Next year, we plan ___ two new products.", ["launching", "to launch", "launch"], "to launch", "Plan + to + verbe : prévoir de faire."],
+  ["Could I ask for a ___? I've worked here for five years.", ["pay rise", "augmentation", "salary up"], "pay rise", "Augmentation de salaire = a pay rise (UK) / a raise (US)."],
+  ["She ___ to become Sales Director one day.", ["hopes", "hope", "is hope"], "hopes", "Present simple à la 3e personne : she hopes (avec -s)."],
+  ["Thank you for your ___. It's very helpful.", ["feedback", "feedbacks", "return"], "feedback", "« Feedback » est indénombrable : pas de -s."],
+  ["I ___ all my targets this year.", ["achieved", "realised", "arrived"], "achieved", "Atteindre / réaliser un objectif = to achieve a target."],
+  ["What would you ___ to do next year?", ["like", "want", "hope"], "like", "Question polie : What would you like to do?"],
+  ["My main ___ for next year is to lead a team.", ["goal", "goals", "gold"], "goal", "Objectif = goal ; singulier après « my main… is »."],
+  ["I don't want ___ in the same job forever.", ["to stay", "staying", "stay"], "to stay", "Want + to + verbe, aussi à la forme négative."],
+  ["One ___ to improve is time management.", ["area", "zone", "place"], "area", "Point à améliorer = an area to improve."]
+ ],
+ "gaps": [
+  ["Your sales went up by twelve ____, and our clients often tell me how helpful you are.", ["percent", "people", "points"], "percent"],
+  ["You also ____ two new team members, and they're doing very well.", ["trained", "trains", "training"], "trained"],
+  ["Next year, I'd like you to send them every Friday before ____.", ["noon", "night", "Monday"], "noon"],
+  ["You told me you want to ____ a team leader.", ["become", "becoming", "became"], "become"],
+  ["To prepare, I plan to send you on a leadership ____ course in March.", ["training", "trainer", "train"], "training"]
+ ]
+}

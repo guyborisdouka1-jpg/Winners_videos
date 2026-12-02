@@ -1,0 +1,117 @@
+{
+ "n": 8,
+ "id": "u05l1",
+ "unit": 5,
+ "lesson": 1,
+ "title": "Phone Calls and Messages",
+ "vocab": [
+  ["to call back", "rappeler"],
+  ["to put someone through (to)", "passer quelqu'un (au téléphone) / transférer un appel"],
+  ["to hold the line", "patienter (au téléphone)"],
+  ["to take a message", "prendre un message"],
+  ["to leave a message", "laisser un message"],
+  ["voicemail", "messagerie vocale"],
+  ["extension", "poste (numéro de téléphone interne)"],
+  ["to spell", "épeler"],
+  ["to be on another line", "être déjà en ligne"],
+  ["switchboard", "standard (téléphonique)"],
+  ["caller", "la personne qui appelle / correspondant"],
+  ["to get back to someone", "revenir vers quelqu'un / recontacter"]
+ ],
+ "phrases": [
+  ["Good morning, Northgate Insurance. How can I help you?", "goud MOR-ning, NORS-guèït in-CHOU-reuns. haou kèn aï HÈLP iou?", "Bonjour, Northgate Insurance. Que puis-je faire pour vous ?"],
+  ["Could I speak to Mr Walsh, please?", "koud aï SPIK tou MIS-teur WOLCH, pliz?", "Pourrais-je parler à M. Walsh, s'il vous plaît ?"],
+  ["One moment, please. I'll put you through.", "WEUN MO-meunt, pliz. aïl POUT iou SROU", "Un instant, s'il vous plaît. Je vous le passe."],
+  ["I'm afraid she's in a meeting. Can I take a message?", "aïm eu-FRÈÏD chiz in eu MI-ting. kèn aï TÈÏK eu MÈ-sidj?", "Je suis désolé(e), elle est en réunion. Puis-je prendre un message ?"],
+  ["Could you spell that, please?", "koud iou SPÈL zèt, pliz?", "Pourriez-vous épeler, s'il vous plaît ?"],
+  ["I'll ask him to call you back this afternoon.", "aïl ASK him tou KOL iou BÈK zis af-teur-NOUN", "Je lui demanderai de vous rappeler cet après-midi."]
+ ],
+ "reading": {
+  "title": "Taking Good Messages",
+  "paras": [
+   "Megan Price works on the switchboard at Northgate Insurance, a company with offices in Leeds and York. Every day, she answers about eighty calls. Most callers want to speak to someone in the Claims Department, but the staff there are often on another line or in meetings. Megan's job is to make sure that every caller gets a quick and polite answer.",
+   "When a person is not available, Megan never says \"Call again later.\" Instead, she offers to help: \"I'm afraid Mr Walsh is in a meeting. Can I take a message?\" She always writes down five things: the caller's name, the company, the phone number, the reason for the call and the best time to call back. If a name is difficult, she asks the caller to spell it, and she reads the phone number back to check it.",
+   "Last week, a new client called three times about an urgent claim. The third time, Megan said, \"Please hold the line. I'll find someone for you right now.\" Then she put him through to the Claims Manager, Helen Ford. The next day, the client sent an email to thank her. \"A good message saves time,\" says Megan. \"And a happy caller is a happy client.\""
+  ],
+  "q": [
+   "How many calls does Megan answer every day?",
+   "Why are the staff in the Claims Department often not available?",
+   "What five things does Megan write down in a message?",
+   "What does she do if a name is difficult?",
+   "Who did Megan put the new client through to?"
+  ],
+  "a": [
+   "About eighty calls.",
+   "Because they are often on another line or in meetings.",
+   "The caller's name, the company, the phone number, the reason for the call and the best time to call back.",
+   "She asks the caller to spell it.",
+   "To the Claims Manager, Helen Ford."
+  ]
+ },
+ "listening": {
+  "title": "A Message for Emma",
+  "speaker": "Simon Hughes, Account Manager",
+  "script": "Hello Emma, it's Simon Hughes from the London office. It's Tuesday morning, about ten fifteen. I'm calling about the meeting with Bradford Foods next week. The client wants to move it from Thursday to Friday morning, and I need to know if that's OK for you. Could you call me back today, please? My number is oh two oh, seven nine four six, three one eight two. I'll say that again: oh two oh, seven nine four six, three one eight two. I'm in the office until half past five. If I'm not at my desk, just leave a message with Kate on reception, and I'll call you back first thing tomorrow. Also, I'll send you the new agenda by email this afternoon, so please have a quick look at it. Thanks a lot, Emma. Speak to you soon. Bye for now.",
+  "q": [
+   "Who is calling, and from which office?",
+   "Why is he calling?",
+   "What is his phone number?",
+   "Until what time is he in the office?",
+   "What will he send Emma this afternoon?"
+  ],
+  "a": [
+   "Simon Hughes, from the London office.",
+   "Because the client, Bradford Foods, wants to move next week's meeting from Thursday to Friday morning.",
+   "020 7946 3182.",
+   "Until half past five.",
+   "The new agenda, by email."
+  ]
+ },
+ "grammar": {
+  "focus": "Will pour proposer et décider sur le moment",
+  "rule": "On utilise <b>will</b> (souvent contracté en <b>'ll</b>) quand on décide ou qu'on propose quelque chose <b>au moment où l'on parle</b> : <i>Hold on, I'll put you through. I'll call him back.</i> Pour proposer poliment son aide, on dit aussi <b>Shall I…?</b> : <i>Shall I take a message?</i> Après will, le verbe reste à la base, sans « to » et sans « -s » : <i>She'll call you back.</i>",
+  "items": [
+   ["Mr Walsh is busy. ___ take a message?", ["Shall I", "Will I to", "Do I"], "Shall I"],
+   ["Hold the line, please. I ___ you through now.", ["'ll put", "put", "am putting to"], "'ll put"],
+   ["The phone is ringing. — Don't worry, I ___ it.", ["'ll answer", "answers", "to answer"], "'ll answer"],
+   ["She'll ___ you back this afternoon.", ["call", "to call", "calls"], "call"],
+   ["I can't hear you very well. I ___ you back on another line.", ["'ll call", "calling", "calls"], "'ll call"],
+   ["It's a difficult name. I ___ it for you: H-U-G-H-E-S.", ["'ll spell", "spells", "to spell"], "'ll spell"]
+  ]
+ },
+ "piege": [
+  ["I will pass you Mr Walsh.", "I'll put you through to Mr Walsh.", "« Passer quelqu'un » au téléphone se dit « to put someone through to… ». « To pass » veut dire « passer un objet » ou « réussir un examen »."],
+  ["Can I let a message?", "Can I leave a message?", "Laisser un message = to leave a message. « To let » veut dire « permettre / laisser faire » (Let me help you)."]
+ ],
+ "writing": "Tu as pris un message téléphonique pour une collègue absente. Écris-lui un email (80 à 100 mots) : qui a appelé, de quelle entreprise, à quel moment, pourquoi, le numéro à rappeler et quand rappeler. Termine en proposant ton aide avec « I'll… » ou « Shall I…? ».",
+ "writingModel": "Subject: Phone message from Bradford Foods\n\nHi Helen,\n\nMark Collins from Bradford Foods called you this morning at about 10.30. He wants to talk about the delivery dates for next month, because his warehouse is closed on 15 and 16 June. Could you call him back today, if possible? His number is 0113 496 0215, extension 24. He is in the office until 5 pm.\n\nI'll send you his email address in a minute. Shall I book a short meeting with him for tomorrow?\n\nBest regards,\nDaniel",
+ "writingNotes": "Vérifier : un objet clair, les cinq informations essentielles (nom, entreprise, heure, raison, numéro), une demande polie (Could you call him back…?), une proposition avec « I'll… » ou « Shall I…? », et une formule de politesse finale. Accepter des phrases courtes et simples.",
+ "speaking": "Jeu de rôle au téléphone, dos à dos (on ne se voit pas). L'élève A appelle une entreprise et demande à parler à une personne précise. L'élève B est au standard : la personne est absente (en réunion, en déplacement, déjà en ligne). B propose de prendre un message, fait épeler le nom, répète le numéro pour vérifier et promet un rappel avec « I'll… ». Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier : la formule d'accueil (Good morning, [company]. How can I help you?), « I'm afraid… », « Can I take a message? », l'épellation et la lecture des chiffres un par un, et l'usage de « I'll put you through / I'll ask her to call you back ». Corriger les « I will pass you » et « let a message ».",
+ "homework": "Enregistre une vidéo d'une minute : tu laisses un message sur la messagerie vocale d'un client. Donne ton nom, ton entreprise, la raison de ton appel, ton numéro (deux fois, lentement) et quand on peut te rappeler. Termine par une phrase avec « I'll… ».",
+ "tf": [
+  ["Megan works in the Claims Department.", false, "She works on the switchboard."],
+  ["Megan answers about eighty calls every day.", true, "« Every day, she answers about eighty calls. »"],
+  ["When someone is not available, Megan asks the caller to call again later.", false, "She never says « Call again later »: she offers to take a message."],
+  ["The new client sent Megan an email to thank her.", true, "« The next day, the client sent an email to thank her. »"]
+ ],
+ "extra": [
+  ["Hello, Bradford Foods. How ___ I help you?", ["can", "will", "do"], "can", "Formule d'accueil standard : How can I help you?"],
+  ["Could I speak ___ Ms Ford, please?", ["to", "at", "for"], "to", "Parler à quelqu'un = to speak to someone."],
+  ["Please hold the ___. I'll check if she's here.", ["line", "phone call", "wire"], "line", "Patienter au téléphone = to hold the line."],
+  ["I'm afraid she's ___ another line.", ["on", "in", "at"], "on", "Être déjà en ligne = to be on another line."],
+  ["___ I ask her to call you back?", ["Shall", "Will", "Do"], "Shall", "Pour proposer son aide : Shall I…?"],
+  ["Can I ___ a message for him?", ["take", "do", "make"], "take", "Prendre un message = to take a message."],
+  ["I'll ___ you through to the Sales Department.", ["put", "pass", "give"], "put", "Transférer un appel = to put someone through."],
+  ["Could you ___ your surname, please?", ["spell", "spelling", "spells"], "spell", "Après « Could you », le verbe reste à la base : spell."],
+  ["Don't worry, I ___ him the message right away.", ["'ll give", "giving", "gives"], "'ll give", "Décision prise sur le moment → will ('ll) + verbe à la base."],
+  ["Sorry, the line is bad. I ___ you back in two minutes.", ["'ll call", "call to", "am call"], "'ll call", "Décision immédiate → I'll call you back."]
+ ],
+ "gaps": [
+  ["I'm calling about the meeting with Bradford Foods next ____.", ["week", "month", "day"], "week"],
+  ["Could you call me ____ today, please?", ["back", "again", "up"], "back"],
+  ["I'm in the office until half past ____.", ["five", "four", "six"], "five"],
+  ["If I'm not at my desk, just leave a ____ with Kate on reception", ["message", "note", "call"], "message"],
+  ["I'll send you the new ____ by email this afternoon", ["agenda", "number", "report"], "agenda"]
+ ]
+}

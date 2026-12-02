@@ -1,0 +1,117 @@
+{
+ "n": 5,
+ "id": "u03l2",
+ "unit": 3,
+ "lesson": 2,
+ "title": "Talking About Your Strengths and Experience",
+ "vocab": [
+  ["strength", "point fort / qualité"],
+  ["weakness", "point faible"],
+  ["hard-working", "travailleur / travailleuse"],
+  ["organised", "organisé(e)"],
+  ["flexible", "souple / adaptable"],
+  ["to solve a problem", "résoudre un problème"],
+  ["to meet a deadline", "respecter un délai"],
+  ["to speak in public", "parler en public"],
+  ["to improve", "s'améliorer / améliorer"],
+  ["feedback", "retour / commentaires"],
+  ["fluent", "courant (pour une langue)"],
+  ["to take a course", "suivre une formation / un cours"]
+ ],
+ "phrases": [
+  ["I'm good at solving problems.", "aïm GOUD èt SOL-ving PRO-bleumz", "Je suis doué(e) pour résoudre les problèmes."],
+  ["I can speak English and French.", "aï KÈN SPIK ING-lich ènd FRÈNCH", "Je parle anglais et français."],
+  ["I'm able to work under pressure.", "aïm ÈÏ-beul tou WEURK EUN-deur PRÈ-cheur", "Je suis capable de travailler sous pression."],
+  ["My main strength is organisation.", "maï MÈÏN STRÈNGS iz or-gueu-naï-ZÈÏ-cheun", "Mon principal point fort, c'est l'organisation."],
+  ["I'm not very good at public speaking, so I'm taking a course.", "aïm not VÈ-ri goud èt PEU-blik SPI-king, so aïm TÈÏ-king eu KORS", "Je ne suis pas très à l'aise pour parler en public, alors je suis une formation."],
+  ["I always meet my deadlines.", "aï OL-ouèïz MIT maï DÈD-laïnz", "Je respecte toujours mes délais."]
+ ],
+ "reading": {
+  "title": "Three Candidates, One Job",
+  "paras": [
+   "Last week, Harbour Lights Media, a small advertising agency in Sydney, interviewed three candidates for the job of Marketing Assistant. Here are some notes from the recruiter, Kate Morgan.",
+   "Ben Walker is very good at designing social media posts, and he can use all the main design programs. He is creative and friendly. But he couldn't give clear examples of his results, and his weakness is important for this job: he is not very good at meeting deadlines. Chloe Adams can speak English, Spanish and Italian fluently. She worked in a hotel for four years, so she is good at dealing with customers. She doesn't have much experience in marketing, but she is taking an online course and she learns very quickly.",
+   "Ryan O'Neill was able to give excellent examples. In his last job, he organised an online campaign that brought 300 new clients to the company. When Kate asked about his weakness, he answered honestly: two years ago, he wasn't able to speak in public. So he joined a speaking club, and now he can give presentations with confidence. Kate's decision: Ryan is the strongest candidate, but she wants to see Chloe again for a second interview."
+  ],
+  "q": [
+   "What job are the three candidates applying for?",
+   "What is Ben good at?",
+   "Which languages can Chloe speak?",
+   "What did Ryan do about his weakness?",
+   "What is Kate's decision?"
+  ],
+  "a": [
+   "Marketing Assistant at Harbour Lights Media.",
+   "He is good at designing social media posts, and he can use all the main design programs.",
+   "English, Spanish and Italian.",
+   "He joined a speaking club, and now he can give presentations with confidence.",
+   "Ryan is the strongest candidate, but she wants to see Chloe again for a second interview."
+  ]
+ },
+ "listening": {
+  "title": "What Recruiters Want to Hear",
+  "speaker": "Helen Price, recruitment consultant",
+  "script": "Hello, I'm Helen Price, and I'm a recruitment consultant in Edinburgh. When I ask candidates about their strengths, I don't want a long list of adjectives. Anyone can say, I'm hard-working and creative. I want examples. So, if you're good at solving problems, tell me about a problem you solved. If you can speak three languages, tell me when you used them at work. Now, about weaknesses. Please don't say, I'm a perfectionist. Every recruiter has heard that a thousand times! Choose a real weakness, but not a serious one, and explain what you are doing about it. For example: two years ago, I wasn't able to speak in public, so I took a course, and now I can give short presentations. That's a great answer. It shows me you're honest and you're able to learn. And that's exactly what employers are looking for.",
+  "q": [
+   "Where does Helen Price work?",
+   "What does she want candidates to give her, instead of a long list of adjectives?",
+   "Which answer about weaknesses should candidates avoid?",
+   "What kind of weakness should you choose?",
+   "What does the good example answer show the recruiter?"
+  ],
+  "a": [
+   "In Edinburgh. She is a recruitment consultant.",
+   "Examples.",
+   "« I'm a perfectionist. »",
+   "A real weakness, but not a serious one, and you should explain what you are doing about it.",
+   "That the candidate is honest and able to learn."
+  ]
+ },
+ "grammar": {
+  "focus": "Parler de ses compétences : can, could, be able to, be good at",
+  "rule": "<b>Can</b> + verbe (présent) et <b>could</b> + verbe (passé) expriment une capacité : <i>I can speak Spanish. When I was a student, I could work at night.</i> <b>Be able to</b> s'utilise aux autres temps : <i>I wasn't able to speak in public, but now I'm able to give presentations. I will be able to start in May.</i> Après <b>be good at</b>, le verbe prend <b>-ing</b> : <i>She is good at solving problems.</i>",
+  "items": [
+   ["I'm good at ___ with customers.", ["dealing", "deal", "to deal"], "dealing"],
+   ["She ___ speak three languages.", ["can", "cans", "is can"], "can"],
+   ["Two years ago, I ___ use this software, but now I can.", ["couldn't", "can't", "can"], "couldn't"],
+   ["Will you be ___ to start on Monday?", ["able", "can", "could"], "able"],
+   ["He is very good ___ organising events.", ["at", "in", "for"], "at"],
+   ["I wasn't able ___ the report on time.", ["to finish", "finish", "finishing"], "to finish"]
+  ]
+ },
+ "piege": [
+  ["I am good in English.", "I am good at English.", "« Être bon en… » se traduit par « good AT », jamais « good in »."],
+  ["I can to work under pressure.", "I can work under pressure.", "Après « can » ou « could », pas de « to » : le verbe suit directement. Mais on dit « I am able TO work »."]
+ ],
+ "writing": "Un recruteur te demande par email de décrire tes deux principaux points forts et un point faible. Écris ta réponse (80 à 120 mots) avec un exemple concret pour chaque point fort, et explique ce que tu fais pour améliorer ton point faible.",
+ "writingModel": "Dear Ms Morgan,\n\nThank you for your email. Here is my answer to your question.\n\nMy first strength is organisation. I am good at planning my work, and I always meet my deadlines. Last year, I organised a training day for sixty employees. My second strength is languages: I can speak French, English and some Spanish, so I am able to deal with international customers.\n\nMy weakness is public speaking. In the past, I couldn't speak in front of a big group. I am now taking a course, and I can give short presentations with more confidence.\n\nKind regards,\nDaniel Fraser",
+ "writingNotes": "Vérifier : un exemple précis pour chaque point fort, be good at + -ing, can / could sans « to », be able to bien utilisé, un point faible réel mais pas grave suivi d'une solution, une formule d'appel et une formule de fin adaptées.",
+ "speaking": "Jeu de rôle « points forts et points faibles ». Par deux : A est le recruteur et demande : What are your main strengths? Can you give me an example? What is your main weakness? What are you doing about it? B répond avec un exemple concret à chaque fois. Puis on inverse les rôles.",
+ "speakingNotes": "Vérifier : be good at + -ing, can sans « to », un exemple concret après chaque qualité, un point faible honnête suivi d'une solution (so I'm taking a course…). Refuser poliment la réponse « I'm a perfectionist » et demander un vrai exemple.",
+ "homework": "Enregistre une vidéo d'une minute : présente deux points forts avec un exemple pour chacun, puis un point faible et ce que tu fais pour progresser. Utilise can, could, be able to et be good at.",
+ "tf": [
+  ["Ben is very good at meeting deadlines.", false, "His weakness is that he is not very good at meeting deadlines."],
+  ["Chloe worked in a hotel for four years.", true, "« She worked in a hotel for four years »."],
+  ["Ryan's campaign brought 3,000 new clients to his company.", false, "It brought 300 new clients."],
+  ["Kate wants to see Chloe again.", true, "« she wants to see Chloe again for a second interview »."]
+ ],
+ "extra": [
+  ["I ___ use Excel very well.", ["can", "am able", "good at"], "can", "Can + verbe à la base, sans « to »."],
+  ["She is good at ___ presentations.", ["giving", "give", "to give"], "giving", "Après « good at », verbe en -ing."],
+  ["When I was younger, I ___ work long hours.", ["could", "can", "am able"], "could", "Capacité dans le passé → could."],
+  ["I hope I will be ___ to help you.", ["able", "can", "could"], "able", "Au futur, on utilise will be able to (pas « will can »)."],
+  ["He can ___ fluent Spanish.", ["speak", "speaks", "to speak"], "speak", "Après can, verbe à la base sans -s."],
+  ["My main ___ is that I'm very organised.", ["strength", "force", "strong"], "strength", "Point fort = strength (pas « force »)."],
+  ["I sometimes find it difficult to ___ deadlines.", ["meet", "respect", "keep up"], "meet", "Respecter un délai = to meet a deadline."],
+  ["I'm not very good at speaking in ___.", ["public", "publicly", "the public speaking"], "public", "Parler en public = to speak in public."],
+  ["She is very ___: she works hard every day.", ["hard-working", "hard-worked", "hardly working"], "hard-working", "Travailleur = hard-working (« hardly » veut dire « à peine »)."],
+  ["My manager gave me some useful ___ on my report.", ["feedback", "feedbacks", "a feedback"], "feedback", "Feedback est indénombrable : pas de -s ni de « a »."]
+ ],
+ "gaps": [
+  ["I want ____.", ["examples", "adjectives", "weaknesses"], "examples"],
+  ["if you're good at ____ problems", ["solving", "solve", "to solve"], "solving"],
+  ["If you can speak three ____, tell me when you used them at work.", ["languages", "adjectives", "courses"], "languages"],
+  ["I wasn't able to speak in public, so I took a ____", ["course", "break", "picture"], "course"],
+  ["It shows me you're honest and you're ____ to learn.", ["able", "can", "good"], "able"]
+ ]
+}

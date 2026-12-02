@@ -1,0 +1,379 @@
+{
+ "n": 1,
+ "id": "u01l1",
+ "unit": 1,
+ "lesson": 1,
+ "title": "First Day at Hartwell & Co.",
+ "vocab": [
+  [
+   "colleague",
+   "collègue"
+  ],
+  [
+   "department",
+   "service / département"
+  ],
+  [
+   "line manager",
+   "responsable hiérarchique direct"
+  ],
+  [
+   "to be in charge of",
+   "être responsable de"
+  ],
+  [
+   "to report to",
+   "être sous la responsabilité de / rendre compte à"
+  ],
+  [
+   "staff",
+   "le personnel"
+  ],
+  [
+   "headquarters (HQ)",
+   "siège social"
+  ],
+  [
+   "to join a company",
+   "intégrer une entreprise"
+  ],
+  [
+   "business card",
+   "carte de visite"
+  ],
+  [
+   "job title",
+   "intitulé de poste"
+  ],
+  [
+   "to deal with",
+   "s'occuper de / traiter"
+  ],
+  [
+   "team",
+   "équipe"
+  ]
+ ],
+ "phrases": [
+  [
+   "I work for Hartwell & Co.",
+   "aï WEURK for HART-wèl ènd KO",
+   "Je travaille pour Hartwell & Co."
+  ],
+  [
+   "I'm in charge of customer accounts.",
+   "aïm in TCHARDJ ov KEUS-teu-meur eu-KAOUNTS",
+   "Je suis responsable des comptes clients."
+  ],
+  [
+   "I report to the Sales Manager.",
+   "aï ri-PORT tou zeu SÈÏLZ MÈ-ni-djeur",
+   "Je suis sous la responsabilité du directeur commercial."
+  ],
+  [
+   "At the moment, I'm working on a new project.",
+   "èt zeu MO-meunt, aïm WEUR-king on eu niou PRO-djèkt",
+   "En ce moment, je travaille sur un nouveau projet."
+  ],
+  [
+   "Nice to meet you. Here's my business card.",
+   "naïs tou MIT iou. HIRZ maï BIZ-nis KARD",
+   "Enchanté(e). Voici ma carte de visite."
+  ],
+  [
+   "Let me introduce you to my colleague, Tom.",
+   "lèt mi in-tro-DIOUS iou tou maï KO-lig, TOM",
+   "Laissez-moi vous présenter mon collègue, Tom."
+  ]
+ ],
+ "reading": {
+  "title": "A New Start",
+  "paras": [
+   "Hi everyone, I'm Olivia Grant and I've just joined Hartwell & Co., a logistics company with its headquarters in Manchester. My job title is Marketing Assistant, and I work in the Marketing Department on the third floor. I report to Daniel Brooks, the Marketing Manager, who is in charge of a team of six people.",
+   "On my first morning, Daniel introduced me to the staff. \"Olivia, this is Priya. She deals with our social media accounts. And this is Tom, who looks after our big clients in Ireland.\" Everyone was very welcoming, and Priya showed me how our booking system works.",
+   "At the moment, the team is preparing a new spring campaign, so everybody is very busy. I usually start work at 8.30 and finish at 5, but this week I'm staying a little later to learn the systems. Tomorrow I'm meeting the Sales team at lunch. So far, so good!"
+  ],
+  "q": [
+   "What is Olivia's job title, and who does she report to?",
+   "Where are the company's headquarters?",
+   "What does Priya deal with?",
+   "Why is the team very busy at the moment?",
+   "What is different about Olivia's working hours this week?"
+  ],
+  "a": [
+   "She is a Marketing Assistant, and she reports to Daniel Brooks, the Marketing Manager.",
+   "In Manchester.",
+   "She deals with the company's social media accounts.",
+   "They are preparing a new spring campaign.",
+   "She is staying a little later this week to learn the systems."
+  ]
+ },
+ "listening": {
+  "title": "Welcome to the Team",
+  "speaker": "Rachel Moore, Head of Sales",
+  "script": "Good morning, everyone, and welcome to Hartwell and Company. My name is Rachel Moore, and I'm the Head of Sales. I'm in charge of a team of twelve people, and I report directly to our Managing Director, Mr Collins. Let me tell you a little about how we work. Our headquarters are here in Manchester, but we also have an office in Dublin. Most of my team deal with clients by phone and email, and they visit customers about once a month. At the moment, we're launching a new delivery service, so we're all very busy. Please don't be shy: if you have a question, just ask your line manager or one of your colleagues. Oh, and before you leave today, please collect your business cards from reception. Once again, welcome to the team. I'm sure you'll enjoy working here.",
+  "q": [
+   "What is Rachel Moore's job title?",
+   "How many people are there in her team?",
+   "Where does the company have a second office?",
+   "Why is the team very busy at the moment?",
+   "What should new staff collect before they leave today?"
+  ],
+  "a": [
+   "She is the Head of Sales.",
+   "Twelve people.",
+   "In Dublin.",
+   "Because they are launching a new delivery service.",
+   "Their business cards, from reception."
+  ]
+ },
+ "grammar": {
+  "focus": "Present simple ou present continuous ?",
+  "rule": "Le <b>present simple</b> sert pour ton poste et tes habitudes (ce qui est vrai en général) : <i>I work in Marketing. I report to Daniel.</i> Le <b>present continuous</b> (am / is / are + -ing) sert pour ce qui se passe en ce moment ou qui est temporaire : <i>This week, I'm working late. We're preparing a new campaign.</i>",
+  "items": [
+   [
+    "I ___ to the Marketing Manager.",
+    [
+     "report",
+     "am reporting",
+     "reports"
+    ],
+    "report"
+   ],
+   [
+    "This month, we ___ a new campaign.",
+    [
+     "prepare",
+     "are preparing",
+     "prepares"
+    ],
+    "are preparing"
+   ],
+   [
+    "Mark usually ___ to Edinburgh twice a month.",
+    [
+     "travels",
+     "is travelling",
+     "travel"
+    ],
+    "travels"
+   ],
+   [
+    "Rachel can't talk now: she ___ a client.",
+    [
+     "meets",
+     "is meeting",
+     "meet"
+    ],
+    "is meeting"
+   ],
+   [
+    "Priya ___ with our social media accounts.",
+    [
+     "deals",
+     "is dealing",
+     "deal"
+    ],
+    "deals"
+   ],
+   [
+    "This week, I ___ late to learn the systems.",
+    [
+     "stay",
+     "am staying",
+     "stays"
+    ],
+    "am staying"
+   ]
+  ]
+ },
+ "piege": [
+  [
+   "I am working at Hartwell since 2022.",
+   "I have worked at Hartwell since 2022.",
+   "Avec « since » (depuis), on n'utilise pas le présent comme en français : on dit « I have worked » (present perfect)."
+  ],
+  [
+   "I work in a society.",
+   "I work for a company.",
+   "« Society » veut dire « la société » au sens de la population. Une entreprise, c'est « a company » ou « a firm »."
+  ]
+ ],
+ "writing": "Écris un email (80 à 100 mots) à ta nouvelle équipe pour te présenter : ton nom, ton intitulé de poste, ton service, la personne à qui tu rends compte, ce dont tu t'occupes et un projet sur lequel tu travailles en ce moment.",
+ "writingModel": "Subject: Hello from your new colleague\n\nDear all,\n\nMy name is Sarah Mitchell and I have just joined the Finance Department as an Accounts Assistant. I report to James Carter, the Finance Manager. I deal with supplier invoices and I help prepare the monthly reports. At the moment, I am learning our accounting software and working on the end-of-year budget.\n\nI am very happy to be part of the team. Please feel free to contact me if you need anything.\n\nBest regards,\nSarah Mitchell",
+ "writingNotes": "Vérifier : un objet clair, une formule d'appel (Dear all / Hello everyone), le present simple pour le poste et les tâches, le present continuous pour le projet actuel, et une formule de politesse finale (Best regards).",
+ "speaking": "Jeu de rôle « networking ». Chaque élève reçoit une carte avec un poste et une entreprise inventés. Circule dans la classe et présente-toi à quatre collègues. Pose trois questions (What do you do? Who do you report to? What are you working on at the moment?), puis échangez vos cartes de visite.",
+ "speakingNotes": "Vérifier que chaque élève se présente en 3 ou 4 phrases claires, utilise « I'm in charge of… / I report to… », pose les trois questions et conclut poliment (Nice to meet you. Here's my card.).",
+ "homework": "Enregistre une vidéo d'une minute : ton « elevator pitch ». Présente-toi comme si tu rencontrais un nouveau client : ton poste, ton entreprise, tes responsabilités et un projet en cours. Parle lentement et clairement.",
+ "tf": [
+  [
+   "Olivia works in the Finance Department.",
+   false,
+   "She works in the Marketing Department."
+  ],
+  [
+   "Daniel Brooks is in charge of a team of six people.",
+   true,
+   "« who is in charge of a team of six people »."
+  ],
+  [
+   "Tom looks after the company's big clients in Ireland.",
+   true,
+   "« Tom, who looks after our big clients in Ireland »."
+  ],
+  [
+   "Olivia is leaving early this week.",
+   false,
+   "She is staying a little later to learn the systems."
+  ]
+ ],
+ "extra": [
+  [
+   "She ___ for a bank in London.",
+   [
+    "works",
+    "is working",
+    "work"
+   ],
+   "works",
+   "Son emploi en général → present simple, avec -s à la 3e personne."
+  ],
+  [
+   "Sorry, I can't talk. I ___ a report right now.",
+   [
+    "write",
+    "am writing",
+    "writes"
+   ],
+   "am writing",
+   "« right now » → action en cours : present continuous."
+  ],
+  [
+   "Who do you ___ to?",
+   [
+    "report",
+    "reporting",
+    "reports"
+   ],
+   "report",
+   "Après « do », le verbe reste à la base : report."
+  ],
+  [
+   "Our team ___ new clients every month.",
+   [
+    "is meeting",
+    "meets",
+    "meet"
+   ],
+   "meets",
+   "Habitude (every month) → present simple."
+  ],
+  [
+   "I'm ___ charge of the Dublin office.",
+   [
+    "on",
+    "in",
+    "at"
+   ],
+   "in",
+   "Être responsable de = to be IN charge of."
+  ],
+  [
+   "Let me ___ you to my colleague.",
+   [
+    "present",
+    "introduce",
+    "presentate"
+   ],
+   "introduce",
+   "Présenter une personne = to introduce."
+  ],
+  [
+   "He is the ___ of the Sales Department.",
+   [
+    "head",
+    "chief of",
+    "boss of the"
+   ],
+   "head",
+   "Le chef d'un service = the head of the department."
+  ],
+  [
+   "We ___ a new website this month.",
+   [
+    "launch",
+    "are launching",
+    "launches"
+   ],
+   "are launching",
+   "Projet en cours, temporaire → present continuous."
+  ],
+  [
+   "I work ___ Hartwell & Co.",
+   [
+    "for",
+    "at the",
+    "by"
+   ],
+   "for",
+   "Travailler pour une entreprise = to work for."
+  ],
+  [
+   "What ___ you do? — I'm an accountant.",
+   [
+    "are",
+    "do",
+    "does"
+   ],
+   "do",
+   "What do you do? = Quel est ton métier ?"
+  ]
+ ],
+ "gaps": [
+  [
+   "I'm in ____ of a team of twelve people, and I report directly to our Managing Director, Mr Collins.",
+   [
+    "charge",
+    "office",
+    "line"
+   ],
+   "charge"
+  ],
+  [
+   "Our ____ are here in Manchester, but we also have an office in Dublin.",
+   [
+    "headquarters",
+    "colleagues",
+    "cards"
+   ],
+   "headquarters"
+  ],
+  [
+   "Most of my team deal with ____ by phone and email, and they visit customers about once a month.",
+   [
+    "clients",
+    "teams",
+    "titles"
+   ],
+   "clients"
+  ],
+  [
+   "At the moment, we're ____ a new delivery service, so we're all very busy.",
+   [
+    "launching",
+    "launch",
+    "launches"
+   ],
+   "launching"
+  ],
+  [
+   "Oh, and before you leave today, please collect your business ____ from reception.",
+   [
+    "cards",
+    "titles",
+    "teams"
+   ],
+   "cards"
+  ]
+ ]
+}

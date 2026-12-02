@@ -1,0 +1,117 @@
+{
+ "n": 10,
+ "id": "u06l1",
+ "unit": 6,
+ "lesson": 1,
+ "title": "Giving Your Opinion Politely",
+ "vocab": [
+  ["in my opinion", "à mon avis"],
+  ["to agree (with)", "être d'accord (avec)"],
+  ["to disagree", "ne pas être d'accord"],
+  ["option", "option / choix possible"],
+  ["advantage", "avantage"],
+  ["drawback", "inconvénient"],
+  ["reliable", "fiable"],
+  ["cost-effective", "rentable / avantageux"],
+  ["budget", "budget"],
+  ["to suggest", "suggérer / proposer"],
+  ["point of view", "point de vue"],
+  ["I see your point", "je comprends votre point de vue"]
+ ],
+ "phrases": [
+  ["In my opinion, option B is better.", "in maï o-PI-nieun, OP-cheun BI iz BÈ-teur", "À mon avis, l'option B est meilleure."],
+  ["I agree with you.", "aï eu-GRI wiz iou", "Je suis d'accord avec vous."],
+  ["I see your point, but…", "aï SI iour POÏNT, beut", "Je comprends votre point de vue, mais…"],
+  ["I'm not sure I agree.", "aïm not CHOUR aï eu-GRI", "Je ne suis pas sûr(e) d'être d'accord."],
+  ["What about asking for a discount?", "wot eu-BAOUT AS-king for eu DIS-kaount?", "Et si on demandait une remise ?"],
+  ["I think this is the best solution.", "aï SINK zis iz zeu BÈST seu-LOU-cheun", "Je pense que c'est la meilleure solution."]
+ ],
+ "reading": {
+  "title": "Downtown or Near the Airport?",
+  "paras": [
+   "Redwood Marketing is a small agency in Boston with twenty-five employees. The team is growing fast, and the current office is too small, so the company needs to move. Last Tuesday, the managers had a meeting to compare two options: an office downtown and an office near the airport.",
+   "Amanda Lee, the Finance Manager, spoke first. \"In my opinion, the airport office is the best option for our budget,\" she said. \"It's bigger and cheaper than the downtown office, and parking is free. It's also more modern.\" Two other managers agreed with her. They said that a bigger office was more comfortable for the team.",
+   "However, Chris Hall, the Head of Sales, disagreed politely. \"I see your point, Amanda, but the downtown office is closer to our clients, and it's easier to get there by train. For our image, I think it's more important to be in the city.\" The discussion was long, but nobody got angry. In the end, the CEO, Diane Ross, made a suggestion: \"Why don't we visit both offices next week before we decide?\" Everyone agreed that this was the most sensible idea."
+  ],
+  "q": [
+   "Why does Redwood Marketing need to move?",
+   "What are the two options?",
+   "Why does Amanda prefer the airport office?",
+   "What are Chris's arguments for the downtown office?",
+   "What did Diane Ross suggest?"
+  ],
+  "a": [
+   "Because the team is growing and the current office is too small.",
+   "An office downtown and an office near the airport.",
+   "Because it's bigger, cheaper and more modern, and parking is free.",
+   "It's closer to their clients, it's easier to get there by train, and it's better for the company's image.",
+   "She suggested visiting both offices next week before they decide."
+  ]
+ },
+ "listening": {
+  "title": "Choosing a Delivery Partner",
+  "speaker": "Jason Miller, Logistics Coordinator",
+  "script": "Thanks, Laura. I'd like to say a few words about the two options for our new delivery partner. In my opinion, both companies are good, but I think Swift Freight is the better choice for us. Let me explain. Coast Express is cheaper, about eight percent cheaper, and that's important. However, Swift Freight is faster and more reliable. Last year, they delivered ninety-eight percent of orders on time. That's the best result in the market. Also, their drivers are more careful, and they work in more cities than Coast Express. Of course, I know the budget is tight, so I see your point, Kevin. But a late delivery costs us more than a small price difference. Our customers notice that. Maybe we could ask Swift Freight for a small discount. That might be the easiest solution for everyone. What do you all think?",
+  "q": [
+   "Which company does Jason prefer?",
+   "How much cheaper is Coast Express?",
+   "What percentage of orders did Swift Freight deliver on time last year?",
+   "Why does Jason say \"I see your point, Kevin\"?",
+   "What does Jason suggest at the end?"
+  ],
+  "a": [
+   "Swift Freight.",
+   "About eight percent cheaper.",
+   "Ninety-eight percent.",
+   "Because Kevin is worried about the budget, which is tight.",
+   "He suggests asking Swift Freight for a small discount."
+  ]
+ },
+ "grammar": {
+  "focus": "Comparer des options : comparatifs et superlatifs",
+  "rule": "Pour comparer deux options : adjectif court + <b>-er than</b> (<i>cheaper than, faster than</i>) ; adjectif long : <b>more … than</b> (<i>more reliable than</i>). Pour dire « le plus » : <b>the …-est</b> (<i>the cheapest</i>) ou <b>the most</b> (<i>the most efficient</i>). Attention aux irréguliers : <i>good → better → the best ; bad → worse → the worst</i>.",
+  "items": [
+   ["Coast Express is ___ than Swift Freight.", ["cheaper", "more cheap", "cheapest"], "cheaper"],
+   ["Swift Freight is ___ reliable than Coast Express.", ["more", "much", "the most"], "more"],
+   ["I think option A is ___ than option B.", ["better", "gooder", "best"], "better"],
+   ["This is ___ efficient solution for our team.", ["the most", "the more", "most"], "the most"],
+   ["The downtown office is ___ to our clients.", ["closer", "more close", "closest"], "closer"],
+   ["We lost money in March: it was ___ month of the year.", ["the worst", "the baddest", "worse"], "the worst"]
+  ]
+ },
+ "piege": [
+  ["I am agree with you.", "I agree with you.", "En anglais, « agree » est un verbe : on dit « I agree », sans « am ». À la forme négative : « I don't agree » ou « I disagree »."],
+  ["According to me, we should wait.", "In my opinion, we should wait. / I think we should wait.", "« Selon moi » ne se traduit pas par « according to me ». On utilise « In my opinion » ou simplement « I think »."]
+ ],
+ "writing": "Ton responsable hésite entre deux options (deux fournisseurs, deux logiciels, deux hôtels pour un séminaire…). Écris-lui un email (80 à 120 mots) : compare les deux options avec des comparatifs et des superlatifs, donne ton avis poliment et fais une suggestion.",
+ "writingModel": "Subject: Training provider – my opinion\n\nHi Rebecca,\n\nThank you for sending me the two offers for our English training.\n\nIn my opinion, both providers are good. Skyline Training is cheaper than Language Point, and their classes are shorter, so it is easier for the team. However, Language Point is more flexible: we can choose the days and the teachers are more experienced. Their online platform is also the best I have seen.\n\nI think Language Point is the better choice for us. What about asking them for a small discount for a group of ten people?\n\nBest regards,\nPaul",
+ "writingNotes": "Vérifier : au moins trois comparatifs ou superlatifs corrects (cheaper than, more flexible, the best), une expression d'opinion (In my opinion / I think), une suggestion polie (What about + -ing? / Maybe we could…), et pas de « I am agree » ni « according to me ».",
+ "speaking": "Réunion en groupes de trois ou quatre. Votre entreprise doit choisir entre deux options : (a) deux lieux pour la fête de fin d'année, ou (b) deux logiciels de gestion. Chaque élève reçoit une carte avec ses arguments. Donnez votre avis, comparez les options, soyez d'accord ou pas d'accord poliment, puis faites une suggestion pour trouver une solution commune.",
+ "speakingNotes": "Vérifier : In my opinion / I agree / I see your point, but… / I'm not sure I agree / What about…? / Why don't we…? Les élèves doivent utiliser au moins deux comparatifs et un superlatif. Valoriser le ton poli et calme plutôt que la complexité.",
+ "homework": "Enregistre une vidéo d'une minute : compare deux options que tu connais au travail (deux outils, deux fournisseurs, deux façons de travailler). Donne trois différences avec des comparatifs, dis quelle option tu préfères et pourquoi, puis fais une suggestion.",
+ "tf": [
+  ["Redwood Marketing is a large agency in Chicago.", false, "It is a small agency in Boston."],
+  ["The airport office is cheaper than the downtown office.", true, "« It's bigger and cheaper than the downtown office »."],
+  ["Chris agreed with Amanda.", false, "He disagreed politely: he prefers the downtown office."],
+  ["Diane suggested visiting both offices before deciding.", true, "« Why don't we visit both offices next week before we decide? »"]
+ ],
+ "extra": [
+  ["___ my opinion, we should wait until June.", ["In", "On", "At"], "In", "À mon avis = In my opinion."],
+  ["I ___ with you completely.", ["agree", "am agree", "agreeing"], "agree", "« Agree » est un verbe : I agree, sans « am »."],
+  ["I see your ___, but I'm not sure.", ["point", "idea", "look"], "point", "Expression polie : I see your point, but…"],
+  ["This laptop is ___ than the old one.", ["lighter", "more light", "lightest"], "lighter", "Adjectif court (light) → lighter than."],
+  ["It's the ___ expensive option, but it's also the best.", ["most", "more", "much"], "most", "Superlatif d'un adjectif long : the most expensive."],
+  ["The new software is ___ to use than the old one.", ["easier", "more easy", "easiest"], "easier", "Adjectif en -y : easy → easier (y devient i)."],
+  ["Coast Express is cheap, but it isn't very ___: it's often late.", ["reliable", "confident", "trusting"], "reliable", "Fiable = reliable. « Confident » veut dire « sûr de soi »."],
+  ["Why don't we ___ both suppliers?", ["contact", "to contact", "contacting"], "contact", "Why don't we + verbe à la base."],
+  ["What about ___ for a discount?", ["asking", "ask", "to ask"], "asking", "What about + verbe en -ing."],
+  ["The first offer was bad, but the second one was even ___.", ["worse", "worst", "badder"], "worse", "Bad → worse (comparatif irrégulier)."]
+ ],
+ "gaps": [
+  ["I'd like to say a few words about the two ____ for our new delivery partner.", ["options", "opinions", "orders"], "options"],
+  ["In my ____, both companies are good", ["opinion", "point", "view"], "opinion"],
+  ["However, Swift Freight is faster and more ____.", ["reliable", "cheaper", "careful"], "reliable"],
+  ["That's the ____ result in the market.", ["best", "better", "good"], "best"],
+  ["Maybe we could ask Swift Freight for a small ____.", ["discount", "price", "budget"], "discount"]
+ ]
+}
