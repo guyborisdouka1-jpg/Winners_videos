@@ -46,6 +46,7 @@
     if (!a) return;
     var h = a.getAttribute('href') || '';
     var isWa = /wa\.me\/|api\.whatsapp\.com/.test(h), isMail = /^mailto:/i.test(h);
+    if (/^tel:/i.test(h)) { track('Contact', { content_name: (document.title || '') + (hash ? ' #' + hash : ''), method: 'appel' }); return; }
     if (!isWa && !isMail) return;
     var r = ref();
     if (r && !a.dataset.ref) {
