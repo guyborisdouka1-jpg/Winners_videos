@@ -254,15 +254,27 @@ function mcq(box,items,onEnd){
   }
   show();
 }
-/* Questions ouvertes : l'élève écrit, voit la réponse modèle, puis dit s'il avait bon */
+/* Questions ouvertes : correction automatique par mots-clés */
+var OQ_STOP=('the a an and or but of to in on at for with from by as is are was were be been being am do does did have has had it its this that these those there here he she they we you i me my your his her their our them him us who what when where why how which because so very not no yes can could will would should may might must also than then too about into over after before some any all more most just only well really '+
+ 'le la les un une des du de d l et ou mais a au aux en dans sur pour par avec est sont etait il elle ils elles on nous vous je tu ce cet cette ces son sa ses leur leurs mon ma mes ton ta tes qui que quoi ne pas plus tres se y').split(' ');
+function oqTok(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’‘`´]/g,"'").replace(/\([^)]*accept[^)]*\)/g,' ').replace(/[^a-z0-9']+/g,' ').split(' ').map(function(w){return w.replace(/^'+|'+$/g,'').replace(/'s$/,'')}).filter(function(w){return w})}
+function oqSame(a,b){if(a===b)return true;var n=Math.max(4,Math.min(a.length,b.length)-2);return a.length>=4&&b.length>=4&&a.slice(0,n)===b.slice(0,n)}
+function oqCheck(user,model,q){
+  var u=oqTok(user); if(!u.length)return null;
+  var qw=oqTok(q), keys=[];
+  oqTok(model).forEach(function(w){if((w.length>=3||/\d/.test(w))&&OQ_STOP.indexOf(w)<0&&!qw.some(function(z){return oqSame(z,w)})&&keys.indexOf(w)<0)keys.push(w)});
+  if(!keys.length)oqTok(model).forEach(function(w){if(OQ_STOP.indexOf(w)<0&&keys.indexOf(w)<0)keys.push(w)});
+  if(!keys.length)return true;
+  var hit=keys.filter(function(k){return u.some(function(w){return oqSame(w,k)})}).length;
+  return hit/keys.length>=0.6;
+}
 function openQs(box,L,step,qs,ans,onEnd){
   var x=lp(L.id); x.ans=x.ans||{}; var key=step, saved=x.ans[key]||{};
   var h='';
   qs.forEach(function(q,k){
     var v=saved[k]||{};
     h+='<div class="oq" data-k="'+k+'"><p class="q">'+(k+1)+'. '+esc(q)+'</p><textarea rows="2" style="min-height:60px" placeholder="'+(isFR()?'Ta réponse en français…':'Ta réponse en anglais…')+'">'+esc(v.t||'')+'</textarea>'+
-      '<button class="btn b-g sh" style="margin-top:8px">Voir la réponse</button><div class="ans hidden"><div class="model">✔ '+esc(ans[k]||'')+'</div>'+
-      '<div class="row"><button class="btn b-ok yes">J\'avais bon</button><button class="btn b-g no">À revoir</button></div></div><div class="fb"></div></div>';
+      '<button class="btn b-d sh" style="margin-top:8px">✅ Corriger</button><div class="fb"></div><div class="ans hidden"><div class="model">✔ Réponse modèle : '+esc(ans[k]||'')+'</div></div></div>';
   });
   box.innerHTML=h;
   function upd(){
@@ -270,12 +282,19 @@ function openQs(box,L,step,qs,ans,onEnd){
     if(n===qs.length)onEnd(g,qs.length);
   }
   box.querySelectorAll('.oq').forEach(function(el){
-    var k=+el.dataset.k, ta=el.querySelector('textarea');
+    var k=+el.dataset.k, ta=el.querySelector('textarea'), fb=el.querySelector('.fb');
+    function out(r){el.querySelector('.ans').classList.remove('hidden');
+      fb.innerHTML=r==='y'?'<b style="color:var(--ok)">✅ Juste ! Compare avec la réponse modèle.</b>':'<b style="color:var(--p)">❌ Pas tout à fait. Lis la réponse modèle, puis corrige ta réponse et touche encore « Corriger ».</b>';
+      ta.style.borderColor=r==='y'?'var(--ok)':'var(--p)'}
     ta.oninput=function(){saved[k]=saved[k]||{};saved[k].t=ta.value;x.ans[key]=saved;save()};
-    el.querySelector('.sh').onclick=function(){el.querySelector('.ans').classList.remove('hidden');this.classList.add('hidden')};
-    if(saved[k]&&saved[k].r){el.querySelector('.ans').classList.remove('hidden');el.querySelector('.sh').classList.add('hidden');el.querySelector('.fb').textContent=saved[k].r==='y'?'✔ Bien joué':'↺ Relis le texte et réessaie plus tard'}
-    el.querySelector('.yes').onclick=function(){saved[k]=saved[k]||{};saved[k].r='y';x.ans[key]=saved;save();el.querySelector('.fb').textContent='✔ Bien joué';upd()};
-    el.querySelector('.no').onclick=function(){saved[k]=saved[k]||{};saved[k].r='n';x.ans[key]=saved;save();el.querySelector('.fb').textContent='↺ Relis le texte et réessaie plus tard';upd()};
+    el.querySelector('.sh').onclick=function(){
+      var ok=oqCheck(ta.value,ans[k]||'',qs[k]);
+      if(ok===null){fb.innerHTML='<b style="color:var(--p)">✍️ Écris d\'abord ta réponse.</b>';return}
+      saved[k]=saved[k]||{};saved[k].t=ta.value;
+      if(!(saved[k].r==='n'&&ok))saved[k].r=ok?'y':'n'; else saved[k].r2='y';
+      x.ans[key]=saved;save();out(ok?'y':'n');upd();
+    };
+    if(saved[k]&&saved[k].r)out(saved[k].r2==='y'?'y':saved[k].r);
   });
 }
 
@@ -406,7 +425,7 @@ function sVoc(L,b){
 }
 function sRead(L,b){
   b.innerHTML='<div class="card"><h3>📄 Reading : '+esc(L.reading.title)+'</h3><div class="text">'+L.reading.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div></div>'+
-  '<div class="card"><h3>Comprehension questions</h3><p class="muted">Réponds par écrit, puis compare avec la réponse modèle. Une réponse formulée autrement mais juste sur le fond compte comme bonne.</p><div id="oq"></div><div id="nx"></div></div>';
+  '<div class="card"><h3>Comprehension questions</h3><p class="muted">Réponds par écrit, puis touche « Corriger » : l’appli vérifie les mots importants de ta réponse et te montre la réponse modèle.</p><div id="oq"></div><div id="nx"></div></div>';
   openQs(document.getElementById('oq'),L,'read',L.reading.q,L.reading.a,function(g,n){markStep(L,'read',[g,n]);var nb=document.getElementById('nx');if(!nb.innerHTML){nb.innerHTML=nextBtn(L,'read');wireNext(L,nb)}});
 }
 function sListen(L,b){
@@ -628,7 +647,7 @@ var I18N=[
 ["Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t'a donné après ton inscription.","Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you after you enrolled."],
 ["Après chaque cours avec Coach Winner, ouvre la leçon ici et fais les exercices : c'est ce qui fixe ce que tu as appris.","After each class with Coach Winner, open the lesson here and do the exercises: that's what makes it stick."],
 ["Prends 15 minutes aujourd'hui pour avancer : un petit exercice chaque jour vaut mieux qu'un gros une fois par mois.","Take 15 minutes today to move forward: a little practice every day beats a lot once a month."],
-["Réponds par écrit, puis compare avec la réponse modèle. Une réponse formulée autrement mais juste sur le fond compte comme bonne.","Write your answer, then compare it with the model answer. A different wording with the right meaning counts as correct."],
+["Réponds par écrit, puis touche « Corriger » : l’appli vérifie les mots importants de ta réponse et te montre la réponse modèle.","Write your answer, then tap « Check »: the app checks the key words of your answer and shows you the model answer."],
 ["Écoute l'audio autant de fois que nécessaire. Répète chaque phrase à voix haute, en imitant la prononciation, le rythme et l'intonation.","Listen to the audio as many times as you need. Repeat each sentence out loud, copying the pronunciation, rhythm and intonation."],
 ["Ton professeur prononce chaque phrase en cours. Répète-la à voix haute 3 fois.","Your teacher says each sentence in class. Repeat it out loud 3 times."],
 ["Complète le texte avec les mots de la banque. Chaque mot ne s'utilise qu'une fois.","Complete the text with the words from the word bank. Use each word only once."],
@@ -675,7 +694,7 @@ var I18N=[
 ["🎓 Mon espace étudiant","🎓 My student space"],["MON ESPACE ÉTUDIANT","MY STUDENT SPACE"],["Se déconnecter","Log out"],
 ["leçon(s) terminée(s) sur","lesson(s) completed out of"],["% du cours","% of the course"],["Il te reste :","Still to do:"],
 ["Étape suivante :","Next step:"],["Leçon suivante :","Next lesson:"],["Série suivante :","Next set:"],["Retour à mon cours","Back to my course"],
-["Vérifier mes réponses","Check my answers"],["Vérifier","Check"],["Voir la réponse","Show answer"],["J'avais bon","I got it right"],["À revoir","Review again"],
+["Vérifier mes réponses","Check my answers"],["Vérifier","Check"],["Voir la réponse","Show answer"],["J'avais bon","I got it right"],["✅ Corriger","✅ Check"],["Corriger","Check"],["✔ Réponse modèle :","✔ Model answer:"],["✅ Juste ! Compare avec la réponse modèle.","✅ Correct! Compare with the model answer."],["❌ Pas tout à fait. Lis la réponse modèle, puis corrige ta réponse et touche encore « Corriger ».","❌ Not quite. Read the model answer, fix your answer and tap « Check » again."],["✍️ Écris d'abord ta réponse.","✍️ Write your answer first."],["À revoir","Review again"],
 ["Bien joué","Well done"],["tout est juste !","all correct!"],["La bonne réponse :","Correct answer:"],["La bonne phrase :","Correct sentence:"],
 ["↺ Refaire cette série","↺ Redo this set"],["↺ Recommencer","↺ Start again"],["Suivant →","Next →"],["Effacer","Clear"],
 ["Étape terminée :","Step completed:"],["▶ Continuer :","▶ Continue:"],["🔔 Mes rappels","🔔 My reminders"],["📚 Mon cours","📚 My course"],
