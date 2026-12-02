@@ -4,7 +4,7 @@
 <base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mon espace élève · Winners English App</title>
+<title>Mon espace étudiant · Winners English App</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2F3480">
 <link rel="manifest" href="manifest.json">
@@ -72,7 +72,7 @@ audio{width:100%;margin:8px 0}
 <body>
 <div class="top">
   <img src="logo.png" alt="">
-  <div><b>MON ESPACE ÉLÈVE</b><span>Winners' English Center</span></div>
+  <div><b>MON ESPACE ÉTUDIANT</b><span>Winners' English Center</span></div>
   <a href="appli/">← Appli</a>
 </div>
 <main id="app"></main>
@@ -125,7 +125,7 @@ function totalDone(){return COURSE.lessons.reduce(function(n,L){return n+stepsDo
 
 /* ---------- Connexion ---------- */
 function login(err){
-  APP.innerHTML='<div class="card hero"><h2>🎓 Mon espace élève</h2><p class="muted">Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t\'a donné après ton inscription.</p><p class="muted" style="margin-top:6px">🇬🇧 Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you.</p></div>'+
+  APP.innerHTML='<div class="card hero"><h2>🎓 Mon espace étudiant</h2><p class="muted">Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t\'a donné après ton inscription.</p><p class="muted" style="margin-top:6px">🇬🇧 Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you.</p></div>'+
   '<div class="card"><label for="code" style="font-weight:700;display:block;margin-bottom:8px">🔑 Mon code élève</label><input id="code" autocomplete="off" autocapitalize="characters" placeholder="Ex : WEC-NOM-1234" style="text-transform:uppercase">'+
   (err?'<div class="err">'+err+'</div>':'')+'<button class="btn b-d" id="go">Entrer dans mon espace</button>'+
   '<p class="muted" style="margin-top:14px">Pas encore inscrit(e) ? <a href="./" style="font-weight:700">Découvre nos programmes</a>.</p></div>';
@@ -151,7 +151,7 @@ function check(code,fresh){
       else if(!cached){done=true;login('Code incorrect ou désactivé. Vérifie-le avec Coach Winner.')}
     });
     setTimeout(function(){if(!done){done=true;login('Impossible de vérifier le code pour l\'instant. Vérifie ta connexion internet et réessaie.')}},12000);
-  }).catch(function(){login('Ton navigateur est trop ancien pour l\'espace élève. Ouvre l\'appli avec Chrome.')});
+  }).catch(function(){login('Ton navigateur est trop ancien pour l\'espace étudiant. Ouvre l\'appli avec Chrome.')});
 }
 function enter(me){
   var pid=/^(a1a2|b1b2|fr1|fr2|zero)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
@@ -616,7 +616,7 @@ function printSheet(L){
   else h+=sec(n++,'#2F3480','Reading : '+esc(L.reading.title),'Lis le texte, puis coche True (vrai) ou False (faux).')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+
    (L.tf||[]).map(function(t,i){return '<div class="tf">'+(i+1)+'. '+esc(t[0])+'<span>☐ True &nbsp; ☐ False</span></div>'}).join('')+'</div>';
   h+=sec(n++,'#1f9d55','Writing',FR?'Write 3 sentences in French about yourself, linked to the lesson.':'Écris 3 phrases sur toi en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
-  h+=(FR?'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audio & answers</div><div class="t"><b>Answers, audio and more exercises</b> are in your Winners student space.<br>Not enrolled yet? Practise with <b>Coach Winner</b> in Cocody Riviera Palmeraie or online.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Our courses</div></div></div>':'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace élève Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>')+
+  h+=(FR?'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audio & answers</div><div class="t"><b>Answers, audio and more exercises</b> are in your Winners student space.<br>Not enrolled yet? Practise with <b>Coach Winner</b> in Cocody Riviera Palmeraie or online.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Our courses</div></div></div>':'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace étudiant Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>')+
    '</div></body></html>';
   w.document.open();w.document.write(h);w.document.close();
 }
@@ -672,7 +672,7 @@ var I18N=[
 ["Écoute l'audio de la leçon et complète les phrases.","Listen to the lesson audio and complete the sentences."],
 ["Écris ton texte en français ici…","Write your text in French here…"],["Ta réponse en français…","Your answer in French…"],
 ["Chargement de ton cours…","Loading your course…"],["Entrer dans mon espace","Enter my space"],["🔑 Mon code élève","🔑 My student code"],
-["🎓 Mon espace élève","🎓 My student space"],["MON ESPACE ÉLÈVE","MY STUDENT SPACE"],["Se déconnecter","Log out"],
+["🎓 Mon espace étudiant","🎓 My student space"],["MON ESPACE ÉTUDIANT","MY STUDENT SPACE"],["Se déconnecter","Log out"],
 ["leçon(s) terminée(s) sur","lesson(s) completed out of"],["% du cours","% of the course"],["Il te reste :","Still to do:"],
 ["Étape suivante :","Next step:"],["Leçon suivante :","Next lesson:"],["Série suivante :","Next set:"],["Retour à mon cours","Back to my course"],
 ["Vérifier mes réponses","Check my answers"],["Vérifier","Check"],["Voir la réponse","Show answer"],["J'avais bon","I got it right"],["À revoir","Review again"],
