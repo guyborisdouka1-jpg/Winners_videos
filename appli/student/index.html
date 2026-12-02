@@ -160,7 +160,7 @@ function check(code,fresh){
 }
 function enter(me){
   var pid=/^(a1a2|b1b2|fr1|fr2|zero|pro)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
-  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=5';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
+  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=6';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
   if(!P.profil){profil(true);return}
@@ -429,10 +429,10 @@ function printZ(L){
 
 /* Matching comme dans le livre : chaque mot anglais (1, 2, 3…) reçoit la lettre de sa traduction (a, b, c…) */
 var LET='abcdefghijklmnopqrstuvwxyz';
-function frOrder(L){var x=lp(L.id);if(!x.fo||x.fo.length!==L.vocab.length){x.fo=shuffle(L.vocab.map(function(v,i){return i}));save()}return x.fo}
+function frOrder(L){if(L.fo&&L.fo.length===L.vocab.length)return L.fo;var x=lp(L.id);if(!x.fo||x.fo.length!==L.vocab.length){x.fo=shuffle(L.vocab.map(function(v,i){return i}));save()}return x.fo}
 function sVoc(L,b){
   var x=lp(L.id), fo=frOrder(L), sel=x.vm||{};
-  var h='<div class="card"><h3>📖 Vocabulary : matching</h3><p class="muted">Avant de commencer : essaie de deviner ! '+(COURSE.defs?'Relie chaque mot ou expression à sa définition en anglais':isFR()?'Associe chaque mot français à sa signification en anglais':'Relie chaque mot anglais à sa traduction française')+' en choisissant la bonne lettre.</p>'+
+  var h='<div class="card"><h3>'+(isFR()?'📖 Vocabulary: matching':'📖 Vocabulaire : relier les mots')+'</h3><p class="muted">Avant de commencer : essaie de deviner ! '+(COURSE.defs?'Relie chaque mot ou expression à sa définition en anglais':isFR()?'Associe chaque mot français à sa signification en anglais':'Relie chaque mot anglais à sa traduction française')+' en choisissant la bonne lettre.</p>'+
     '<div class="model" style="border-left-color:var(--a)">'+fo.map(function(vi,k){return '<div><b>'+LET[k]+'.</b> '+esc(L.vocab[vi][1])+'</div>'}).join('')+'</div>';
   L.vocab.forEach(function(v,i){
     h+='<div class="mrow" data-i="'+i+'" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(v[0])+'</span>'+
