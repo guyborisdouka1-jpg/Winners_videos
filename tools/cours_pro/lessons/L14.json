@@ -24,7 +24,7 @@
   ["Could you send us a quote?", "koud iou SÈND euss eu KOUOT", "Pourriez-vous nous envoyer un devis ?"],
   ["We can accept that if you deliver by Friday.", "oui kèn èk-SÈPT zat if iou di-LI-veur baï FRAÏ-dèï", "Nous pouvons accepter si vous livrez d'ici vendredi."],
   ["I'm afraid we can't go lower than that.", "aïm eu-FRÈÏD oui KANT go LO-eur zèn ZAT", "Je crains que nous ne puissions pas descendre plus bas."],
-  ["I think we have a deal.", "aï THINK oui hèv eu DIL", "Je pense que nous sommes d'accord (affaire conclue)."]
+  ["I think we have a deal.", "aï SINK oui hèv eu DIL", "Je pense que nous sommes d'accord (affaire conclue)."]
  ],
  "reading": {
   "title": "Getting a Better Deal",
@@ -72,10 +72,10 @@
   "rule": "Pour poser une condition réelle, on utilise <b>If + present simple</b>, puis <b>will + verbe</b> : <i>If you order 500 units, we will give you a 10% discount.</i> Attention : jamais de « will » après « if » ! On dit <i>If you pay today…</i> et non <i>If you will pay…</i>. On peut aussi inverser les deux parties : <i>We'll deliver for free if you sign today.</i>",
   "items": [
    ["If you ___ 500 units, we will give you a discount.", ["order", "will order", "ordered"], "order"],
-   ["If you pay within 30 days, we ___ free delivery.", ["offer", "will offer", "offered"], "will offer"],
+   ["If you pay within 30 days, we ___ free delivery.", ["offering", "will offer", "offered"], "will offer"],
    ["We will sign the contract if you ___ the price.", ["lower", "will lower", "lowers"], "lower"],
    ["If the delivery ___ late, we will cancel the order.", ["is", "will be", "be"], "is"],
-   ["If they don't accept our offer, we ___ another supplier.", ["contact", "will contact", "contacted"], "will contact"],
+   ["If they don't accept our offer, we ___ another supplier.", ["contacting", "will contact", "contacted"], "will contact"],
    ["If she ___ the quote today, she will reply tomorrow.", ["receives", "will receive", "receive"], "receives"]
   ]
  },
@@ -97,15 +97,15 @@
  ],
  "extra": [
   ["If you ___ today, we'll deliver on Monday.", ["order", "will order", "ordering"], "order", "Après « if » → present simple, jamais « will »."],
-  ["We ___ you a 5% discount if you pay in cash.", ["give", "will give", "gave"], "will give", "La conséquence d'une condition réelle → will + verbe."],
+  ["We ___ you a 5% discount if you pay in cash.", ["giving", "will give", "gave"], "will give", "La conséquence d'une condition réelle → will + verbe."],
   ["Could you send us a ___ for 200 chairs?", ["quote", "devis", "cost"], "quote", "Un devis = a quote."],
   ["I'm afraid we can't go ___ than that.", ["lower", "low", "lowest"], "lower", "Comparatif : go lower than = descendre plus bas que."],
   ["If she ___ the contract, we will start in May.", ["signs", "will sign", "sign"], "signs", "Après « if » → present simple, avec -s à la 3e personne."],
   ["The ___ is next Friday: we need the goods before then.", ["deadline", "deadtime", "limit date"], "deadline", "Date limite = deadline (pas de traduction mot à mot)."],
-  ["If you don't confirm by Friday, we ___ keep the stock for you.", ["won't", "don't", "aren't"], "won't", "Conséquence négative → won't (= will not) + verbe."],
+  ["If you don't confirm by Friday, we ___ keep the stock for you.", ["won't", "not", "aren't"], "won't", "Conséquence négative → won't (= will not) + verbe."],
   ["Our ___ sells us paper and ink.", ["supplier", "furnisher", "deliverer"], "supplier", "Fournisseur = supplier (« furnisher » n'a pas ce sens)."],
   ["I think we have a ___!", ["deal", "deals", "dealing"], "deal", "I think we have a deal = affaire conclue, nous sommes d'accord."],
-  ["We can agree ___ a price of $12 per unit.", ["on", "to", "at"], "on", "Se mettre d'accord sur quelque chose = to agree ON something."]
+  ["We can agree ___ a price of $12 per unit.", ["on", "in", "at"], "on", "Se mettre d'accord sur quelque chose = to agree ON something."]
  ],
  "gaps": [
   ["If you order five hundred boxes of paper, we will give you a ten percent ____.", ["discount", "quote", "contract"], "discount"],

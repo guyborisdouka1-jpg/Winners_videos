@@ -22,9 +22,9 @@
   ["Could you tell me more about the position?", "koud iou TÈL mi MOR eu-BAOUT zeu po-ZI-cheun", "Pourriez-vous m'en dire plus sur le poste ?"],
   ["What are the next steps in the process?", "ouot ar zeu NÈKST STÈPS in zeu PRO-sèss", "Quelles sont les prochaines étapes du processus ?"],
   ["In my last job, I managed a team of five.", "in maï LAST DJOB, aï MÈ-nidjd eu TIM ov FAÏV", "Dans mon dernier poste, j'ai encadré une équipe de cinq personnes."],
-  ["My main strength is that I'm organised.", "maï MÈÏN STRÈNGTH iz zat aïm OR-gueu-naïzd", "Mon principal point fort, c'est que je suis organisé(e)."],
-  ["Thank you for listening. Are there any questions?", "THÈNK iou for LI-seu-ning. ar zèr È-ni KOUÈS-tcheunz", "Merci de votre attention. Avez-vous des questions ?"],
-  ["Thank you for your time. I look forward to hearing from you.", "THÈNK iou for ior TAÏM. aï LOUK FOR-oueurd tou HI-ring freum iou", "Merci pour votre temps. Dans l'attente de votre réponse."]
+  ["My main strength is that I'm organised.", "maï MÈÏN STRÈNGS iz zat aïm OR-gueu-naïzd", "Mon principal point fort, c'est que je suis organisé(e)."],
+  ["Thank you for listening. Are there any questions?", "SÈNK iou for LI-seu-ning. ar zèr È-ni KOUÈS-tcheunz", "Merci de votre attention. Avez-vous des questions ?"],
+  ["Thank you for your time. I look forward to hearing from you.", "SÈNK iou for ior TAÏM. aï LOUK FOR-oueurd tou HI-ring freum iou", "Merci pour votre temps. Dans l'attente de votre réponse."]
  ],
  "reading": {
   "title": "From Job Seeker to Team Leader",
@@ -102,7 +102,7 @@
   ["Thank you for your ___. I look forward to hearing from you.", ["time", "times", "timing"], "time", "Formule fixe : Thank you for your time."],
   ["My main ___ is that I'm very organised.", ["strength", "force", "strong"], "strength", "Point fort = strength (« force » est un faux ami)."],
   ["I'm ___ for the position of Sales Coordinator.", ["applying", "postulating", "candidating"], "applying", "Postuler à un poste = to apply for a position."],
-  ["Where ___ you see yourself in five years?", ["do", "are", "will"], "do", "Question classique d'entretien : Where do you see yourself in five years?"],
+  ["Where ___ you see yourself in five years?", ["do", "are", "does"], "do", "Question classique d'entretien : Where do you see yourself in five years?"],
   ["___ sum up, our project will save time and money.", ["To", "For", "In"], "To", "Pour résumer = To sum up."],
   ["I have six years of ___ in customer service.", ["experience", "experiences", "expériences"], "experience", "Expérience professionnelle : indénombrable, sans « s »."],
   ["Could you tell me what the next ___ are?", ["steps", "step", "stages of"], "steps", "Les prochaines étapes = the next steps (pluriel, car « are »)."]

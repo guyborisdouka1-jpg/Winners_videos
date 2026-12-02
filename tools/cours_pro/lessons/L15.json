@@ -24,7 +24,7 @@
   ["I plan to improve my presentation skills.", "aï PLÈN tou im-PROUV maï pri-zèn-TÈÏ-cheun SKILZ", "Je prévois d'améliorer mes compétences en présentation."],
   ["I hope to become a team leader next year.", "aï HOP tou bi-KEUM eu TIM LI-deur nèkst YIR", "J'espère devenir chef d'équipe l'année prochaine."],
   ["Could I attend a training course?", "koud aï eu-TÈND eu TRÈÏ-ning KORSS", "Pourrais-je suivre une formation ?"],
-  ["Thank you for your feedback.", "THÈNK iou for ior FID-bak", "Merci pour vos commentaires."]
+  ["Thank you for your feedback.", "SÈNK iou for ior FID-bak", "Merci pour vos commentaires."]
  ],
  "reading": {
   "title": "Ready for the Next Step",
@@ -101,8 +101,8 @@
   ["Could I ask for a ___? I've worked here for five years.", ["pay rise", "augmentation", "salary up"], "pay rise", "Augmentation de salaire = a pay rise (UK) / a raise (US)."],
   ["She ___ to become Sales Director one day.", ["hopes", "hope", "is hope"], "hopes", "Present simple à la 3e personne : she hopes (avec -s)."],
   ["Thank you for your ___. It's very helpful.", ["feedback", "feedbacks", "return"], "feedback", "« Feedback » est indénombrable : pas de -s."],
-  ["I ___ all my targets this year.", ["achieved", "realised", "arrived"], "achieved", "Atteindre / réaliser un objectif = to achieve a target."],
-  ["What would you ___ to do next year?", ["like", "want", "hope"], "like", "Question polie : What would you like to do?"],
+  ["I ___ all my targets this year.", ["achieved", "succeeded", "arrived"], "achieved", "Atteindre / réaliser un objectif = to achieve a target."],
+  ["What would you ___ to do next year?", ["like", "enjoy", "liking"], "like", "Question polie : What would you like to do?"],
   ["My main ___ for next year is to lead a team.", ["goal", "goals", "gold"], "goal", "Objectif = goal ; singulier après « my main… is »."],
   ["I don't want ___ in the same job forever.", ["to stay", "staying", "stay"], "to stay", "Want + to + verbe, aussi à la forme négative."],
   ["One ___ to improve is time management.", ["area", "zone", "place"], "area", "Point à améliorer = an area to improve."]

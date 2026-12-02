@@ -29,7 +29,7 @@
  "reading": {
   "title": "Quarterly Report – Greenfield Coffee",
   "paras": [
-   "This report gives the main results of Greenfield Coffee for the third quarter (July to September). Overall, it was a positive quarter. Total sales rose by nine percent to 1.2 million New Zealand dollars. Our six cafés in Auckland performed very well, and sales there increased sharply in August thanks to the new breakfast menu. This is our best quarter since the company opened in 2019, and the number of customers also went up slightly.",
+   "This report gives the main results of Greenfield Coffee for the third quarter (July to September). Overall, it was a positive quarter. Total sales rose by nine percent to 1.2 million New Zealand dollars. Our six cafés in Auckland performed very well, and sales there increased sharply in August thanks to the new breakfast menu. This was our best quarter since the company opened in 2019, and the number of customers also went up slightly.",
    "However, not all the figures were good. Sales in our two Wellington cafés fell slightly, by three percent, because of building work in the street near the main café. Staff costs also went up, as we hired four new baristas in July. On the other hand, the price of coffee beans remained stable, and online orders grew steadily every month, from 2,100 in July to 2,600 in September.",
    "Recommendations: we suggest launching the breakfast menu in Wellington in October. We also recommend a small price increase of twenty cents on large drinks from 1 November. Our target for the next quarter is sales of 1.3 million dollars.\n\nPrepared by Sophie Walker, Operations Manager, 6 October"
   ],
@@ -111,7 +111,7 @@
   ["Total sales rose to two hundred and forty ____ pounds.", ["thousand", "hundred", "million"], "thousand"],
   ["Online sales increased ____, by fifteen percent", ["sharply", "slightly", "steadily"], "sharply"],
   ["Sales in our shops, however, fell ____, by two percent.", ["slightly", "sharply", "steadily"], "slightly"],
-  ["In Scotland, sales remained ____, at about thirty-five thousand pounds.", ["stable", "steady", "still"], "stable"],
+  ["In Scotland, sales remained ____, at about thirty-five thousand pounds.", ["stable", "steadily", "slightly"], "stable"],
   ["Our ____ is two hundred and sixty thousand pounds.", ["target", "budget", "profit"], "target"]
  ]
 }

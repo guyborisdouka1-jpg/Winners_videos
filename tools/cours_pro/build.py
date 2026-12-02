@@ -13,6 +13,8 @@ logo = 'data:image/png;base64,' + base64.b64encode(open('logo.png', 'rb').read()
 SITE = 'https://winnersenglishcenter.com'
 BOOK = 'Professional English Course Book'
 
+import re
+def me(c): return re.sub(r'\byour\b','my',re.sub(r'\byourself\b','myself',c))
 def esc(s): return (s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 def qr(url, dark='#1B1C33'):
     b = io.BytesIO(); segno.make(url, error='m').save(b, kind='svg', scale=4, border=1, dark=dark)
@@ -83,8 +85,8 @@ def front():
     h += '''</ul><p>Et dans chaque leçon, trois rubriques pour être opérationnel :</p>
 <div class="hbox gold"><b>💼 Boîte à phrases</b> — six phrases prêtes à l'emploi, avec leur prononciation « à la française » (la syllabe en MAJUSCULES est celle qu'on appuie).</div>
 <div class="hbox red2"><b>⚠️ Les pièges des francophones</b> — les erreurs que font souvent les francophones, et la bonne version.</div>
-<div class="hbox green"><b>✅ Ce que tu sais faire maintenant</b> — à la fin de chaque unité, pour mesurer tes progrès.</div>
-<p class="mu i">Les audios sont disponibles en scannant le QR code de chaque activité Listening, et dans ton espace élève de l'appli Winners (winnersenglishcenter.com/appli/student). Les corrigés se trouvent à la fin du manuel. Devoirs vidéo : enregistre-toi avec ton téléphone et envoie la vidéo à ton coach avant la leçon suivante.</p></section>'''
+<div class="hbox green"><b>✅ Ce que tu sais faire maintenant</b> — à la fin de chaque unité, pour mesurer vos progrès.</div>
+<p class="mu i">Les audios sont disponibles en scannant le QR code de chaque activité Listening, et dans votre espace élève de l'appli Winners (winnersenglishcenter.com/appli/student). Les corrigés se trouvent à la fin du manuel. Devoirs vidéo : enregistrez-vous avec votre téléphone et envoyez la vidéo à votre coach avant la leçon suivante.</p></section>'''
     # table of contents
     h += '<section class="pb"><h2 class="sec">TABLE OF CONTENTS</h2><p>Vue d\'ensemble des 12 unités (18 leçons), à raison d\'environ 6 leçons par mois, soit 3 mois au total.</p>'
     for p in (1, 2, 3):
@@ -102,10 +104,10 @@ def front():
              ' &nbsp; '.join(f'<i class="mu"><b>Lesson {l["n"]}:</b> {esc(l["title"])}</i>' for l in ls) + '<ul>' + ''.join(f'<li>{esc(c)}</li>' for c in u['cando']) + '</ul></div></div>'
     h += '</section>'
     # self-assessment
-    h += '<section class="pb"><h2 class="sec">GRILLE D\'AUTO-ÉVALUATION</h2><p>À la fin de chaque unité, coche « Acquis » si le point est bien compris, ou « À revoir » s\'il faut encore le pratiquer.</p><table class="grid"><tr><th>Unit</th><th>Je suis capable de…</th><th>Acquis ✓</th><th>À revoir</th></tr>'
+    h += '<section class="pb"><h2 class="sec">GRILLE D\'AUTO-ÉVALUATION</h2><p>À la fin de chaque unité, cochez « Acquis » si le point est bien compris, ou « À revoir » s\'il faut encore le pratiquer.</p><table class="grid"><tr><th>Unit</th><th>I can… <span style="font-weight:400">(je suis capable de…)</span></th><th>Acquis ✓</th><th>À revoir</th></tr>'
     for u in plan['units']:
         for c in u['cando']:
-            h += f'<tr><td class="c b navy">{u["unit"]}</td><td>{esc(c)}</td><td class="c">☐</td><td class="c">☐</td></tr>'
+            h += f'<tr><td class="c b navy">{u["unit"]}</td><td>{esc(me(c))}</td><td class="c">☐</td><td class="c">☐</td></tr>'
     h += '</table></section>'
     return h
 
@@ -148,7 +150,7 @@ def lesson_html(l):
     last = max(x['n'] for x in L if x['unit'] == l['unit'])
     if l['n'] == last:
         h += f'<div class="box green nb can"><div class="bt">✅ Ce que tu sais faire maintenant — Unit {u["unit"]}</div><p>Coche ce que tu sais faire. Si un point n\'est pas encore acquis, relis la Boîte à phrases et refais les exercices dans l\'appli.</p>' + \
-            ''.join(f'<p>☐ I can {esc(c)}.</p>' for c in u['cando']) + '</div>'
+            ''.join(f'<p>☐ I can {esc(me(c))}.</p>' for c in u['cando']) + '</div>'
     return h + '</section>'
 
 def unit_html(u):

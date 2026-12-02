@@ -24,7 +24,7 @@
   ["Can you see my screen?", "kèn iou SI maï SKRIN?", "Vous voyez mon écran ?"],
   ["You're breaking up. Could you repeat that, please?", "iour BRÈÏ-king EUP. koud iou ri-PIT zèt, pliz?", "Ça coupe. Pourriez-vous répéter, s'il vous plaît ?"],
   ["Let me share my screen.", "lèt mi CHÈR maï SKRIN", "Je vais partager mon écran."],
-  ["I'm afraid I have to leave at eleven.", "aïm eu-FRÈÏD aï HÈV tou LIV èt i-LÈ-veun", "Désolé(e), je dois partir à onze heures."]
+  ["I'm afraid I have to leave at eleven.", "aïm eu-FRÈÏD aï HAF tou LIV èt i-LÈ-veun", "Désolé(e), je dois partir à onze heures."]
  ],
  "reading": {
   "title": "Our New Rules for Online Meetings",
@@ -99,7 +99,7 @@
   ["Sorry, I was ___ mute.", ["on", "in", "at"], "on", "Être en sourdine = to be on mute."],
   ["Can you ___ your screen, please?", ["share", "divide", "part"], "share", "Partager son écran = to share your screen."],
   ["Let's look at the first point on the ___.", ["agenda", "diary", "order"], "agenda", "L'ordre du jour = the agenda."],
-  ["Your image is ___. Can you turn your camera off and on again?", ["frozen", "freezing", "cold"], "frozen", "Image bloquée = frozen (participe passé de freeze)."],
+  ["Your image is ___. Can you turn your camera off and on again?", ["frozen", "freeze", "cold"], "frozen", "Image bloquée = frozen (participe passé de freeze)."],
   ["Please send me the meeting ___.", ["link", "line", "lien"], "link", "Le lien de la réunion = the meeting link."],
   ["You ___ be late: the CEO is joining the call.", ["mustn't", "don't have to", "doesn't have to"], "mustn't", "C'est interdit / à éviter absolument → mustn't."],
   ["Friday is a holiday, so she ___ work.", ["doesn't have to", "mustn't", "don't have to"], "doesn't have to", "Pas obligé → doesn't have to (3e personne : doesn't)."],

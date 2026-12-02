@@ -71,7 +71,7 @@
   "focus": "Le present continuous pour le futur programmé + on / at / in",
   "rule": "Pour un rendez-vous ou un voyage déjà organisé (billet réservé, réunion fixée), on utilise le <b>present continuous</b> : <i>I'm flying to Boston on Monday. We're meeting the client at 3 p.m.</i> Prépositions de temps : <b>at</b> + heure (<i>at 9 a.m.</i>), <b>on</b> + jour ou date (<i>on Tuesday, on 12 May</i>), <b>in</b> + mois, année ou moment de la journée (<i>in June, in the morning</i>).",
   "items": [
-   ["We ___ the partners on Tuesday. It's in the calendar.", ["meet", "are meeting", "meets"], "are meeting"],
+   ["We ___ the partners on Tuesday. It's in the calendar.", ["meeting", "are meeting", "meets"], "are meeting"],
    ["Her flight lands ___ 6.45 a.m.", ["at", "on", "in"], "at"],
    ["I'm visiting the factory ___ Monday.", ["in", "at", "on"], "on"],
    ["They're arriving ___ the morning.", ["in", "on", "at"], "in"],
@@ -112,6 +112,6 @@
   ["A driver is ____ you at the airport and taking you to the Grand Park Hotel.", ["meeting", "meets", "met"], "meeting"],
   ["in the afternoon you're giving your ____ to their marketing team.", ["presentation", "present", "flight"], "presentation"],
   ["You're flying back ____ Wednesday night at ten", ["on", "in", "at"], "on"],
-  ["your boarding ____ is in your inbox.", ["pass", "card", "ticket"], "pass"]
+  ["your boarding ____ is in your inbox.", ["pass", "page", "ticket"], "pass"]
  ]
 }

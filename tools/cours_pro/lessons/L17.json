@@ -23,7 +23,7 @@
   ["I've already sent the report.", "aïv ol-RÈ-di SÈNT zeu ri-PORT", "J'ai déjà envoyé le rapport."],
   ["We're on track for Friday's deadline.", "ouir on TRÈK for FRAÏ-dèïz DÈD-laïn", "Nous sommes dans les temps pour l'échéance de vendredi."],
   ["I'll send you the minutes this afternoon.", "aïl SÈND iou zeu MI-nits ziss af-teur-NOUN", "Je vous enverrai le compte rendu cet après-midi."],
-  ["Let's postpone the meeting to Thursday.", "lèts post-PÔNE zeu MI-ting tou THEURZ-dèï", "Reportons la réunion à jeudi."],
+  ["Let's postpone the meeting to Thursday.", "lèts post-PÔNE zeu MI-ting tou SEURZ-dèï", "Reportons la réunion à jeudi."],
   ["Last week, I visited a client and signed a new contract.", "LAST ouik, aï VI-zi-tid eu KLAÏ-eunt ènd SAÏND eu niou KON-trakt", "La semaine dernière, j'ai rendu visite à un client et signé un nouveau contrat."]
  ],
  "reading": {
@@ -104,7 +104,7 @@
   ["Could you send me the ___ of the meeting?", ["minutes", "minuts", "resume"], "minutes", "Le compte rendu d'une réunion = the minutes."],
   ["Don't worry, we are ___ track for the deadline.", ["on", "in", "at"], "on", "Être dans les temps = to be ON track."],
   ["Have you ___ the report yet?", ["finished", "finish", "finishing"], "finished", "Present perfect : have + participe passé (finished)."],
-  ["They ___ the meeting to Tuesday because the director was ill.", ["postponed", "retarded", "put on"], "postponed", "Reporter une réunion = to postpone (« retard » est un faux ami)."],
+  ["They ___ the meeting to Tuesday because the director was ill.", ["postponed", "reported", "put on"], "postponed", "Reporter une réunion = to postpone (« to report » est un faux ami : il veut dire « signaler, rendre compte »)."],
   ["If we ___ more staff, we will finish on time.", ["hire", "will hire", "hired"], "hire", "Rappel du first conditional : if + present simple, will dans l'autre partie."]
  ],
  "gaps": [
