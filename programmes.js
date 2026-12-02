@@ -21,6 +21,7 @@ window.CENTRE = {
   // Les résultats du test de placement sont envoyés automatiquement à cette adresse email (laisser "" pour arrêter)
   resultatsURL: "https://formsubmit.co/ajax/winnersenglish04@gmail.com",
   // Programme Google (compte winnersenglish04) qui envoie l'email de relance à l'apprenant (laisser "" tant qu'il n'est pas installé)
+  suiviURL: "https://script.google.com/macros/s/AKfycbzCzJuEgyc7I7jEbSdJsiQCy6O0AMxb7Epmcy6t1qkyn4PF0OpxA3D39HUsuDRMYmP9/exec",
   emailAutoURL: "https://script.google.com/macros/s/AKfycbwhqS3sr32r8JTgbVxUEjal9nl5kSDTV4PjSCZfjlXdt0kLJvSUFFKdTyNT5arvT_Tjmw/exec",
   // Clés d'accès des tests (le tableau Google « Winners – Admin du site » peut les changer)
   cles: { rapide: "WIN2026", placement: "WECINSCRIT" },

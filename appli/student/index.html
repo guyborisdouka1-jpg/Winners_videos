@@ -113,7 +113,7 @@ function stepsDone(id){var x=P.l[id];return x?ST(byId(id)).filter(function(s){re
 function markStep(L,step,score){
   var x=lp(L.id), first=!x.s[step];
   x.s[step]=Date.now(); if(score)x.sc[step]=score; save();
-  if(first){toast('✅ Étape terminée : '+SL[step].replace(/^\S+ /,''));send({etape:step,lecon:lname(L),score:score?score[0]+'/'+score[1]:''})}
+  if(first){toast('✅ Étape terminée : '+SL[step].replace(/^\S+ /,''));send({etape:step,lecon:lname(L),score:score?score[0]+' sur '+score[1]:''})}
 }
 function send(o){
   var url=C.suiviURL; if(!url)return;
