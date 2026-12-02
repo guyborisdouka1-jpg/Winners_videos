@@ -328,12 +328,75 @@ function dashboard(s,p){const r=results();
   <div class="series">${[1,2,3,4].map(n=>`<button class="chip lock" disabled>${n>2&&!unlocked(s)?"🔒 ":""}Test ${n}</button>`).join("")}</div><p class="small mute">Chaque test s'ouvre à la fin de sa semaine de préparation.</p></div>
  ${unlocked(s)?"":`<div class="card" style="margin-top:14px"><h3>🔒 Semaines 3 et 4</h3><p class="mute small">Les séries 7 à 12 et les tests blancs 3 et 4 s'ouvrent avec le code de déblocage remis par Winners' English Center.</p>
   <form id="uf" class="row"><input id="uc" placeholder="Code de déblocage" style="flex:1;min-width:180px" autocomplete="off"><button class="btn red">Débloquer</button></form><p class="fb" id="um" role="status"></p></div>`}
+ ${attCard(s,secs,r)}
  ${AI_URL?`<div class="note small">Correction par IA : ${AI_LIMIT} corrections Writing et ${AI_LIMIT} corrections Speaking par jour.</div>`:""}
  <div class="card foot"><h3>Allez plus loin avec Winners' English Center</h3><p class="mute small">Cours d'anglais général, anglais professionnel, préparation TOEFL et IELTS, à Cocody ou à distance.</p><p><a href="https://winnersenglishcenter.com" style="color:var(--navyi);font-weight:700">winnersenglishcenter.com</a></p></div>`;
  app.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{const[id,n]=b.dataset.go.split("-");const sec=secs.find(x=>x.id===id);const c=sec.open[n];
   if(id==="writing")runWriting(c,b.dataset.go,s);else if(id==="speaking")runSpeaking(c,b.dataset.go);else runTest(c,b.dataset.go,s)}));
  const uf=document.getElementById("uf");if(uf)uf.addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("uc").value.trim().toUpperCase(),m=document.getElementById("um");
-  if(s.unlock&&v===s.unlock){store.set("unlocked",true);render()}else{m.className="fb ko";m.textContent="Code de déblocage invalide."}})}
+  if(s.unlock&&v===s.unlock){store.set("unlocked",true);render()}else{m.className="fb ko";m.textContent="Code de déblocage invalide."}})
+ const ab=document.getElementById("attBtn");if(ab)ab.addEventListener("click",()=>attForm(s,secs))}
+
+
+// ===== Attestation en ligne =====
+function attChecks(s,secs,r){const done=secs.every(sec=>Object.keys(sec.open).every(n=>r[sec.id+"-"+n]));
+ const days=Math.floor((Date.now()-startDate())/864e5);
+ return[{ok:s.type==="demo"||unlocked(s),t:"Parcours complet débloqué (semaines 3 et 4)"},
+  {ok:s.type==="demo"||done,t:"Toutes les séries ouvertes terminées et notées dans les 4 compétences"},
+  {ok:s.type==="demo"||days>=21,t:"Au moins 3 semaines de préparation"+(days<21?` (${days} jour${days>1?"s":""} pour l'instant)`:"")}]}
+function attCard(s,secs,r){const ch=attChecks(s,secs,r),all=ch.every(c=>c.ok);
+ return `<div class="card" style="margin-top:14px"><h3>🎓 Mon attestation de préparation</h3>
+ <p class="mute small">${s.type==="demo"?"Mode coach : vous pouvez créer l'attestation de n'importe quel élève.":"Votre attestation Winners' English Center se débloque quand vous avez réellement suivi la préparation :"}</p>
+ ${s.type==="demo"?"":`<ul class="small" style="list-style:none;padding:0;margin:0 0 10px">${ch.map(c=>`<li>${c.ok?"✅":"⬜"} ${c.t}</li>`).join("")}</ul>`}
+ <button class="btn ${all?"":"ghost"}" id="attBtn" ${all?"":"disabled"}>${all?"Obtenir mon attestation":"🔒 Pas encore disponible"}</button></div>`}
+function attForm(s,secs){const coach=s.type==="demo",sv=store.get("att")||{},p=store.get("profile")||{};
+ const iso=d=>new Date(d).toISOString().slice(0,10);
+ const ov=overall(secs.map(x=>bestBand(x.id)));
+ openModal(`<h3>Mon attestation</h3><p class="small mute">Vérifiez bien : ces informations seront imprimées sur l'attestation.</p>
+ <label for="an">Nom et prénoms complets</label><input id="an" autocomplete="name" value="${esc(sv.name||(coach?"":p.name||""))}" required>
+ <div class="row"><div style="flex:1"><label for="a1">Début</label><input id="a1" type="date" value="${sv.from||iso(startDate())}" ${coach?"":"readonly"}></div>
+ <div style="flex:1"><label for="a2">Fin</label><input id="a2" type="date" value="${sv.to||iso(Date.now())}" ${coach?"":"readonly"}></div></div>
+ <div class="row"><div style="flex:1"><label for="ah">Heures de cours</label><input id="ah" type="number" min="1" value="${sv.h||s.hours||24}" ${coach?"":"readonly"}></div>
+ <div style="flex:1"><label for="ab">Band estimé</label><input id="ab" value="${sv.band||(ov!=null?fb(ov):"")}" ${coach?"":"readonly"}></div></div>
+ ${coach?`<label for="am">Module</label><select id="am"><option value="A">Academic</option><option value="G">General Training</option></select>`:""}
+ <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-weight:400"><input type="checkbox" id="ac" style="width:auto;margin-top:4px"> <span class="small">Je confirme avoir réellement suivi cette préparation avec Winners' English Center.</span></label>
+ <p class="fb ko" id="ae" role="alert"></p>
+ <div class="row"><button class="xb pri" id="ago">Télécharger (PDF)</button><button class="xb" data-m="no">Annuler</button></div>`,
+ null,m=>{m.querySelector("#ago").addEventListener("click",()=>{const g=id=>m.querySelector("#"+id);const e=g("ae");
+  const d={name:g("an").value.trim(),from:g("a1").value,to:g("a2").value,h:g("ah").value,band:g("ab").value.trim(),mod:coach?g("am").value:s.module};
+  if(d.name.split(/\s+/).length<2){e.textContent="Écrivez votre nom et vos prénoms complets.";return false}
+  if(!g("ac").checked){e.textContent="Cochez la case de confirmation.";return false}
+  if(!coach)store.set("att",d);m.remove();attPDF(d,s)})})}
+function attPDF(d,s){const W=2339,H=1654,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const NV="#2F3480",RD="#B83A35",GD="#F2B33D",F="Helvetica, Arial, sans-serif";
+ const fr=t=>{const [y,m,j]=t.split("-");return `${j}/${m}/${y}`};
+ x.fillStyle=NV;x.fillRect(0,0,W,H);x.fillStyle="#fff";x.fillRect(50,50,W-100,H-100);
+ x.strokeStyle=GD;x.lineWidth=9;x.strokeRect(84,84,W-168,H-168);x.strokeStyle=RD;x.lineWidth=3;x.strokeRect(106,106,W-212,H-212);
+ const img=new Image();img.onload=()=>{x.drawImage(img,W/2-125,165,250,250);
+  const ct=(t,y,font,col)=>{x.font=font;x.fillStyle=col;x.textAlign="center";x.fillText(t,W/2,y)};
+  ct("ATTESTATION DE PRÉPARATION",510,"bold 84px "+F,NV);
+  ct("Certificate of Preparation — Win IELTS Prep",572,"italic 40px "+F,RD);
+  ct("Winners' English Center atteste que / certifies that",680,"36px "+F,"#222");
+  ct(d.name,790,"bold 70px "+F,NV);x.strokeStyle=GD;x.lineWidth=3;x.beginPath();x.moveTo(W/2-620,818);x.lineTo(W/2+620,818);x.stroke();
+  const L=[`a suivi la préparation intensive à l'IELTS ${MOD[d.mod]}`,`du ${fr(d.from)} au ${fr(d.to)}, soit ${d.h} heures de cours,`,
+   "comprenant Listening, Reading, Writing, Speaking et tests chronométrés sur l'appli Win IELTS Prep."];
+  if(d.band)L.push(`Band estimé à l'entraînement : ${d.band}`);
+  L.forEach((t,i)=>ct(t,900+i*66,"36px "+F,"#222"));
+  const no="N° WIP-"+(s.code.split("-").pop())+"-"+d.to.replace(/-/g,"");
+  x.textAlign="left";x.font="30px "+F;x.fillStyle="#222";x.fillText("Fait à Abidjan, le "+fr(d.to),250,1340);x.font="26px "+F;x.fillStyle="#666";x.fillText(no,250,1390);
+  x.textAlign="center";x.strokeStyle=NV;x.lineWidth=2;x.beginPath();x.moveTo(W-830,1330);x.lineTo(W-250,1330);x.stroke();
+  x.font="30px "+F;x.fillStyle="#222";x.fillText("Coach Winner — Guy Boris Douka",W-540,1380);x.fillText("Winners' English Center",W-540,1424);
+  ct("Attestation de préparation délivrée par Winners' English Center. Elle ne remplace pas le résultat officiel de l'IELTS. · winnersenglishcenter.com",1500,"italic 24px "+F,"#777");
+  const bin=atob(c.toDataURL("image/jpeg",0.92).split(",")[1]);const PW=841.89,PH=595.28;let o="%PDF-1.4\n";const off=[];
+  const obj=(n,t)=>{off[n]=o.length;o+=n+" 0 obj\n"+t+"\nendobj\n"};
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+  obj(4,`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>\nstream\n${bin}\nendstream`);
+  const cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im0 Do Q`;obj(5,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+  const xr=o.length;o+="xref\n0 6\n0000000000 65535 f \n"+[1,2,3,4,5].map(n=>String(off[n]).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`;
+  const u=new Uint8Array(o.length);for(let i=0;i<o.length;i++)u[i]=o.charCodeAt(i)&255;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([u],{type:"application/pdf"}));a.download="Attestation_IELTS_"+d.name.replace(/[^A-Za-zÀ-ÿ]+/g,"_")+".pdf";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+ img.src=LOGO}
 
 // ===== Écran d'examen commun =====
 let exEl=null,tId=null,keyH=null;
