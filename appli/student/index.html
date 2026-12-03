@@ -70,6 +70,7 @@ audio{width:100%;margin:8px 0}
 .toast.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.steps{flex-wrap:wrap;overflow-x:visible}}
 .mic{border-top:1px solid var(--line);padding:10px 0}.mic.ok .mt{color:var(--ok)}.mt{font-size:18px;font-weight:700;margin:0}.mt2{font-size:17px;margin:6px 0 0}.mp{color:var(--p);font-weight:600;margin:2px 0}.mw.ok{color:var(--ok);font-weight:700}.mw.ko{color:var(--p);text-decoration:underline wavy}.mf{color:var(--p);font-weight:700}.mic audio,#fra audio{width:100%;margin-top:6px}
+.exbar{position:sticky;top:0;z-index:4}.exbar b{display:inline-block;margin-right:8px}#extm{float:right;font-weight:800;font-size:18px}.exq{border-top:1px solid var(--line);padding:10px 0}.exo{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}.exo.on{border-color:var(--d);background:var(--soft)}.exo input{accent-color:var(--d)}
 </style>
 </head>
 <body>
@@ -285,7 +286,7 @@ function recorder(onStop,E,max){
   var st={};
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){st.s=s;var ch=[],m=new MediaRecorder(s);st.m=m;st.t0=Date.now();
     m.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
-    m.onstop=function(){s.getTracks().forEach(function(t){t.stop()});onStop(null,URL.createObjectURL(new Blob(ch,{type:m.mimeType||'audio/webm'})),(Date.now()-st.t0)/1000)};
+    m.onstop=function(){s.getTracks().forEach(function(t){t.stop()});var bl=new Blob(ch,{type:m.mimeType||'audio/webm'});onStop(null,URL.createObjectURL(bl),(Date.now()-st.t0)/1000,bl)};
     m.start();st.to=setTimeout(function(){if(m.state==='recording')m.stop()},(max||120)*1000);if(st.onstart)st.onstart()})
   .catch(function(e){onStop(micErr(e&&e.name,E))});
   st.stop=function(){clearTimeout(st.to);if(st.m&&st.m.state==='recording')st.m.stop()};return st;
@@ -340,6 +341,161 @@ function micro(L){
   };
 }
 function micTeaser(L){var E=isFR(),d=P.mic&&P.mic[L.id];return '<div class="card" style="border:2px dashed var(--a)"><h3>'+(d?'✅ ':'')+'🎙️ '+(E?'Speaking practice with the microphone':'Pratique orale au micro')+'</h3><p class="muted" style="margin:0">'+(E?'Repeat the key sentences and speak freely: the app checks what you say.':'Répétez les phrases de la leçon et parlez librement : l\'appli vérifie ce que vous dites.')+'</p><button class="btn b-a mtz">🎙️ '+(d?(E?'Practise again':'Recommencer'):(E?'Start speaking':'Je pratique l\'oral'))+'</button></div>'}
+
+
+/* ---------- 📝 Examens (mois 1, mois 2, final) et attestation ---------- */
+var EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXL=null;
+function exData(cb){if((window.EXAMS||{})[window.PID])return cb(window.EXAMS[window.PID]);var sc=document.createElement('script');sc.src='cours/'+window.PID+'/exams.js?v=1';sc.onload=function(){cb((window.EXAMS||{})[window.PID]||null)};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
+function exList(cb){if(!C.suiviURL||ME.coach)return cb([]);var n='ex'+Date.now(),s=document.createElement('script'),fin=false;window[n]=function(d){fin=true;delete window[n];s.remove();EXL=(d&&d.exams)||[];cb(EXL)};s.onerror=function(){if(!fin){fin=true;cb(EXL||[])}};s.src=C.suiviURL+'?action=exams&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!fin){fin=true;cb(EXL||[])}},15000)}
+function fmtN(n){return String(Math.round(n*10)/10).replace('.',',')}
+function examsCard(){
+  var el=document.getElementById('exc');if(!el)return;
+  exData(function(D){if(!D){el.style.display='none';return}
+    if(ME.coach){el.style.display='';el.innerHTML='<h3>📝 Examens (aperçu coach)</h3><p class="muted">Faites l\'examen comme un étudiant : rien n\'est enregistré.</p>'+['m1','m2','final'].filter(function(k){return D[k]}).map(function(k){return '<button class="btn b-g exgo" data-k="'+k+'">'+EXN[k]+' →</button>'}).join('');
+      el.querySelectorAll('.exgo').forEach(function(b){b.onclick=function(){examIntro(b.dataset.k)}});return}
+    exList(function(L){if(!L.length){el.style.display='none';return}el.style.display='';
+      var h='<h3>📝 Mes examens</h3>';
+      L.sort(function(a,b){return ['m1','m2','final'].indexOf(a.ex)-['m1','m2','final'].indexOf(b.ex)}).forEach(function(x){if(!D[x.ex])return;
+        if(x.statut==='ouvert')h+='<div class="rem" style="border-color:var(--a)"><b>🟡 '+EXN[x.ex]+' : il est ouvert !</b>'+(isFR()?'One attempt only, timed: find a quiet place.':'Une seule tentative, chronométrée : installez-vous au calme.')+'<button class="btn b-a exgo" data-k="'+x.ex+'">'+(isFR()?'Start the exam →':'Commencer l\'examen →')+'</button></div>';
+        else h+='<div class="rem"><b>'+(x.note>=10?'✅':'📘')+' '+EXN[x.ex]+' : '+fmtN(x.note)+' / 20 · '+esc(x.mention)+'</b><button class="btn b-g exres" data-k="'+x.ex+'">'+(isFR()?'See my results':'Voir mes résultats')+(x.attestation?(isFR()?' and my certificate':' et mon attestation'):'')+'</button></div>'});
+      el.innerHTML=h;
+      el.querySelectorAll('.exgo').forEach(function(b){b.onclick=function(){examIntro(b.dataset.k)}});
+      el.querySelectorAll('.exres').forEach(function(b){b.onclick=function(){examResult(L.filter(function(x){return x.ex===b.dataset.k})[0])}});
+    });
+  });
+}
+function exKey(k){return 'wec_exam_'+norm(ME.code)+'_'+window.PID+'_'+k}
+function examIntro(k){
+  exData(function(D){var X=D&&D[k];if(!X)return;var E=isFR(),st=ls(exKey(k));
+    if(st&&st.start&&!ME.coach)return examRun(k);
+    APP.innerHTML='<button class="back" id="bk">← '+(E?'My course':'Mon cours')+'</button><div class="card hero"><p class="muted" style="margin:0">'+esc(COURSE.nom)+'</p><h2 style="margin:4px 0">📝 '+esc(X.titre)+'</h2><p class="muted" style="margin:0">'+esc(X.sous)+'</p></div>'+
+      '<div class="card"><h3>'+(E?'Before you start':'Avant de commencer')+'</h3><ul style="padding-left:18px;margin:6px 0"><li>⏱️ <b>'+X.duree+' minutes</b>. '+(E?'When the time is up, the exam is sent automatically.':'Quand le temps est fini, l\'examen est envoyé tout seul.')+'</li><li>☝️ <b>'+(E?'One attempt only.':'Une seule tentative.')+'</b> '+(E?'Do not close the app during the exam.':'Ne fermez pas l\'appli pendant l\'examen.')+'</li><li>📚 '+X.sections.map(function(s){return s.nom}).join(' · ')+'</li>'+(X.sections.some(function(s){return s.id==='l'})?'<li>🎧 '+(E?'Use headphones for the Listening.':'Prévoyez des écouteurs pour le Listening.')+'</li>':'')+'<li>🎙️ '+(E?'The Speaking uses your microphone: allow it when asked, and be in a quiet place.':'Le Speaking utilise votre micro : autorisez-le quand on vous le demande, et installez-vous au calme.')+'</li><li>🚫 '+(E?'No dictionary, no help: it is to know your real level.':'Pas de dictionnaire, pas d\'aide : c\'est pour connaître votre vrai niveau.')+'</li></ul>'+
+      (ME.coach?'<p class="muted">Mode Coach : aperçu, rien n\'est envoyé.</p>':'')+'<button class="btn b-d" id="exs">'+(E?'I am ready, start the exam':'Je suis prêt(e), je commence l\'examen')+'</button></div>';
+    document.getElementById('bk').onclick=home;
+    document.getElementById('exs').onclick=function(){if(!ME.coach&&!confirm(E?'Start now? The timer starts and you have only one attempt.':'Commencer maintenant ? Le chronomètre démarre et vous n\'avez qu\'une seule tentative.'))return;EXLAST=null;window.__exnorec=0;ls(exKey(k),{start:Date.now(),ans:{},sp:{},plays:{},sec:0});examRun(k)};
+  });
+}
+function exItems(S){var a=[];(S.items||[]).forEach(function(it,i){a.push({it:it,key:S.id+i})});(S.audios||[]).forEach(function(au,j){au.items.forEach(function(it,i){a.push({it:it,key:S.id+j+'_'+i,au:j})})});return a}
+function exOk(it,v){v=String(v==null?'':v).trim();if(!v)return false;if(it.t)return it.a.some(function(x){return x.toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ')===v.toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ').replace(/[.!?]$/,'')});return v===it.a}
+var EXREC=null,EXTK=null,EXBLOBCB=null,EXLAST=null;
+function examRun(k){
+  exData(function(D){var X=D[k],E=isFR(),st=ls(exKey(k))||{start:Date.now(),ans:{},sp:{},plays:{},sec:0};st.plays=st.plays||{};
+    function sv(){ls(exKey(k),st)}
+    var S=X.sections[st.sec]||X.sections[0], last=st.sec>=X.sections.length-1;
+    var h='<div class="card hero exbar"><b>📝 '+esc(X.titre)+'</b><span id="extm">⏱️</span><div class="bar"><i style="width:'+Math.round(100*(st.sec+1)/X.sections.length)+'%"></i></div><p class="muted" style="margin:0">'+(E?'Part ':'Partie ')+(st.sec+1)+' / '+X.sections.length+' : <b>'+esc(S.nom)+'</b></p></div><div class="card"><h3>'+esc(S.nom)+'</h3><p class="muted">'+esc(S.consigne)+'</p>';
+    if(S.texte)h+='<div class="model fr-content"><b>'+esc(S.texte.titre)+'</b>'+S.texte.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div>';
+    var AUD=S.audio?[{audio:S.audio,items:S.items}]:(S.audios||null);
+    if(S.id!=='s'){
+      var IT=exItems(S),cur=-1;
+      IT.forEach(function(x,i){
+        if(AUD&&x.au!==undefined&&x.au!==cur||AUD&&x.au===undefined&&cur===-1){cur=x.au===undefined?0:x.au;var A=AUD[cur],pk=S.id+cur,left=(S.ecoutes||2)-(st.plays[pk]||0);h+=(A.titre?'<h4 style="margin:14px 0 4px">'+esc(A.titre)+'</h4>':'')+'<button class="btn b-a expl" data-p="'+pk+'" data-a="'+esc(A.audio)+'"'+(left<=0?' disabled':'')+'>▶ '+(E?'Listen':'Écouter')+' ('+left+' '+(E?'left':'restante(s)')+')</button>'}
+        var it=x.it,v=st.ans[x.key];
+        h+='<div class="exq fr-content"><p class="q">'+(i+1)+'. '+esc(it.q)+'</p>'+(it.t?'<input class="zi exi" data-k="'+x.key+'" value="'+esc(v||'')+'" autocomplete="off" autocapitalize="off">':it.o.map(function(o){return '<label class="exo'+(v===o?' on':'')+'"><input type="radio" name="'+x.key+'" value="'+esc(o)+'"'+(v===o?' checked':'')+'> '+esc(o)+'</label>'}).join(''))+'</div>';
+      });
+    }else{
+      h+=(SRC?'':'<p class="mf">'+(E?'Your browser cannot check speech: your answers will be recorded and Coach Winner will mark them.':'Votre navigateur ne peut pas vérifier la parole : vos réponses seront enregistrées et Coach Winner les notera.')+'</p>');
+      S.items.forEach(function(it,i){var r=st.sp[i];h+='<div class="exq" data-i="'+i+'"><p class="q">'+(i+1)+'. '+esc(it.q)+'</p><p class="muted" style="margin:0">'+esc(it.fr)+'</p><div class="exsr">'+(r?spFeedback(it,r,E):'')+'</div><button class="btn '+(r?'b-g':'b-d')+' exsp">🎙️ '+(r?(E?'Answer again':'Répondre à nouveau'):(E?'Answer':'Répondre'))+'</button></div>'});
+    }
+    h+='</div><button class="btn b-d" id="exn">'+(last?'✅ '+(E?'Finish and send my exam':'Terminer et envoyer mon examen'):(E?'Next part →':'Partie suivante →'))+'</button>'+(st.sec>0?'<button class="btn b-g" id="exp">← '+(E?'Previous part':'Partie précédente')+'</button>':'');
+    APP.innerHTML=h;window.scrollTo(0,0);
+    clearInterval(EXTK);var tm=document.getElementById('extm');
+    function tick(){var r=X.duree*60000-(Date.now()-st.start);if(ME.coach&&r<0)r=0;if(r<=0&&!ME.coach){clearInterval(EXTK);examFinish(k,true);return}var m=Math.floor(r/60000),s2=Math.floor(r%60000/1000);tm.textContent='⏱️ '+m+':'+('0'+s2).slice(-2);tm.style.color=r<300000?'#FFD166':''}
+    tick();EXTK=setInterval(tick,1000);
+    APP.querySelectorAll('.exo input').forEach(function(r){r.onchange=function(){st.ans[r.name]=r.value;sv();r.closest('.exq').querySelectorAll('.exo').forEach(function(l){l.classList.toggle('on',l.contains(r))})}});
+    APP.querySelectorAll('.exi').forEach(function(t){t.oninput=function(){st.ans[t.dataset.k]=t.value;sv()}});
+    APP.querySelectorAll('.expl').forEach(function(b){b.onclick=function(){var left=(S.ecoutes||2)-(st.plays[b.dataset.p]||0);if(left<=0)return;st.plays[b.dataset.p]=(st.plays[b.dataset.p]||0)+1;sv();
+      var a=new Audio(b.dataset.a);b.disabled=true;b.textContent='🔊 '+(E?'Playing…':'Écoute en cours…');a.onended=a.onerror=function(){var l2=(S.ecoutes||2)-st.plays[b.dataset.p];b.disabled=l2<=0;b.textContent='▶ '+(E?'Listen':'Écouter')+' ('+l2+' '+(E?'left':'restante(s)')+')'};a.play().catch(function(){a.onended()})}});
+    APP.querySelectorAll('.exsp').forEach(function(b){b.onclick=function(){spAnswer(k,X,st,+b.closest('.exq').dataset.i,b,sv)}});
+    if(S.id==='s'&&!EXREC&&!EXLAST&&!window.__exnorec&&!ME.coach&&navigator.mediaDevices&&window.MediaRecorder){EXREC=recorder(function(err,url,sec,blob){EXREC=null;if(!err)EXLAST=blob;if(EXBLOBCB){var f=EXBLOBCB;EXBLOBCB=null;f(err?null:blob)}},E,1500)}
+    document.getElementById('exn').onclick=function(){
+      if(last){var miss=0;X.sections.forEach(function(S2){if(S2.id==='s')miss+=S2.items.filter(function(_,i){return !st.sp[i]}).length;else exItems(S2).forEach(function(x){if(!st.ans[x.key])miss++})});
+        if(!confirm((miss?(E?miss+' question(s) without an answer. ':miss+' question(s) sans réponse. '):'')+(E?'Send your exam now? You will not be able to change it.':'Envoyer votre examen maintenant ? Vous ne pourrez plus le modifier.')))return;examFinish(k,false);return}
+      st.sec++;sv();examRun(k)};
+    var pv=document.getElementById('exp');if(pv)pv.onclick=function(){st.sec--;sv();examRun(k)};
+  });
+}
+function spScore(it,txt,conf){
+  var w=wnorm(txt),low=' '+w.join(' ')+' ',g=it.kw.filter(function(grp){return grp.some(function(x){return low.indexOf(' '+wnorm(x).join(' ')+(/ing$/.test(x)&&x.length<4?'':' '))>=0||(x==='ing'&&/ing /.test(low))})}).length;
+  var kw=g/it.kw.length, len=Math.min(1,w.length/(it.min*1.1)), cl=w.length>=8?(conf>0?Math.min(1,conf+0.15):1):w.length/8;
+  return {pts:Math.round((kw*2.5+len*1.5+cl*1)*10)/10,max:5,kw:kw,n:w.length,g:g,t:txt}
+}
+function spFeedback(it,r,E){var col=r.pts>=4?'var(--ok)':r.pts>=2.5?'#E58A00':'var(--p)';
+  return '<div class="model" style="margin-top:8px"><span class="muted">'+(E?'The app understood: ':'L\'appli a compris : ')+'</span>« '+esc(r.t||'…')+' »</div><p style="margin:6px 0;font-weight:700;color:'+col+'">'+(r.pts>=4?'✅ ':r.pts>=2.5?'👍 ':'🔁 ')+r.pts.toString().replace('.',',')+' / 5 · '+r.n+(E?' words':' mots')+' · '+(E?'ideas expected: ':'idées attendues : ')+r.g+' / '+it.kw.length+'</p>'}
+function spAnswer(k,X,st,i,b,sv){
+  var E=isFR(),S=X.sections.filter(function(s){return s.id==='s'})[0],it=S.items[i],box=b.closest('.exq').querySelector('.exsr');
+  if(b._r){b._r.stop();return}
+  if(!SRC){st.sp[i]={pts:0,max:5,kw:0,n:0,g:0,t:'',rec:1};sv();box.innerHTML='<p class="muted">✅ '+(E?'Recorded: Coach Winner will mark it.':'Enregistré : Coach Winner notera cette réponse.')+'</p>';return}
+  var r=new SRC(),txt='',cf=[],t0=Date.now(),tk;r.lang=micLang();r.continuous=true;r.interimResults=true;b._r=r;
+  b.textContent='⏹️ '+(E?'I have finished':'J\'ai fini');b.className='btn b-a exsp';
+  tk=setInterval(function(){b.textContent='⏹️ '+(E?'I have finished':'J\'ai fini')+' ('+Math.round((Date.now()-t0)/1000)+' s)'},500);
+  r.onresult=function(ev){var fin='',tmp='';cf=[];for(var j=0;j<ev.results.length;j++){if(ev.results[j].isFinal){fin+=ev.results[j][0].transcript+' ';cf.push(ev.results[j][0].confidence||0)}else tmp+=ev.results[j][0].transcript}txt=fin;box.innerHTML='<div class="model" style="margin-top:8px">'+esc(fin)+'<span class="muted">'+esc(tmp)+'</span></div>'};
+  r.onerror=function(ev){if(ev.error==='audio-capture'&&EXREC){window.__exnorec=1;EXREC.stop();box.innerHTML='<p class="muted">'+(E?'Microphone ready, please answer again.':'Micro prêt, répondez à nouveau.')+'</p>';return}if(ev.error!=='no-speech'&&ev.error!=='aborted')box.innerHTML='<p class="mf">'+esc(micErr(ev,E))+'</p>'};
+  r.onend=function(){if(Date.now()-t0<it.min*1000*0.5&&b._r&&!b._stop){try{r.start();return}catch(e){}}clearInterval(tk);b._r=null;
+    var conf=cf.length?cf.reduce(function(a,c){return a+c},0)/cf.length:0,res=spScore(it,txt.trim(),conf);st.sp[i]=res;sv();
+    box.innerHTML=spFeedback(it,res,E);b.textContent='🎙️ '+(E?'Answer again':'Répondre à nouveau');b.className='btn b-g exsp'};
+  var stop=r.stop.bind(r);b._r={stop:function(){b._stop=1;stop()}};b._stop=0;
+  try{r.start()}catch(e){box.innerHTML='<p class="mf">'+esc(micErr(e,E))+'</p>';clearInterval(tk);b._r=null}
+}
+function exComment(S,pct,miss,E){
+  if(S.id==='s')return pct>=0.8?(E?'Very good oral answers: clear and complete.':'Très bonnes réponses orales : claires et complètes.'):pct>=0.5?(E?'Good effort. Speak a little longer and give more details.':'Bon effort. Parlez un peu plus longtemps et donnez plus de détails.'):(E?'Practise speaking every day with the microphone exercise in your lessons.':'Entraînez-vous à parler chaque jour avec l\'exercice au micro de vos leçons.');
+  var tags=miss.filter(function(t,i){return t&&miss.indexOf(t)===i}).slice(0,4);
+  var df=S.id==='r'?(E?'read the text slowly and look for the answer in it':'lire le texte lentement et y chercher la réponse'):S.id==='l'?(E?'listen to the lesson audio several times':'réécouter plusieurs fois les audios des leçons'):(E?'the lessons of this part':'les leçons de cette partie');
+  return pct>=0.8?(E?'Very good: well mastered.':'Très bien : c\'est maîtrisé.')+(tags.length?(E?' Small point to review: ':' Petit point à revoir : ')+tags.join(', ')+'.':''):pct>=0.5?(E?'Correct. To review: ':'Correct. À revoir : ')+(tags.join(', ')||df)+'.':(E?'To work on again: ':'À retravailler : ')+(tags.join(', ')||df)+'.';
+}
+function examFinish(k,auto){
+  clearInterval(EXTK);
+  exData(function(D){var X=D[k],E=isFR(),st=ls(exKey(k));if(!st)return home();
+    var sec={},com={},detail={};
+    X.sections.forEach(function(S){
+      if(S.id==='s'){var pts=0,max=0,rec=!SRC;S.items.forEach(function(it,i){var r=st.sp[i];max+=5;if(r)pts+=r.pts});
+        var p=Math.round(pts/max*200)/10;sec.s=rec?[0,0,'attente']:[p,20,'auto'];com.s=rec?(E?'To be marked by Coach Winner.':'À noter par Coach Winner.'):exComment(S,pts/max,[],E);
+        detail.s=S.items.map(function(it,i){var r=st.sp[i]||{};return [r.pts||0,r.n||0,(r.t||'').slice(0,400)]});return}
+      var IT=exItems(S),g=0,miss=[];IT.forEach(function(x){if(exOk(x.it,st.ans[x.key]))g++;else miss.push(x.it.k)});
+      sec[S.id]=[g,IT.length];com[S.id]=exComment(S,g/IT.length,miss,E);
+    });
+    var note=0,n=0;for(var s in sec)if(sec[s][1]>0){note+=Math.min(1,sec[s][0]/sec[s][1]);n++}note=n?Math.round(note/n*200)/10:0;
+    var res={ex:k,statut:'fait',sections:sec,commentaires:com,note:note,mention:note>=16?'Très bien':note>=14?'Bien':note>=12?'Assez bien':note>=10?'Passable':'Non admis',attestation:'',coach:'',fait:new Date().toLocaleDateString('fr-FR'),detail:detail};
+    if(ME.coach){localStorage.removeItem(exKey(k));if(EXREC){EXREC.stop();EXREC=null}return examResult(res,true)}
+    APP.innerHTML='<div class="card hero"><h2>⏳ '+(auto?(E?'Time is up! ':'Temps écoulé ! '):'')+(E?'Sending your exam…':'Envoi de votre examen…')+'</h2><p id="exst" style="opacity:.9">'+(E?'Do not close the app.':'Ne fermez pas l\'appli.')+'</p></div>';
+    function post(audio){
+      var body=JSON.stringify({type:'examen',code:ME.code,ex:k,sections:sec,commentaires:{c:com,d:detail},audio:audio||''});
+      function tryPost(n){fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(r){return r.text()}).then(function(t){var d={};try{d=JSON.parse(t)}catch(e){}
+          if(d.ok||d.err==='ferme'){localStorage.removeItem(exKey(k));if(d.ok){res.note=d.note;res.mention=d.mention;res.attestation=d.attestation||''}send({etape:'examen',lecon:EXN[k],score:fmtN(res.note)+' / 20'});examResult(res)}
+          else throw 0}).catch(function(){if(n<3)setTimeout(function(){tryPost(n+1)},3000);else{var e2=document.getElementById('exst');if(e2)e2.innerHTML=(E?'Sending failed. Check your internet and tap again.':'L\'envoi a échoué. Vérifiez votre internet puis touchez à nouveau.')+'<button class="btn b-a" id="exre">'+(E?'Send again':'Renvoyer')+'</button>';var rb=document.getElementById('exre');if(rb)rb.onclick=function(){tryPost(0)}}})}
+      tryPost(0);
+    }
+    function up(blob){
+      if(!blob||blob.size<1000||blob.size>25*1048576)return post('');
+      var rd=new FileReader();rd.onload=function(){var e2=document.getElementById('exst');if(e2)e2.textContent=E?'Sending your oral answers…':'Envoi de vos réponses orales…';
+        fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'video',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:'Examen – '+EXN[k]+' (Speaking)',mime:blob.type||'audio/webm',ext:/mp4/.test(blob.type)?'m4a':'webm',data:String(rd.result).split(',')[1]})})
+        .then(function(r){return r.json()}).then(function(d){post(d&&d.id)}).catch(function(){post('')})};rd.readAsDataURL(blob)}
+    if(EXREC){var R=EXREC,fired=false;EXBLOBCB=function(b){fired=true;up(b)};R.stop();setTimeout(function(){if(!fired){EXBLOBCB=null;post('')}},6000)}
+    else if(EXLAST){var b0=EXLAST;EXLAST=null;up(b0)}
+    else post('');
+  });
+}
+function examResult(x,preview){
+  exData(function(D){var X=D[x.ex],E=isFR(),N={v:'Vocabulary',r:'Reading',l:'Listening',g:'Grammar',s:'Speaking'},c=x.commentaires||{},cm=c.c||c;
+    var h='<button class="back" id="bk">← '+(E?'My course':'Mon cours')+'</button><div class="card hero" style="text-align:center"><p class="muted" style="margin:0">'+esc(X.titre)+(preview?' · aperçu coach':'')+'</p><p style="font-size:44px;font-weight:800;margin:6px 0">'+fmtN(x.note)+'<span style="font-size:20px"> / 20</span></p><p style="font-size:18px;font-weight:700;margin:0">'+(x.note>=10?'🎉 ':'💪 ')+esc(x.mention)+'</p></div>';
+    h+='<div class="card"><h3>'+(E?'My results by part':'Mes résultats par partie')+'</h3>';
+    X.sections.forEach(function(S){var s=(x.sections||{})[S.id];if(!s)return;var att=s[2]==='attente',pc=att?0:Math.round(100*s[0]/s[1]);
+      h+='<div style="margin:10px 0"><b>'+N[S.id]+'</b> <span class="muted">'+(att?(E?'to be marked by Coach Winner':'à noter par Coach Winner'):S.id==='s'?fmtN(s[0])+' / 20'+(s[2]==='coach'?(E?' (marked by Coach Winner)':' (noté par Coach Winner)'):(E?' (provisional, Coach Winner will check)':' (provisoire, Coach Winner va écouter)')):s[0]+' / '+s[1])+'</span><div class="bar2"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:2px 0">'+esc(cm[S.id]||'')+'</p></div>'});
+    h+='</div>';
+    if(x.coach)h+='<div class="card" style="border:2px solid var(--a)"><h3>💬 '+(E?'Coach Winner\'s comment':'Le commentaire de Coach Winner')+'</h3><p>'+esc(x.coach)+'</p></div>';
+    if(x.attestation)h+='<div class="card" style="text-align:center"><h3>🎓 '+(E?'Your certificate is ready!':'Votre attestation est prête !')+'</h3><button class="btn b-a" id="att">'+(E?'See and download my certificate':'Voir et télécharger mon attestation')+'</button></div>';
+    else if(x.ex==='final'&&x.note<10)h+='<div class="card"><p>'+(E?'Keep going! Review your lessons and talk to Coach Winner about taking the exam again.':'Courage ! Revoyez vos leçons et parlez avec Coach Winner pour repasser l\'examen.')+'</p></div>';
+    if(x.ex==='final'&&x.note>=10)h+='<div class="card"><h3>🚀 '+(E?'And now, the next level!':'Et maintenant, le niveau suivant !')+'</h3><p class="muted">'+(E?'Coach Winner takes you to the next level, in class at Cocody Riviera Palmeraie or online.':'Coach Winner vous accompagne vers le niveau suivant, au cabinet à Cocody Riviera Palmeraie ou en ligne.')+'</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent(E?'Hello Coach Winner, I passed my final exam! I would like to continue with the next level.':'Bonjour Coach Winner, j\'ai réussi mon examen final ! Je voudrais continuer au niveau suivant.')+'">💬 '+(E?'I want to continue':'Je veux continuer')+'</a></div>';
+    APP.innerHTML=h;window.scrollTo(0,0);
+    document.getElementById('bk').onclick=home;
+    var a=document.getElementById('att');if(a)a.onclick=function(){attestation(x)};
+  });
+}
+function attestation(x){
+  var E=isFR(),nom=(P.profil&&P.profil.nom)||ME.nom,url='https://winnersenglishcenter.com/appli/?verif='+encodeURIComponent(x.attestation);
+  var w=window.open('','_blank');if(!w){toast(E?'Allow pop-ups to download.':'Autorisez les fenêtres pour télécharger.');return}
+  w.document.write('<!doctype html><html lang="'+(E?'en':'fr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attestation '+esc(x.attestation)+'</title><style>@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;background:#eee;color:#1B1C33}.p{width:297mm;height:210mm;margin:0 auto;background:#fff;padding:14mm;position:relative}.b{border:3px solid #2F3480;outline:1.5px solid #F2B33D;outline-offset:-9px;height:100%;padding:12mm 18mm;text-align:center;display:flex;flex-direction:column;justify-content:space-between}img{width:80px;height:80px;border-radius:50%}h1{font-size:40px;color:#2F3480;margin:6px 0 0;letter-spacing:3px}.s{font-family:Arial,sans-serif;color:#5E6080;font-size:14px;letter-spacing:2px;text-transform:uppercase}.n{font-size:34px;font-style:italic;color:#B83A35;margin:6px 0;border-bottom:1px solid #ccc;display:inline-block;padding:0 30px 4px}.t{font-size:17px;line-height:1.5}.g{display:flex;justify-content:space-between;align-items:flex-end;font-family:Arial,sans-serif;font-size:12.5px;color:#5E6080;text-align:left}.m{font-size:22px;color:#2F3480;font-weight:bold}.np{text-align:center;padding:12px;font-family:Arial,sans-serif}.np button{background:#2F3480;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:bold;cursor:pointer}@media print{.np{display:none}body{background:#fff}}@media (max-width:1100px){.p{transform-origin:top left;transform:scale(calc(100vw / 1123px));}}</style></head><body><div class="np"><button onclick="print()">⬇️ '+(E?'Download (PDF) / Print':'Télécharger (PDF) / Imprimer')+'</button></div><div class="p"><div class="b"><div><img src="https://winnersenglishcenter.com/logo.png" alt=""><div class="s">Winners\' English Center · Abidjan</div><h1>'+(E?'CERTIFICATE':'ATTESTATION')+'</h1><div class="s">'+(E?'of achievement':'de réussite')+'</div></div><div><p class="t">'+(E?'This is to certify that':'Nous attestons que')+'</p><div class="n">'+esc(nom)+'</div><p class="t">'+(E?'has successfully passed the final exam of the programme':'a réussi l\'examen final du programme')+'<br><b>'+esc(COURSE.nom)+'</b></p><p class="m">'+fmtN(x.note)+' / 20 · '+(E?'Grade':'Mention')+' : '+esc(x.mention)+'</p></div><div class="g"><div>N° <b>'+esc(x.attestation)+'</b><br>'+(E?'Date':'Délivrée le')+' : '+esc(x.fait||'')+'<br>'+(E?'Check it at':'Vérifiable sur')+' winnersenglishcenter.com/appli/?verif='+esc(x.attestation)+'</div><div style="text-align:center"><b style="font-family:Georgia,serif;font-size:18px;color:#2F3480;font-style:italic">Coach Winner</b><br>'+(E?'Trainer':'Formateur')+' · Winners\' English Center<br>Cocody Riviera Palmeraie · 07 67 03 72 84</div></div></div></div></body></html>');
+  w.document.close();
+}
 
 /* ---------- Accès : espace en pause / appli obligatoire ---------- */
 function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||/^android-app:/.test(document.referrer)}catch(e){return false}}
@@ -437,6 +593,7 @@ function home(){
   var r=ME.coach?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
   if(!ME.coach&&!P.vcf)h+='<div class="card"><h3>📲 '+(isFR()?'Save Coach Winner\'s number':'Enregistrez le numéro de Coach Winner')+'</h3><p class="muted" style="margin:0">'+(isFR()?'To receive his messages and the group news on WhatsApp.':'Pour recevoir ses messages et les nouvelles des étudiants sur WhatsApp.')+'</p><button class="btn b-g" id="vcf">📇 '+(isFR()?'Save the number':'Enregistrer le numéro')+'</button></div>';
   h+=progCard();
+  h+='<div class="card" id="exc" style="display:none;border:2px solid var(--a)"></div>';
   h+='<div class="card" id="myv" style="display:none"></div>';
   if(!nx)h+=endCard();
   h+='<div class="card"><h3>📚 Mon cours</h3>';
@@ -454,7 +611,7 @@ function home(){
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
   document.getElementById('cj').onclick=coursDuJour;
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
-  myVideosCard();
+  examsCard();myVideosCard();
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }

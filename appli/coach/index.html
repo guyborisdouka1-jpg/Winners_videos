@@ -96,6 +96,7 @@ function load(first){
     ls('wec_coach',KEY);DATA=d;document.getElementById('out').style.display='';render();
     api('action=videos',function(v){VIDS=(v&&v.videos)||[];if(TAB==='etu')render()});
     api('action=demandes',function(v){if(v&&v.ok){DEMS=v.demandes;render()}});
+    loadEx(render);
   });
 }
 function etat(s){var j=s.jours===''||s.jours==null?null:+s.jours;if(!s.last)return['n','Rien fait'];if(j<=3)return['g',j===0?"Aujourd'hui":'Il y a '+j+' j'];if(j<7)return['o','Il y a '+j+' j'];return['r','Il y a '+j+' j']}
@@ -105,13 +106,13 @@ function anciens(){return all().filter(retire)}
 function nouveaux(){var lim=Date.now()-30*864e5;return actifs().filter(function(s){var a=acc(s);if(a.done)return false;if(Object.keys(a).length)return true;var d=dateFr(s.inscrit);return d&&d.getTime()>lim})}
 function demOpen(){return (DEMS||[]).filter(function(d){return !/^(Inscrit|Supprim|Annul)/i.test(d.statut)})}
 function render(){
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['all','📣 Message à tous',''],['vcf','📇 Contacts','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['all','📣 Message à tous',''],['vcf','📇 Contacts','']];
   var h='<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,all:paneAll,vcf:paneVcf})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf})[TAB](P);
 }
 
 /* ---------- 👥 Étudiants ---------- */
@@ -136,6 +137,7 @@ function paneEtu(P){
       (ph?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,rel)+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+ph+'">📞 Appeler</a></div>':'')+
       '<p style="margin-top:10px"><b>🎬 Vidéos de speaking ('+mv.length+')</b></p>'+(mv.length?mv.map(function(v){return '<div class="act"><b>'+esc(v.lecon)+'</b> · '+esc(v.date)+'<div class="row"><a href="#" class="btn tel vp" data-id="'+esc(v.id)+'">▶ Regarder</a><a href="#" class="btn tel vdel" data-id="'+esc(v.id)+'" style="color:var(--p)">🗑️ Supprimer</a></div><div class="vf"></div></div>'}).join(''):'<p class="muted">Aucune vidéo déposée.</p>')+
       '<div class="shw" data-i="'+i+'"></div>'+
+      exBox(s)+
       '<p style="margin-top:12px"><b>⚙️ Accès</b></p><div class="row" style="flex-wrap:wrap"><button class="btn tel acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+'">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer (ex. : n\'a pas payé)')+'</button><button class="btn tel webb" data-c="'+esc(s.code)+'" data-v="'+(/^oui/i.test(s.web)?'non':'oui')+'">'+(/^oui/i.test(s.web)?'📱 Exiger l\'appli':'🌐 Autoriser sans l\'appli')+'</button></div>'+
       '<button class="btn tel ret" data-i="'+i+'" style="color:var(--p);margin-top:8px">🚪 Retirer l\'étudiant (n\'est plus étudiant)</button>'+
       '<p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
@@ -154,6 +156,7 @@ function paneEtu(P){
   P.querySelectorAll('.acc').forEach(function(a){a.onclick=function(){if(a.dataset.v==='non'&&!confirm('Bloquer l\'accès de cet étudiant à son espace ?'))return;a.textContent='⏳…';api('action=acces&code='+enc(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
   P.querySelectorAll('.webb').forEach(function(a){a.onclick=function(){a.textContent='⏳…';api('action=web&code='+enc(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
   P.querySelectorAll('.ret').forEach(function(a){a.onclick=function(){retirerModal(V[+a.dataset.i])}});
+  wireEx(P,V);
 }
 function modal(html){var o=document.createElement('div');o.className='mod';o.innerHTML='<div class="card">'+html+'</div>';document.body.appendChild(o);o.onclick=function(e){if(e.target===o)o.remove()};return o}
 function msgRetrait(s){var p=pren(s.nom);return isEn(s)?'Hello '+p+', this is Coach Winner. Thank you for the time you spent learning with us at Winners\' English Center 🙏\n\nYour student space is now paused, but the Winners app stays open to you (level test, free lessons, our programmes): '+SITE+'appli/\n\nOur door is always open: whenever you want to come back, just write to me and I will reopen your space with all your progress. All the best!'
@@ -308,6 +311,68 @@ function paneAll(P){
     api('action=emailtous&cible='+c+'&sujet='+enc(su.value)+'&texte='+enc(t),function(d){b.disabled=false;b.textContent=d&&d.ok?'✅ Envoyé à '+d.n+' personne(s)':'⚠️ Envoi impossible, réessayez'})};
   P.querySelectorAll('.ws').forEach(function(a){a.onclick=function(e){var t=tx.value.trim();if(!t){e.preventDefault();alert('Écrivez d\'abord votre message.');return}var s=tels[+a.dataset.i];
     a.href=waLink(s.tel,(isEn(s)?'Hello ':'Bonjour ')+pren(s.nom)+',\n\n'+t+'\n\nCoach Winner');a.textContent='✅ Ouvert';a.closest('.it').classList.add('ok')}});
+}
+
+
+/* ---------- 📝 Examens ---------- */
+var EXPROGS={a1a2:1}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
+function exOf(s){return (EXS||[]).filter(function(x){return String(x.code).toUpperCase()===String(s.code).toUpperCase()})}
+function exBox(s){
+  if(!EXPROGS[s.prog])return '<p style="margin-top:12px"><b>📝 Examens</b></p><p class="muted">Les examens de ce programme arrivent bientôt.</p>';
+  var L=exOf(s),h='<p style="margin-top:12px"><b>📝 Examens</b></p>';
+  ['m1','m2','final'].forEach(function(k){var x=L.filter(function(e){return e.ex===k})[0];
+    h+='<div class="it"><span style="flex:1"><b>'+EXN[k]+'</b><br><small class="muted">'+(!x?'pas encore ouvert':x.statut==='ouvert'?'🟡 ouvert le '+esc(x.ouvert)+', pas encore fait':'✅ '+String(x.note).replace('.',',')+' / 20 · '+esc(x.mention)+(x.sections&&x.sections.s&&x.sections.s[2]!=='coach'?' · Speaking à écouter':'')+(x.attestation?' · 🎓 '+esc(x.attestation):''))+'</small></span>'+
+      (k==='final'&&(!x||x.statut==='ouvert')?'<button class="mini exp" data-c="'+esc(s.code)+'" data-k="'+k+'">✍️ Notes sur table</button>':'')+
+      (!x?'<button class="mini exo" data-c="'+esc(s.code)+'" data-k="'+k+'">🔓 Ouvrir</button>':x.statut==='ouvert'?'<button class="mini exc" data-c="'+esc(s.code)+'" data-k="'+k+'">🔒 Fermer</button>':'<button class="mini exv" data-c="'+esc(s.code)+'" data-k="'+k+'">👁️ Voir / noter</button>')+'</div>'});
+  return h;
+}
+function exMsg(s,k){var p=pren(s.nom);return isEn(s)?'Hello '+p+', your '+(k==='final'?'final exam':'exam of month '+k.slice(1))+' is now open in your student space 📝\n'+STU+'\n\nYou have '+EXD[k]+' minutes and only one attempt: find a quiet place, with headphones. Good luck!\nCoach Winner'
+  :'Bonjour '+p+', votre '+EXN[k].toLowerCase()+' est ouvert dans votre espace étudiant 📝\n'+STU+'\n\nVous avez '+EXD[k]+' minutes et une seule tentative : installez-vous au calme, avec des écouteurs. Bonne chance !\nCoach Winner'}
+function wireEx(root,list){
+  function S(code){return list.filter(function(s){return s.code===code})[0]}
+  root.querySelectorAll('.exo').forEach(function(b){b.onclick=function(){var s=S(b.dataset.c),k=b.dataset.k;if(!confirm('Ouvrir l\'« '+EXN[k]+' » pour '+s.nom+' ?'))return;b.textContent='⏳…';
+    api('action=examopen&code='+enc(s.code)+'&ex='+k,function(d){if(!d||!d.ok){alert('Impossible pour le moment. Réessayez.');b.textContent='🔓 Ouvrir';return}
+      var o=modal('<h2>✅ Examen ouvert</h2><p>'+esc(s.nom)+' peut maintenant faire l\'« '+EXN[k]+' » dans son espace étudiant.</p>'+(wa(s.tel)?'<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,exMsg(s,k))+'">💬 Le prévenir sur WhatsApp</a>':'')+'<button class="btn b-g" id="xok">Terminé</button>');
+      o.querySelector('#xok').onclick=function(){o.remove();loadEx(render)}})}});
+  root.querySelectorAll('.exp').forEach(function(b){b.onclick=function(){var s=S(b.dataset.c),k=b.dataset.k,N=s.prog==='zero'?[['v','Vocabulary'],['r','Reading'],['g','Grammar'],['s','Speaking']]:[['v','Vocabulary'],['r','Reading'],['l','Listening'],['g','Grammar'],['s','Speaking']];
+    var o=modal('<h2>✍️ Examen sur table : '+esc(s.nom)+'</h2><p class="muted">Saisissez la note de chaque partie, sur 20 (voir le corrigé). La note finale et l\'attestation sont calculées toutes seules.</p>'+N.map(function(n){return '<label class="lb">'+n[1]+' (sur 20)</label><input type="number" min="0" max="20" step="0.5" data-s="'+n[0]+'">'}).join('')+'<label class="lb">Votre commentaire (facultatif)</label><textarea id="pcm" rows="2"></textarea><button class="btn b-d" id="pok">Enregistrer les notes</button><button class="btn b-g" id="pno">Annuler</button>');
+    o.querySelector('#pno').onclick=function(){o.remove()};
+    o.querySelector('#pok').onclick=function(){var bt=this,sec={},com={},bad=false;o.querySelectorAll('input[data-s]').forEach(function(i){var v=parseFloat(String(i.value).replace(',','.'));if(isNaN(v)||v<0||v>20)bad=true;else{sec[i.dataset.s]=[v,20,i.dataset.s==='s'?'coach':'papier'];com[i.dataset.s]='Examen sur table au cabinet.'}});
+      if(bad){alert('Saisissez une note entre 0 et 20 pour chaque partie.');return}bt.disabled=true;bt.textContent='⏳…';
+      api('action=examopen&code='+enc(s.code)+'&ex='+k,function(d){if(!d||!d.ok){bt.disabled=false;bt.textContent='Enregistrer les notes';alert('Impossible pour le moment. Réessayez.');return}
+        fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'examen',code:s.code,ex:k,sections:sec,commentaires:{c:com}})}).then(function(r){return r.json()}).then(function(r){
+          var cm=o.querySelector('#pcm').value.trim();function fin(){o.querySelector('.card').innerHTML='<h2>✅ Notes enregistrées</h2><p><b>'+String(r.note).replace('.',',')+' / 20 · '+esc(r.mention)+'</b>'+(r.attestation?'<br>🎓 Attestation '+esc(r.attestation)+' : '+esc(pren(s.nom))+' la retrouve dans son espace étudiant.':'')+'</p>'+(wa(s.tel)?'<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,(isEn(s)?'Hello '+pren(s.nom)+', your final exam results'+(r.attestation?' and your certificate':'')+' are in your student space 🎓 ':'Bonjour '+pren(s.nom)+', les résultats de votre examen final'+(r.attestation?' et votre attestation':'')+' sont dans votre espace étudiant 🎓 ')+STU)+'">💬 Le prévenir sur WhatsApp</a>':'')+'<button class="btn b-g" id="xok">Terminé</button>';o.querySelector('#xok').onclick=function(){o.remove();loadEx(render)}}
+          if(cm)api('action=examnote&code='+enc(s.code)+'&ex='+k+'&com='+enc(cm),fin);else fin()}).catch(function(){bt.disabled=false;bt.textContent='Enregistrer les notes';alert('Envoi impossible. Réessayez.')})})}}});
+  root.querySelectorAll('.exc').forEach(function(b){b.onclick=function(){if(!confirm('Fermer cet examen (pas encore fait) ?'))return;b.textContent='⏳…';api('action=examclose&code='+enc(b.dataset.c)+'&ex='+b.dataset.k,function(){loadEx(render)})}});
+  root.querySelectorAll('.exv').forEach(function(b){b.onclick=function(){var s=S(b.dataset.c),x=exOf(s).filter(function(e){return e.ex===b.dataset.k})[0];exDetail(s,x)}});
+}
+function exDetail(s,x){
+  var N={v:'Vocabulary',r:'Reading',l:'Listening',g:'Grammar',s:'Speaking'},c=x.commentaires||{},cm=c.c||c,d=c.d||{},sp=x.sections.s;
+  var h='<h2>📝 '+EXN[x.ex]+' : '+esc(s.nom)+'</h2><p style="font-size:22px;font-weight:800;margin:4px 0">'+String(x.note).replace('.',',')+' / 20 · '+esc(x.mention)+'</p><p class="muted">Fait le '+esc(x.fait)+(x.attestation?' · attestation '+esc(x.attestation):'')+'</p>';
+  ['v','r','l','g','s'].forEach(function(k){var v=x.sections[k];if(!v)return;h+='<div class="it" style="display:block"><b>'+N[k]+'</b> : '+(v[2]==='attente'?'à noter':k==='s'?String(v[0]).replace('.',',')+' / 20 ('+(v[2]==='coach'?'votre note':'note automatique')+')':v[0]+' / '+v[1])+'<br><small class="muted">'+esc(cm[k]||'')+'</small></div>'});
+  if(d.s&&d.s.length)h+='<p style="margin-top:10px"><b>🗣️ Ce que l\'appli a compris (Speaking)</b></p>'+d.s.map(function(r,i){return '<div class="act"><b>Question '+(i+1)+'</b> · '+String(r[0]).replace('.',',')+' / 5 · '+r[1]+' mots<div class="t">'+esc(r[2]||'(rien)')+'</div></div>'}).join('');
+  if(x.audio)h+='<p style="margin-top:10px"><b>🎧 L\'enregistrement du Speaking</b></p><iframe src="https://drive.google.com/file/d/'+esc(x.audio)+'/preview" style="width:100%;height:90px;border:0;border-radius:10px"></iframe>';
+  else if(sp)h+='<p class="muted">Pas d\'enregistrement audio (micro indisponible pendant l\'examen).</p>';
+  if(sp)h+='<label class="lb">Votre note de Speaking (sur 20)</label><input id="xsp" type="number" min="0" max="20" step="0.5" value="'+(sp[2]==='attente'?'':sp[0])+'">';
+  h+='<label class="lb">Votre commentaire (l\'étudiant le verra)</label><textarea id="xcm" rows="3">'+esc(x.coach||'')+'</textarea><button class="btn b-d" id="xsv">💾 Enregistrer</button><button class="btn tel" id="xro" style="color:var(--p)">🔁 Rouvrir l\'examen (efface ce résultat)</button><button class="btn b-g" id="xno">Fermer</button>';
+  var o=modal(h);
+  o.querySelector('#xno').onclick=function(){o.remove()};
+  o.querySelector('#xsv').onclick=function(){var b=this,v=o.querySelector('#xsp');b.disabled=true;b.textContent='⏳…';
+    api('action=examnote&code='+enc(s.code)+'&ex='+x.ex+(v&&v.value!==''?'&sp='+enc(v.value):'')+'&com='+enc(o.querySelector('#xcm').value),function(r){
+      if(!r||!r.ok){b.disabled=false;b.textContent='💾 Enregistrer';alert('Impossible pour le moment. Réessayez.');return}
+      o.querySelector('.card').innerHTML='<h2>✅ Enregistré</h2><p>Nouvelle note : <b>'+String(r.note).replace('.',',')+' / 20 · '+esc(r.mention)+'</b>'+(r.attestation?'<br>🎓 Attestation '+esc(r.attestation)+' disponible dans son espace.':'')+'</p>'+(wa(s.tel)?'<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,(isEn(s)?'Hello '+pren(s.nom)+', your exam results are ready in your student space 📝 ':'Bonjour '+pren(s.nom)+', les résultats de votre examen sont disponibles dans votre espace étudiant 📝 ')+STU)+'">💬 Le prévenir sur WhatsApp</a>':'')+'<button class="btn b-g" id="xok">Terminé</button>';
+      o.querySelector('#xok').onclick=function(){o.remove();loadEx(render)}})};
+  o.querySelector('#xro').onclick=function(){if(!confirm('Rouvrir l\'examen ? Le résultat actuel sera effacé et l\'étudiant pourra le refaire.'))return;api('action=examopen&code='+enc(s.code)+'&ex='+x.ex,function(){o.remove();loadEx(render)})};
+}
+function loadEx(cb){api('action=exams',function(d){if(d&&d.ok)EXS=d.exams;cb&&cb()})}
+function paneExa(P){
+  if(!EXS){P.innerHTML='<div class="card empty">⏳ Chargement des examens…</div>';loadEx(render);return}
+  var L=actifs(),by={};L.forEach(function(s){by[String(s.code).toUpperCase()]=s});
+  var done=EXS.filter(function(x){return x.statut==='fait'&&by[String(x.code).toUpperCase()]}),open=EXS.filter(function(x){return x.statut==='ouvert'&&by[String(x.code).toUpperCase()]});
+  var h='<div class="card"><h2>📝 Examens</h2><p class="muted">Pour ouvrir un examen : onglet « Étudiants » → touchez l\'étudiant → « 📝 Examens » → « 🔓 Ouvrir ». Vous recevez un email dès qu\'un examen est terminé.</p><p style="margin:8px 0 0"><b>Version papier (au cabinet)</b></p><a class="btn b-g" target="_blank" rel="noopener" href="'+SITE+'cours/a1a2/examen-final-a1a2.pdf">🖨️ A1-A2 : examen final à imprimer</a><a class="btn b-g" target="_blank" rel="noopener" href="'+SITE+'cours/a1a2/examen-final-a1a2-corrige.pdf">🔑 A1-A2 : corrigé et grille de l\'oral</a></div>';
+  h+='<div class="card"><h3>✅ Résultats ('+done.length+')</h3>'+(done.length?done.sort(function(a,b){return String(b.fait).split('/').reverse().join('').localeCompare(String(a.fait).split('/').reverse().join(''))}).map(function(x){return '<div class="it"><span style="flex:1"><b>'+esc(x.nom)+'</b> · '+EXN[x.ex]+'<br><small class="muted">'+esc(x.fait)+' · '+String(x.note).replace('.',',')+' / 20 · '+esc(x.mention)+(x.sections.s&&x.sections.s[2]!=='coach'?' · <b style="color:#E58A00">Speaking à écouter</b>':'')+'</small></span><button class="mini exv" data-c="'+esc(by[String(x.code).toUpperCase()].code)+'" data-k="'+x.ex+'">👁️ Voir</button></div>'}).join(''):'<p class="muted">Aucun examen terminé pour l\'instant.</p>')+'</div>';
+  h+='<div class="card"><h3>🟡 Ouverts, pas encore faits ('+open.length+')</h3>'+(open.length?open.map(function(x){return '<div class="it"><span style="flex:1"><b>'+esc(x.nom)+'</b> · '+EXN[x.ex]+'<br><small class="muted">ouvert le '+esc(x.ouvert)+'</small></span></div>'}).join(''):'<p class="muted">Aucun.</p>')+'</div>';
+  P.innerHTML=h;wireEx(P,L);
 }
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
