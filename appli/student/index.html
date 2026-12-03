@@ -345,7 +345,7 @@ function micTeaser(L){var E=isFR(),d=P.mic&&P.mic[L.id];return '<div class="card
 
 /* ---------- 📝 Examens (mois 1, mois 2, final) et attestation ---------- */
 var EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXL=null;
-function exData(cb){if((window.EXAMS||{})[window.PID])return cb(window.EXAMS[window.PID]);var sc=document.createElement('script');sc.src='cours/'+window.PID+'/exams.js?v=1';sc.onload=function(){cb((window.EXAMS||{})[window.PID]||null)};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
+function exData(cb){if((window.EXAMS||{})[window.PID])return cb(window.EXAMS[window.PID]);var sc=document.createElement('script');sc.src='cours/'+window.PID+'/exams.js?v=2';sc.onload=function(){cb((window.EXAMS||{})[window.PID]||null)};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
 function exList(cb){if(!C.suiviURL||ME.coach)return cb([]);var n='ex'+Date.now(),s=document.createElement('script'),fin=false;window[n]=function(d){fin=true;delete window[n];s.remove();EXL=(d&&d.exams)||[];cb(EXL)};s.onerror=function(){if(!fin){fin=true;cb(EXL||[])}};s.src=C.suiviURL+'?action=exams&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!fin){fin=true;cb(EXL||[])}},15000)}
 function fmtN(n){return String(Math.round(n*10)/10).replace('.',',')}
 function examsCard(){
@@ -353,14 +353,24 @@ function examsCard(){
   exData(function(D){if(!D){el.style.display='none';return}
     if(ME.coach){el.style.display='';el.innerHTML='<h3>📝 Examens (aperçu coach)</h3><p class="muted">Faites l\'examen comme un étudiant : rien n\'est enregistré.</p>'+['m1','m2','final'].filter(function(k){return D[k]}).map(function(k){return '<button class="btn b-g exgo" data-k="'+k+'">'+EXN[k]+' →</button>'}).join('');
       el.querySelectorAll('.exgo').forEach(function(b){b.onclick=function(){examIntro(b.dataset.k)}});return}
-    exList(function(L){if(!L.length){el.style.display='none';return}el.style.display='';
-      var h='<h3>📝 Mes examens</h3>';
-      L.sort(function(a,b){return ['m1','m2','final'].indexOf(a.ex)-['m1','m2','final'].indexOf(b.ex)}).forEach(function(x){if(!D[x.ex])return;
-        if(x.statut==='ouvert')h+='<div class="rem" style="border-color:var(--a)"><b>🟡 '+EXN[x.ex]+' : il est ouvert !</b>'+(isFR()?'One attempt only, timed: find a quiet place.':'Une seule tentative, chronométrée : installez-vous au calme.')+'<button class="btn b-a exgo" data-k="'+x.ex+'">'+(isFR()?'Start the exam →':'Commencer l\'examen →')+'</button></div>';
-        else h+='<div class="rem"><b>'+(x.note>=10?'✅':'📘')+' '+EXN[x.ex]+' : '+fmtN(x.note)+' / 20 · '+esc(x.mention)+'</b><button class="btn b-g exres" data-k="'+x.ex+'">'+(isFR()?'See my results':'Voir mes résultats')+(x.attestation?(isFR()?' and my certificate':' et mon attestation'):'')+'</button></div>'});
+    exList(function(L){el.style.display='';var E=isFR(),by={};L.forEach(function(x){by[x.ex]=x});
+      var h='<h3>📝 '+(E?'My exams':'Mes examens')+'</h3>';
+      ['m1','m2','final'].forEach(function(k){if(!D[k])return;var x=by[k];
+        if(x&&x.statut==='ouvert')h+='<div class="rem" style="border-color:var(--a)"><b>🟡 '+EXN[k]+' : '+(E?'open!':'ouvert !')+'</b>'+esc(D[k].sous)+'. '+(E?'One attempt only, timed: find a quiet place.':'Une seule tentative, chronométrée : installez-vous au calme.')+'<button class="btn b-a exgo" data-k="'+k+'">'+(E?'Start the exam →':'Commencer l\'examen →')+'</button></div>';
+        else if(x&&x.statut==='fait')h+='<div class="rem"><b>'+(x.note>=10?'✅':'📘')+' '+EXN[k]+' : '+fmtN(x.note)+' / 20 · '+esc(x.mention)+'</b><button class="btn b-g exres" data-k="'+k+'">'+(E?'See my results':'Voir mes résultats')+(x.attestation?(E?' and my certificate':' et mon attestation'):'')+'</button></div>';
+        else h+='<div class="rem exlk"><b>🔒 '+EXN[k]+'</b>'+esc(D[k].sous)+' · '+D[k].duree+' min. '+(E?'Coach Winner gives you the access code when it is time.':'Coach Winner vous donne le code d\'accès le moment venu.')+'<div style="display:flex;gap:6px;margin-top:8px"><input class="zi exc" data-k="'+k+'" inputmode="numeric" maxlength="4" placeholder="'+(E?'Access code':'Code d\'accès')+'" style="margin:0;flex:1"><button class="btn b-d exu" data-k="'+k+'" style="margin:0;width:auto;padding:10px 14px">'+(E?'Unlock':'Débloquer')+'</button></div><div class="mf exm" style="font-size:14px"></div></div>'});
       el.innerHTML=h;
       el.querySelectorAll('.exgo').forEach(function(b){b.onclick=function(){examIntro(b.dataset.k)}});
-      el.querySelectorAll('.exres').forEach(function(b){b.onclick=function(){examResult(L.filter(function(x){return x.ex===b.dataset.k})[0])}});
+      el.querySelectorAll('.exres').forEach(function(b){b.onclick=function(){examResult(by[b.dataset.k])}});
+      el.querySelectorAll('.exu').forEach(function(b){b.onclick=function(){var k=b.dataset.k,box=b.closest('.exlk'),c=box.querySelector('.exc').value.replace(/\D/g,''),m=box.querySelector('.exm');
+        if(c.length!==4){m.textContent=E?'The code has 4 digits.':'Le code a 4 chiffres.';return}
+        if(!C.suiviURL){m.textContent=E?'Not available right now.':'Indisponible pour le moment.';return}
+        b.disabled=true;b.textContent='⏳';var n='xu'+Date.now(),sc=document.createElement('script'),fin=false;
+        window[n]=function(d){fin=true;delete window[n];sc.remove();b.disabled=false;b.textContent=E?'Unlock':'Débloquer';
+          if(d&&d.ok){toast(E?'🔓 Exam unlocked':'🔓 Examen débloqué');EXL=null;examIntro(k)}
+          else m.textContent=d&&d.err==='fait'?(E?'You have already taken this exam.':'Vous avez déjà passé cet examen.'):(E?'Wrong code. Check it with Coach Winner.':'Code incorrect. Vérifiez-le avec Coach Winner.')};
+        sc.onerror=function(){if(!fin){fin=true;b.disabled=false;b.textContent=E?'Unlock':'Débloquer';m.textContent=E?'No connection. Try again.':'Pas de connexion. Réessayez.'}};
+        sc.src=C.suiviURL+'?action=exunlock&code='+encodeURIComponent(ME.code)+'&ex='+k+'&pin='+c+'&callback='+n;document.body.appendChild(sc)}});
     });
   });
 }
@@ -485,6 +495,8 @@ function examResult(x,preview){
     if(x.attestation)h+='<div class="card" style="text-align:center"><h3>🎓 '+(E?'Your certificate is ready!':'Votre attestation est prête !')+'</h3><button class="btn b-a" id="att">'+(E?'See and download my certificate':'Voir et télécharger mon attestation')+'</button></div>';
     else if(x.ex==='final'&&x.note<10)h+='<div class="card"><p>'+(E?'Keep going! Review your lessons and talk to Coach Winner about taking the exam again.':'Courage ! Revoyez vos leçons et parlez avec Coach Winner pour repasser l\'examen.')+'</p></div>';
     if(x.ex==='final'&&x.note>=10)h+='<div class="card"><h3>🚀 '+(E?'And now, the next level!':'Et maintenant, le niveau suivant !')+'</h3><p class="muted">'+(E?'Coach Winner takes you to the next level, in class at Cocody Riviera Palmeraie or online.':'Coach Winner vous accompagne vers le niveau suivant, au cabinet à Cocody Riviera Palmeraie ou en ligne.')+'</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent(E?'Hello Coach Winner, I passed my final exam! I would like to continue with the next level.':'Bonjour Coach Winner, j\'ai réussi mon examen final ! Je voudrais continuer au niveau suivant.')+'">💬 '+(E?'I want to continue':'Je veux continuer')+'</a></div>';
+    var SC=[];X.sections.forEach(function(S){if(S.audio&&S.script)SC.push([S.nom,S.script]);(S.audios||[]).forEach(function(A){if(A.script)SC.push([A.titre,A.script])})});
+    if(SC.length)h+='<div class="card"><h3>📜 '+(E?'Listening scripts':'Les scripts du Listening')+'</h3><p class="muted">'+(E?'Read what you heard, to understand your mistakes.':'Relisez ce que vous avez entendu, pour comprendre vos erreurs.')+'</p>'+SC.map(function(x){return '<details class="fr-content" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer">'+esc(x[0])+'</summary><div class="model">'+esc(x[1])+'</div></details>'}).join('')+'</div>';
     APP.innerHTML=h;window.scrollTo(0,0);
     document.getElementById('bk').onclick=home;
     var a=document.getElementById('att');if(a)a.onclick=function(){attestation(x)};
@@ -588,12 +600,12 @@ function home(){
   var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+esc((P.profil&&P.profil.nom)||ME.nom)+' 👋</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
     '<button class="btn b-a" id="cj" style="background:#fff;color:var(--d)">📚 '+(isFR()?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</button>'+(nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur votre téléphone, à télécharger ou à imprimer quand vous voulez.':'À lire sur votre téléphone ou à télécharger quand vous voulez.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
+  h+='<div class="card" id="exc" style="display:none;border:2px solid var(--a)"></div>';
   var CJ=P.cj&&COURSE.lessons.filter(function(L){return L.id===P.cj.id})[0];
   if(CJ){var dd=dwDone(CJ).filter(Boolean).length;if(dd<4)h+='<div class="card" style="border:2px solid var(--a)"><h3>📌 '+(isFR()?'My work for today':'Mon travail du jour')+'</h3><p>'+esc(lname(CJ))+' — '+esc(CJ.title)+'</p><div class="bar2"><i style="width:'+(25*dd)+'%"></i></div><p class="muted">'+dd+' / 4</p><button class="btn b-d" id="cjo">'+(isFR()?'Continue →':'Continuer →')+'</button></div>'}
   var r=ME.coach?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
   if(!ME.coach&&!P.vcf)h+='<div class="card"><h3>📲 '+(isFR()?'Save Coach Winner\'s number':'Enregistrez le numéro de Coach Winner')+'</h3><p class="muted" style="margin:0">'+(isFR()?'To receive his messages and the group news on WhatsApp.':'Pour recevoir ses messages et les nouvelles des étudiants sur WhatsApp.')+'</p><button class="btn b-g" id="vcf">📇 '+(isFR()?'Save the number':'Enregistrer le numéro')+'</button></div>';
   h+=progCard();
-  h+='<div class="card" id="exc" style="display:none;border:2px solid var(--a)"></div>';
   h+='<div class="card" id="myv" style="display:none"></div>';
   if(!nx)h+=endCard();
   h+='<div class="card"><h3>📚 Mon cours</h3>';

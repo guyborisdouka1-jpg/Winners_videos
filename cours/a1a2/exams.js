@@ -32,7 +32,7 @@ m1: {
         { q: "How many children has Grace got?", o: ["one", "two", "three"], a: "two" },
         { q: "What do Ryan and Grace often do on Sundays?", o: ["They play the piano.", "They have tea in the garden.", "They go to school."], a: "They have tea in the garden." }
       ]},
-    { id: "l", nom: "Listening", consigne: "Écoutez l'audio (vous pouvez l'écouter 2 fois), puis répondez.", audio: "cours/a1a2/audio/Unit02_Lesson1.mp3", ecoutes: 2,
+    { id: "l", nom: "Listening", consigne: "Écoutez l'audio (vous pouvez l'écouter 2 fois), puis répondez.", audio: "cours/a1a2/audio/Unit02_Lesson1.mp3", script: "Let me tell you about my family. I have got a small family, actually. My mother is a nurse, and she works at the hospital in Kensington. My father is an engineer, and he often travels for work. I have got one sister — her name is Sophie, and she is fifteen years old; she's still in high school. My grandmother lives close to us too. We visit her every weekend, and she always makes us delicious food!", ecoutes: 2,
       items: [
         { q: "The speaker's family is ___.", o: ["big", "small", "very big"], a: "small" },
         { q: "What is the speaker's mother's job?", o: ["a nurse", "a teacher", "an engineer"], a: "a nurse" },
@@ -89,7 +89,7 @@ m2: {
         { q: "Where did they go in the afternoon?", o: ["to a museum", "to the cinema", "to the park"], a: "to a museum" },
         { q: "Who is going to travel next month?", o: ["Emily", "Tom", "Emily and Tom"], a: "Tom" }
       ]},
-    { id: "l", nom: "Listening", consigne: "Écoutez l'audio (vous pouvez l'écouter 2 fois), puis répondez.", audio: "cours/a1a2/audio/Unit09_Lesson1.mp3", ecoutes: 2,
+    { id: "l", nom: "Listening", consigne: "Écoutez l'audio (vous pouvez l'écouter 2 fois), puis répondez.", audio: "cours/a1a2/audio/Unit09_Lesson1.mp3", script: "Let me tell you about my weekend — it was great! On Saturday, I visited my grandmother in the village; it's about an hour's drive from the city. We cooked together and ate a big meal — she taught me how to make her famous stew, which was delicious. On Sunday, I played football with my friends in the morning, and honestly, we lost the match, but it was still a lot of fun. In the afternoon, I watched a film at home and just relaxed, because I was quite tired after the football match. Looking back, it really was a lovely, balanced weekend.", ecoutes: 2,
       items: [
         { q: "How was the speaker's weekend?", o: ["boring", "great", "difficult"], a: "great" },
         { q: "Who did the speaker visit on Saturday?", o: ["a friend", "a grandmother", "a teacher"], a: "a grandmother" },
@@ -157,13 +157,13 @@ final: {
         { q: "How are they going to travel to Melbourne?", o: ["by plane", "by train", "by car"], a: "by train" }
       ]},
     { id: "l", nom: "Listening", consigne: "Écoutez les deux audios (2 fois chacun maximum), puis répondez.", audios: [
-        { audio: "cours/a1a2/audio/Unit03_Lesson2.mp3", titre: "Audio 1 : Two routines", items: [
+        { audio: "cours/a1a2/audio/Unit03_Lesson2.mp3", script: "Let me compare two different routines. On weekdays, I wake up at six o'clock and go to work by bus. It's always busy — I rarely have time to relax during the week. On the weekend, though, I wake up at nine o'clock, and I really enjoy sleeping in. My friend James has a very different routine. He never works on weekends, so he always relaxes and sometimes visits friends. But he also runs errands on Saturday mornings, like shopping and cleaning. As for chores during the week, he rarely does them — he says he's usually too tired after work. I always wonder: does he ever do chores during the week at all?", titre: "Audio 1 : Two routines", items: [
           { q: "What time does the speaker wake up on weekdays?", o: ["at six o'clock", "at seven o'clock", "at nine o'clock"], a: "at six o'clock" },
           { q: "How does the speaker go to work?", o: ["by car", "by bus", "on foot"], a: "by bus" },
           { q: "What is the name of the speaker's friend?", o: ["John", "James", "Jack"], a: "James" },
           { q: "What does the friend do on Saturday mornings?", o: ["He works.", "He runs errands, like shopping and cleaning.", "He sleeps all morning."], a: "He runs errands, like shopping and cleaning." }
         ]},
-        { audio: "cours/a1a2/audio/Unit11_Lesson1.mp3", titre: "Audio 2 : At the airport", items: [
+        { audio: "cours/a1a2/audio/Unit11_Lesson1.mp3", script: "Attention, passengers. Flight AB204 to Dublin is now boarding at gate twelve; please have your ticket and passport ready, and proceed to the gate immediately. This is also a final call for passenger Wilson, travelling to Dublin on flight AB204 — please proceed to gate twelve immediately, as the gate will close in five minutes. Finally, we apologise for the delay to flight CD310 to Paris; the new departure time is now three thirty. We thank you for your patience and apologise for any inconvenience caused.", titre: "Audio 2 : At the airport", items: [
           { q: "Flight AB204 is going to ___.", o: ["Dublin", "Paris", "London"], a: "Dublin" },
           { q: "Which gate is the flight boarding at?", o: ["gate two", "gate ten", "gate twelve"], a: "gate twelve" },
           { q: "The gate will close in ___.", o: ["five minutes", "fifteen minutes", "fifty minutes"], a: "five minutes" },
