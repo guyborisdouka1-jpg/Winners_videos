@@ -2,10 +2,9 @@
 <html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Inscription – Promo Anglais Noël | Winners' English Center</title>
-<meta name="description" content="Inscrivez-vous à la Promo Anglais Noël de Winners' English Center : 2 mois de cours, en présentiel ou en ligne.">
-<meta property="og:title" content="Inscription – Promo Anglais Noël">
-<meta property="og:image" content="https://winnersenglishcenter.com/img/promo_noel.jpg">
+<title>Inscription | Winners' English Center</title>
+<meta name="description" content="Inscrivez-vous aux cours de Winners' English Center : anglais débutant, intermédiaire, professionnel, TOEFL / IELTS, en présentiel à Cocody ou en ligne.">
+<meta property="og:title" content="Inscription | Winners' English Center">
 <meta name="theme-color" content="#2F3480">
 <link rel="icon" href="../img/icon-192.png">
 <style>
@@ -15,93 +14,157 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 header{background:var(--blue);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
 header img{width:40px;height:40px;border-radius:50%;background:#fff}
 header a{color:#fff;text-decoration:none;font-weight:700}
-main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+main{max-width:600px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:26px;line-height:1.2;margin:6px 0 6px}
+h2{font-size:17px;margin:22px 0 2px;color:var(--blue)}
+h2:first-child{margin-top:0}
 .tag{display:inline-block;background:#fdeaea;color:var(--red);font-weight:700;font-size:13px;border-radius:99px;padding:4px 10px}
 .muted{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
 label.f{display:block;font-weight:700;margin:14px 0 6px}
-input[type=text],input[type=tel],input[type=email]{width:100%;font-size:17px;padding:12px;border:1px solid #cfc8b8;border-radius:10px;background:#fffdf8}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],select{width:100%;font-size:17px;padding:12px;border:1px solid #cfc8b8;border-radius:10px;background:#fffdf8;color:var(--ink);font-family:inherit}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opts label{display:flex;align-items:center;gap:8px;border:1px solid #cfc8b8;border-radius:10px;padding:12px;cursor:pointer;background:#fffdf8;font-weight:600}
-.opts input{accent-color:var(--red);width:18px;height:18px}
+.opts.c3{grid-template-columns:repeat(4,1fr)}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid #cfc8b8;border-radius:10px;padding:11px;cursor:pointer;background:#fffdf8;font-weight:600;font-size:15px}
+.opts input{accent-color:var(--red);width:18px;height:18px;flex:none}
+.opts label:has(input:checked){border-color:var(--red);background:#fdf1f0}
 .btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:15px;font-size:18px;font-weight:700;cursor:pointer;text-decoration:none;margin-top:18px}
 .btn-red{background:var(--red);color:#fff}
 .btn-blue{background:var(--blue);color:#fff}
 .btn-ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
 .err{color:var(--red);font-size:14px;margin-top:6px;display:none}
-.key{font-size:28px;font-weight:800;letter-spacing:3px;color:var(--blue);background:#FFF7E0;border:1px dashed var(--gold);border-radius:12px;padding:10px;text-align:center;margin:8px 0}
+.note{background:#FFF7E0;border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}
 .price{font-size:15px}
 ul.pay{padding-left:18px;margin:8px 0}
 .hidden{display:none}
+@media (max-width:420px){.opts{grid-template-columns:1fr}.opts.c3{grid-template-columns:1fr 1fr}}
 </style>
 </head><body>
-<header><img src="../img/icon-192.png" alt=""><a href="../site/#promo-noel">Winners' English Center</a></header>
+<header><img src="../img/icon-192.png" alt=""><a href="../">Winners' English Center</a></header>
 <main id="app">
-  <span class="tag">🎄 Promo Anglais Noël</span>
+  <span class="tag" id="tag">📝 Inscription</span>
   <h1>Je m'inscris</h1>
-  <p class="muted">2 mois de cours (novembre + décembre), en présentiel ou en ligne. Remplissez ce formulaire : Coach Winner vous contacte pour confirmer votre place.</p>
+  <p class="muted">Remplissez ce formulaire en 2 minutes : Coach Winner vous contacte sur WhatsApp pour confirmer votre inscription et votre groupe.</p>
   <form class="card" id="f" novalidate>
-    <label class="f" for="nm">Votre nom et prénom</label>
+    <h2>👤 Vos coordonnées</h2>
+    <label class="f">Les cours sont pour</label>
+    <div class="opts">
+      <label><input type="radio" name="pour" value="Moi-même" checked> Moi-même</label>
+      <label><input type="radio" name="pour" value="Mon enfant"> Mon enfant</label>
+    </div>
+    <label class="f" for="nm" id="l-nm">Votre nom et prénoms</label>
     <input type="text" id="nm" autocomplete="name" placeholder="Ex. : Emma Smith">
-    <div class="err" id="e-nm">Écrivez votre nom.</div>
-    <label class="f" for="tl">Votre numéro WhatsApp</label>
+    <div class="err" id="e-nm">Écrivez le nom et les prénoms.</div>
+    <div id="par" class="hidden">
+      <label class="f" for="pn">Nom et prénoms du parent</label>
+      <input type="text" id="pn" autocomplete="name">
+      <div class="err" id="e-pn">Écrivez le nom du parent.</div>
+      <label class="f" for="pt">Numéro WhatsApp du parent</label>
+      <input type="tel" id="pt" inputmode="tel" placeholder="07 00 00 00 00">
+      <div class="err" id="e-pt">Écrivez le numéro du parent.</div>
+    </div>
+    <label class="f" for="tl" id="l-tl">Votre numéro WhatsApp</label>
     <input type="tel" id="tl" autocomplete="tel" inputmode="tel" placeholder="07 00 00 00 00">
-    <div class="err" id="e-tl">Écrivez votre numéro WhatsApp.</div>
-    <label class="f" for="em">Votre adresse email</label>
+    <div class="err" id="e-tl">Écrivez le numéro WhatsApp.</div>
+    <label class="f" for="em">Votre adresse email <small>(pour recevoir votre accès à l'application et vos documents)</small></label>
     <input type="email" id="em" autocomplete="email" placeholder="exemple@gmail.com">
     <div class="err" id="e-em">Cet email semble incorrect : corrigez-le ou laissez vide.</div>
-    <label class="f">Je veux suivre les cours</label>
-    <div class="opts">
-      <label><input type="radio" name="mode" value="en présentiel"> En présentiel</label>
-      <label><input type="radio" name="mode" value="en ligne"> En ligne</label>
+    <label class="f" for="cm">Commune ou quartier</label>
+    <input type="text" id="cm" placeholder="Ex. : Riviera Palmeraie, Angré, Yopougon…">
+    <div class="err" id="e-cm">Écrivez votre commune ou votre quartier.</div>
+
+    <h2>📚 Le cours</h2>
+    <label class="f" for="pg">Le programme souhaité</label>
+    <select id="pg">
+      <option value="">Choisissez…</option>
+      <option>English From Zero (grand débutant)</option>
+      <option>Anglais débutant (A1-A2)</option>
+      <option>Anglais intermédiaire (B1-B2)</option>
+      <option>Anglais professionnel</option>
+      <option>Préparation TOEFL / IELTS</option>
+      <option>Anglais pour enfants</option>
+      <option>Français pour anglophones</option>
+      <option value="Je ne connais pas mon niveau">Je ne connais pas mon niveau</option>
+    </select>
+    <div class="err" id="e-pg">Choisissez un programme.</div>
+    <div class="note hidden" id="nt">Pas de souci ! Faites notre <a href="../site/test-niveau-anglais-gratuit/" target="_blank" rel="noopener"><b>test de niveau gratuit</b></a> (10 minutes), ou envoyez simplement le formulaire : Coach Winner vous fera passer le test.</div>
+    <label class="f">Le type de cours</label>
+    <div class="opts" id="fo">
+      <label><input type="radio" name="fo" value="Cabinet en groupe"> Au cabinet, en groupe</label>
+      <label><input type="radio" name="fo" value="Cabinet en privé"> Au cabinet, en privé</label>
+      <label><input type="radio" name="fo" value="En ligne en groupe"> En ligne, en groupe</label>
+      <label><input type="radio" name="fo" value="En ligne en privé"> En ligne, en privé</label>
+      <label><input type="radio" name="fo" value="À domicile"> À domicile</label>
+      <label><input type="radio" name="fo" value="En entreprise"> En entreprise</label>
     </div>
-    <div class="err" id="e-mode">Choisissez présentiel ou en ligne.</div>
+    <div class="err" id="e-fo">Choisissez le type de cours.</div>
+    <label class="f">Vos disponibilités : les jours</label>
+    <div class="opts c3" id="dj">
+      <label><input type="checkbox" value="Lun"> Lun</label><label><input type="checkbox" value="Mar"> Mar</label><label><input type="checkbox" value="Mer"> Mer</label><label><input type="checkbox" value="Jeu"> Jeu</label>
+      <label><input type="checkbox" value="Ven"> Ven</label><label><input type="checkbox" value="Sam"> Sam</label><label><input type="checkbox" value="Dim"> Dim</label>
+    </div>
+    <label class="f">… et les moments</label>
+    <div class="opts c3" id="dm">
+      <label><input type="checkbox" value="Matin"> Matin</label><label><input type="checkbox" value="Après-midi"> Après-midi</label><label><input type="checkbox" value="Soir"> Soir</label>
+    </div>
+    <div class="err" id="e-dp">Cochez au moins un jour et un moment.</div>
+    <label class="f" for="ob">Votre objectif</label>
+    <select id="ob">
+      <option value="">Choisissez…</option>
+      <option>Parler avec aisance</option><option>Le travail</option><option>Les études</option><option>Les voyages</option><option>Un examen (TOEFL, IELTS…)</option><option>Pour moi</option>
+    </select>
+    <label class="f" for="sr">Comment nous avez-vous connus ?</label>
+    <select id="sr">
+      <option value="">Choisissez…</option>
+      <option>Facebook</option><option>TikTok</option><option>Un ami ou un proche</option><option>Google</option><option>WhatsApp</option><option>Autre</option>
+    </select>
     <button class="btn btn-red" id="go" type="submit">Envoyer mon inscription</button>
-    <p class="muted price" id="prix"></p>
   </form>
 </main>
 <script src="../programmes.js"></script>
-<script src="../wec.js"></script>
 <script src="../pub.js"></script>
 <script>
 (function(){
-var C=window.CENTRE||{}, PAY=(C.paiement||{}).numeros||["07 67 03 72 84","01 41 81 70 78","05 56 42 35 66"];
-var KEY=(C.cles||{}).placement||'WIN2026';
-if(window.WEC&&WEC.settings) WEC.settings(function(s){ if(s&&s.placement) KEY=s.placement; });
-document.getElementById('prix').textContent="Total 45 000 F pour les 2 mois : 25 000 F à l'inscription, il reste 20 000 F à payer avant le 7 décembre.";
+var C=window.CENTRE||{}, PAY=(C.paiement||{}).operateurs||[];
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function show(id,on){$(id).style.display=on?'block':'none';}
+/* Programme du moment (lien …/inscription/?p=id) : son nom en haut, ses conditions de paiement en bas */
+var pid=(location.search.match(/[?&]p=([^&]+)/)||[])[1], P=null;
+if(pid)P=(window.PROGRAMMES||[]).filter(function(x){return x.id===decodeURIComponent(pid)&&!x.masquer&&new Date()<=new Date(x.inscriptions[1]+'T23:59:59Z')})[0]||null;
+if(P){$('tag').textContent=(P.emoji?P.emoji+' ':'')+P.nom;document.title='Inscription – '+P.nom+" | Winners' English Center"}
+function enfant(){return document.querySelector('input[name=pour]:checked').value==='Mon enfant'}
+document.querySelectorAll('input[name=pour]').forEach(function(r){r.onchange=function(){var e=enfant();$('par').classList.toggle('hidden',!e);
+  $('l-nm').textContent=e?'Nom et prénoms de l\'enfant':'Votre nom et prénoms';$('l-tl').textContent=e?'Numéro WhatsApp de l\'enfant (facultatif)':'Votre numéro WhatsApp';}});
+$('f').addEventListener('input',function(){document.querySelectorAll('.err').forEach(function(x){x.style.display='none'})});$('f').addEventListener('change',function(){document.querySelectorAll('.err').forEach(function(x){x.style.display='none'})});
+$('pg').onchange=function(){$('nt').classList.toggle('hidden',this.value!=='Je ne connais pas mon niveau')};
+function checked(id){return [].map.call(document.querySelectorAll('#'+id+' input:checked'),function(x){return x.value})}
 $('f').addEventListener('submit',function(e){
   e.preventDefault();
-  var nom=$('nm').value.trim(), tel=$('tl').value.trim(), email=$('em').value.trim();
-  var m=document.querySelector('input[name=mode]:checked'), mode=m?m.value:'';
-  var ok=true;
-  show('e-nm',!nom); if(!nom) ok=false;
-  var td=tel.replace(/\D/g,''); show('e-tl',td.length<8); if(td.length<8) ok=false;
-  var badEm=email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email); show('e-em',badEm); if(badEm) ok=false;
-  show('e-mode',!mode); if(!mode) ok=false;
-  if(!ok) return;
+  var E=enfant(), nom=$('nm').value.trim(), tel=$('tl').value.trim(), email=$('em').value.trim(), cm=$('cm').value.trim(),
+      pn=$('pn').value.trim(), pt=$('pt').value.trim(), pg=$('pg').value, fo=(document.querySelector('input[name=fo]:checked')||{}).value||'',
+      dj=checked('dj'), dm=checked('dm'), ok=true, first=null;
+  function chk(id,bad){show(id,bad);if(bad){ok=false;if(!first)first=id}}
+  chk('e-nm',!nom);
+  if(E){chk('e-pn',!pn);chk('e-pt',pt.replace(/\D/g,'').length<8)}
+  chk('e-tl',!E&&tel.replace(/\D/g,'').length<8);
+  chk('e-em',!!email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
+  chk('e-cm',!cm);chk('e-pg',!pg);chk('e-fo',!fo);chk('e-dp',!dj.length||!dm.length);
+  if(!ok){var el=$(first);el.scrollIntoView({behavior:'smooth',block:'center'});return;}
   $('go').disabled=true; $('go').textContent='Envoi…';
-  var pren=nom.split(' ')[0];
-  var msg="Bonjour "+pren+" 👋, ici Coach Winner de Winners' English Center.\nMerci pour votre inscription à la Promo Anglais Noël 🎄 ("+mode+").\n\nPour réserver votre place :\n💳 25 000 F à l'inscription, puis il reste 20 000 F à payer avant le 7 décembre.\n📚 Supports de cours : 10 000 F\n📲 Wave / Mobile Money : "+PAY.join(' · ')+"\nEnvoyez-moi la capture de votre paiement ici.\n\n📝 Dès votre paiement, je vous envoie votre code pour le test de placement.\n\nÀ très vite !\nCoach Winner";
-  var telI=td.length===10?'225'+td:td.replace(/^00/,'');
-  var body={_subject:'🎄 Inscription Promo Noël : '+nom+' ('+mode+')',_template:'table',_captcha:'false','Nom':nom,'Téléphone':tel,'Email':email||'(non donné)','Formule':mode,'1 clic : message WhatsApp prêt':'https://wa.me/'+telI+'?text='+encodeURIComponent(msg)};
-  if(email) body._replyto=email;
+  var d={type:'demande',nom:nom,tel:tel,email:email,commune:cm,pour:E?'Son enfant':'Lui-même',parent:pn,ptel:pt,programme:pg+(P?' – '+P.nom:''),formule:fo,dispo:dj.join(', ')+' · '+dm.join(', '),objectif:$('ob').value,source:$('sr').value};
   var jobs=[];
-  if(C.resultatsURL) jobs.push(fetch(C.resultatsURL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).catch(function(){}));
-  if(C.emailAutoURL&&email) jobs.push(fetch(C.emailAutoURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'inscription',nom:nom,email:email,mode:mode,tel:tel})}).catch(function(){}));
-  try{ if(window.wecTrack) wecTrack('Lead',{content_name:'inscription_promo_noel'}); }catch(x){}
+  if(C.suiviURL) jobs.push(fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(function(){}));
+  try{ if(window.wecTrack) wecTrack('Lead',{content_name:'inscription'}); }catch(x){}
+  var pren=(E?pn:nom).split(' ')[0];
   var done=function(){
     $('app').innerHTML='<span class="tag">✅ Inscription envoyée</span><h1>Merci '+esc(pren)+' !</h1>'+
-    '<p>Coach Winner vous écrit sur WhatsApp pour confirmer votre place'+(email?' (un email vous a aussi été envoyé)':'')+'.</p>'+
-    '<div class="card"><b>📝 Dernière étape : votre test de placement</b><p class="muted">30 minutes, pour vous placer dans le bon groupe. Coach Winner vous envoie votre code d\'accès dès votre paiement.</p>'+
-    '<a class="btn btn-red" href="../placement/">Faire mon test de placement</a>'+
-    '</div>'+
-    '<div class="card"><b>💳 Pour réserver votre place</b><p class="price">25 000 F à l\'inscription, puis il reste 20 000 F à payer avant le 7 décembre. Supports de cours : 10 000 F.</p>'+
-    '<ul class="pay">'+PAY.map(function(n){return '<li>Wave / Mobile Money : <b>'+esc(n)+'</b></li>';}).join('')+'</ul></div>'+
-    '<a class="btn btn-ghost" href="../site/#promo-noel">Retour au programme</a>';
+    '<p>Coach Winner a bien reçu votre demande. Il vous contacte sur WhatsApp pour confirmer '+(E?'l\'inscription de votre enfant, son groupe et ses horaires':'votre inscription, votre groupe et vos horaires')+'.</p>'+
+    '<div class="card"><b>📝 En attendant : votre test de niveau</b><p class="muted">10 minutes, gratuit, pour savoir par où commencer.</p><a class="btn btn-red" href="../site/test-niveau-anglais-gratuit/">Faire mon test de niveau gratuit</a></div>'+
+    '<div class="card"><b>📱 Votre future application</b><p class="muted">Après votre inscription, vous recevez votre code personnel : vos leçons, vos audios et vos exercices corrigés seront dans l\'application Winners.</p><a class="btn btn-ghost" href="../appli/">Découvrir l\'application</a></div>'+
+    (P&&P.paiementTexte?'<div class="card"><b>💳 Pour réserver votre place</b><p class="price">'+esc(P.paiementTexte)+'.</p><ul class="pay">'+PAY.map(function(o){return '<li>'+esc(o.op)+' : <b>'+esc(o.num)+'</b></li>';}).join('')+'</ul></div>':'')+
+    '<a class="btn btn-ghost" href="../">Retour au site</a>';
     window.scrollTo(0,0);
   };
   Promise.race([Promise.all(jobs),new Promise(function(r){setTimeout(r,4000);})]).then(done);

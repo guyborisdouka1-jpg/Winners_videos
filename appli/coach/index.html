@@ -45,6 +45,15 @@ input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radiu
 .det .row button{flex:1;margin:0;padding:10px;font-size:14px}.sh input{margin-top:4px}
 .empty{text-align:center;color:var(--muted);padding:20px}
 @media (max-width:480px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab span{background:var(--soft);border-radius:99px;padding:0 7px;margin-left:2px}.tab.on{background:var(--d);color:#fff;border-color:var(--d)}.tab.on span{background:rgba(255,255,255,.25)}
+.it{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:9px 0}.it.ok .ck{color:var(--ok)}
+.ck{display:flex;align-items:center;gap:8px;font-weight:700;flex:1;min-width:180px;cursor:pointer}.ck input{width:20px;height:20px;accent-color:var(--ok)}
+.mini{border:0;border-radius:10px;padding:7px 11px;font:inherit;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;background:var(--soft);color:var(--ink)}.mini.wa{background:#25D366;color:#fff}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.mod .card{max-width:460px;width:100%;max-height:90vh;overflow:auto}
+textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.lb{display:block;font-weight:700;margin:12px 0 6px}
 </style>
 </head>
 <body>
@@ -56,100 +65,261 @@ input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radiu
 <main id="app"></main>
 <script src="programmes.js"></script>
 <script>
-var C=window.CENTRE||{}, APP=document.getElementById('app'), KEY='', DATA=null, F={c:'',q:'',s:'retard'};
-var ET={voc:'Vocabulaire',read:'Lecture',listen:'Écoute',gram:'Grammaire',write:'Écriture',speak:'Oral & devoir',extra:'Approfondissement',pron:'Prononciation',oral:'Oral',trous:'Textes à trous',devoir:'Devoir écrit',rep:'Écouter et répéter',zl:'Leçon & exercices',zx:'Exercices supplémentaires',zq:'Mini-quiz',zb:'Bilan',connexion:'Première connexion',texte:'Texte écrit'};
+var C=window.CENTRE||{}, APP=document.getElementById('app'), KEY='', DATA=null, DEMS=null, F={c:'',q:'',s:'retard'}, TAB='etu', VIDS=[];
+var SITE='https://winnersenglishcenter.com/', STU=SITE+'appli/student/';
+var ET={voc:'Vocabulaire',read:'Lecture',listen:'Écoute',gram:'Grammaire',write:'Écriture',speak:'Oral & devoir',extra:'Approfondissement',pron:'Prononciation',oral:'Oral',trous:'Textes à trous',devoir:'Devoir écrit',rep:'Écouter et répéter',zl:'Leçon & exercices',zx:'Exercices supplémentaires',zq:'Mini-quiz',zb:'Bilan',connexion:'Première connexion',texte:'Texte écrit',cours:'A eu cours',imprime:'A imprimé',micro:'Exercice au micro'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
-function jsonp(url,cb){var n='cb'+Date.now(),s=document.createElement('script'),done=false;window[n]=function(d){done=true;delete window[n];s.remove();cb(d)};s.onerror=function(){if(!done){done=true;cb(null)}};s.src=url+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!done){done=true;cb(null)}},20000)}
+function jsonp(url,cb){var n='cb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script'),done=false;window[n]=function(d){done=true;delete window[n];s.remove();cb(d)};s.onerror=function(){if(!done){done=true;cb(null)}};s.src=url+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!done){done=true;cb(null)}},25000)}
+function api(q,cb){jsonp(C.suiviURL+'?key='+encodeURIComponent(KEY)+'&'+q,cb)}
+function enc(v){return encodeURIComponent(v==null?'':v)}
+function wa(t){t=String(t||'').replace(/\D/g,'');if(!t)return'';if(t.length===10)t='225'+t;return t}
+function waLink(tel,msg){return 'https://wa.me/'+wa(tel)+'?text='+encodeURIComponent(msg)}
+function pren(n){return String(n||'').trim().split(/\s+/)[0]||''}
+function isEn(s){return /^fr/.test(s.prog||'')||/French/i.test(s.cours||'')}
+function isTest(s){return /^WEC-(TEST|DEMO|COACH)/i.test(s.code)}
+function retire(s){return /^retir/i.test(s.acces||'')}
+function acc(s){try{return JSON.parse(s.accueil||'{}')||{}}catch(e){return {}}}
+function dateFr(t){var m=String(t||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null}
+function cp(t,b){var done=function(){if(b){var o=b.textContent;b.textContent='✅ Copié !';setTimeout(function(){b.textContent=o},1500)}};try{navigator.clipboard.writeText(t).then(done,function(){fb(t);done()})}catch(e){fb(t);done()}}
+function fb(t){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}
 function login(msg){
-  APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé à Coach Winner. Entre ton code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
+  APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé à Coach Winner. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
 function load(first){
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
-  APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
-  jsonp(C.suiviURL+'?action=coach&key='+encodeURIComponent(KEY),function(d){
-    if(!d){if(DATA){render();return}login('Impossible de joindre le suivi. Vérifie ta connexion internet.');return}
+  if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
+  api('action=coach',function(d){
+    if(!d){if(DATA){render();return}login('Impossible de joindre le suivi. Vérifiez votre connexion internet.');return}
     if(!d.ok){ls('wec_coach',null);login(first?'Code incorrect.':'');return}
     ls('wec_coach',KEY);DATA=d;document.getElementById('out').style.display='';render();
-    jsonp(C.suiviURL+'?action=videos&key='+encodeURIComponent(KEY),function(v){VIDS=(v&&v.videos)||[];render()});
+    api('action=videos',function(v){VIDS=(v&&v.videos)||[];if(TAB==='etu')render()});
+    api('action=demandes',function(v){if(v&&v.ok){DEMS=v.demandes;render()}});
   });
 }
 function etat(s){var j=s.jours===''||s.jours==null?null:+s.jours;if(!s.last)return['n','Rien fait'];if(j<=3)return['g',j===0?"Aujourd'hui":'Il y a '+j+' j'];if(j<7)return['o','Il y a '+j+' j'];return['r','Il y a '+j+' j']}
-function wa(t){t=String(t||'').replace(/\D/g,'');if(!t)return'';if(t.length===10)t='225'+t;return t}
+function all(){return DATA.etudiants.filter(function(s){return !isTest(s)})}
+function actifs(){return all().filter(function(s){return !retire(s)})}
+function anciens(){return all().filter(retire)}
+function nouveaux(){var lim=Date.now()-30*864e5;return actifs().filter(function(s){var a=acc(s);if(a.done)return false;if(Object.keys(a).length)return true;var d=dateFr(s.inscrit);return d&&d.getTime()>lim})}
+function demOpen(){return (DEMS||[]).filter(function(d){return !/^(Inscrit|Supprim|Annul)/i.test(d.statut)})}
 function render(){
-  var L=DATA.etudiants.filter(function(s){return !/^WEC-(TEST|DEMO)/i.test(s.code)}), cours={};
-  L.forEach(function(s){if(s.cours)cours[s.cours]=1});
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['all','📣 Message à tous',''],['vcf','📇 Contacts','']];
+  var h='<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
+  APP.innerHTML=h;
+  APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
+  document.getElementById('rf').onclick=function(){load()};
+  var P=document.getElementById('pane');
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,all:paneAll,vcf:paneVcf})[TAB](P);
+}
+
+/* ---------- 👥 Étudiants ---------- */
+function paneEtu(P){
+  var L=actifs(), cours={};L.forEach(function(s){if(s.cours)cours[s.cours]=1});
   var k={tot:L.length,g:0,o:0,r:0};L.forEach(function(s){var e=etat(s)[0];if(e==='g')k.g++;else if(e==='o')k.o++;else k.r++});
   var V=L.filter(function(s){return(!F.c||s.cours===F.c)&&(!F.q||(s.nom+' '+s.tel+' '+s.code).toLowerCase().indexOf(F.q.toLowerCase())>=0)});
-  V.sort(function(a,b){if(F.s==='nom')return String(a.nom).localeCompare(b.nom);if(F.s==='av')return parseFloat(b.av)-parseFloat(a.av);
-    var ja=a.last?+a.jours:9999,jb=b.last?+b.jours:9999;return jb-ja});
+  V.sort(function(a,b){if(F.s==='nom')return String(a.nom).localeCompare(b.nom);if(F.s==='av')return parseFloat(b.av)-parseFloat(a.av);var ja=a.last?+a.jours:9999,jb=b.last?+b.jours:9999;return jb-ja});
   var h='<button class="btn b-d" id="add" style="margin:0 0 12px">➕ Ajouter un étudiant (créer son code)</button><div id="addf"></div><div class="kpis"><div class="kpi"><b>'+k.tot+'</b><span>étudiants</span></div><div class="kpi g"><b>'+k.g+'</b><span>actifs (≤ 3 j)</span></div><div class="kpi o"><b>'+k.o+'</b><span>à relancer (4-6 j)</span></div><div class="kpi r"><b>'+k.r+'</b><span>décrochés / pas commencé</span></div></div>';
   h+='<div class="tools"><select id="fc"><option value="">Tous les cours</option>'+Object.keys(cours).sort().map(function(c){return'<option'+(F.c===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select><select id="fs"><option value="retard"'+(F.s==='retard'?' selected':'')+'>Les plus en retard d\'abord</option><option value="av"'+(F.s==='av'?' selected':'')+'>Les plus avancés d\'abord</option><option value="nom"'+(F.s==='nom'?' selected':'')+'>Par nom</option></select><input id="fq" placeholder="🔎 Chercher un nom" value="'+esc(F.q)+'"></div>';
-  if(!V.length)h+='<div class="card empty">'+(L.length?'Aucun étudiant pour ce filtre.':'Aucun étudiant pour l\'instant. Ils apparaîtront ici dès qu\'ils auront rempli leur fiche dans l\'espace étudiant.')+'</div>';
-  V.forEach(function(s,i){var e=etat(s),av=parseFloat(s.av)||0,ph=wa(s.tel),pr=(s.nom||'').split(' ')[0];
+  if(!V.length)h+='<div class="card empty">'+(L.length?'Aucun étudiant pour ce filtre.':'Aucun étudiant pour l\'instant.')+'</div>';
+  V.forEach(function(s,i){var e=etat(s),av=parseFloat(s.av)||0,ph=wa(s.tel),pr=pren(s.nom),en=isEn(s);
     var acts=DATA.activite.filter(function(a){return String(a[1]).toUpperCase()===String(s.code).toUpperCase()}).slice(0,8);
+    var mv=VIDS.filter(function(v){return String(v.code).toUpperCase()===String(s.code).toUpperCase()});
+    var rel=en?'Hello '+pr+', this is Coach Winner 👋 I see you have completed '+(s.av||'0%')+' of your course. How is it going this week? Your student space: '+STU
+      :'Bonjour '+pr+', c\'est Coach Winner 👋 Je vois que vous en êtes à '+(s.av||'0%')+' de votre cours. Où en êtes-vous cette semaine ? Votre espace : '+STU;
     h+='<div class="st '+e[0]+'" data-i="'+i+'"><div class="h"><b>'+esc(s.nom||s.code)+'</b><small>'+e[1]+'</small></div>'+
-      '<div class="muted">'+esc(s.cours||'')+(s.formule?' · '+esc(s.formule):'')+'</div>'+
+      '<div class="muted">'+esc(s.cours||'')+(s.formule?' · '+esc(s.formule):'')+(s.acces==='non'?' · <b style="color:var(--p)">accès bloqué</b>':'')+'</div>'+
       '<div class="bar"><i style="width:'+Math.min(100,av)+'%"></i></div>'+
       '<div class="muted"><b>'+esc(s.av||'0%')+'</b> du cours'+(s.lecon?' · '+esc(s.lecon)+(s.etape?' · '+esc(ET[s.etape]||s.etape):''):'')+(s.score?' · dernière note : <b>'+esc(s.score)+'</b>':'')+'</div>'+
       '<div class="det"><p>📞 '+esc(s.tel||'—')+(s.email?' · ✉️ '+esc(s.email):'')+'</p>'+(s.objectif?'<p>🎯 Objectif : '+esc(s.objectif)+'</p>':'')+(s.inscrit?'<p>🗓️ Inscrit le '+esc(s.inscrit)+'</p>':'')+'<p class="muted">Code : '+esc(s.code)+(s.rappels==='non'?' · rappels coupés':'')+'</p>'+
-      (ph?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent('Bonjour '+pr+', c\'est Coach Winner 👋 Je vois que tu en es à '+(s.av||'0%')+' de ton cours. Où en es-tu cette semaine ? Ton espace : https://winnersenglishcenter.com/appli/student/')+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+ph+'">📞 Appeler</a></div>':'')+
-      (function(){var mv=VIDS.filter(function(v){return String(v.code).toUpperCase()===String(s.code).toUpperCase()});return '<p style="margin-top:10px"><b>🎬 Vidéos de speaking ('+mv.length+')</b></p>'+(mv.length?mv.map(function(v){return '<div class="act"><b>'+esc(v.lecon)+'</b> · '+esc(v.date)+'<div class="row"><a href="#" class="btn tel vp" data-id="'+esc(v.id)+'">▶ Regarder</a><a href="#" class="btn tel vdel" data-id="'+esc(v.id)+'" style="color:var(--p)">🗑️ Supprimer</a></div><div class="vf"></div></div>'}).join(''):'<p class="muted">Aucune vidéo déposée.</p>')})()+'<div class="shw" data-i="'+i+'"></div><p style="margin-top:10px"><a href="#" class="acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+';font-weight:700">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer son accès (ex. : n\'a pas payé)')+'</a>'+(s.acces==='non'?' <span class="muted">· accès bloqué</span>':'')+'</p><p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
+      (ph?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,rel)+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+ph+'">📞 Appeler</a></div>':'')+
+      '<p style="margin-top:10px"><b>🎬 Vidéos de speaking ('+mv.length+')</b></p>'+(mv.length?mv.map(function(v){return '<div class="act"><b>'+esc(v.lecon)+'</b> · '+esc(v.date)+'<div class="row"><a href="#" class="btn tel vp" data-id="'+esc(v.id)+'">▶ Regarder</a><a href="#" class="btn tel vdel" data-id="'+esc(v.id)+'" style="color:var(--p)">🗑️ Supprimer</a></div><div class="vf"></div></div>'}).join(''):'<p class="muted">Aucune vidéo déposée.</p>')+
+      '<div class="shw" data-i="'+i+'"></div>'+
+      '<p style="margin-top:12px"><b>⚙️ Accès</b></p><div class="row" style="flex-wrap:wrap"><button class="btn tel acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+'">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer (ex. : n\'a pas payé)')+'</button><button class="btn tel webb" data-c="'+esc(s.code)+'" data-v="'+(/^oui/i.test(s.web)?'non':'oui')+'">'+(/^oui/i.test(s.web)?'📱 Exiger l\'appli':'🌐 Autoriser sans l\'appli')+'</button></div>'+
+      '<button class="btn tel ret" data-i="'+i+'" style="color:var(--p);margin-top:8px">🚪 Retirer l\'étudiant (n\'est plus étudiant)</button>'+
+      '<p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
   });
-  h+='<button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
-  APP.innerHTML=h;
+  P.innerHTML=h;
   document.getElementById('fc').onchange=function(){F.c=this.value;render()};
   document.getElementById('fs').onchange=function(){F.s=this.value;render()};
   var q=document.getElementById('fq');q.oninput=function(){F.q=this.value;var p=q.selectionStart;render();var n=document.getElementById('fq');n.focus();n.setSelectionRange(p,p)};
-  document.getElementById('rf').onclick=function(){load()};
-  document.getElementById('add').onclick=addForm;
-  try{var lc=JSON.parse(ls('wec_last')||'null');if(lc)showCreated(document.getElementById('addf'),lc.code,lc.nom,lc.prog,lc.tel)}catch(e){}
-  APP.querySelectorAll('.st').forEach(function(el){el.onclick=function(e){if(e.target.closest('a'))return;el.classList.toggle('open')}});
-  APP.querySelectorAll('.shw').forEach(function(el){var s=V[+el.dataset.i];var sb=shareBox(s.code,s.nom,s.prog||s.cours,s.tel);el.innerHTML='<p style="margin-top:10px"><b>🔗 Accès de l\'étudiant</b></p>'+sb.html;sb.wire(el);el.onclick=function(e){e.stopPropagation()}});
-  APP.querySelectorAll('.vp').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();a.closest('.act').querySelector('.vf').innerHTML='<iframe src="https://drive.google.com/file/d/'+a.dataset.id+'/preview" allow="autoplay" allowfullscreen style="width:100%;aspect-ratio:9/16;max-height:520px;border:0;border-radius:12px;margin-top:8px"></iframe>'}});
-  APP.querySelectorAll('.vdel').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();if(!confirm('Supprimer définitivement cette vidéo ? L\'étudiant ne la verra plus.'))return;a.textContent='⏳…';
-    jsonp(C.suiviURL+'?action=delvideo&key='+encodeURIComponent(KEY)+'&id='+encodeURIComponent(a.dataset.id),function(d){if(d&&d.ok){VIDS=VIDS.filter(function(v){return v.id!==a.dataset.id});render()}else{alert('Suppression impossible. Réessaie.');a.textContent='🗑️ Supprimer'}})}});
-  APP.querySelectorAll('.acc').forEach(function(a){a.onclick=function(e){e.preventDefault();if(a.dataset.v==='non'&&!confirm('Bloquer l\'accès de cet étudiant à son espace ?'))return;a.textContent='⏳…';
-    jsonp(C.suiviURL+'?action=acces&key='+encodeURIComponent(KEY)+'&code='+encodeURIComponent(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
+  document.getElementById('add').onclick=function(){addForm(document.getElementById('addf'))};
+  try{var lc=JSON.parse(ls('wec_last')||'null');if(lc)showCreated(document.getElementById('addf'),lc)}catch(e){}
+  P.querySelectorAll('.st').forEach(function(el){el.onclick=function(e){if(e.target.closest('a,button,input,textarea,select,.det'))return;el.classList.toggle('open')}});
+  P.querySelectorAll('.shw').forEach(function(el){var s=V[+el.dataset.i];var sb=shareBox(s);el.innerHTML='<p style="margin-top:10px"><b>🔗 Accès de l\'étudiant</b></p>'+sb.html;sb.wire(el)});
+  P.querySelectorAll('.vp').forEach(function(a){a.onclick=function(e){e.preventDefault();a.closest('.act').querySelector('.vf').innerHTML='<iframe src="https://drive.google.com/file/d/'+a.dataset.id+'/preview" allow="autoplay" allowfullscreen style="width:100%;aspect-ratio:9/16;max-height:520px;border:0;border-radius:12px;margin-top:8px"></iframe>'}});
+  P.querySelectorAll('.vdel').forEach(function(a){a.onclick=function(e){e.preventDefault();if(!confirm('Supprimer définitivement cette vidéo ? L\'étudiant ne la verra plus.'))return;a.textContent='⏳…';
+    api('action=delvideo&id='+enc(a.dataset.id),function(d){if(d&&d.ok){VIDS=VIDS.filter(function(v){return v.id!==a.dataset.id});render()}else{alert('Suppression impossible. Réessayez.');a.textContent='🗑️ Supprimer'}})}});
+  P.querySelectorAll('.acc').forEach(function(a){a.onclick=function(){if(a.dataset.v==='non'&&!confirm('Bloquer l\'accès de cet étudiant à son espace ?'))return;a.textContent='⏳…';api('action=acces&code='+enc(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
+  P.querySelectorAll('.webb').forEach(function(a){a.onclick=function(){a.textContent='⏳…';api('action=web&code='+enc(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
+  P.querySelectorAll('.ret').forEach(function(a){a.onclick=function(){retirerModal(V[+a.dataset.i])}});
 }
-var VIDS=[];
-var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
-function welcome(code,nom,prog){
-  var link='https://winnersenglishcenter.com/appli/student/?code='+code, pr=String(nom||'').split(' ')[0], en=/^fr/.test(prog||'')||/French/i.test(prog||'');
-  return en?('Hello '+pr+'! Welcome to Winners\' English Center 🎉\n\nYour personal student space is ready: lessons, audio, exercises and your course book.\n\n👉 Open it here: '+link+'\n🔑 Your code: '+code+'\n\nKeep this code. See you soon!\nCoach Winner'):('Bonjour '+pr+' ! Bienvenue chez Winners\' English Center 🎉\n\nTon espace étudiant est prêt : tes leçons, tes exercices corrigés et ton livre de cours.\n\n👉 Ouvre-le ici : '+link+'\n🔑 Ton code personnel : '+code+'\n\nGarde bien ce code. À très vite !\nCoach Winner');
+function modal(html){var o=document.createElement('div');o.className='mod';o.innerHTML='<div class="card">'+html+'</div>';document.body.appendChild(o);o.onclick=function(e){if(e.target===o)o.remove()};return o}
+function msgRetrait(s){var p=pren(s.nom);return isEn(s)?'Hello '+p+', this is Coach Winner. Thank you for the time you spent learning with us at Winners\' English Center 🙏\n\nYour student space is now paused, but the Winners app stays open to you (level test, free lessons, our programmes): '+SITE+'appli/\n\nOur door is always open: whenever you want to come back, just write to me and I will reopen your space with all your progress. All the best!'
+  :'Bonjour '+p+', c\'est Coach Winner. Merci pour le temps passé à apprendre avec nous chez Winners\' English Center 🙏\n\nVotre espace étudiant est désormais en pause, mais l\'application Winners reste ouverte pour vous (test de niveau, leçons gratuites, nos programmes) : '+SITE+'appli/\n\nNotre porte vous reste grande ouverte : le jour où vous souhaitez reprendre, écrivez-moi et je rouvre votre espace avec toute votre progression. Très bonne continuation !'}
+function msgRetour(s){var p=pren(s.nom),l=STU+'?code='+s.code;return isEn(s)?'Hello '+p+'! Great news: your student space is open again, with all your progress 🎉\n\n👉 '+l+'\n🔑 Your code: '+s.code+'\n\nSee you very soon!\nCoach Winner'
+  :'Bonjour '+p+' ! Bonne nouvelle : votre espace étudiant est de nouveau ouvert, avec toute votre progression 🎉\n\n👉 '+l+'\n🔑 Votre code : '+s.code+'\n\nÀ très bientôt !\nCoach Winner'}
+function retirerModal(s){
+  var o=modal('<h2>🚪 Retirer '+esc(s.nom)+'</h2><p class="muted">Son espace étudiant sera mis en pause (sa progression est gardée). L\'application générale Winners reste ouverte pour lui. Les rappels s\'arrêtent, mais il continue de recevoir les nouvelles tous les 15 jours.</p>'+
+    (s.email?'<label class="ck"><input type="checkbox" id="rm" checked> Lui envoyer l\'email de remerciement poli</label>':'<p class="muted">Pas d\'email enregistré : seul le message WhatsApp est possible.</p>')+
+    '<button class="btn b-d" id="rok" style="background:var(--p)">Retirer l\'étudiant</button><button class="btn b-g" id="rno">Annuler</button>');
+  o.querySelector('#rno').onclick=function(){o.remove()};
+  o.querySelector('#rok').onclick=function(){var b=this;b.disabled=true;b.textContent='⏳…';var m=o.querySelector('#rm');
+    api('action=retirer&code='+enc(s.code)+'&mail='+(m&&m.checked?1:0),function(d){
+      if(!d||!d.ok){b.disabled=false;b.textContent='Retirer l\'étudiant';alert('Impossible pour le moment. Réessayez.');return}
+      o.querySelector('.card').innerHTML='<h2>✅ '+esc(s.nom)+' est retiré(e)</h2>'+(m&&m.checked?'<p>'+(d.mail?'📧 L\'email de remerciement est parti.':'⚠️ L\'email n\'a pas pu partir.')+'</p>':'')+
+        (wa(s.tel)?'<p class="muted">Envoyez-lui aussi le message WhatsApp, déjà écrit :</p><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,msgRetrait(s))+'">💬 Envoyer le message poli sur WhatsApp</a>':'')+'<button class="btn b-g" id="rfin">Terminé</button>';
+      o.querySelector('#rfin').onclick=function(){o.remove();load()};
+    })};
 }
-function shareBox(code,nom,prog,tel){
-  var msg=welcome(code,nom,prog), link='https://winnersenglishcenter.com/appli/student/?code='+code, ph=wa(tel);
-  var h='<div class="sh"><p class="muted" style="margin-top:8px">Lien de l\'étudiant :</p><input readonly value="'+esc(link)+'" onclick="this.select()" style="font-size:14px">'+
-    '<div class="row"><button type="button" class="btn b-g cpl">📋 Copier le lien</button><button type="button" class="btn b-g cpm">📋 Copier le message</button></div>'+
-    '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(ph||'')+'?text='+encodeURIComponent(msg)+'">💬 Envoyer sur WhatsApp</a>'+
-    (navigator.share?'<button type="button" class="btn b-g shr">📤 Partager (WhatsApp, SMS…)</button>':'')+'</div>';
-  return {html:h,wire:function(root){
-    function cp(t,b){var done=function(){b.textContent='✅ Copié !'};try{navigator.clipboard.writeText(t).then(done,function(){fb(t);done()})}catch(e){fb(t);done()}}
-    function fb(t){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}
-    root.querySelector('.cpl').onclick=function(e){e.stopPropagation();cp(link,this)};
-    root.querySelector('.cpm').onclick=function(e){e.stopPropagation();cp(msg,this)};
-    var sb=root.querySelector('.shr');if(sb)sb.onclick=function(e){e.stopPropagation();navigator.share({text:msg}).catch(function(){})};
-  }};
-}
-function showCreated(b,code,nom,prog,tel){
-  var P0=PROGS.filter(function(p){return p[0]===prog})[0], sb=shareBox(code,nom,prog,tel);
-  b.innerHTML='<div class="card" style="border:2px solid var(--ok)"><h2>✅ Code créé</h2><p>'+esc(nom)+(P0?' · '+esc(P0[1]):'')+'</p><p style="font-size:22px;font-weight:800;letter-spacing:.04em;margin:10px 0">'+esc(code)+'</p>'+sb.html+'<button class="btn b-g" id="ok2">Terminé</button></div>';
-  sb.wire(b);document.getElementById('ok2').onclick=function(){ls('wec_last',null);load()};
-}
-function addForm(){
-  var b=document.getElementById('addf');
-  b.innerHTML='<div class="card"><h2>➕ Nouvel étudiant</h2><p class="muted">L\'appli crée son code personnel. Tu n\'as plus qu\'à lui envoyer le message tout prêt.</p><form id="af"><input name="nom" placeholder="Nom et prénom" required style="margin-top:8px"><select name="prog" required style="margin-top:8px"><option value="">Son cours…</option>'+PROGS.map(function(p){return'<option value="'+p[0]+'">'+p[1]+'</option>'}).join('')+'</select><input name="tel" type="tel" placeholder="Téléphone WhatsApp (facultatif)" style="margin-top:8px"><button class="btn b-d">Créer le code</button><button type="button" class="btn b-g" id="ac">Annuler</button></form></div>';
-  document.getElementById('ac').onclick=function(){b.innerHTML=''};
-  var f=document.getElementById('af');
-  f.onsubmit=function(e){e.preventDefault();var nom=f.nom.value.trim(),prog=f.prog.value,tel=f.tel.value.trim(),bt=f.querySelector('button');bt.disabled=true;bt.textContent='⏳ Création…';
-    jsonp(C.suiviURL+'?action=add&key='+encodeURIComponent(KEY)+'&nom='+encodeURIComponent(nom)+'&prog='+prog+'&tel='+encodeURIComponent(tel),function(d){
-      if(!d||!d.ok){bt.disabled=false;bt.textContent='Créer le code';alert('Création impossible. Vérifie ta connexion et réessaie.');return}
-      ls('wec_last',JSON.stringify({code:d.code,nom:nom,prog:prog,tel:tel}));showCreated(b,d.code,nom,prog,tel);
 
+/* ---------- 📥 Demandes d'inscription ---------- */
+var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
+function guessProg(t){t=String(t||'');return /Zero/i.test(t)?'zero':/A1/i.test(t)?'a1a2':/B1/i.test(t)?'b1b2':/pro/i.test(t)?'pro':/Français/i.test(t)?'fr1':''}
+function paneDem(P){
+  if(!DEMS){P.innerHTML='<div class="card empty">⏳ Chargement des demandes…</div>';return}
+  var L=F.dall?DEMS.filter(function(d){return !/^Supprim/i.test(d.statut)}):demOpen();
+  var h='<div class="card"><p class="muted" style="margin:0">Les demandes arrivent ici dès qu\'une personne remplit le formulaire d\'inscription du site. Vous recevez aussi un email à chaque demande.</p><p style="margin:8px 0 0"><a href="'+SITE+'inscription/" target="_blank" rel="noopener">🔗 Voir le formulaire</a> · <a href="#" id="dall">'+(F.dall?'Masquer les demandes traitées':'Voir aussi les demandes traitées')+'</a></p></div>';
+  if(!L.length)h+='<div class="card empty">Aucune nouvelle demande pour l\'instant.</div>';
+  L.forEach(function(d,i){var pr=pren(d.parent||d.nom), tel=d.ptel||d.tel;
+    var msg='Bonjour '+pr+', c\'est Coach Winner de Winners\' English Center 👋 Merci pour votre demande d\'inscription'+(d.parent?' pour '+d.nom:'')+(d.programme?' ('+d.programme+')':'')+'. Je vous appelle pour confirmer le groupe et les horaires : à quel moment êtes-vous disponible ?';
+    h+='<div class="st '+(/^Nouvelle/i.test(d.statut)?'o':/^Inscrit/i.test(d.statut)?'g':'n')+' open"><div class="h"><b>'+esc(d.nom)+'</b><small>'+esc(d.statut||'Nouvelle')+'</small></div><div class="muted">'+esc(d.date)+(d.source?' · via '+esc(d.source):'')+'</div>'+
+      '<div class="det" style="display:block">'+(d.parent?'<p>👪 Pour son enfant · parent : <b>'+esc(d.parent)+'</b> · '+esc(d.ptel)+'</p>':'')+'<p>📞 '+esc(d.tel||'—')+(d.email?' · ✉️ '+esc(d.email):'')+(d.commune?' · 📍 '+esc(d.commune):'')+'</p><p>📚 '+esc(d.programme||'—')+'</p><p>🏫 '+esc(d.formule||'—')+'</p><p>🗓️ '+esc(d.dispo||'—')+'</p>'+(d.objectif?'<p>🎯 '+esc(d.objectif)+'</p>':'')+
+      (wa(tel)?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(tel,msg)+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+wa(tel)+'">📞 Appeler</a></div>':'')+
+      (/^Inscrit/i.test(d.statut)?'<p class="muted">✅ Inscrit · code '+esc(d.code)+'</p>':'<div class="row"><button class="btn b-d dval" data-i="'+i+'">✅ Valider l\'inscription</button><button class="btn tel dno" data-i="'+i+'" style="color:var(--p)">✖ Sans suite</button></div><div class="vf" id="dv'+i+'"></div>')+'</div></div>';
+  });
+  P.innerHTML=h;
+  document.getElementById('dall').onclick=function(e){e.preventDefault();F.dall=!F.dall;render()};
+  P.querySelectorAll('.dno').forEach(function(b){b.onclick=function(){var d=L[+b.dataset.i];if(!confirm('Classer la demande de '+d.nom+' sans suite ?'))return;b.textContent='⏳…';api('action=demstat&r='+d.r+'&s=Annulée',function(){d.statut='Annulée';render()})}});
+  P.querySelectorAll('.dval').forEach(function(b){b.onclick=function(){var d=L[+b.dataset.i];addForm(document.getElementById('dv'+b.dataset.i),{nom:d.nom,tel:d.tel||d.ptel,email:d.email,prog:guessProg(d.programme),formule:d.formule,objectif:d.objectif,dem:d.r})}});
+}
+
+/* ---------- ➕ Créer un étudiant ---------- */
+function addForm(b,pre){
+  pre=pre||{};
+  b.innerHTML='<div class="card"><h2>➕ Nouvel étudiant</h2><p class="muted">L\'appli crée son code personnel, puis il apparaît dans « Nouveaux inscrits » avec tout ce qu\'il doit recevoir.</p><form id="af"><input name="nom" placeholder="Nom et prénom" required value="'+esc(pre.nom||'')+'"><select name="prog" required style="margin-top:8px"><option value="">Son cours dans l\'appli…</option>'+PROGS.map(function(p){return'<option value="'+p[0]+'"'+(pre.prog===p[0]?' selected':'')+'>'+p[1]+'</option>'}).join('')+'</select><input name="tel" type="tel" placeholder="Téléphone WhatsApp" style="margin-top:8px" value="'+esc(pre.tel||'')+'"><input name="email" type="email" placeholder="Email (pour le pack d\'accueil, facultatif)" style="margin-top:8px" value="'+esc(pre.email||'')+'"><button class="btn b-d">Créer le code</button><button type="button" class="btn b-g" id="ac">Annuler</button></form></div>';
+  b.querySelector('#ac').onclick=function(){b.innerHTML=''};
+  var f=b.querySelector('#af');
+  f.onsubmit=function(e){e.preventDefault();var o={nom:f.nom.value.trim(),prog:f.prog.value,tel:f.tel.value.trim(),email:f.email.value.trim()},bt=f.querySelector('button');if(!o.nom||!o.prog)return;bt.disabled=true;bt.textContent='⏳ Création…';
+    api('action=add&nom='+enc(o.nom)+'&prog='+o.prog+'&tel='+enc(o.tel)+'&email='+enc(o.email)+'&formule='+enc(pre.formule||'')+'&objectif='+enc(pre.objectif||'')+(pre.dem?'&dem='+pre.dem:''),function(d){
+      if(!d||!d.ok){bt.disabled=false;bt.textContent='Créer le code';alert('Création impossible. Vérifiez votre connexion et réessayez.');return}
+      o.code=d.code;ls('wec_last',JSON.stringify(o));showCreated(b,o);
     });
   };
+}
+function welcome(s){
+  var link=STU+'?code='+s.code, p=pren(s.nom);
+  return isEn(s)?('Hello '+p+'! Welcome to Winners\' English Center 🎉\n\nYour personal student space is ready: lessons, audio, exercises and your course book.\n\n👉 Open it here: '+link+'\n🔑 Your code: '+s.code+'\n\n📲 Open the link on your phone, then install the app: it is how you access your student space.\n\nKeep this code. See you soon!\nCoach Winner')
+    :('Bonjour '+p+' ! Bienvenue chez Winners\' English Center 🎉\n\nVotre espace étudiant est prêt : vos leçons, vos exercices corrigés et votre livre de cours.\n\n👉 Ouvrez-le ici : '+link+'\n🔑 Votre code personnel : '+s.code+'\n\n📲 Ouvrez le lien sur votre téléphone, puis installez l\'application : c\'est par elle que vous accédez à votre espace étudiant.\n\nGardez bien ce code. À très vite !\nCoach Winner');
+}
+function shareBox(s){
+  var msg=welcome(s), link=STU+'?code='+s.code;
+  var h='<div class="sh"><p class="muted" style="margin-top:8px">Lien de l\'étudiant :</p><input readonly value="'+esc(link)+'" onclick="this.select()" style="font-size:14px">'+
+    '<div class="row"><button type="button" class="btn b-g cpl">📋 Copier le lien</button><button type="button" class="btn b-g cpm">📋 Copier le message</button></div>'+
+    '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,msg)+'">💬 Envoyer sur WhatsApp</a>'+(navigator.share?'<button type="button" class="btn b-g shr">📤 Partager (WhatsApp, SMS…)</button>':'')+'</div>';
+  return {html:h,wire:function(root){
+    root.querySelector('.cpl').onclick=function(){cp(link,this)};root.querySelector('.cpm').onclick=function(){cp(msg,this)};
+    var sb=root.querySelector('.shr');if(sb)sb.onclick=function(){navigator.share({text:msg}).catch(function(){})};
+  }};
+}
+function showCreated(b,o){
+  var P0=PROGS.filter(function(p){return p[0]===o.prog})[0], sb=shareBox(o);
+  b.innerHTML='<div class="card" style="border:2px solid var(--ok)"><h2>✅ Code créé</h2><p>'+esc(o.nom)+(P0?' · '+esc(P0[1]):'')+'</p><p style="font-size:22px;font-weight:800;letter-spacing:.04em;margin:10px 0">'+esc(o.code)+'</p>'+sb.html+'<button class="btn b-d" id="ok2">Continuer dans « Nouveaux inscrits » →</button></div>';
+  sb.wire(b);b.querySelector('#ok2').onclick=function(){ls('wec_last',null);TAB='new';load()};
+}
+
+/* ---------- 🆕 Nouveaux inscrits : tout ce qu'il doit recevoir ---------- */
+function items(s){var en=isEn(s),p=pren(s.nom),key=(C.cles||{}).placement||'WECINSCRIT';
+  return [
+    ['b','👋 Bienvenue, application et code','wa',welcome(s)],
+    ['c','📄 Contrat','none','Vous l\'envoyez vous-même, puis cochez la case.'],
+    ['r','📋 Règlement intérieur','wa',en?'Hello '+p+', here are our house rules (1 page) 📋\n'+SITE+'cours/reglement-interieur.pdf\n\nThank you for reading them. Coach Winner':'Bonjour '+p+', voici notre règlement intérieur (1 page) 📋\n'+SITE+'cours/reglement-interieur.pdf\n\nMerci d\'en prendre connaissance. Coach Winner'],
+    ['t','📝 Test de niveau','wa',en?'Hello '+p+', here is your level test 📝\n'+SITE+'placement/\nAccess key: '+key+'\n\nTake it calmly, without a dictionary. Coach Winner':'Bonjour '+p+', voici votre test de niveau 📝\n'+SITE+'placement/\nClé d\'accès : '+key+'\n\nFaites-le au calme, sans dictionnaire : il sert à vous placer dans le bon groupe. Coach Winner'],
+    ['g','👥 Groupe WhatsApp','grp',''],
+    ['p','🧾 Reçu du premier paiement','recu','']
+  ]}
+function paneNew(P){
+  var L=nouveaux();
+  var h='<div class="card"><p class="muted" style="margin:0">Chaque nouvel inscrit reste ici tant que son accueil n\'est pas terminé. Cochez au fur et à mesure : tout est enregistré.</p></div>';
+  if(!L.length)h+='<div class="card empty">Aucun nouvel inscrit en attente. Pour en ajouter un : onglet « Étudiants » → « Ajouter un étudiant », ou « Valider » une demande.</div>';
+  L.forEach(function(s,i){var a=acc(s),IT=items(s),n=IT.filter(function(x){return a[x[0]]}).length;
+    h+='<div class="card nw" data-i="'+i+'"><div class="h" style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:17px">'+esc(s.nom)+'</b><small class="muted">'+n+' / '+IT.length+'</small></div><p class="muted" style="margin:2px 0 8px">'+esc(s.cours)+' · code <b>'+esc(s.code)+'</b>'+(s.tel?' · '+esc(s.tel):'')+(s.email?' · '+esc(s.email):'')+'</p><div class="bar"><i style="width:'+Math.round(100*n/IT.length)+'%"></i></div>';
+    IT.forEach(function(x){var on=!!a[x[0]];
+      h+='<div class="it'+(on?' ok':'')+'"><label class="ck"><input type="checkbox" data-k="'+x[0]+'"'+(on?' checked':'')+'> '+x[1]+'</label>';
+      if(x[2]==='wa')h+=(wa(s.tel)?'<a class="mini wa" target="_blank" rel="noopener" data-k="'+x[0]+'" href="'+waLink(s.tel,x[3])+'">💬 Envoyer</a>':'<button class="mini cpx" data-t="'+esc(x[3])+'">📋 Copier</button>');
+      if(x[2]==='none')h+='<span class="muted" style="font-size:13px">'+x[3]+'</span>';
+      if(x[2]==='grp')h+='<div style="flex-basis:100%;display:flex;gap:6px;margin-top:6px"><input class="gl" placeholder="Collez le lien du groupe WhatsApp" value="'+esc(a.grp||'')+'" style="padding:8px;font-size:14px"><a class="mini wa gsend" target="_blank" rel="noopener" href="#">💬 Envoyer</a></div>';
+      if(x[2]==='recu')h+='<a class="mini" href="'+SITE+'recus/" target="_blank" rel="noopener">🧾 Faire le reçu</a>';
+      h+='</div>'});
+    h+=(s.email?'<button class="btn b-g pk">📧 Envoyer tout le pack par email (bienvenue, appli, code, test, règlement'+(a.grp?', groupe':'')+')</button>':'<p class="muted" style="margin-top:10px">Ajoutez son email dans sa fiche pour pouvoir envoyer le pack par email.</p>')+
+      '<button class="btn b-d fin"'+(n<IT.length?' style="opacity:.75"':'')+'>✔ Accueil terminé</button></div>';
+  });
+  P.innerHTML=h;
+  P.querySelectorAll('.nw').forEach(function(card){var s=L[+card.dataset.i],a=acc(s);
+    function save(){var IT=items(s),n=IT.filter(function(x){return a[x[0]]}).length;card.querySelector('.h small').textContent=n+' / '+IT.length;card.querySelector('.bar i').style.width=Math.round(100*n/IT.length)+'%';s.accueil=JSON.stringify(a);api('action=accueil&code='+enc(s.code)+'&d='+enc(s.accueil),function(){})}
+    function tick(k){a[k]=1;save();var c=card.querySelector('input[data-k="'+k+'"]');if(c){c.checked=true;c.closest('.it').classList.add('ok')}}
+    card.querySelectorAll('input[type=checkbox]').forEach(function(c){c.onchange=function(){if(c.checked)a[c.dataset.k]=1;else delete a[c.dataset.k];c.closest('.it').classList.toggle('ok',c.checked);save()}});
+    card.querySelectorAll('a.mini[data-k]').forEach(function(l){l.addEventListener('click',function(){tick(l.dataset.k)})});
+    card.querySelectorAll('.cpx').forEach(function(b){b.onclick=function(){cp(b.dataset.t,b)}});
+    var gl=card.querySelector('.gl'),gs=card.querySelector('.gsend');
+    function gmsg(){var p=pren(s.nom);return isEn(s)?'Hello '+p+', here is the link to join your class WhatsApp group 👥\n'+gl.value.trim()+'\n\nCoach Winner':'Bonjour '+p+', voici le lien pour rejoindre le groupe WhatsApp de votre classe 👥\n'+gl.value.trim()+'\n\nCoach Winner'}
+    gl.onchange=function(){a.grp=gl.value.trim();save()};
+    gs.onclick=function(e){if(!gl.value.trim()){e.preventDefault();alert('Collez d\'abord le lien du groupe WhatsApp.');gl.focus();return}a.grp=gl.value.trim();if(wa(s.tel))gs.href=waLink(s.tel,gmsg());else{e.preventDefault();cp(gmsg(),gs)}tick('g')};
+    var pk=card.querySelector('.pk');if(pk)pk.onclick=function(){pk.disabled=true;pk.textContent='⏳ Envoi…';api('action=pack&code='+enc(s.code)+'&groupe='+enc(a.grp||''),function(d){
+      if(d&&d.mail){['b','r','t'].concat(a.grp?['g']:[]).forEach(tick);pk.textContent='✅ Pack envoyé par email'}else{pk.disabled=false;pk.textContent='⚠️ Envoi impossible, réessayez'}})};
+    card.querySelector('.fin').onclick=function(){var n=items(s).filter(function(x){return a[x[0]]}).length;if(n<items(s).length&&!confirm('Il reste des éléments non cochés. Terminer quand même ?'))return;a.done=1;save();setTimeout(render,300)};
+  });
+}
+
+/* ---------- 🌙 Anciens étudiants ---------- */
+function paneOld(P){
+  var L=anciens();
+  var h='<div class="card"><p class="muted" style="margin:0">Les étudiants retirés gardent l\'application générale Winners et reçoivent les nouvelles tous les 15 jours. Leur progression est gardée : vous pouvez les réintégrer à tout moment.</p></div>';
+  if(!L.length)h+='<div class="card empty">Aucun ancien étudiant.</div>';
+  L.forEach(function(s,i){h+='<div class="st n open"><div class="h"><b>'+esc(s.nom)+'</b><small>'+esc(s.av||'0%')+'</small></div><div class="muted">'+esc(s.cours)+' · '+esc(s.tel||'')+(s.email?' · '+esc(s.email):'')+'</div><div class="det" style="display:block">'+
+    (wa(s.tel)?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,pren(s.nom)?'Bonjour '+pren(s.nom)+', c\'est Coach Winner 👋 Comment allez-vous ? ':'')+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+wa(s.tel)+'">📞 Appeler</a></div>':'')+
+    '<button class="btn b-d rei" data-i="'+i+'">↩️ Réintégrer (rouvrir son espace)</button></div></div>'});
+  P.innerHTML=h;
+  P.querySelectorAll('.rei').forEach(function(b){b.onclick=function(){var s=L[+b.dataset.i];
+    var o=modal('<h2>↩️ Réintégrer '+esc(s.nom)+'</h2><p class="muted">Son espace étudiant est rouvert avec toute sa progression, et ses rappels reprennent.</p>'+(s.email?'<label class="ck"><input type="checkbox" id="rm" checked> Lui envoyer l\'email « Bon retour »</label>':'')+'<button class="btn b-d" id="rok">Réintégrer</button><button class="btn b-g" id="rno">Annuler</button>');
+    o.querySelector('#rno').onclick=function(){o.remove()};
+    o.querySelector('#rok').onclick=function(){var bb=this,m=o.querySelector('#rm');bb.disabled=true;bb.textContent='⏳…';api('action=reintegrer&code='+enc(s.code)+'&mail='+(m&&m.checked?1:0),function(d){
+      if(!d||!d.ok){bb.disabled=false;bb.textContent='Réintégrer';alert('Impossible pour le moment. Réessayez.');return}
+      o.querySelector('.card').innerHTML='<h2>✅ '+esc(s.nom)+' est de retour</h2>'+(wa(s.tel)?'<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,msgRetour(s))+'">💬 Lui envoyer son accès sur WhatsApp</a>':'')+'<button class="btn b-g" id="rfin">Terminé</button>';
+      o.querySelector('#rfin').onclick=function(){o.remove();load()}})}}});
+}
+
+/* ---------- 📣 Message à tous ---------- */
+function cible(c){return c==='anciens'?anciens():c==='tous'?all():actifs()}
+function paneAll(P){
+  var c=F.cib||'actifs', L=cible(c), mails=L.filter(function(s){return /@/.test(s.email)}).length, tels=L.filter(function(s){return wa(s.tel)});
+  var h='<div class="card"><h2>📣 Message à tous</h2><label class="lb">À qui ?</label><select id="cib"><option value="actifs"'+(c==='actifs'?' selected':'')+'>Mes étudiants actuels ('+actifs().length+')</option><option value="anciens"'+(c==='anciens'?' selected':'')+'>Mes anciens étudiants ('+anciens().length+')</option><option value="tous"'+(c==='tous'?' selected':'')+'>Tout le monde ('+all().length+')</option></select>'+
+    '<label class="lb">Objet (pour l\'email)</label><input id="msu" value="'+esc(F.msu||'Des nouvelles de Winners\' English Center')+'"><label class="lb">Votre message</label><textarea id="mtx" rows="7" placeholder="Écrivez votre message. « Bonjour + prénom » est ajouté tout seul au début, et votre signature à la fin.">'+esc(F.mtx||'')+'</textarea><p class="muted">Pensez à vouvoyer 😉</p>'+
+    '<button class="btn b-d" id="mem">📧 Envoyer par email à '+mails+' personne(s)</button></div>'+
+    '<div class="card"><h2>💬 Par WhatsApp ('+tels.length+')</h2><p class="muted">WhatsApp ne permet pas d\'envoyer à tout le monde d\'un coup depuis un site : touchez chaque bouton, le message personnalisé s\'ouvre, vous n\'avez plus qu\'à envoyer. Pour aller plus vite, utilisez une liste de diffusion (onglet « Contacts »).</p><div id="wl">'+
+    tels.map(function(s,i){return '<div class="it"><span style="flex:1">'+esc(s.nom)+'</span><a class="mini wa ws" data-i="'+i+'" target="_blank" rel="noopener" href="#">💬 Envoyer</a></div>'}).join('')+'</div></div>';
+  P.innerHTML=h;
+  var tx=document.getElementById('mtx'),su=document.getElementById('msu');
+  tx.oninput=function(){F.mtx=tx.value};su.oninput=function(){F.msu=su.value};
+  document.getElementById('cib').onchange=function(){F.cib=this.value;render()};
+  document.getElementById('mem').onclick=function(){var b=this,t=tx.value.trim();if(!t){alert('Écrivez d\'abord votre message.');return}if(t.length>1500){alert('Message trop long pour l\'email (1 500 caractères maximum).');return}
+    if(!confirm('Envoyer ce message par email à '+mails+' personne(s) ?'))return;b.disabled=true;b.textContent='⏳ Envoi…';
+    api('action=emailtous&cible='+c+'&sujet='+enc(su.value)+'&texte='+enc(t),function(d){b.disabled=false;b.textContent=d&&d.ok?'✅ Envoyé à '+d.n+' personne(s)':'⚠️ Envoi impossible, réessayez'})};
+  P.querySelectorAll('.ws').forEach(function(a){a.onclick=function(e){var t=tx.value.trim();if(!t){e.preventDefault();alert('Écrivez d\'abord votre message.');return}var s=tels[+a.dataset.i];
+    a.href=waLink(s.tel,(isEn(s)?'Hello ':'Bonjour ')+pren(s.nom)+',\n\n'+t+'\n\nCoach Winner');a.textContent='✅ Ouvert';a.closest('.it').classList.add('ok')}});
+}
+
+/* ---------- 📇 Contacts et liste de diffusion ---------- */
+function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+function paneVcf(P){
+  var h='<div class="card"><h2>📇 Contacts de vos étudiants</h2><p class="muted">Un seul fichier ajoute tous vos étudiants dans les contacts de votre téléphone (le nom finit par « – WEC » pour les retrouver).</p>'+
+    [['actifs','Étudiants actuels',actifs()],['anciens','Anciens étudiants',anciens()],['tous','Tout le monde',all()]].map(function(x){return '<button class="btn b-g dl" data-c="'+x[0]+'">⬇️ '+x[1]+' ('+x[2].filter(function(s){return wa(s.tel)}).length+')</button>'}).join('')+'</div>'+
+    '<div class="card"><h2>📢 Créer votre liste de diffusion WhatsApp</h2><ol style="padding-left:18px;margin:6px 0"><li>Téléchargez le fichier ci-dessus sur votre téléphone, puis ouvrez-le : tous les contacts s\'ajoutent.</li><li>Dans WhatsApp : <b>⋮</b> (ou « Discussions » sur iPhone) → <b>Nouvelle diffusion</b>, puis cochez les contacts « – WEC ».</li><li>Chaque message envoyé dans la liste arrive en privé chez chaque étudiant.</li></ol><p class="muted">⚠️ Seules les personnes qui ont enregistré votre numéro reçoivent la diffusion. C\'est pour ça que l\'appli propose à chaque étudiant le bouton « Enregistrer le numéro de Coach Winner ».</p></div>'+
+    '<div class="card"><h2>💡 Encore plus simple : une Chaîne WhatsApp</h2><p class="muted">Créez une Chaîne « Winners Students » dans WhatsApp (onglet « Actus » → « + » → « Créer une chaîne »). Envoyez-moi son lien : je l\'ajoute dans l\'appli et dans l\'email de bienvenue.</p></div>';
+  P.innerHTML=h;
+  P.querySelectorAll('.dl').forEach(function(b){b.onclick=function(){var L=cible(b.dataset.c),t=vcf(L);if(!t){alert('Aucun numéro dans cette liste.');return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard'}));a.download='etudiants-winners-'+b.dataset.c+'.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}});
 }
 document.getElementById('out').onclick=function(e){e.preventDefault();ls('wec_coach',null);KEY='';DATA=null;this.style.display='none';login()};
 KEY=ls('wec_coach')||''; if(KEY)load(); else login();

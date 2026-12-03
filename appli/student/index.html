@@ -69,6 +69,7 @@ audio{width:100%;margin:8px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:50;transition:.3s;opacity:0;pointer-events:none}
 .toast.on{opacity:1}
 @media (hover:hover) and (pointer:fine){.steps{flex-wrap:wrap;overflow-x:visible}}
+.mic{border-top:1px solid var(--line);padding:10px 0}.mic.ok .mt{color:var(--ok)}.mt{font-size:18px;font-weight:700;margin:0}.mt2{font-size:17px;margin:6px 0 0}.mp{color:var(--p);font-weight:600;margin:2px 0}.mw.ok{color:var(--ok);font-weight:700}.mw.ko{color:var(--p);text-decoration:underline wavy}.mf{color:var(--p);font-weight:700}.mic audio,#fra audio{width:100%;margin-top:6px}
 </style>
 </head>
 <body>
@@ -127,10 +128,10 @@ function totalDone(){return COURSE.lessons.reduce(function(n,L){return n+stepsDo
 
 /* ---------- Connexion ---------- */
 function login(err){
-  APP.innerHTML='<div class="card hero"><h2>🎓 Mon espace étudiant</h2><p class="muted">Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t\'a donné après ton inscription.</p><p class="muted" style="margin-top:6px">🇬🇧 Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you.</p></div>'+
+  APP.innerHTML='<div class="card hero"><h2>🎓 Mon espace étudiant</h2><p class="muted">Votre cours, vos audios et vos exercices, au même endroit. Entrez le code personnel que Coach Winner vous a donné après votre inscription.</p><p class="muted" style="margin-top:6px">🇬🇧 Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you.</p></div>'+
   '<div class="card"><label for="code" style="font-weight:700;display:block;margin-bottom:8px">🔑 Mon code élève</label><input id="code" autocomplete="off" autocapitalize="characters" placeholder="Ex : WEC-NOM-1234" style="text-transform:uppercase">'+
   (err?'<div class="err">'+err+'</div>':'')+'<button class="btn b-d" id="go">Entrer dans mon espace</button>'+
-  '<p class="muted" style="margin-top:14px">Pas encore inscrit(e) ? <a href="./" style="font-weight:700">Découvre nos programmes</a>.</p></div>';
+  '<p class="muted" style="margin-top:14px">Pas encore inscrit(e) ? <a href="./" style="font-weight:700">Découvrez nos programmes</a>.</p></div>';
   var inp=document.getElementById('code');
   document.getElementById('go').onclick=function(){check(inp.value)};
   inp.onkeydown=function(e){if(e.key==='Enter')check(inp.value)};
@@ -145,24 +146,25 @@ function check(code,fresh){
       return fetch('eleves.js?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){try{(0,eval)(t)}catch(e){}check(code,true)}).catch(function(){check(code,true)});
     }
     if(C.suiviURL&&!window.__sv){window.__sv=1;var n='sv'+Date.now(),sc=document.createElement('script'),fin=false;
-      window[n]=function(d){fin=true;delete window[n];sc.remove();if(d&&d.ok)enter({code:code,nom:d.nom||'Étudiant',prog:progId(d.prog),email:d.email||'',tel:d.tel||'',inscrit:!!d.email});else{window.__sv=2;check(code,true)}};
+      window[n]=function(d){fin=true;delete window[n];sc.remove();if(d&&d.ok)enter({code:code,nom:d.nom||'Étudiant',prog:progId(d.prog),email:d.email||'',tel:d.tel||'',inscrit:!!d.email});else if(d&&(d.retire||d.bloque)){window.__sv=0;pausePage({code:code,prog:''},!!d.bloque)}else{window.__sv=2;check(code,true)}};
       sc.onerror=function(){if(!fin){fin=true;window.__sv=2;check(code,true)}};sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(code)+'&callback='+n;document.body.appendChild(sc);
       setTimeout(function(){if(!fin){fin=true;window.__sv=2;check(code,true)}},15000);return}
     window.__sv=0;
-    if(!window.WEC)return login('Code incorrect. Vérifie-le avec Coach Winner.');
+    if(!window.WEC)return login('Code incorrect. Vérifiez-le avec Coach Winner.');
     var done=false;
     WEC.load('Élèves',function(rows,cached){
       if(done)return;
       var r=(rows||[]).filter(function(r){return norm(r[0])===code&&!/^non|^no$|^0$/i.test(r[4]||'')})[0];
       if(r){done=true;enter({code:code,nom:r[1]||'Élève',prog:progId(r[2]),email:r[3]||''})}
-      else if(!cached){done=true;login('Code incorrect ou désactivé. Vérifie-le avec Coach Winner.')}
+      else if(!cached){done=true;login('Code incorrect ou désactivé. Vérifiez-le avec Coach Winner.')}
     });
-    setTimeout(function(){if(!done){done=true;login('Impossible de vérifier le code pour l\'instant. Vérifie ta connexion internet et réessaie.')}},12000);
-  }).catch(function(){login('Ton navigateur est trop ancien pour l\'espace étudiant. Ouvre l\'appli avec Chrome.')});
+    setTimeout(function(){if(!done){done=true;login('Impossible de vérifier le code pour l\'instant. Vérifiez votre connexion internet et réessayez.')}},12000);
+  }).catch(function(){login('Votre navigateur est trop ancien pour l\'espace étudiant. Ouvrez l\'appli avec Chrome.')});
 }
 function enter(me){
   var pid=/^(a1a2|b1b2|fr1|fr2|zero|pro)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
-  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de ton cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=6';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
+  if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de votre cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=6';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
+  if(window.__g!==me.code){window.__g=me.code;return gate(me,function(){enter(me)})}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
   if(me.coach&&!P.profil){P.profil={nom:'Coach Winner'};P.ps=1;P.welcomed=1;save()}
@@ -184,7 +186,7 @@ function dwDone(L){var x=lp(L.id),S=dwSteps(),v=P.vid&&P.vid[L.id],pr=P.prt&&P.p
 function coursDuJour(){
   var E=isFR(), o=document.createElement('div');o.className='zmod';
   var opts=COURSE.lessons.map(function(L,i){if(L.kind==='bilan')return '';return '<option value="'+i+'"'+(P.cj&&P.cj.id===L.id?' selected':'')+'>'+esc((isZ()?lname(L):isFR()?lname(L):'Unit '+L.unit+' – Lesson '+L.lesson)+' : '+L.title)+'</option>'}).join('');
-  o.innerHTML='<div class="card" style="max-width:440px;width:100%"><h3>📚 '+(E?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</h3><p class="muted">'+(E?'Which lesson did you study with Coach Winner?':'Quelle leçon as-tu vue avec Coach Winner ?')+'</p><select class="zi" id="cjs">'+opts+'</select><button class="btn b-a" id="cjg">'+(E?'See my work for today →':'Voir mon travail du jour →')+'</button><button class="btn b-g" id="cjx">'+(E?'Cancel':'Annuler')+'</button></div>';
+  o.innerHTML='<div class="card" style="max-width:440px;width:100%"><h3>📚 '+(E?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</h3><p class="muted">'+(E?'Which lesson did you study with Coach Winner?':'Quelle leçon avez-vous vue avec Coach Winner ?')+'</p><select class="zi" id="cjs">'+opts+'</select><button class="btn b-a" id="cjg">'+(E?'See my work for today →':'Voir mon travail du jour →')+'</button><button class="btn b-g" id="cjx">'+(E?'Cancel':'Annuler')+'</button></div>';
   document.body.appendChild(o);
   o.querySelector('#cjx').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
   o.querySelector('#cjg').onclick=function(){var L=COURSE.lessons[+o.querySelector('#cjs').value];P.cj={id:L.id,date:new Date().toISOString()};save();send({etape:'cours',lecon:lname(L)+' – '+L.title});o.remove();dayWork(L)};
@@ -192,14 +194,14 @@ function coursDuJour(){
 function dayWork(L){
   window.__dw=L;
   var E=isFR(), S=dwSteps(), d=dwDone(L), n=d.filter(Boolean).length, x=lp(L.id), ws=(LWS[window.PID]||{})[L.id], wp=ws&&WSP[ws];
-  var sp=isFR()?(L.oralEn||[]).join(' '):(L.speaking||(isZ()?'Présente en anglais, pendant 1 minute, ce que tu as appris dans cette leçon : les mots, les phrases et un petit exemple.':''));
+  var sp=isFR()?(L.oralEn||[]).join(' '):(L.speaking||(isZ()?'Présentez en anglais, pendant 1 minute, ce que vous avez appris dans cette leçon : les mots, les phrases et un petit exemple.':''));
   function box(i,t,body){return '<div class="card dw'+(d[i]?' ok':'')+'"><h3>'+(d[i]?'✅ ':'')+t+'</h3>'+body+'</div>'}
   var h='<button class="back" id="bk">← '+(E?'My course':'Mon cours')+'</button><div class="card hero"><p class="muted" style="margin:0">'+(E?'My work for today':'Mon travail du jour')+'</p><h2 style="margin:4px 0">'+esc(lname(L))+' — '+esc(L.title)+'</h2><div class="bar"><i style="width:'+(25*n)+'%"></i></div><p class="muted" style="margin:0">'+n+' / 4 '+(E?'done':'fait(s)')+'</p></div>';
-  h+=box(0,isZ()?'✏️ Les exercices de la leçon':E?'✍️ Writing':'✍️ Writing de la leçon',(isZ()?'<p>Fais les exercices de la leçon et corrige-toi avec l\'appli.</p>':'<p>'+esc(isFR()?(L.devoirEn||''):(L.writing||''))+'</p><p class="muted">'+(E?'Write your text, then send it to Coach Winner.':'Écris ton texte, puis envoie-le à Coach Winner.')+'</p>')+'<button class="btn b-d" data-go="'+S.w+'">'+(d[0]?(E?'See again':'Revoir'):(E?'Start →':'Commencer →'))+'</button>');
-  h+=box(1,E?'🎥 My speaking video':'🎥 Ma vidéo de speaking','<p><b>'+(E?'Task':'Consigne')+' :</b> '+esc(sp)+'</p><p class="muted">'+(E?'Do it alone in front of the camera, as if you were talking to someone.':'Fais-le seul devant la caméra, comme si tu parlais à quelqu\'un.')+'</p><ol class="muted" style="padding-left:18px"><li>'+(E?'Film yourself with your phone (1 to 2 minutes).':'Filme-toi avec ton téléphone (1 à 2 minutes).')+'</li><li>'+(E?'Send the video to Coach Winner on WhatsApp.':'Envoie la vidéo à Coach Winner sur WhatsApp.')+'</li><li>'+(E?'When Coach Winner says it is good, upload it here.':'Quand Coach Winner te dit que c\'est bon, dépose-la ici.')+'</li></ol>'+
+  h+=box(0,isZ()?'✏️ Les exercices de la leçon':E?'✍️ Writing':'✍️ Writing de la leçon',(isZ()?'<p>Faites les exercices de la leçon et corrigez-vous avec l\'appli.</p>':'<p>'+esc(isFR()?(L.devoirEn||''):(L.writing||''))+'</p><p class="muted">'+(E?'Write your text, then send it to Coach Winner.':'Écrivez votre texte, puis envoyez-le à Coach Winner.')+'</p>')+'<button class="btn b-d" data-go="'+S.w+'">'+(d[0]?(E?'See again':'Revoir'):(E?'Start →':'Commencer →'))+'</button>');
+  h+=box(1,E?'🎥 My speaking video':'🎥 Ma vidéo de speaking','<p><b>'+(E?'Task':'Consigne')+' :</b> '+esc(sp)+'</p><p class="muted">'+(E?'Do it alone in front of the camera, as if you were talking to someone.':'Faites-le seul(e) devant la caméra, comme si vous parliez à quelqu\'un.')+'</p><ol class="muted" style="padding-left:18px"><li>'+(E?'Film yourself with your phone (1 to 2 minutes).':'Filmez-vous avec votre téléphone (1 à 2 minutes).')+'</li><li>'+(E?'Send the video to Coach Winner on WhatsApp.':'Envoyez la vidéo à Coach Winner sur WhatsApp.')+'</li><li>'+(E?'When Coach Winner says it is good, upload it here.':'Quand Coach Winner vous dit que c\'est bon, déposez-la ici.')+'</li></ol>'+
     '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent((E?'Hello Coach Winner, here is my speaking video for ':'Bonjour Coach Winner, voici ma vidéo de speaking pour ')+lname(L)+' ('+L.title+')')+'">💬 '+(E?'Send it on WhatsApp':'L\'envoyer sur WhatsApp')+'</a>'+
     (ME.coach?'':'<label class="btn b-a" style="display:block;text-align:center">📤 '+(E?'Upload my approved video':'Déposer ma vidéo validée')+'<input type="file" accept="video/*" id="vf" hidden></label>')+'<div id="vst" class="muted"></div><div id="vlist"></div>');
-  h+=box(2,E?'💪 Extra practice':'💪 Approfondissement','<p>'+(E?'Extra exercises on this lesson, corrected automatically.':'Des exercices en plus sur cette leçon, corrigés automatiquement.')+(x.sc[S.x]?' <b>'+(E?'Score':'Note')+' : '+x.sc[S.x][0]+' / '+x.sc[S.x][1]+'</b>':'')+'</p><button class="btn b-d" data-go="'+S.x+'">'+(d[2]?(E?'Do it again':'Refaire'):(E?'Start →':'Commencer →'))+'</button>');
+  h+=box(2,E?'💪 Extra practice':'💪 Approfondissement','<p>'+(E?'Extra exercises on this lesson, corrected automatically.':'Des exercices en plus sur cette leçon, corrigés automatiquement.')+(x.sc[S.x]?' <b>'+(E?'Score':'Note')+' : '+x.sc[S.x][0]+' / '+x.sc[S.x][1]+'</b>':'')+'</p><button class="btn b-d" data-go="'+S.x+'">'+(d[2]?(E?'Do it again':'Refaire'):(E?'Start →':'Commencer →'))+'</button><button class="btn b-a" id="dwm">🎙️ '+(E?'Speaking practice (microphone)':'Pratique orale au micro')+(P.mic&&P.mic[L.id]?' ✅':'')+'</button>');
   h+=box(3,E?'🖨️ To print':'🖨️ À imprimer','<button class="btn b-g" id="dwp">🖨️ '+(isZ()?'Imprimer la leçon':E?'Print the worksheet of this lesson':'Imprimer la fiche d\'exercices de la leçon')+'</button>'+(GRAM[window.PID]?'<a class="btn b-g" id="dwg" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="cours/grammaire/grammaire-'+(wp?wp[0]:GRAM[window.PID])+'.pdf?v=1'+(wp?'#page='+wp[1]:'')+'">✏️ '+(wp?'Fiche de grammaire n° '+ws+' : '+WSN[ws]+' (page '+wp[1]+')':'Mes fiches de grammaire (PDF)')+'</a>':''));
   APP.innerHTML=h;window.scrollTo(0,0);
   document.getElementById('bk').onclick=home;
@@ -207,14 +209,15 @@ function dayWork(L){
   function pr(){P.prt=P.prt||{};if(!P.prt[L.id]){P.prt[L.id]=1;save();send({etape:'imprime',lecon:lname(L)})}}
   document.getElementById('dwp').onclick=function(){pr();isZ()?printZ(L):printSheet(L);setTimeout(function(){dayWork(L)},800)};
   var g=document.getElementById('dwg');if(g)g.addEventListener('click',function(){pr();setTimeout(function(){dayWork(L)},800)});
+  document.getElementById('dwm').onclick=function(){micro(L)};
   var f=document.getElementById('vf');if(f)f.onchange=function(){if(f.files[0])upVideo(L,f.files[0])};
   listVideos(L);
 }
 function upVideo(L,file){
   var E=isFR(),st=document.getElementById('vst');
   if(!C.suiviURL){st.textContent='Dépôt indisponible pour le moment.';return}
-  if(file.size>30*1024*1024){st.innerHTML='<b style="color:var(--p)">'+(E?'This video is too heavy (':'Cette vidéo est trop lourde (')+Math.round(file.size/1048576)+(E?' MB, max 30 MB). Film a shorter video or lower the quality in your camera settings.':' Mo, maximum 30 Mo). Filme une vidéo plus courte ou baisse la qualité dans les réglages de ta caméra.')+'</b>';return}
-  if(!confirm(E?'Upload this video? Only upload the video Coach Winner approved: you will not be able to remove it.':'Déposer cette vidéo ? Dépose seulement la vidéo que Coach Winner a validée : tu ne pourras plus la retirer.'))return;
+  if(file.size>30*1024*1024){st.innerHTML='<b style="color:var(--p)">'+(E?'This video is too heavy (':'Cette vidéo est trop lourde (')+Math.round(file.size/1048576)+(E?' MB, max 30 MB). Film a shorter video or lower the quality in your camera settings.':' Mo, maximum 30 Mo). Filmez une vidéo plus courte ou baissez la qualité dans les réglages de votre caméra.')+'</b>';return}
+  if(!confirm(E?'Upload this video? Only upload the video Coach Winner approved: you will not be able to remove it.':'Déposer cette vidéo ? Déposez seulement la vidéo que Coach Winner a validée : vous ne pourrez plus la retirer.'))return;
   st.innerHTML='⏳ '+(E?'Preparing…':'Préparation…');
   var rd=new FileReader();
   rd.onload=function(){
@@ -223,8 +226,8 @@ function upVideo(L,file){
     xhr.upload.onprogress=function(e){if(e.lengthComputable)st.innerHTML='⏳ '+(E?'Uploading… ':'Envoi en cours… ')+Math.round(100*e.loaded/e.total)+' %'};
     xhr.onload=function(){var ok=false;try{ok=JSON.parse(xhr.responseText).ok}catch(e){ok=xhr.status>=200&&xhr.status<400}
       if(ok){P.vid=P.vid||{};P.vid[L.id]=1;save();st.innerHTML='<b style="color:var(--ok)">✅ '+(E?'Video uploaded!':'Vidéo déposée !')+'</b>';setTimeout(function(){dayWork(L)},1200)}
-      else st.innerHTML='<b style="color:var(--p)">'+(E?'Upload failed. Check your connection and try again.':'L\'envoi a échoué. Vérifie ta connexion et réessaie.')+'</b>'};
-    xhr.onerror=function(){st.innerHTML='<b style="color:var(--p)">'+(E?'Upload failed. Check your connection and try again.':'L\'envoi a échoué. Vérifie ta connexion et réessaie.')+'</b>'};
+      else st.innerHTML='<b style="color:var(--p)">'+(E?'Upload failed. Check your connection and try again.':'L\'envoi a échoué. Vérifiez votre connexion et réessayez.')+'</b>'};
+    xhr.onerror=function(){st.innerHTML='<b style="color:var(--p)">'+(E?'Upload failed. Check your connection and try again.':'L\'envoi a échoué. Vérifiez votre connexion et réessayez.')+'</b>'};
     xhr.send(JSON.stringify({type:'video',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L)+' – '+L.title,mime:file.type||'video/mp4',ext:(file.name.split('.').pop()||'mp4'),data:b64}));
   };
   rd.readAsDataURL(file);
@@ -239,16 +242,158 @@ function myVideosCard(){
   getVideos(function(v){if(!v.length){el.style.display='none';return}el.style.display='';el.innerHTML='<h3>🎬 '+(isFR()?'My videos':'Mes vidéos')+'</h3>'+v.map(vidHTML).join('');wireVids(el)});
 }
 
+
+/* ---------- 🎙️ Pratique orale au micro (Approfondissement) ---------- */
+var SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function micLang(){return isFR()?'fr-FR':'en-US'}
+function micItems(L){
+  var out=[];
+  if(isZ())(L.vocab||[]).slice(0,8).forEach(function(v){out.push({t:v[0],p:v[1],f:v[2]})});
+  else if(isFR())(L.rep||[]).concat(L.pron||[]).filter(function(t){return !/[()]/.test(t)}).slice(0,8).forEach(function(t){out.push({t:t})});
+  else if(L.phrases)L.phrases.slice(0,8).forEach(function(p){out.push({t:p[0],p:p[1],f:p[2]})});
+  else{
+    (L.vocab||[]).slice(0,4).forEach(function(v){var t=String(v[0]).split(' / ')[0].replace(/…|\.\.\./g,'').trim();if(t)out.push({t:t,f:v[1]})});
+    var ps=((L.reading&&L.reading.paras)||[]).join(' ').split(/(?<=[.!?])\s+/).filter(function(s){var n=s.split(/\s+/).length;return n>=4&&n<=14});
+    ps.slice(0,4).forEach(function(s){out.push({t:s})});
+  }
+  return out;
+}
+function micPrompt(L){
+  if(isZ())return {t:'Présentez en anglais, pendant 1 minute, ce que vous avez appris dans cette leçon (« '+L.title+' »). Utilisez au moins 5 mots de la leçon :',l:(L.vocab||[]).slice(0,8).map(function(v){return v[0]})};
+  if(isFR())return {t:'Speak French for 1 minute, without reading:',l:(L.oralEn||[]).slice(0,3)};
+  return {t:'Parlez 1 minute en anglais, sans lire. Montrez que vous savez :',l:(L.cando||[]).map(function(c){return 'I can '+c})};
+}
+function wnorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean)}
+function wcompare(target,heard){
+  var T=wnorm(target),H=wnorm(heard),pool={};H.forEach(function(w){pool[w]=(pool[w]||0)+1});
+  var ok=0,html=String(target).split(/(\s+)/).map(function(tok){var w=wnorm(tok)[0];if(!w)return esc(tok);if(pool[w]){pool[w]--;ok++;return '<span class="mw ok">'+esc(tok)+'</span>'}return '<span class="mw ko">'+esc(tok)+'</span>'}).join('');
+  return {score:T.length?ok/T.length:0,html:html};
+}
+function micErr(e,E){var c=e&&e.error||e;
+  if(c==='not-allowed'||c==='service-not-allowed'||c==='NotAllowedError')return E?'Please allow the microphone: tap the 🔒 padlock next to the address, then Microphone → Allow.':'Autorisez le micro : touchez le cadenas 🔒 à côté de l\'adresse, puis Micro → Autoriser.';
+  if(c==='no-speech')return E?'I heard nothing. Speak a little louder, closer to the microphone.':'Je n\'ai rien entendu. Parlez un peu plus fort, plus près du micro.';
+  if(c==='network')return E?'Speech checking needs internet. Check your connection.':'La vérification a besoin d\'internet. Vérifiez votre connexion.';
+  return E?'The microphone did not work. Try again.':'Le micro n\'a pas fonctionné. Réessayez.'}
+function listen(cb,E){
+  var r=new SRC();r.lang=micLang();r.interimResults=false;r.maxAlternatives=3;var got=false;
+  r.onresult=function(ev){got=true;var a=[];for(var i=0;i<ev.results[0].length;i++)a.push(ev.results[0][i].transcript);cb(null,a)};
+  r.onerror=function(ev){got=true;cb(micErr(ev,E))};r.onend=function(){if(!got)cb(micErr('no-speech',E))};
+  try{r.start()}catch(e){cb(micErr(e,E))}return r;
+}
+function recorder(onStop,E,max){
+  if(!navigator.mediaDevices||!window.MediaRecorder){onStop(E?'Your browser cannot record. Open the app with Chrome.':'Votre navigateur ne peut pas enregistrer. Ouvrez l\'appli avec Chrome.');return null}
+  var st={};
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){st.s=s;var ch=[],m=new MediaRecorder(s);st.m=m;st.t0=Date.now();
+    m.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+    m.onstop=function(){s.getTracks().forEach(function(t){t.stop()});onStop(null,URL.createObjectURL(new Blob(ch,{type:m.mimeType||'audio/webm'})),(Date.now()-st.t0)/1000)};
+    m.start();st.to=setTimeout(function(){if(m.state==='recording')m.stop()},(max||120)*1000);if(st.onstart)st.onstart()})
+  .catch(function(e){onStop(micErr(e&&e.name,E))});
+  st.stop=function(){clearTimeout(st.to);if(st.m&&st.m.state==='recording')st.m.stop()};return st;
+}
+function micDone(L){P.mic=P.mic||{};if(!P.mic[L.id]){P.mic[L.id]=1;save();send({etape:'micro',lecon:lname(L)});toast(isFR()?'✅ Speaking practice done':'✅ Oral au micro fait')}}
+function micro(L){
+  var E=isFR(),IT=micItems(L),PR=micPrompt(L),okN=0,done={};
+  var h='<button class="back" id="bk">← '+(window.__dw?(E?'My work for today':'Mon travail du jour'):(E?'Back to the lesson':'Retour à la leçon'))+'</button><div class="card hero"><p class="muted" style="margin:0">'+esc(lname(L))+' — '+esc(L.title)+'</p><h2 style="margin:4px 0">🎙️ '+(E?'Speaking practice':'Je pratique l\'oral')+'</h2><p class="muted" style="margin:0">'+(E?'Practise speaking on your own, with your phone or computer microphone.':'Entraînez-vous seul(e) à parler, avec le micro de votre téléphone ou de votre ordinateur.')+'</p></div>';
+  if(IT.length){h+='<div class="card"><h3>1. 🔁 '+(E?'Repeat after the model':'Répétez à voix haute')+'</h3><p class="muted">'+(SRC?(E?'Tap 🎙️, read the sentence aloud: the app shows in green the words it understood, in red the ones to work on.':'Touchez 🎙️ et lisez la phrase à voix haute : l\'appli montre en vert les mots bien compris, en rouge ceux à retravailler.'):(E?'Tap 🎙️ to record yourself, then listen to yourself and compare with the pronunciation.':'Touchez 🎙️ pour vous enregistrer, puis réécoutez-vous et comparez avec la prononciation.'))+'</p>';
+    IT.forEach(function(it,i){h+='<div class="mic'+(E?' fr-content':'')+'" data-i="'+i+'"><p class="mt">'+esc(it.t)+'</p>'+(it.p?'<p class="mp">🗣️ '+esc(it.p)+'</p>':'')+(it.f?'<p class="muted" style="margin:0">'+esc(it.f)+'</p>':'')+'<div class="mr"></div><button class="btn b-g mb">🎙️ '+(E?'Say it':'Je le dis')+'</button></div>'});
+    h+='</div>'}
+  h+='<div class="card"><h3>'+(IT.length?'2. ':'')+'🗣️ '+(E?'Speak freely':'Je parle librement')+'</h3><p>'+esc(PR.t)+'</p>'+(PR.l.length?'<ul class="muted" style="padding-left:18px;margin:6px 0">'+PR.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+
+    '<p class="muted">'+(E?'Record yourself, then listen: the second time is always better!':'Enregistrez-vous, puis réécoutez-vous : la deuxième fois est toujours meilleure !')+'</p><div id="frs" class="muted" style="font-weight:700"></div><div id="fra"></div><button class="btn b-d" id="frb">⏺️ '+(E?'Start recording':'Commencer l\'enregistrement')+'</button>'+
+    (SRC?'<button class="btn b-g" id="frt">📝 '+(E?'Speak and see what the app understands':'Parler et voir ce que l\'appli comprend')+'</button><div id="frx"></div>':'')+'</div>';
+  h+='<div id="mfin"></div>';
+  APP.innerHTML=h;window.scrollTo(0,0);
+  document.getElementById('bk').onclick=function(){if(window.__dw)dayWork(window.__dw);else lesson(L,dwSteps().x)};
+  APP.querySelectorAll('.mic').forEach(function(box){var it=IT[+box.dataset.i],b=box.querySelector('.mb'),res=box.querySelector('.mr');
+    b.onclick=function(){
+      if(SRC){b.disabled=true;b.textContent='👂 '+(E?'Listening… speak now':'Je vous écoute… parlez');
+        listen(function(err,alts){b.disabled=false;b.textContent='🎙️ '+(E?'Try again':'Recommencer');
+          if(err){res.innerHTML='<p class="mf">'+esc(err)+'</p>';return}
+          var best=alts.map(function(a){return wcompare(it.t,a)}).sort(function(x,y){return y.score-x.score})[0],pc=Math.round(100*best.score);
+          res.innerHTML='<p class="mt2">'+best.html+'</p><p class="muted" style="margin:2px 0">'+(E?'The app heard: ':'L\'appli a entendu : ')+'« '+esc(alts[0])+' »</p><p style="font-weight:700;margin:2px 0;color:'+(pc>=80?'var(--ok)':pc>=50?'var(--or,#E58A00)':'var(--p)')+'">'+(pc>=80?'✅ '+(E?'Very good!':'Très bien !'):pc>=50?'👍 '+(E?'Almost! Try again on the red words.':'Presque ! Reprenez les mots en rouge.'):'🔁 '+(E?'Try again slowly.':'Réessayez lentement.'))+' ('+pc+' %)</p>';
+          if(pc>=70&&!done[box.dataset.i]){done[box.dataset.i]=1;okN++;box.classList.add('ok');if(okN>=Math.ceil(IT.length/2))micDone(L)}
+        },E);
+      }else{
+        if(b._st){b._st.stop();return}
+        b.textContent='⏹️ '+(E?'Stop':'Arrêter');
+        b._st=recorder(function(err,url){b._st=null;b.textContent='🎙️ '+(E?'Record again':'Recommencer');
+          if(err){res.innerHTML='<p class="mf">'+esc(err)+'</p>';return}
+          res.innerHTML='<audio controls src="'+url+'"></audio>';if(!done[box.dataset.i]){done[box.dataset.i]=1;okN++;if(okN>=Math.ceil(IT.length/2))micDone(L)}},E,30);
+      }
+    }});
+  var fb=document.getElementById('frb'),fs=document.getElementById('frs'),fa=document.getElementById('fra'),st=null,tk=null;
+  fb.onclick=function(){
+    if(st){st.stop();return}
+    st=recorder(function(err,url,sec){st=null;clearInterval(tk);fb.textContent='⏺️ '+(E?'Record again':'Recommencer l\'enregistrement');
+      if(err){fs.textContent=err;return}
+      fs.textContent=(E?'Recording: ':'Enregistrement : ')+Math.round(sec)+' s. '+(E?'Listen to yourself:':'Réécoutez-vous :');fa.innerHTML='<audio controls src="'+url+'"></audio>';if(sec>=20)micDone(L)},E,120);
+    if(st){st.onstart=function(){var t0=Date.now();fb.textContent='⏹️ '+(E?'Stop':'Arrêter');tk=setInterval(function(){fs.textContent='🔴 '+Math.round((Date.now()-t0)/1000)+' s'},500)}}
+  };
+  var ft=document.getElementById('frt');if(ft)ft.onclick=function(){
+    var fx=document.getElementById('frx');
+    if(ft._r){ft._r.stop();return}
+    var r=new SRC(),txt='';r.lang=micLang();r.continuous=true;r.interimResults=true;ft._r=r;ft.textContent='⏹️ '+(E?'Stop':'Arrêter');
+    r.onresult=function(ev){var fin='',tmp='';for(var i=0;i<ev.results.length;i++){if(ev.results[i].isFinal)fin+=ev.results[i][0].transcript+' ';else tmp+=ev.results[i][0].transcript}txt=fin;fx.innerHTML='<div class="model" style="margin-top:8px">'+esc(fin)+'<span class="muted">'+esc(tmp)+'</span></div>'};
+    r.onerror=function(ev){if(ev.error!=='no-speech'&&ev.error!=='aborted')fx.innerHTML='<p class="mf">'+esc(micErr(ev,E))+'</p>'};
+    r.onend=function(){ft._r=null;ft.textContent='📝 '+(E?'Speak and see what the app understands':'Parler et voir ce que l\'appli comprend');var n=wnorm(txt).length;
+      if(n)fx.insertAdjacentHTML('beforeend','<p style="font-weight:700;margin:6px 0">'+n+(E?' words understood. ':' mots compris. ')+(n>=40?'🎉':'💪')+'</p>');if(n>=40)micDone(L)};
+    try{r.start()}catch(e){fx.innerHTML='<p class="mf">'+esc(micErr(e,E))+'</p>'}
+  };
+}
+function micTeaser(L){var E=isFR(),d=P.mic&&P.mic[L.id];return '<div class="card" style="border:2px dashed var(--a)"><h3>'+(d?'✅ ':'')+'🎙️ '+(E?'Speaking practice with the microphone':'Pratique orale au micro')+'</h3><p class="muted" style="margin:0">'+(E?'Repeat the key sentences and speak freely: the app checks what you say.':'Répétez les phrases de la leçon et parlez librement : l\'appli vérifie ce que vous dites.')+'</p><button class="btn b-a mtz">🎙️ '+(d?(E?'Practise again':'Recommencer'):(E?'Start speaking':'Je pratique l\'oral'))+'</button></div>'}
+
+/* ---------- Accès : espace en pause / appli obligatoire ---------- */
+function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true||/^android-app:/.test(document.referrer)}catch(e){return false}}
+function exempt(me){return me.coach||/^WEC-(TEST|DEMO|COACH)/i.test(me.code)}
+function etatSrv(code,cb){if(!C.suiviURL)return cb(null);var n='et'+Date.now(),s=document.createElement('script'),fin=false;window[n]=function(d){fin=true;delete window[n];s.remove();cb(d)};s.onerror=function(){if(!fin){fin=true;cb(null)}};s.src=C.suiviURL+'?action=etat&code='+encodeURIComponent(code)+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!fin){fin=true;cb(null)}},12000)}
+function pausePage(me,bloque){
+  var E=/^fr/.test(me.prog||'');
+  APP.innerHTML='<div class="card hero"><h2>'+(bloque?'🔒 ':'💛 ')+(bloque?(E?'Your space is paused':'Votre espace est en pause'):(E?'Thank you for learning with us':'Merci d\'avoir appris avec nous'))+'</h2><p style="opacity:.9">'+(bloque?(E?'Your access to the student space is paused for the moment. Please contact Coach Winner to reopen it.':'Votre accès à l\'espace étudiant est en pause pour le moment. Contactez Coach Winner pour le rouvrir.'):(E?'Your student space is paused, but your progress is kept. The Winners app stays open to you: level test, free lessons and our programmes.':'Votre espace étudiant est en pause, mais votre progression est gardée. L\'application Winners reste ouverte pour vous : test de niveau, leçons gratuites et nos programmes.'))+'</p></div>'+
+  '<div class="card"><a class="btn b-d" style="display:block;text-align:center;text-decoration:none" href="appli/">📱 '+(E?'Open the Winners app':'Ouvrir l\'application Winners')+'</a><a class="btn wa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent((E?'Hello Coach Winner, I would like to reopen my student space. My code: ':'Bonjour Coach Winner, je souhaite rouvrir mon espace étudiant. Mon code : ')+me.code)+'">💬 '+(bloque?(E?'Contact Coach Winner':'Contacter Coach Winner'):(E?'I want to start again':'Je veux reprendre les cours'))+'</a><p class="muted" style="text-align:center;margin-top:12px"><a href="#" id="chg">'+(E?'Use another code':'Utiliser un autre code')+'</a></p></div>';
+  document.getElementById('chg').onclick=function(e){e.preventDefault();localStorage.removeItem('wec_eleve');login()};
+}
+var DEFER=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFER=e;var b=document.getElementById('ibtn');if(b)b.style.display=''});
+function installPage(me){
+  var E=/^fr/.test(me.prog||''),ios=/iphone|ipad|ipod/i.test(navigator.userAgent),pc=!/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+  var waT=(E?'Hello Coach Winner, I cannot install the app to open my student space. My code: ':'Bonjour Coach Winner, je n\'arrive pas à installer l\'application pour ouvrir mon espace étudiant. Mon code : ')+me.code;
+  APP.innerHTML='<div class="card hero"><h2>📲 '+(E?'Install the app to open your space':'Installez l\'application pour ouvrir votre espace')+'</h2><p style="opacity:.9">'+(E?'Your student space opens only in the Winners app. It takes 30 seconds, and then you find your lessons, audio and exercises in one tap.':'Votre espace étudiant s\'ouvre uniquement dans l\'application Winners. C\'est fait en 30 secondes, et ensuite vous retrouvez vos leçons, vos audios et vos exercices en un geste.')+'</p></div>'+
+  '<div class="card"><p style="margin:0">'+(E?'Your personal code (keep it, you will enter it in the app):':'Votre code personnel (gardez-le, vous le saisirez dans l\'appli) :')+'</p><p style="font-size:22px;font-weight:800;letter-spacing:.04em;margin:8px 0">'+esc(me.code)+'</p><button class="btn b-g" id="cpc">📋 '+(E?'Copy my code':'Copier mon code')+'</button></div>'+
+  '<div class="card"><button class="btn b-d" id="ibtn" style="'+(DEFER?'':'display:none')+'">📲 '+(E?'Install the app':'Installer l\'application')+'</button>'+
+  '<h3 style="margin-top:12px">'+(ios?'iPhone / iPad':pc?(E?'Computer':'Ordinateur'):'Android')+'</h3><ol style="padding-left:18px;margin:6px 0">'+
+  (ios?(E?'<li>Open this page in <b>Safari</b>.</li><li>Tap the Share button <b>⬆️</b> at the bottom.</li><li>Choose <b>« Add to Home Screen »</b>, then « Add ».</li>':'<li>Ouvrez cette page dans <b>Safari</b>.</li><li>Touchez le bouton Partager <b>⬆️</b> en bas.</li><li>Choisissez <b>« Sur l\'écran d\'accueil »</b>, puis « Ajouter ».</li>')
+   :pc?(E?'<li>Open this page with <b>Chrome</b> or <b>Edge</b>.</li><li>Click the install icon <b>⊕</b> on the right of the address bar (or menu ⋮ → « Install Winners English »).</li>':'<li>Ouvrez cette page avec <b>Chrome</b> ou <b>Edge</b>.</li><li>Cliquez sur l\'icône d\'installation <b>⊕</b> à droite de la barre d\'adresse (ou menu ⋮ → « Installer Winners English »).</li>')
+   :(E?'<li>Open this page with <b>Chrome</b>.</li><li>Tap the menu <b>⋮</b> at the top right.</li><li>Choose <b>« Install app »</b> or <b>« Add to Home screen »</b>.</li>':'<li>Ouvrez cette page avec <b>Chrome</b>.</li><li>Touchez le menu <b>⋮</b> en haut à droite.</li><li>Choisissez <b>« Installer l\'application »</b> ou <b>« Ajouter à l\'écran d\'accueil »</b>.</li>'))+
+  (E?'<li>Open <b>Winners English</b> from your '+(pc?'desktop or Start menu':'home screen')+', then « My student space », and enter your code.</li>':'<li>Ouvrez <b>Winners English</b> depuis votre '+(pc?'bureau ou le menu Démarrer':'écran d\'accueil')+', puis « Mon espace étudiant », et entrez votre code.</li>')+'</ol></div>'+
+  '<div class="card"><a class="btn wa" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent(waT)+'">😕 '+(E?'I can\'t install the app':'Je n\'arrive pas à installer l\'application')+'</a><p class="muted" style="text-align:center">'+(E?'Coach Winner will help you, or open your space in the browser.':'Coach Winner vous aide, ou vous ouvre l\'accès depuis le navigateur.')+'</p><p class="muted" style="text-align:center;margin-top:8px"><a href="#" id="chg">'+(E?'Use another code':'Utiliser un autre code')+'</a></p></div>';
+  document.getElementById('cpc').onclick=function(){var b=this;try{navigator.clipboard.writeText(me.code).then(function(){b.textContent='✅'})}catch(e){}};
+  document.getElementById('ibtn').onclick=function(){if(DEFER){DEFER.prompt();DEFER.userChoice.then(function(){DEFER=null})}};
+  document.getElementById('chg').onclick=function(e){e.preventDefault();localStorage.removeItem('wec_eleve');login()};
+}
+/* Vérifie l'accès avant d'ouvrir l'espace : retiré / bloqué / appli obligatoire */
+function gate(me,go){
+  if(exempt(me))return go();
+  var web=!!ls('wec_web_'+norm(me.code)), app=isStandalone(), opened=false;
+  function open(){if(!opened){opened=true;go()}}
+  if(app||web)open(); else installPage(me);
+  etatSrv(me.code,function(d){
+    if(!d||!d.ok||!d.found){if(!opened)open();return}/* hors ligne ou code hors tableau : on laisse passer */
+    if(d.acces==='retire'||d.acces==='non'){pausePage(me,d.acces==='non');return}
+    ls('wec_web_'+norm(me.code),d.web?1:null);
+    if(app||d.web)open(); else if(opened)installPage(me);
+  });
+}
+function coachVcf(){var t='BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Coach Winner – Winners English Center\r\nN:Winner;Coach;;;\r\nORG:Winners\' English Center\r\nTEL;TYPE=CELL:+'+(C.whatsapp||'2250767037284')+'\r\nURL:https://winnersenglishcenter.com\r\nEND:VCARD';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard'}));a.download='Coach-Winner.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);P.vcf=1;save()}
+
 /* ---------- Fiche de l'étudiant ---------- */
 function profil(first){
   var E=isFR(), f=P.profil||{}, nm=f.nom||(/test|invit|démo|demo/i.test(ME.nom)?'':ME.nom);
   function o(v,l,cur){return '<option value="'+v+'"'+(cur===v?' selected':'')+'>'+l+'</option>'}
-  APP.innerHTML='<div class="card hero"><h2>'+(E?'📝 My details':'📝 Mes informations')+'</h2><p class="muted" style="color:#fff;opacity:.9">'+(first?(E?'Before you start, fill in your details once. Coach Winner uses them to follow your progress and send you reminders.':'Avant de commencer, remplis ta fiche une seule fois. Coach Winner s’en sert pour suivre ta progression et t’envoyer tes rappels.'):(E?'Update your details.':'Modifie tes informations.'))+'</p></div>'+
+  APP.innerHTML='<div class="card hero"><h2>'+(E?'📝 My details':'📝 Mes informations')+'</h2><p class="muted" style="color:#fff;opacity:.9">'+(first?(E?'Before you start, fill in your details once. Coach Winner uses them to follow your progress and send you reminders.':'Avant de commencer, remplissez votre fiche une seule fois. Coach Winner s’en sert pour suivre votre progression et vous envoyer vos rappels.'):(E?'Update your details.':'Modifiez vos informations.'))+'</p></div>'+
   '<div class="card"><form id="pf">'+
   '<label class="lb">'+(E?'Full name':'Nom et prénom')+' *</label><input class="zi" name="nom" required value="'+esc(nm)+'">'+
   '<label class="lb">'+(E?'My level (programme)':'Mon niveau (programme)')+'</label><input class="zi" value="'+esc(COURSE.nom)+'" disabled>'+
   '<label class="lb">'+(E?'Phone / WhatsApp':'Téléphone / WhatsApp')+' *</label><input class="zi" name="tel" type="tel" required value="'+esc(f.tel||'')+'" placeholder="07 00 00 00 00">'+
-  '<label class="lb">Email *</label><input class="zi" name="email" type="email" required value="'+esc(f.email||ME.email||'')+'" placeholder="'+(E?'your reminders are sent here':'tes rappels arrivent ici')+'">'+
+  '<label class="lb">Email *</label><input class="zi" name="email" type="email" required value="'+esc(f.email||ME.email||'')+'" placeholder="'+(E?'your reminders are sent here':'vos rappels arrivent ici')+'">'+
   
   '<label class="lb">'+(E?'Type of lessons':'Type de cours')+' *</label><select class="zi" name="formule" required>'+o('','…',f.formule)+o('Cabinet groupe',E?'In class at the centre (group)':'Cours au cabinet en groupe',f.formule)+o('Cabinet privé',E?'In class at the centre (private)':'Cours au cabinet privé',f.formule)+o('En ligne groupe',E?'Online (group)':'Cours en ligne en groupe',f.formule)+o('En ligne privé',E?'Online (private)':'Cours en ligne privé',f.formule)+o('Domicile',E?'Lessons at home':'Cours à domicile',f.formule)+o('Entreprise',E?'Lessons at my company':'Cours en entreprise',f.formule)+o('Autonome',E?'On my own with the app':'En autonomie avec l’appli',f.formule)+'</select>'+
   '<label class="lb">'+(E?'My goal':'Mon objectif')+'</label><select class="zi" name="objectif">'+o('','…',f.objectif)+o('Speaking',E?'Speaking fluently':'Speaking : parler avec aisance',f.objectif)+o('Travail',E?'Work':'Le travail',f.objectif)+o('Études',E?'Studies':'Les études',f.objectif)+o('Voyage',E?'Travel':'Les voyages',f.objectif)+o('Examen',E?'An exam (DELF…)':'Un examen (TOEFL, IELTS…)',f.objectif)+o('Plaisir',E?'For myself':'Pour moi',f.objectif)+'</select>'+
@@ -272,12 +417,12 @@ function reminders(){
   COURSE.lessons.forEach(function(L){
     var n=stepsDone(L.id); if(n>0&&n<ST(L).length){
       var miss=ST(L).filter(function(s){return !P.l[L.id].s[s[0]]}).map(function(s){return s[1].replace(/^\S+ /,'')});
-      out.push('<div class="rem"><b>📌 '+lname(L)+' : '+esc(L.title)+'</b>Il te reste : '+esc(miss.join(', '))+'.</div>');
+      out.push('<div class="rem"><b>📌 '+lname(L)+' : '+esc(L.title)+'</b>Il vous reste : '+esc(miss.join(', '))+'.</div>');
     }
   });
-  if(P.last&&d>=3)out.unshift('<div class="rem"><b>⏰ '+esc(first)+', ça fait '+d+' jours !</b>Prends 15 minutes aujourd\'hui pour avancer : un petit exercice chaque jour vaut mieux qu\'un gros une fois par mois.</div>');
+  if(P.last&&d>=3)out.unshift('<div class="rem"><b>⏰ '+esc(first)+', ça fait '+d+' jours !</b>Prenez 15 minutes aujourd\'hui pour avancer : un petit exercice chaque jour vaut mieux qu\'un gros une fois par mois.</div>');
   var week=COURSE.lessons.some(function(L){var x=P.l[L.id];return x&&Object.keys(x.s).some(function(k){return days(x.s[k])<7})});
-  if(!week)out.unshift('<div class="rem"><b>🗓️ Quelle leçon as-tu faite cette semaine ?</b>Après chaque cours avec Coach Winner, ouvre la leçon ici et fais les exercices : c\'est ce qui fixe ce que tu as appris.</div>');
+  if(!week)out.unshift('<div class="rem"><b>🗓️ Quelle leçon avez-vous faite cette semaine ?</b>Après chaque cours avec Coach Winner, ouvrez la leçon ici et faites les exercices : c\'est ce qui fixe ce que vous avez appris.</div>');
   return out.slice(0,4).join('');
 }
 function home(){
@@ -286,10 +431,11 @@ function home(){
   var lessonsDone=COURSE.lessons.filter(function(L){return stepsDone(L.id)===ST(L).length}).length;
   var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+esc((P.profil&&P.profil.nom)||ME.nom)+' 👋</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
-    '<button class="btn b-a" id="cj" style="background:#fff;color:var(--d)">📚 '+(isFR()?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</button>'+(nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur ton téléphone, à télécharger ou à imprimer quand tu veux.':'À lire sur ton téléphone ou à télécharger quand tu veux.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
+    '<button class="btn b-a" id="cj" style="background:#fff;color:var(--d)">📚 '+(isFR()?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</button>'+(nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur votre téléphone, à télécharger ou à imprimer quand vous voulez.':'À lire sur votre téléphone ou à télécharger quand vous voulez.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
   var CJ=P.cj&&COURSE.lessons.filter(function(L){return L.id===P.cj.id})[0];
   if(CJ){var dd=dwDone(CJ).filter(Boolean).length;if(dd<4)h+='<div class="card" style="border:2px solid var(--a)"><h3>📌 '+(isFR()?'My work for today':'Mon travail du jour')+'</h3><p>'+esc(lname(CJ))+' — '+esc(CJ.title)+'</p><div class="bar2"><i style="width:'+(25*dd)+'%"></i></div><p class="muted">'+dd+' / 4</p><button class="btn b-d" id="cjo">'+(isFR()?'Continue →':'Continuer →')+'</button></div>'}
   var r=ME.coach?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
+  if(!ME.coach&&!P.vcf)h+='<div class="card"><h3>📲 '+(isFR()?'Save Coach Winner\'s number':'Enregistrez le numéro de Coach Winner')+'</h3><p class="muted" style="margin:0">'+(isFR()?'To receive his messages and the group news on WhatsApp.':'Pour recevoir ses messages et les nouvelles des étudiants sur WhatsApp.')+'</p><button class="btn b-g" id="vcf">📇 '+(isFR()?'Save the number':'Enregistrer le numéro')+'</button></div>';
   h+=progCard();
   h+='<div class="card" id="myv" style="display:none"></div>';
   if(!nx)h+=endCard();
@@ -303,13 +449,14 @@ function home(){
   h+='</div></div><button class="btn b-g" id="out">Se déconnecter</button>';
   APP.innerHTML=h; window.scrollTo(0,0);
   document.getElementById('mi').onclick=function(e){e.preventDefault();profil(false)};
+  var vb=document.getElementById('vcf');if(vb)vb.onclick=function(){coachVcf();toast(isFR()?'📇 Open the file to add the contact':'📇 Ouvrez le fichier pour ajouter le contact');setTimeout(home,1500)};
   APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
   document.getElementById('cj').onclick=coursDuJour;
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
   myVideosCard();
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
-  document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Ta progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
+  document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }
 var GRAM={zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',pro:'intermediaire'};
 var PROGS_ALL=[
@@ -320,7 +467,7 @@ var PROGS_ALL=[
   ['fr1','🇫🇷','French 1','Français pour anglophones, niveau 1','French for English speakers, level 1'],
   ['fr2','🇫🇷','French 2','Français pour anglophones, niveau 2','French for English speakers, level 2']];
 function progCard(){
-  var E=isFR(), h='<div class="card"'+(ME.coach?' style="border:2px solid var(--a)"':'')+'><h3>'+(ME.coach?'🧑‍🏫 Mode Coach : tous les programmes':E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(ME.coach?'Touche un programme pour l\'ouvrir et le vérifier.':E?'Your programme is open. To join another one, contact Coach Winner.':'Ton programme est ouvert. Pour suivre un autre programme, contacte Coach Winner.')+'</p>';
+  var E=isFR(), h='<div class="card"'+(ME.coach?' style="border:2px solid var(--a)"':'')+'><h3>'+(ME.coach?'🧑‍🏫 Mode Coach : tous les programmes':E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(ME.coach?'Touchez un programme pour l\'ouvrir et le vérifier.':E?'Your programme is open. To join another one, contact Coach Winner.':'Votre programme est ouvert. Pour suivre un autre programme, contactez Coach Winner.')+'</p>';
   PROGS_ALL.forEach(function(p){var mine=p[0]===window.PID;
     h+='<div class="prog'+(mine?' mine':'')+'" data-p="'+p[0]+'"><span class="pi">'+p[1]+'</span><span style="flex:1"><b>'+esc(p[2])+'</b><small>'+esc(E?p[4]:p[3])+'</small></span><span class="pt">'+(mine?(ME.coach?'👁️ Ouvert':E?'✅ My programme':'✅ Mon programme'):(ME.coach?'Ouvrir →':'🔒'))+'</span></div>';});
   return h+'</div>';
@@ -328,15 +475,15 @@ function progCard(){
 function lockedProg(id){
   var p=PROGS_ALL.filter(function(x){return x[0]===id})[0], E=isFR(), tel=(C.telAffiche||'').replace(/\s/g,'');
   var o=document.createElement('div');o.className='zmod';
-  o.innerHTML='<div class="card" style="max-width:420px;width:100%"><h3>🔒 '+esc(p[2])+'</h3><p>'+(E?'This programme is not part of your registration. To access it, sign up with Coach Winner.':'Ce programme ne fait pas partie de ton inscription. Pour y accéder, inscris-toi auprès de Coach Winner.')+'</p><p class="muted">'+esc(E?p[4]:p[3])+'</p>'+
+  o.innerHTML='<div class="card" style="max-width:420px;width:100%"><h3>🔒 '+esc(p[2])+'</h3><p>'+(E?'This programme is not part of your registration. To access it, sign up with Coach Winner.':'Ce programme ne fait pas partie de votre inscription. Pour y accéder, inscrivez-vous auprès de Coach Winner.')+'</p><p class="muted">'+esc(E?p[4]:p[3])+'</p>'+
     '<a class="btn b-p" href="./">'+(E?'See the programme on our website':'Voir le programme sur le site')+'</a>'+(tel?'<a class="btn b-g" href="tel:'+esc(tel)+'">📞 '+(E?'Call Coach Winner':'Appeler Coach Winner')+'</a>':'')+'<button class="btn b-g" type="button">'+(E?'Close':'Fermer')+'</button></div>';
   o.querySelector('button').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o);
 }
 function endCard(){
   var site=location.origin+'/';
-  return '<div class="card" style="border:2px solid var(--a)"><h3>🏆 Bravo, tu as terminé le niveau '+esc(COURSE.nom)+' !</h3>'+
+  return '<div class="card" style="border:2px solid var(--a)"><h3>🏆 Bravo, vous avez terminé le niveau '+esc(COURSE.nom)+' !</h3>'+
   '<p>Tu as fait toutes les leçons et tous les exercices. C\'est le moment de passer au <b>niveau '+esc(COURSE.suivant)+'</b> pour parler avec plus d\'aisance : conversations plus longues, travail, voyages, entretiens.</p>'+
-  '<p>Coach Winner t\'accompagne en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation.</p>'+
+  '<p>Coach Winner vous accompagne en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation.</p>'+
   '<a class="btn b-p" href="./">Voir les programmes du niveau suivant</a>'+
   '<div class="row"><a class="btn b-g" href="tel:'+esc((C.telAffiche||'').replace(/\s/g,''))+'">📞 Appeler Coach Winner</a><a class="btn b-g" href="'+esc(C.facebook||site)+'" target="_blank" rel="noopener">👍 Notre page Facebook</a></div>'+
   '<p class="muted">Autres services : cours à domicile (WIN Cours à domicile), traduction, location de la salle CHIC SALLE. Site : '+esc(site)+'</p></div>';
@@ -355,6 +502,7 @@ function lesson(L,step){
   APP.querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
   var on=APP.querySelector('.steps .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'});
   ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep,zl:sZL,zx:sZX,zq:sZQ,zb:sZB})[step](L,document.getElementById('body'));
+  if(step===dwSteps().x){var mz=document.createElement('div');mz.innerHTML=micTeaser(L);document.getElementById('body').before(mz);mz.querySelector('.mtz').onclick=function(){micro(L)}}
 }
 function nextBtn(L,step){
   var S=ST(L),i=S.findIndex(function(s){return s[0]===step});
@@ -405,7 +553,7 @@ function openQs(box,L,step,qs,ans,onEnd){
   var h='';
   qs.forEach(function(q,k){
     var v=saved[k]||{};
-    h+='<div class="oq" data-k="'+k+'"><p class="q">'+(k+1)+'. '+esc(q)+'</p><textarea rows="2" style="min-height:60px" placeholder="'+(isFR()?'Ta réponse en français…':'Ta réponse en anglais…')+'">'+esc(v.t||'')+'</textarea>'+
+    h+='<div class="oq" data-k="'+k+'"><p class="q">'+(k+1)+'. '+esc(q)+'</p><textarea rows="2" style="min-height:60px" placeholder="'+(isFR()?'Votre réponse en français…':'Votre réponse en anglais…')+'">'+esc(v.t||'')+'</textarea>'+
       '<button class="btn b-d sh" style="margin-top:8px">✅ Corriger</button><div class="fb"></div><div class="ans hidden"><div class="model">✔ Réponse modèle : '+esc(ans[k]||'')+'</div></div></div>';
   });
   box.innerHTML=h;
@@ -416,12 +564,12 @@ function openQs(box,L,step,qs,ans,onEnd){
   box.querySelectorAll('.oq').forEach(function(el){
     var k=+el.dataset.k, ta=el.querySelector('textarea'), fb=el.querySelector('.fb');
     function out(r){el.querySelector('.ans').classList.remove('hidden');
-      fb.innerHTML=r==='y'?'<b style="color:var(--ok)">✅ Juste ! Compare avec la réponse modèle.</b>':'<b style="color:var(--p)">❌ Pas tout à fait. Lis la réponse modèle, puis corrige ta réponse et touche encore « Corriger ».</b>';
+      fb.innerHTML=r==='y'?'<b style="color:var(--ok)">✅ Juste ! Comparez avec la réponse modèle.</b>':'<b style="color:var(--p)">❌ Pas tout à fait. Lisez la réponse modèle, puis corrigez votre réponse et touchez encore « Corriger ».</b>';
       ta.style.borderColor=r==='y'?'var(--ok)':'var(--p)'}
     ta.oninput=function(){saved[k]=saved[k]||{};saved[k].t=ta.value;x.ans[key]=saved;save()};
     el.querySelector('.sh').onclick=function(){
       var ok=oqCheck(ta.value,ans[k]||'',qs[k]);
-      if(ok===null){fb.innerHTML='<b style="color:var(--p)">✍️ Écris d\'abord ta réponse.</b>';return}
+      if(ok===null){fb.innerHTML='<b style="color:var(--p)">✍️ Écrivez d\'abord votre réponse.</b>';return}
       saved[k]=saved[k]||{};saved[k].t=ta.value;
       if(!(saved[k].r==='n'&&ok))saved[k].r=ok?'y':'n'; else saved[k].r2='y';
       x.ans[key]=saved;save();out(ok?'y':'n');upd();
@@ -458,11 +606,11 @@ function zEx(e,saved,step){
   if(e.t==='grid')return h+'<p class="muted">Ce jeu de mots mêlés se fait sur la page du livre (ou imprime la leçon).</p><label class="zchk"><input type="checkbox" class="gd"'+(saved.d?' checked':'')+'> J\'ai trouvé tous les mots</label></div>';
   if(e.t==='free'){
     (e.q||[]).forEach(function(q,k){h+='<p class="zq">'+(k+1)+'. '+esc(q)+'</p>'});
-    return h+'<textarea class="fr" rows="4" placeholder="Écris ta réponse en anglais…">'+esc(saved.f||'')+'</textarea>'+(e.ex?'<details class="zexm"><summary>Voir un exemple</summary><div class="model">'+esc(e.ex)+'</div></details>':'')+'<a class="btn b-g wa" target="_blank" rel="noopener">📤 Envoyer à Coach Winner pour correction</a><p class="muted" style="margin:4px 0 0">Réponse libre : c\'est Coach Winner qui la corrige.</p></div>';
+    return h+'<textarea class="fr" rows="4" placeholder="Écrivez votre réponse en anglais…">'+esc(saved.f||'')+'</textarea>'+(e.ex?'<details class="zexm"><summary>Voir un exemple</summary><div class="model">'+esc(e.ex)+'</div></details>':'')+'<a class="btn b-g wa" target="_blank" rel="noopener">📤 Envoyer à Coach Winner pour correction</a><p class="muted" style="margin:4px 0 0">Réponse libre : c\'est Coach Winner qui la corrige.</p></div>';
   }
   e.q.forEach(function(q,k){
     var inp=e.t==='match'?'<select class="zi" data-k="'+k+'"><option value="">…</option>'+e.o.map(function(o){return '<option value="'+o[0]+'"'+(v[k]===o[0]?' selected':'')+'>'+o[0]+'. '+esc(o[1])+'</option>'}).join('')+'</select>'
-      :'<input class="zi" data-k="'+k+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(v[k]||'')+'" placeholder="Ta réponse">';
+      :'<input class="zi" data-k="'+k+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(v[k]||'')+'" placeholder="Votre réponse">';
     h+='<div class="zrow">'+(q?'<span class="zq">'+(e.q.length>1?(k+1)+'. ':'')+esc(q)+'</span>':'')+inp+'<div class="zfb" data-k="'+k+'"></div></div>';
   });
   return h+'<div class="row"><button class="btn b-d zc">✅ Corriger</button><button class="btn b-g zr">↺ Recommencer</button></div><p class="zsc"></p></div>';
@@ -470,7 +618,7 @@ function zEx(e,saved,step){
 function zExos(L,b,step,list,intro,title){
   var x=lp(L.id); x.zr=x.zr||{}; var R=x.zr[step]=x.zr[step]||{};
   var h='<div class="card"><h3>'+title+'</h3><p class="muted">'+intro+'</p></div><div class="zbook">'+zImgs(step==='zx'?L.xpages:L.pages)+'</div>';
-  if(list.length)h+='<div class="card"><h3>✏️ Fais les exercices ici</h3><p class="muted">Écris tes réponses, puis touche « Corriger » : l\'appli te dit ce qui est juste ✅ ou faux ❌ et te donne la bonne réponse.</p>'+list.map(function(e){return zEx(e,R[e.n]||{},step)}).join('')+'</div>';
+  if(list.length)h+='<div class="card"><h3>✏️ Faites les exercices ici</h3><p class="muted">Écrivez vos réponses, puis touchez « Corriger » : l\'appli vous dit ce qui est juste ✅ ou faux ❌ et vous donne la bonne réponse.</p>'+list.map(function(e){return zEx(e,R[e.n]||{},step)}).join('')+'</div>';
   h+='<div id="zt"></div><div id="nb"></div>'; b.innerHTML=h;
   b.querySelectorAll('.zp').forEach(function(im){im.onclick=function(){var o=document.createElement('div');o.className='zov';o.innerHTML='<button>✕ Fermer</button><img src="'+im.getAttribute('src')+'" alt="">';o.querySelector('button').onclick=function(){o.remove()};document.body.appendChild(o)}});
   var auto=list.filter(function(e){return e.t==='list'||e.t==='match'||e.t==='one'});
@@ -479,7 +627,7 @@ function zExos(L,b,step,list,intro,title){
     var zt=b.querySelector('#zt');
     if(auto.length&&done===auto.length){
       var pc=Math.round(100*g/n);
-      zt.innerHTML='<div class="card" style="border:2px solid '+(pc>=50?'var(--ok)':'var(--p)')+'"><p class="q" style="margin:0">Ma note : '+g+' / '+n+' ('+pc+' %)'+(pc>=80?' 🎉 Excellent !':pc>=50?' 👍 Bien, revois tes erreurs.':' 📖 Relis la leçon et recommence les exercices.')+'</p></div>';
+      zt.innerHTML='<div class="card" style="border:2px solid '+(pc>=50?'var(--ok)':'var(--p)')+'"><p class="q" style="margin:0">Ma note : '+g+' / '+n+' ('+pc+' %)'+(pc>=80?' 🎉 Excellent !':pc>=50?' 👍 Bien, revoyez vos erreurs.':' 📖 Relisez la leçon et recommencez les exercices.')+'</p></div>';
       if(!x.s[step]||!(x.sc[step]&&x.sc[step][0]===g&&x.sc[step][1]===n))markStep(L,step,[g,n]);
     }else zt.innerHTML=auto.length?'<p class="muted" style="text-align:center">'+done+' exercice(s) corrigé(s) sur '+auto.length+'</p>':'';
     var nb=b.querySelector('#nb');
@@ -511,15 +659,15 @@ function zExos(L,b,step,list,intro,title){
   });
   total();
 }
-function sZL(L,b){zExos(L,b,'zl',L.ex,'Lis la leçon à voix haute en suivant la prononciation en rouge (la syllabe en MAJUSCULES se dit plus fort). Fais les exercices au fur et à mesure. Touche une page pour l\'agrandir.','📖 '+esc(L.title))}
-function sZX(L,b){zExos(L,b,'zx',L.sx,'Fais ces exercices sans regarder la leçon, puis corrige-toi avec les réponses en bas de la page.','💪 Exercices supplémentaires')}
-function sZB(L,b){zExos(L,b,'zb',L.ex,'Fais ce bilan sans regarder les leçons, puis vérifie tes réponses en bas. Si tu as moins de la moitié, relis les leçons de cette partie.','🏆 '+esc(L.theme))}
+function sZL(L,b){zExos(L,b,'zl',L.ex,'Lisez la leçon à voix haute en suivant la prononciation en rouge (la syllabe en MAJUSCULES se dit plus fort). Faites les exercices au fur et à mesure. Touchez une page pour l\'agrandir.','📖 '+esc(L.title))}
+function sZX(L,b){zExos(L,b,'zx',L.sx,'Faites ces exercices sans regarder la leçon, puis corrigez-vous avec les réponses en bas de la page.','💪 Exercices supplémentaires')}
+function sZB(L,b){zExos(L,b,'zb',L.ex,'Faites ce bilan sans regarder les leçons, puis vérifiez vos réponses en bas. Si vous avez moins de la moitié, relisez les leçons de cette partie.','🏆 '+esc(L.theme))}
 function sZQ(L,b){
   var i=COURSE.lessons.indexOf(L), pool=L.vocab.slice();
   for(var j=i-1;j>=0&&pool.length<8;j--)pool=pool.concat(shuffle(COURSE.lessons[j].vocab).slice(0,8-pool.length));
   var items=shuffle(pool).slice(0,8), all=COURSE.lessons.slice(0,i+1).reduce(function(a,x){return a.concat(x.vocab)},[]);
   var qs=items.map(function(v){var o=shuffle(all.filter(function(z){return z[0]!==v[0]})).slice(0,2).map(function(z){return z[0]});return ['Comment dit-on en anglais : « '+v[2]+' » ?',shuffle(o.concat([v[0]])),v[0],'Prononciation : '+v[1]]});
-  b.innerHTML='<div class="card"><h3>🎯 Mini-quiz vocabulaire</h3><p class="muted">'+(L.vocab.length<8?'Les mots de cette leçon et quelques révisions des leçons précédentes. ':'')+'Choisis la bonne réponse, puis lis la prononciation à voix haute.</p><div id="qz"></div></div><div id="nb"></div>';
+  b.innerHTML='<div class="card"><h3>🎯 Mini-quiz vocabulaire</h3><p class="muted">'+(L.vocab.length<8?'Les mots de cette leçon et quelques révisions des leçons précédentes. ':'')+'Choisissez la bonne réponse, puis lisez la prononciation à voix haute.</p><div id="qz"></div></div><div id="nb"></div>';
   mcq(b.querySelector('#qz'),qs,function(g,n){markStep(L,'zq',[g,n]);var nb=b.querySelector('#nb');nb.innerHTML='<button class="btn b-g" id="re">↺ Refaire le quiz</button>'+nextBtn(L,'zq');nb.querySelector('#re').onclick=function(){lesson(L,'zq')};wireNext(L,nb)});
 }
 function printZ(L){
@@ -534,7 +682,7 @@ var LET='abcdefghijklmnopqrstuvwxyz';
 function frOrder(L){if(L.fo&&L.fo.length===L.vocab.length)return L.fo;var x=lp(L.id);if(!x.fo||x.fo.length!==L.vocab.length){x.fo=shuffle(L.vocab.map(function(v,i){return i}));save()}return x.fo}
 function sVoc(L,b){
   var x=lp(L.id), fo=frOrder(L), sel=x.vm||{};
-  var h='<div class="card"><h3>'+(isFR()?'📖 Vocabulary: matching':'📖 Vocabulaire : relier les mots')+'</h3><p class="muted">Avant de commencer : essaie de deviner ! '+(COURSE.defs?'Relie chaque mot ou expression à sa définition en anglais':isFR()?'Associe chaque mot français à sa signification en anglais':'Relie chaque mot anglais à sa traduction française')+' en choisissant la bonne lettre.</p>'+
+  var h='<div class="card"><h3>'+(isFR()?'📖 Vocabulary: matching':'📖 Vocabulaire : relier les mots')+'</h3><p class="muted">Avant de commencer : essayez de deviner ! '+(COURSE.defs?'Reliez chaque mot ou expression à sa définition en anglais':isFR()?'Associez chaque mot français à sa signification en anglais':'Reliez chaque mot anglais à sa traduction française')+' en choisissant la bonne lettre.</p>'+
     '<div class="model" style="border-left-color:var(--a)">'+fo.map(function(vi,k){return '<div><b>'+LET[k]+'.</b> '+esc(L.vocab[vi][1])+'</div>'}).join('')+'</div>';
   L.vocab.forEach(function(v,i){
     h+='<div class="mrow" data-i="'+i+'" style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex:1"><b>'+(i+1)+'.</b> '+esc(v[0])+'</span>'+
@@ -542,7 +690,7 @@ function sVoc(L,b){
       fo.map(function(vi,k){return '<option value="'+k+'"'+(String(sel[i])===String(k)?' selected':'')+'>'+LET[k]+'</option>'}).join('')+'</select><span class="mk" style="width:22px"></span></div>';
   });
   h+='<button class="btn b-d" id="vchk">Vérifier mes réponses</button><p class="fb" id="vres"></p><div id="nx"></div></div>'+
-    '<div class="card"><h3>🃏 Révision</h3><p class="muted">Touche une ligne pour voir ou cacher '+(COURSE.defs?'la définition':'la traduction')+'.</p>'+L.vocab.map(function(v){return '<div class="flash"><b>'+esc(v[0])+'</b><span class="fr h">'+esc(v[1])+'</span></div>'}).join('')+'</div>'+(L.phrases?'<div class="card"><h3>💼 Boîte à phrases : à utiliser dès demain</h3><p class="muted">Lis chaque phrase à voix haute en suivant la prononciation en rouge (la syllabe en MAJUSCULES se dit plus fort).</p>'+L.phrases.map(function(p){return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(p[0])+'</b><div style="color:#B83A35;font-size:14px">🔊 '+esc(p[1])+'</div><div class="muted">'+esc(p[2])+'</div></div>'}).join('')+'</div>':'');
+    '<div class="card"><h3>🃏 Révision</h3><p class="muted">Touchez une ligne pour voir ou cacher '+(COURSE.defs?'la définition':'la traduction')+'.</p>'+L.vocab.map(function(v){return '<div class="flash"><b>'+esc(v[0])+'</b><span class="fr h">'+esc(v[1])+'</span></div>'}).join('')+'</div>'+(L.phrases?'<div class="card"><h3>💼 Boîte à phrases : à utiliser dès demain</h3><p class="muted">Lisez chaque phrase à voix haute en suivant la prononciation en rouge (la syllabe en MAJUSCULES se dit plus fort).</p>'+L.phrases.map(function(p){return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(p[0])+'</b><div style="color:#B83A35;font-size:14px">🔊 '+esc(p[1])+'</div><div class="muted">'+esc(p[2])+'</div></div>'}).join('')+'</div>':'');
   b.innerHTML=h;
   b.querySelectorAll('.flash').forEach(function(f){f.onclick=function(){f.querySelector('.fr').classList.toggle('h')}});
   b.querySelectorAll('.mrow select').forEach(function(s){s.onchange=function(){sel[s.parentNode.dataset.i]=s.value;x.vm=sel;save()}});
@@ -552,16 +700,16 @@ function sVoc(L,b){
       r.querySelector('.mk').textContent=v===''?'❔':ok?'✅':'❌'});
     var n=L.vocab.length, res=document.getElementById('vres');
     if(good===n){res.innerHTML='<b style="color:var(--ok)">🎉 '+good+' / '+n+' : tout est juste !</b>';markStep(L,'voc',[good,n]);var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,'voc');wireNext(L,nb)}
-    else res.innerHTML='<b>'+good+' / '+n+'</b>. Corrige les lignes marquées ❌ ou ❔ puis vérifie encore. Astuce : la révision plus bas t\'aide.';
+    else res.innerHTML='<b>'+good+' / '+n+'</b>. Corrigez les lignes marquées ❌ ou ❔ puis vérifiez encore. Astuce : la révision plus bas vous aide.';
   };
 }
 function sRead(L,b){
   b.innerHTML='<div class="card"><h3>📄 Reading : '+esc(L.reading.title)+'</h3><div class="text">'+L.reading.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</div></div>'+
-  '<div class="card"><h3>Comprehension questions</h3><p class="muted">Réponds par écrit, puis touche « Corriger » : l’appli vérifie les mots importants de ta réponse et te montre la réponse modèle.</p><div id="oq"></div><div id="nx"></div></div>';
+  '<div class="card"><h3>Comprehension questions</h3><p class="muted">Répondez par écrit, puis touchez « Corriger » : l’appli vérifie les mots importants de votre réponse et vous montre la réponse modèle.</p><div id="oq"></div><div id="nx"></div></div>';
   openQs(document.getElementById('oq'),L,'read',L.reading.q,L.reading.a,function(g,n){markStep(L,'read',[g,n]);var nb=document.getElementById('nx');if(!nb.innerHTML){nb.innerHTML=nextBtn(L,'read');wireNext(L,nb)}});
 }
 function sListen(L,b){
-  b.innerHTML='<div class="card"><h3>🎧 Listening : '+esc(L.listening.title)+'</h3><p class="muted">Écoute l\'audio une ou deux fois sans lire, puis réponds aux questions. Tu peux réécouter autant que tu veux.</p>'+
+  b.innerHTML='<div class="card"><h3>🎧 Listening : '+esc(L.listening.title)+'</h3><p class="muted">Écoutez l\'audio une ou deux fois sans lire, puis répondez aux questions. Vous pouvez réécouter autant que vous voulez.</p>'+
   '<audio controls preload="none" src="'+esc(L.audio)+'"></audio>'+
   '<button class="btn b-g" id="scr">📜 Voir le texte de l\'audio</button><div id="script" class="model hidden">'+esc(L.listening.script)+'</div></div>'+
   '<div class="card"><h3>Comprehension questions</h3><div id="oq"></div><div id="nx"></div></div>';
@@ -569,25 +717,25 @@ function sListen(L,b){
   openQs(document.getElementById('oq'),L,'listen',L.listening.q,L.listening.a,function(g,n){markStep(L,'listen',[g,n]);var nb=document.getElementById('nx');if(!nb.innerHTML){nb.innerHTML=nextBtn(L,'listen');wireNext(L,nb)}});
 }
 function sGram(L,b){
-  b.innerHTML='<div class="card"><h3>✏️ Grammar : '+esc(L.grammar.focus)+'</h3>'+(L.grammar.rule?'<div class="model">'+L.grammar.rule+'</div>':'')+'<p class="muted">Choisis la bonne réponse.</p><div id="qz"></div><div id="nx"></div></div>'+(L.piege?'<div class="card"><h3>⚠️ Les pièges des francophones</h3>'+L.piege.map(function(p){return '<p><s style="color:#B83A35">❌ '+esc(p[0])+'</s><br><b style="color:#17663a">✅ '+esc(p[1])+'</b><br><span class="muted">'+esc(p[2])+'</span></p>'}).join('')+'</div>':'');
+  b.innerHTML='<div class="card"><h3>✏️ Grammar : '+esc(L.grammar.focus)+'</h3>'+(L.grammar.rule?'<div class="model">'+L.grammar.rule+'</div>':'')+'<p class="muted">Choisissez la bonne réponse.</p><div id="qz"></div><div id="nx"></div></div>'+(L.piege?'<div class="card"><h3>⚠️ Les pièges des francophones</h3>'+L.piege.map(function(p){return '<p><s style="color:#B83A35">❌ '+esc(p[0])+'</s><br><b style="color:#17663a">✅ '+esc(p[1])+'</b><br><span class="muted">'+esc(p[2])+'</span></p>'}).join('')+'</div>':'');
   mcq(document.getElementById('qz'),L.grammar.items.map(function(i){return [i[0],i[1],i[2]]}),function(g,n){markStep(L,'gram',[g,n]);var nb=document.getElementById('nx');nb.innerHTML=(g<n?'<button class="btn b-g" id="re">↺ Recommencer</button>':'')+nextBtn(L,'gram');wireNext(L,nb);var re=document.getElementById('re');if(re)re.onclick=function(){lesson(L,'gram')}});
 }
 function sWrite(L,b){
   var x=lp(L.id);
-  b.innerHTML='<div class="card"><h3>📝 Writing</h3><p>'+esc(L.writing)+'</p><textarea id="wt" style="min-height:180px" placeholder="Écris ton texte en anglais ici…">'+esc(x.wt||'')+'</textarea><p class="muted" id="wc"></p>'+
-  '<button class="btn b-d" id="wd">J\'ai terminé mon texte</button><div id="wm" class="hidden"><div class="model"><b>Modèle et points à vérifier :</b><br>'+esc(L.writingModel)+'</div><p class="muted">Compare ton texte avec le modèle et corrige-le. Montre-le à Coach Winner au prochain cours.</p></div><div id="nx"></div></div>';
+  b.innerHTML='<div class="card"><h3>📝 Writing</h3><p>'+esc(L.writing)+'</p><textarea id="wt" style="min-height:180px" placeholder="Écrivez votre texte en anglais ici…">'+esc(x.wt||'')+'</textarea><p class="muted" id="wc"></p>'+
+  '<button class="btn b-d" id="wd">J\'ai terminé mon texte</button><div id="wm" class="hidden"><div class="model"><b>Modèle et points à vérifier :</b><br>'+esc(L.writingModel)+'</div><p class="muted">Comparez votre texte avec le modèle et corrigez-le. Montrez-le à Coach Winner au prochain cours.</p></div><div id="nx"></div></div>';
   var ta=document.getElementById('wt'),wc=document.getElementById('wc');
   function cnt(){var n=(ta.value.match(/[A-Za-z']+/g)||[]).length;wc.textContent=n+' mot(s)'}
   ta.oninput=function(){x.wt=ta.value;save();cnt()};cnt();
   function fin(){document.getElementById('wm').classList.remove('hidden');document.getElementById('wd').classList.add('hidden');var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,'write');wireNext(L,nb)}
-  document.getElementById('wd').onclick=function(){if((ta.value.match(/[A-Za-z']+/g)||[]).length<15){wc.innerHTML='<span style="color:var(--p)">Écris au moins quelques phrases (15 mots minimum) avant de terminer.</span>';return}markStep(L,'write');send({etape:'texte',lecon:lname(L),texte:ta.value.slice(0,1500)});fin()};
+  document.getElementById('wd').onclick=function(){if((ta.value.match(/[A-Za-z']+/g)||[]).length<15){wc.innerHTML='<span style="color:var(--p)">Écrivez au moins quelques phrases (15 mots minimum) avant de terminer.</span>';return}markStep(L,'write');send({etape:'texte',lecon:lname(L),texte:ta.value.slice(0,1500)});fin()};
   if(x.s.write)fin();
 }
 function sSpeak(L,b){
   var x=lp(L.id), wa='https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent('Bonjour Coach Winner, voici mon devoir vidéo de '+lname(L)+' ('+L.title+'). — '+ME.nom);
   b.innerHTML='<div class="card"><h3>🗣️ Speaking</h3><p>'+esc(L.speaking)+'</p><div class="model"><b>Ce qu\'il faut réussir :</b><br>'+esc(L.speakingNotes)+'</div>'+
   '<label class="check"><input type="checkbox" id="c1"'+(x.sp1?' checked':'')+'><span>J\'ai fait l\'activité orale (en classe ou à la maison avec quelqu\'un).</span></label></div>'+
-  '<div class="card"><h3>🎬 Homework : devoir vidéo</h3><p>'+esc(L.homework)+'</p><p class="muted">Enregistre-toi avec ton téléphone, puis envoie la vidéo à Coach Winner avant le prochain cours.</p>'+
+  '<div class="card"><h3>🎬 Homework : devoir vidéo</h3><p>'+esc(L.homework)+'</p><p class="muted">Enregistrez-vous avec votre téléphone, puis envoyez la vidéo à Coach Winner avant le prochain cours.</p>'+
   '<a class="btn b-g" href="'+wa+'" target="_blank" rel="noopener">📤 Envoyer ma vidéo à Coach Winner</a>'+
   '<label class="check"><input type="checkbox" id="c2"'+(x.sp2?' checked':'')+'><span><b>J\'ai envoyé mon devoir vidéo.</b></span></label><div id="nx"></div></div>';
   function upd(){x.sp1=document.getElementById('c1').checked;x.sp2=document.getElementById('c2').checked;save();
@@ -606,18 +754,18 @@ function checkStep(L,b,key,title,intro,items,boxes){
   if(x.s[key]){var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,key);wireNext(L,nb)}
 }
 function sPron(L,b){
-  checkStep(L,b,'pron','🔊 Écoute et répétition (prononciation)','Ton professeur prononce chaque phrase en cours. Répète-la à voix haute 3 fois.',
+  checkStep(L,b,'pron','🔊 Écoute et répétition (prononciation)','Votre professeur prononce chaque phrase en cours. Répétez-la à voix haute 3 fois.',
     '<div class="model" style="border-left-color:var(--a)">'+L.pron.map(function(p){return '<div style="padding:4px 0">• <b>'+esc(p)+'</b></div>'}).join('')+'</div>',
     ['J\'ai répété chaque phrase à voix haute 3 fois.']);
 }
 function sOral(L,b){
-  checkStep(L,b,'oral','🗣️ Expression orale','Réponds à voix haute, en classe ou à la maison avec quelqu\'un.',
+  checkStep(L,b,'oral','🗣️ Expression orale','Répondez à voix haute, en classe ou à la maison avec quelqu\'un.',
     '<div class="model" style="border-left-color:var(--a)">'+L.oral.map(function(p,i){return '<div style="padding:5px 0"><b>'+(i+1)+'.</b> '+esc(p)+(L.oralEn?'<br><i class="muted">🇬🇧 '+esc(L.oralEn[i])+'</i>':'')+'</div>'}).join('')+'</div>',
     ['J\'ai fait toute l\'expression orale.']);
 }
 function sTrous(L,b){
   var x=lp(L.id), T=L.trous, saved=x.tr||{}, parts=T.text.split('______'), opts=shuffle(T.bank);
-  var h='<div class="card"><h3>✏️ Texte à trous</h3><p class="muted">Complète le texte avec les mots de la banque. Chaque mot ne s\'utilise qu\'une fois.</p><div class="model" style="border-left-color:var(--a)"><b>Banque de mots :</b> '+T.bank.map(esc).join(' • ')+'</div><p style="line-height:2.4">';
+  var h='<div class="card"><h3>✏️ Texte à trous</h3><p class="muted">Complétez le texte avec les mots de la banque. Chaque mot ne s\'utilise qu\'une fois.</p><div class="model" style="border-left-color:var(--a)"><b>Banque de mots :</b> '+T.bank.map(esc).join(' • ')+'</div><p style="line-height:2.4">';
   parts.forEach(function(pt,i){h+=esc(pt);if(i<parts.length-1)h+='<select data-i="'+i+'" style="padding:6px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink);max-width:170px"><option value="">…</option>'+opts.map(function(o){return '<option'+(saved[i]===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select> <span class="mk" data-i="'+i+'"></span>'});
   h+='</p><button class="btn b-d" id="tchk">Vérifier</button><p class="fb" id="tres"></p><div id="nx"></div></div>';
   b.innerHTML=h;
@@ -626,13 +774,13 @@ function sTrous(L,b){
     var g=0;b.querySelectorAll('select').forEach(function(se){var i=+se.dataset.i,ok=se.value===T.ans[i];if(ok)g++;b.querySelector('.mk[data-i="'+i+'"]').textContent=se.value?(ok?'✅':'❌'):'❔'});
     var n=T.ans.length,res=document.getElementById('tres');
     if(g===n){res.innerHTML='<b style="color:var(--ok)">🎉 '+g+' / '+n+' : tout est juste !</b>';markStep(L,'trous',[g,n]);var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,'trous');wireNext(L,nb)}
-    else res.innerHTML='<b>'+g+' / '+n+'</b>. Corrige les trous marqués ❌ ou ❔ puis vérifie encore.';
+    else res.innerHTML='<b>'+g+' / '+n+'</b>. Corrigez les trous marqués ❌ ou ❔ puis vérifiez encore.';
   };
 }
 function sDevoir(L,b){
   var x=lp(L.id), wa='https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent('Bonjour Coach Winner, voici mon devoir écrit de la '+lname(L)+' : ');
   b.innerHTML='<div class="card"><h3>📝 Devoir écrit et note vocale</h3><p>'+esc(L.devoir)+'</p>'+(L.devoirEn?'<p class="muted"><i>🇬🇧 '+esc(L.devoirEn)+'</i></p>':'')+'<div class="model"><b>Exemple :</b><br>'+esc(L.exemple)+'</div>'+
-  '<textarea id="wt" style="min-height:150px" placeholder="Écris ton texte en français ici…">'+esc(x.wt||'')+'</textarea>'+
+  '<textarea id="wt" style="min-height:150px" placeholder="Écrivez votre texte en français ici…">'+esc(x.wt||'')+'</textarea>'+
   '<a class="btn b-g" id="wsend" href="#" target="_blank" rel="noopener">📤 Envoyer mon texte à Coach Winner</a>'+
   '<label class="check"><input type="checkbox" id="c1"'+(x.dv1?' checked':'')+'><span>J\'ai envoyé mon texte pour correction.</span></label>'+
   '<label class="check"><input type="checkbox" id="c2"'+(x.dv2?' checked':'')+'><span><b>J\'ai envoyé ma note vocale avec le texte corrigé.</b></span></label><div id="nx"></div></div>';
@@ -646,7 +794,7 @@ function sDevoir(L,b){
   if(x.s.devoir){var nb=document.getElementById('nx');nb.innerHTML=nextBtn(L,'devoir');wireNext(L,nb)}
 }
 function sRep(L,b){
-  checkStep(L,b,'rep','🎧 Écoute et répétition audio','Écoute l\'audio autant de fois que nécessaire. Répète chaque phrase à voix haute, en imitant la prononciation, le rythme et l\'intonation.',
+  checkStep(L,b,'rep','🎧 Écoute et répétition audio','Écoutez l\'audio autant de fois que nécessaire. Répétez chaque phrase à voix haute, en imitant la prononciation, le rythme et l\'intonation.',
     '<audio controls preload="none" src="'+esc(L.audio)+'"></audio>'+(L.reptext?'<p class="muted">Follow the text while you listen, then read it out loud with the same pronunciation, rhythm and intonation.</p><div class="model" style="border-left-color:var(--a);line-height:1.7">'+esc(L.reptext)+'</div>':'<div class="model" style="border-left-color:var(--a)">'+L.rep.map(function(p){return '<div style="padding:4px 0">• '+esc(p)+'</div>'}).join('')+'</div>'),
     ['J\'ai écouté l\'audio et répété chaque phrase.']);
 }
@@ -661,7 +809,7 @@ function deacc(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'
 function vocVariants(en){return en.split('/').map(function(s){return deacc(s.replace(/\(.*?\)/g,'').replace(/[…?!.]/g,'').trim().toLowerCase())}).filter(Boolean)}
 function sExtra(L,b,sub){
   var x=lp(L.id); x.xs=x.xs||{}; sub=sub||XS.filter(function(s){return !x.xs[s[0]]}).map(function(s){return s[0]})[0]||'g';
-  var h='<div class="card"><h3>💪 Approfondissement</h3><p class="muted">4 séries d\'exercices en plus pour bien fixer la leçon. Fais-les toutes, et refais-les autant que tu veux.</p><div class="steps" style="margin-top:8px">';
+  var h='<div class="card"><h3>💪 Approfondissement</h3><p class="muted">4 séries d\'exercices en plus pour bien fixer la leçon. Faites-les toutes, et refaites-les autant que vous voulez.</p><div class="steps" style="margin-top:8px">';
   XS.forEach(function(s){h+='<button data-x="'+s[0]+'" class="'+(s[0]===sub?'on ':'')+(x.xs[s[0]]?'done':'')+'">'+(x.xs[s[0]]?'✓ ':'')+s[1]+'</button>'});
   h+='</div><div id="xb"></div><div id="nx"></div></div>';
   b.innerHTML=h;
@@ -726,7 +874,7 @@ function sExtra(L,b,sub){
     }
   }
   if(sub==='l'){
-    box.innerHTML='<p class="muted">Écoute l\'audio de la leçon et complète les phrases.</p><audio controls preload="none" src="'+esc(L.audio)+'"></audio><div id="qz"></div>';
+    box.innerHTML='<p class="muted">Écoutez l\'audio de la leçon et complétez les phrases.</p><audio controls preload="none" src="'+esc(L.audio)+'"></audio><div id="qz"></div>';
     mcq(document.getElementById('qz'),L.gaps.map(function(g){return ['« '+g[0]+' »',g[1],g[2]]}),function(g,n){fin('l',g,n)});
   }
 }
@@ -756,18 +904,18 @@ function printSheet(L){
    '</style></head><body><div class="page"><button class="np" onclick="print()">'+(FR?'🖨️ Print / Save as PDF':'🖨️ Imprimer / Enregistrer en PDF')+'</button>'+
    '<div class="top"><img src="'+O+'/logo.png" alt=""><div><p>WINNERS\' ENGLISH CENTER · '+esc(lname(L)).toUpperCase()+'</p><h1>'+esc(L.title)+'</h1></div></div>'+
    '<div class="who"><span>Name :</span><span>Date :</span></div>';
-  h+=sec(1,'#2F3480','Vocabulary',FR?'Write the correct letter next to each word.':'Écris la bonne lettre à côté de chaque mot.')+'<div class="match"><div>'+
+  h+=sec(1,'#2F3480','Vocabulary',FR?'Write the correct letter next to each word.':'Écrivez la bonne lettre à côté de chaque mot.')+'<div class="match"><div>'+
    voc.map(function(v,i){return '<div>'+(i+1)+'. '+esc(v[0])+'<span class="ans"></span></div>'}).join('')+'</div><div>'+
    fo.map(function(vi,k){return '<div><b style="color:#B83A35">'+LET[k]+'.</b> '+esc(voc[vi][1])+'</div>'}).join('')+'</div></div></div>';
   if(FR)h+=sec(2,'#B83A35','Fill in the blanks','Complete the text with the words from the word bank.')+'<div class="rd"><b>Word bank:</b> '+shuffle(L.trous.bank).map(esc).join(' • ')+'</div><p style="line-height:2.2">'+esc(L.trous.text).replace(/______/g,'____________')+'</p></div>';
   else h+=sec(2,'#B83A35','Grammar','Entoure la bonne réponse.')+gram.map(function(it,i){return '<div class="g">'+(i+1)+'. '+esc(it[0])+'<br>'+it[1].map(function(o){return '<span class="o">'+esc(o)+'</span>'}).join('')+'</div>'}).join('')+'</div>';
   h+='<div class="p2">';var n=3, longTxt=L.reading.paras.join(' ').split(/\s+/).length+12*L.reading.paras.length>175;
-  if(ss.length&&!longTxt)h+=sec(n++,'#E09A12',FR?'Sentence order':'Word order',FR?'Put the words in the right order and write the sentence.':'Remets les mots dans l\'ordre et écris la phrase.')+ss.slice(0,2).map(function(x,i){return '<div class="g">'+(i+1)+'. '+shuffle(x.split(/\s+/)).map(function(wd){return '<span class="w">'+esc(wd)+'</span>'}).join('')+'<div class="ln"></div></div>'}).join('')+'</div>';
+  if(ss.length&&!longTxt)h+=sec(n++,'#E09A12',FR?'Sentence order':'Word order',FR?'Put the words in the right order and write the sentence.':'Remettez les mots dans l\'ordre et écrivez la phrase.')+ss.slice(0,2).map(function(x,i){return '<div class="g">'+(i+1)+'. '+shuffle(x.split(/\s+/)).map(function(wd){return '<span class="w">'+esc(wd)+'</span>'}).join('')+'<div class="ln"></div></div>'}).join('')+'</div>';
   if(FR)h+=sec(n++,'#2F3480','Reading','Read the text, then answer the questions (in French).')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+L.reading.q.map(function(q,i){return '<div class="g" style="margin:0 0 6px">'+(i+1)+'. '+esc(q)+'<div class="ln"></div></div>'}).join('')+'</div>';
-  else h+=sec(n++,'#2F3480','Reading : '+esc(L.reading.title),'Lis le texte, puis coche True (vrai) ou False (faux).')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+
+  else h+=sec(n++,'#2F3480','Reading : '+esc(L.reading.title),'Lisez le texte, puis cochez True (vrai) ou False (faux).')+'<div class="rd">'+L.reading.paras.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'</div>'+
    (L.tf||[]).map(function(t,i){return '<div class="tf">'+(i+1)+'. '+esc(t[0])+'<span>☐ True &nbsp; ☐ False</span></div>'}).join('')+'</div>';
-  h+=sec(n++,'#1f9d55','Writing',FR?'Write 3 sentences in French about yourself, linked to the lesson.':'Écris 3 phrases sur toi en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
-  h+=(FR?'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audio & answers</div><div class="t"><b>Answers, audio and more exercises</b> are in your Winners student space.<br>Not enrolled yet? Practise with <b>Coach Winner</b> in Cocody Riviera Palmeraie or online.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Our courses</div></div></div>':'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans ton espace étudiant Winners.<br>Pas encore inscrit(e) ? Viens pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>')+
+  h+=sec(n++,'#1f9d55','Writing',FR?'Write 3 sentences in French about yourself, linked to the lesson.':'Écrivez 3 phrases sur vous en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
+  h+=(FR?'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audio & answers</div><div class="t"><b>Answers, audio and more exercises</b> are in your Winners student space.<br>Not enrolled yet? Practise with <b>Coach Winner</b> in Cocody Riviera Palmeraie or online.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Our courses</div></div></div>':'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans votre espace étudiant Winners.<br>Pas encore inscrit(e) ? Venez pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>')+
    '</div></body></html>';
   w.document.open();w.document.write(h);w.document.close();
 }
@@ -776,38 +924,38 @@ function printSheet(L){
 
 /* ---------- Interface en anglais pour le cours de français (apprenants anglophones) ---------- */
 var I18N=[
-["Ton cours, tes audios et tes exercices, au même endroit. Entre le code personnel que Coach Winner t'a donné après ton inscription.","Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you after you enrolled."],
-["Après chaque cours avec Coach Winner, ouvre la leçon ici et fais les exercices : c'est ce qui fixe ce que tu as appris.","After each class with Coach Winner, open the lesson here and do the exercises: that's what makes it stick."],
-["Prends 15 minutes aujourd'hui pour avancer : un petit exercice chaque jour vaut mieux qu'un gros une fois par mois.","Take 15 minutes today to move forward: a little practice every day beats a lot once a month."],
-["Réponds par écrit, puis touche « Corriger » : l’appli vérifie les mots importants de ta réponse et te montre la réponse modèle.","Write your answer, then tap « Check »: the app checks the key words of your answer and shows you the model answer."],
-["Écoute l'audio autant de fois que nécessaire. Répète chaque phrase à voix haute, en imitant la prononciation, le rythme et l'intonation.","Listen to the audio as many times as you need. Repeat each sentence out loud, copying the pronunciation, rhythm and intonation."],
-["Ton professeur prononce chaque phrase en cours. Répète-la à voix haute 3 fois.","Your teacher says each sentence in class. Repeat it out loud 3 times."],
-["Complète le texte avec les mots de la banque. Chaque mot ne s'utilise qu'une fois.","Complete the text with the words from the word bank. Use each word only once."],
-["Complète le texte avec les mots de la banque.","Complete the text with the words from the word bank."],
-["exercices en plus pour bien fixer la leçon. Fais-les toutes, et refais-les autant que tu veux.","extra exercises to lock in the lesson. Do them all, and redo them as often as you like."],
-["Associe chaque mot français à sa signification en anglais","Match each French word with its English meaning"],
-["Avant de commencer : essaie de deviner !","Before you start: try to guess!"],
+["Votre cours, vos audios et vos exercices, au même endroit. Entrez le code personnel que Coach Winner vous a donné après votre inscription.","Your course, audio and exercises in one place. Enter the personal code Coach Winner gave you after you enrolled."],
+["Après chaque cours avec Coach Winner, ouvrez la leçon ici et faites les exercices : c'est ce qui fixe ce que vous avez appris.","After each class with Coach Winner, open the lesson here and do the exercises: that's what makes it stick."],
+["Prenez 15 minutes aujourd'hui pour avancer : un petit exercice chaque jour vaut mieux qu'un gros une fois par mois.","Take 15 minutes today to move forward: a little practice every day beats a lot once a month."],
+["Répondez par écrit, puis touchez « Corriger » : l’appli vérifie les mots importants de votre réponse et vous montre la réponse modèle.","Write your answer, then tap « Check »: the app checks the key words of your answer and shows you the model answer."],
+["Écoutez l'audio autant de fois que nécessaire. Répétez chaque phrase à voix haute, en imitant la prononciation, le rythme et l'intonation.","Listen to the audio as many times as you need. Repeat each sentence out loud, copying the pronunciation, rhythm and intonation."],
+["Votre professeur prononce chaque phrase en cours. Répétez-la à voix haute 3 fois.","Your teacher says each sentence in class. Repeat it out loud 3 times."],
+["Complétez le texte avec les mots de la banque. Chaque mot ne s'utilise qu'une fois.","Complete the text with the words from the word bank. Use each word only once."],
+["Complétez le texte avec les mots de la banque.","Complete the text with the words from the word bank."],
+["exercices en plus pour bien fixer la leçon. Faites-les toutes, et refaites-les autant que vous voulez.","extra exercises to lock in the lesson. Do them all, and redo them as often as you like."],
+["Associez chaque mot français à sa signification en anglais","Match each French word with its English meaning"],
+["Avant de commencer : essayez de deviner !","Before you start: try to guess!"],
 ["en choisissant la bonne lettre.","by choosing the right letter."],
-["Corrige les lignes marquées ❌ ou ❔ puis vérifie encore. Astuce : la révision plus bas t'aide.","Fix the lines marked ❌ or ❔ and check again. Tip: the review section below can help."],
-["Corrige les trous marqués ❌ ou ❔ puis vérifie encore.","Fix the gaps marked ❌ or ❔ and check again."],
+["Corrigez les lignes marquées ❌ ou ❔ puis vérifiez encore. Astuce : la révision plus bas vous aide.","Fix the lines marked ❌ or ❔ and check again. Tip: the review section below can help."],
+["Corrigez les trous marqués ❌ ou ❔ puis vérifiez encore.","Fix the gaps marked ❌ or ❔ and check again."],
 ["Tu as fait toutes les leçons et tous les exercices. C'est le moment de passer au","You have done every lesson and every exercise. Now it's time to move up to"],
-["Coach Winner t'accompagne en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation.","Coach Winner teaches in person in Cocody Riviera Palmeraie or online, with a certificate at the end of the course."],
+["Coach Winner vous accompagne en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation.","Coach Winner teaches in person in Cocody Riviera Palmeraie or online, with a certificate at the end of the course."],
 ["pour parler avec plus d'aisance : conversations plus longues, travail, voyages, entretiens.","to speak with more ease: longer conversations, work, travel, interviews."],
 ["Autres services : cours à domicile (WIN Cours à domicile), traduction, location de la salle CHIC SALLE. Site :","Other services: home tutoring (WIN Cours à domicile), translation, CHIC SALLE room rental. Website:"],
-["Code incorrect ou désactivé. Vérifie-le avec Coach Winner.","Wrong or inactive code. Please check it with Coach Winner."],
-["Code incorrect. Vérifie-le avec Coach Winner.","Wrong code. Please check it with Coach Winner."],
-["Impossible de vérifier le code pour l'instant. Vérifie ta connexion internet et réessaie.","We can't check the code right now. Check your internet connection and try again."],
-["Impossible de charger le cours. Vérifie ta connexion internet puis réessaie.","The course could not load. Check your internet connection and try again."],
-["Pas encore inscrit(e) ?","Not enrolled yet?"],["Découvre nos programmes","See our programmes"],
-["Réponds à voix haute, en classe ou à la maison avec quelqu'un.","Answer out loud, in class or at home with someone."],
-["Touche une ligne pour voir ou cacher la traduction.","Tap a line to show or hide the translation."],
-["Écris au moins quelques phrases (15 mots minimum) avant de terminer.","Write a few sentences (at least 15 words) before you finish."],
+["Code incorrect ou désactivé. Vérifiez-le avec Coach Winner.","Wrong or inactive code. Please check it with Coach Winner."],
+["Code incorrect. Vérifiez-le avec Coach Winner.","Wrong code. Please check it with Coach Winner."],
+["Impossible de vérifier le code pour l'instant. Vérifiez votre connexion internet et réessayez.","We can't check the code right now. Check your internet connection and try again."],
+["Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.","The course could not load. Check your internet connection and try again."],
+["Pas encore inscrit(e) ?","Not enrolled yet?"],["Découvrez nos programmes","See our programmes"],
+["Répondez à voix haute, en classe ou à la maison avec quelqu'un.","Answer out loud, in class or at home with someone."],
+["Touchez une ligne pour voir ou cacher la traduction.","Tap a line to show or hide the translation."],
+["Écrivez au moins quelques phrases (15 mots minimum) avant de terminer.","Write a few sentences (at least 15 words) before you finish."],
 ["J'ai envoyé ma note vocale avec le texte corrigé.","I have sent my voice note with the corrected text."],
 ["J'ai envoyé mon texte pour correction.","I have sent my text for correction."],
 ["J'ai écouté l'audio et répété chaque phrase.","I listened to the audio and repeated every sentence."],
 ["J'ai répété chaque phrase à voix haute 3 fois.","I repeated every sentence out loud 3 times."],
 ["J'ai fait toute l'expression orale.","I have done all the speaking practice."],
-["Quelle leçon as-tu faite cette semaine ?","Which lesson did you do this week?"],
+["Quelle leçon avez-vous faite cette semaine ?","Which lesson did you do this week?"],
 ["Relis le texte et réessaie plus tard","Read the text again and try later"],
 ["🔊 Écoute et répétition (prononciation)","🔊 Listen and repeat (pronunciation)"],
 ["🎧 Écoute et répétition audio","🎧 Listen and repeat (audio)"],
@@ -815,18 +963,18 @@ var I18N=[
 ["📤 Envoyer mon texte à Coach Winner","📤 Send my text to Coach Winner"],
 ["🖨️ Fiche d'exercices à imprimer","🖨️ Printable worksheet"],
 ["Voir les programmes du niveau suivant","See next-level programmes"],
-["🏆 Bravo, tu as terminé le niveau","🏆 Well done, you have finished"],
+["🏆 Bravo, vous avez terminé le niveau","🏆 Well done, you have finished"],
 ["Partie 2 : remets les mots dans l'ordre","Put the words in the right order"],
 ["Partie 2 : écris le mot en français","Part 2: write the word in French"],
 ["Partie 1 : choisis le bon mot","Part 1: choose the right word"],
 ["Comment dit-on en français :","How do you say this in French:"],
-["Écoute l'audio de la leçon et complète les phrases.","Listen to the lesson audio and complete the sentences."],
-["Écris ton texte en français ici…","Write your text in French here…"],["Ta réponse en français…","Your answer in French…"],
-["Chargement de ton cours…","Loading your course…"],["Entrer dans mon espace","Enter my space"],["🔑 Mon code élève","🔑 My student code"],
+["Écoutez l'audio de la leçon et complétez les phrases.","Listen to the lesson audio and complete the sentences."],
+["Écrivez votre texte en français ici…","Write your text in French here…"],["Votre réponse en français…","Your answer in French…"],
+["Chargement de votre cours…","Loading your course…"],["Entrer dans mon espace","Enter my space"],["🔑 Mon code élève","🔑 My student code"],
 ["🎓 Mon espace étudiant","🎓 My student space"],["MON ESPACE ÉTUDIANT","MY STUDENT SPACE"],["Se déconnecter","Log out"],
-["leçon(s) terminée(s) sur","lesson(s) completed out of"],["% du cours","% of the course"],["Il te reste :","Still to do:"],
+["leçon(s) terminée(s) sur","lesson(s) completed out of"],["% du cours","% of the course"],["Il vous reste :","Still to do:"],
 ["Étape suivante :","Next step:"],["Leçon suivante :","Next lesson:"],["Série suivante :","Next set:"],["Retour à mon cours","Back to my course"],
-["Vérifier mes réponses","Check my answers"],["Vérifier","Check"],["Voir la réponse","Show answer"],["J'avais bon","I got it right"],["✅ Corriger","✅ Check"],["Corriger","Check"],["✔ Réponse modèle :","✔ Model answer:"],["✅ Juste ! Compare avec la réponse modèle.","✅ Correct! Compare with the model answer."],["❌ Pas tout à fait. Lis la réponse modèle, puis corrige ta réponse et touche encore « Corriger ».","❌ Not quite. Read the model answer, fix your answer and tap « Check » again."],["✍️ Écris d'abord ta réponse.","✍️ Write your answer first."],["À revoir","Review again"],
+["Vérifier mes réponses","Check my answers"],["Vérifier","Check"],["Voir la réponse","Show answer"],["J'avais bon","I got it right"],["✅ Corriger","✅ Check"],["Corriger","Check"],["✔ Réponse modèle :","✔ Model answer:"],["✅ Juste ! Comparez avec la réponse modèle.","✅ Correct! Compare with the model answer."],["❌ Pas tout à fait. Lisez la réponse modèle, puis corrigez votre réponse et touchez encore « Corriger ».","❌ Not quite. Read the model answer, fix your answer and tap « Check » again."],["✍️ Écrivez d'abord votre réponse.","✍️ Write your answer first."],["À revoir","Review again"],
 ["Bien joué","Well done"],["tout est juste !","all correct!"],["La bonne réponse :","Correct answer:"],["La bonne phrase :","Correct sentence:"],
 ["↺ Refaire cette série","↺ Redo this set"],["↺ Recommencer","↺ Start again"],["Suivant →","Next →"],["Effacer","Clear"],
 ["Étape terminée :","Step completed:"],["▶ Continuer :","▶ Continue:"],["🔔 Mes rappels","🔔 My reminders"],["📚 Mon cours","📚 My course"],
@@ -851,6 +999,7 @@ function translateDom(root){
 var _trBusy=false;
 new MutationObserver(function(){if(_trBusy||!isFR())return;_trBusy=true;try{translateDom(document.body);document.documentElement.lang='en'}finally{_trBusy=false}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* ---------- Démarrage ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
 var me=ls('wec_eleve'), qc=(location.search.match(/[?&]code=([^&]+)/)||[])[1];
 if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',location.pathname)}catch(e){}
   if(!me||norm(me.code)!==qc){login();document.getElementById('code').value=qc;check(qc)} else enter(me);}
