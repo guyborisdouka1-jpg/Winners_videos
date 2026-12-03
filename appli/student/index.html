@@ -183,7 +183,7 @@ function dwSteps(){return isZ()?{w:'zl',x:'zx'}:isFR()?{w:'devoir',x:'extra'}:{w
 function dwDone(L){var x=lp(L.id),S=dwSteps(),v=P.vid&&P.vid[L.id],pr=P.prt&&P.prt[L.id];return [!!x.s[S.w],!!v,!!x.s[S.x],!!pr]}
 function coursDuJour(){
   var E=isFR(), o=document.createElement('div');o.className='zmod';
-  var opts=COURSE.lessons.map(function(L,i){return '<option value="'+i+'"'+(P.cj&&P.cj.id===L.id?' selected':'')+'>'+esc((isZ()?lname(L):isFR()?lname(L):'Unit '+L.unit+' – Lesson '+L.lesson)+' : '+L.title)+'</option>'}).join('');
+  var opts=COURSE.lessons.map(function(L,i){if(L.kind==='bilan')return '';return '<option value="'+i+'"'+(P.cj&&P.cj.id===L.id?' selected':'')+'>'+esc((isZ()?lname(L):isFR()?lname(L):'Unit '+L.unit+' – Lesson '+L.lesson)+' : '+L.title)+'</option>'}).join('');
   o.innerHTML='<div class="card" style="max-width:440px;width:100%"><h3>📚 '+(E?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</h3><p class="muted">'+(E?'Which lesson did you study with Coach Winner?':'Quelle leçon as-tu vue avec Coach Winner ?')+'</p><select class="zi" id="cjs">'+opts+'</select><button class="btn b-a" id="cjg">'+(E?'See my work for today →':'Voir mon travail du jour →')+'</button><button class="btn b-g" id="cjx">'+(E?'Cancel':'Annuler')+'</button></div>';
   document.body.appendChild(o);
   o.querySelector('#cjx').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
