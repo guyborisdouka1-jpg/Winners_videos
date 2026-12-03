@@ -56,6 +56,7 @@ textarea{min-height:110px;resize:vertical}
 .flash{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:7px;cursor:pointer}
 .flash .fr{color:var(--muted);text-align:right}.flash .fr.h{filter:blur(5px)}
 .pill{display:inline-block;background:var(--soft);border-radius:20px;padding:3px 10px;font-size:12.5px;font-weight:600;margin:2px 4px 2px 0}
+.dw.ok{border-color:var(--ok)}.dw h3{margin-top:0}.vid{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.vid iframe{width:100%;aspect-ratio:9/16;max-height:520px;border:0;border-radius:12px;background:#000}.btn.wa{background:#25D366;color:#fff;display:block;text-align:center;text-decoration:none}
 .zmod{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,12,40,.6);padding:20px;overflow:auto}.prog{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;background:var(--card)}.prog small{display:block;color:var(--muted);font-size:13px;font-weight:400}.prog .pi{font-size:24px}.prog .pt{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.prog.mine{border-color:var(--ok);background:rgba(31,157,85,.07)}.prog.mine .pt{color:var(--ok)}.prog:not(.mine){opacity:.8}
 .lb{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}.zbook{margin:0 -4px}.zx{border-top:1px solid #e6e8f2;padding-top:12px;margin-top:12px}.zrow{margin:8px 0}.zq{display:block;font-size:15px;margin:0 0 4px}.zi{width:100%;box-sizing:border-box;padding:10px;border:2px solid #d8dbe8;border-radius:10px;font-size:16px;font-family:inherit;background:#fff}.zi.good{border-color:var(--ok);background:#eefaf1}.zi.bad{border-color:var(--p);background:#fdeeee}.zfb{font-size:14px;margin-top:3px}.zg{color:var(--ok);font-weight:700}.zbd{color:var(--p);font-weight:700}.zsc{font-weight:700;margin:6px 0 0}.zchk{display:flex;gap:8px;align-items:center;font-weight:600}.zexm summary{cursor:pointer;font-weight:700;margin-top:8px;color:var(--d)}.zp{display:block;width:100%;height:auto;margin:0 0 10px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.15);background:#fff;cursor:zoom-in}.zov{position:fixed;inset:0;z-index:60;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}.zov img{display:block;width:230%;max-width:1400px;height:auto}.zov button{position:fixed;top:10px;right:10px;z-index:61;border:0;border-radius:20px;padding:10px 16px;background:#1B1C33;color:#fff;font-weight:700;font-size:15px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -172,6 +173,72 @@ function enter(me){
   home();
 }
 
+/* ---------- J'ai eu cours aujourd'hui : travail du jour ---------- */
+var WSP={1:['debutant',3],2:['debutant',8],3:['debutant',14],4:['debutant',18],5:['debutant',23],7:['debutant',28],9:['debutant',36],15:['debutant',37],28:['debutant',41],34:['debutant',46],35:['debutant',48],41:['debutant',50],10:['intermediaire',4],12:['intermediaire',9],14:['intermediaire',14],19:['intermediaire',19],20:['intermediaire',22],22:['intermediaire',90],23:['intermediaire',28],24:['intermediaire',33],26:['intermediaire',38],27:['intermediaire',42],30:['intermediaire',48],31:['intermediaire',52],36:['intermediaire',55],38:['intermediaire',62],39:['intermediaire',66],43:['intermediaire',71],48:['intermediaire',76],49:['intermediaire',103],50:['intermediaire',77]};
+var LWS={a1a2:{u01l1:1,u01l2:1,u02l2:28,u03l1:2,u03l2:3,u04l1:34,u05l1:41,u06l1:35,u09l1:7,u09l2:5,u11l1:15,u12l1:4,u12l2:9},
+  b1b2:{u01l1:10,u01l2:49,u03l1:38,u03l2:30,u04l1:50,u05l1:23,u05l2:24,u06l1:26,u07l1:14,u07l2:20,u08l1:27,u09l1:36,u11l1:19,u11l2:31,u12l1:20,u12l2:22},
+  pro:{u03l1:10,u03l2:39,u04l1:38,u04l2:48,u05l1:19,u05l2:38,u07l1:12,u10l1:30,u11l1:50,u11l2:19,u12l1:20,u12l2:43}};
+var WSN={1:'Subject pronouns & To Be',2:'Present Simple & Continuous',3:'Present Simple & Continuous',4:'Present, Continuous & Past',5:'Past of To Be',7:'Simple Past',9:'Simple Past & Past Continuous',15:'Going to',28:'Adjectives & Adverbs',34:'Prepositions at / in / on',35:'Prepositions',41:'Some / Any / Much / Many',10:'Present Perfect',12:'Simple Past vs Present Perfect',14:'Past Perfect',19:'Future Forms',20:'Tense Review',22:'Correct Tense or Voice',23:'Passive Form',24:'Passive Form',26:'Reported Speech',27:'Reported Speech',30:'Conditionals',31:'Conditionals',36:'Relative Clause',38:'Modals',39:'Modals',43:'Tag questions',48:'Reason and Result',49:'Contrast',50:'Gerund or Infinitive'};
+function dwSteps(){return isZ()?{w:'zl',x:'zx'}:isFR()?{w:'devoir',x:'extra'}:{w:'write',x:'extra'}}
+function dwDone(L){var x=lp(L.id),S=dwSteps(),v=P.vid&&P.vid[L.id],pr=P.prt&&P.prt[L.id];return [!!x.s[S.w],!!v,!!x.s[S.x],!!pr]}
+function coursDuJour(){
+  var E=isFR(), o=document.createElement('div');o.className='zmod';
+  var opts=COURSE.lessons.map(function(L,i){return '<option value="'+i+'"'+(P.cj&&P.cj.id===L.id?' selected':'')+'>'+esc((isZ()?lname(L):isFR()?lname(L):'Unit '+L.unit+' – Lesson '+L.lesson)+' : '+L.title)+'</option>'}).join('');
+  o.innerHTML='<div class="card" style="max-width:440px;width:100%"><h3>📚 '+(E?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</h3><p class="muted">'+(E?'Which lesson did you study with Coach Winner?':'Quelle leçon as-tu vue avec Coach Winner ?')+'</p><select class="zi" id="cjs">'+opts+'</select><button class="btn b-a" id="cjg">'+(E?'See my work for today →':'Voir mon travail du jour →')+'</button><button class="btn b-g" id="cjx">'+(E?'Cancel':'Annuler')+'</button></div>';
+  document.body.appendChild(o);
+  o.querySelector('#cjx').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
+  o.querySelector('#cjg').onclick=function(){var L=COURSE.lessons[+o.querySelector('#cjs').value];P.cj={id:L.id,date:new Date().toISOString()};save();send({etape:'cours',lecon:lname(L)+' – '+L.title});o.remove();dayWork(L)};
+}
+function dayWork(L){
+  window.__dw=L;
+  var E=isFR(), S=dwSteps(), d=dwDone(L), n=d.filter(Boolean).length, x=lp(L.id), ws=(LWS[window.PID]||{})[L.id], wp=ws&&WSP[ws];
+  var sp=isFR()?(L.oralEn||[]).join(' '):(L.speaking||(isZ()?'Présente en anglais, pendant 1 minute, ce que tu as appris dans cette leçon : les mots, les phrases et un petit exemple.':''));
+  function box(i,t,body){return '<div class="card dw'+(d[i]?' ok':'')+'"><h3>'+(d[i]?'✅ ':'')+t+'</h3>'+body+'</div>'}
+  var h='<button class="back" id="bk">← '+(E?'My course':'Mon cours')+'</button><div class="card hero"><p class="muted" style="margin:0">'+(E?'My work for today':'Mon travail du jour')+'</p><h2 style="margin:4px 0">'+esc(lname(L))+' — '+esc(L.title)+'</h2><div class="bar"><i style="width:'+(25*n)+'%"></i></div><p class="muted" style="margin:0">'+n+' / 4 '+(E?'done':'fait(s)')+'</p></div>';
+  h+=box(0,isZ()?'✏️ Les exercices de la leçon':E?'✍️ Writing':'✍️ Writing de la leçon',(isZ()?'<p>Fais les exercices de la leçon et corrige-toi avec l\'appli.</p>':'<p>'+esc(isFR()?(L.devoirEn||''):(L.writing||''))+'</p><p class="muted">'+(E?'Write your text, then send it to Coach Winner.':'Écris ton texte, puis envoie-le à Coach Winner.')+'</p>')+'<button class="btn b-d" data-go="'+S.w+'">'+(d[0]?(E?'See again':'Revoir'):(E?'Start →':'Commencer →'))+'</button>');
+  h+=box(1,E?'🎥 My speaking video':'🎥 Ma vidéo de speaking','<p><b>'+(E?'Task':'Consigne')+' :</b> '+esc(sp)+'</p><p class="muted">'+(E?'Do it alone in front of the camera, as if you were talking to someone.':'Fais-le seul devant la caméra, comme si tu parlais à quelqu\'un.')+'</p><ol class="muted" style="padding-left:18px"><li>'+(E?'Film yourself with your phone (1 to 2 minutes).':'Filme-toi avec ton téléphone (1 à 2 minutes).')+'</li><li>'+(E?'Send the video to Coach Winner on WhatsApp.':'Envoie la vidéo à Coach Winner sur WhatsApp.')+'</li><li>'+(E?'When Coach Winner says it is good, upload it here.':'Quand Coach Winner te dit que c\'est bon, dépose-la ici.')+'</li></ol>'+
+    '<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent((E?'Hello Coach Winner, here is my speaking video for ':'Bonjour Coach Winner, voici ma vidéo de speaking pour ')+lname(L)+' ('+L.title+')')+'">💬 '+(E?'Send it on WhatsApp':'L\'envoyer sur WhatsApp')+'</a>'+
+    (ME.coach?'':'<label class="btn b-a" style="display:block;text-align:center">📤 '+(E?'Upload my approved video':'Déposer ma vidéo validée')+'<input type="file" accept="video/*" id="vf" hidden></label>')+'<div id="vst" class="muted"></div><div id="vlist"></div>');
+  h+=box(2,E?'💪 Extra practice':'💪 Approfondissement','<p>'+(E?'Extra exercises on this lesson, corrected automatically.':'Des exercices en plus sur cette leçon, corrigés automatiquement.')+(x.sc[S.x]?' <b>'+(E?'Score':'Note')+' : '+x.sc[S.x][0]+' / '+x.sc[S.x][1]+'</b>':'')+'</p><button class="btn b-d" data-go="'+S.x+'">'+(d[2]?(E?'Do it again':'Refaire'):(E?'Start →':'Commencer →'))+'</button>');
+  h+=box(3,E?'🖨️ To print':'🖨️ À imprimer','<button class="btn b-g" id="dwp">🖨️ '+(isZ()?'Imprimer la leçon':E?'Print the worksheet of this lesson':'Imprimer la fiche d\'exercices de la leçon')+'</button>'+(GRAM[window.PID]?'<a class="btn b-g" id="dwg" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="cours/grammaire/grammaire-'+(wp?wp[0]:GRAM[window.PID])+'.pdf?v=1'+(wp?'#page='+wp[1]:'')+'">✏️ '+(wp?'Fiche de grammaire n° '+ws+' : '+WSN[ws]+' (page '+wp[1]+')':'Mes fiches de grammaire (PDF)')+'</a>':''));
+  APP.innerHTML=h;window.scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  APP.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.go)}});
+  function pr(){P.prt=P.prt||{};if(!P.prt[L.id]){P.prt[L.id]=1;save();send({etape:'imprime',lecon:lname(L)})}}
+  document.getElementById('dwp').onclick=function(){pr();isZ()?printZ(L):printSheet(L);setTimeout(function(){dayWork(L)},800)};
+  var g=document.getElementById('dwg');if(g)g.addEventListener('click',function(){pr();setTimeout(function(){dayWork(L)},800)});
+  var f=document.getElementById('vf');if(f)f.onchange=function(){if(f.files[0])upVideo(L,f.files[0])};
+  listVideos(L);
+}
+function upVideo(L,file){
+  var E=isFR(),st=document.getElementById('vst');
+  if(!C.suiviURL){st.textContent='Dépôt indisponible pour le moment.';return}
+  if(file.size>30*1024*1024){st.innerHTML='<b style="color:var(--p)">'+(E?'This video is too heavy (':'Cette vidéo est trop lourde (')+Math.round(file.size/1048576)+(E?' MB, max 30 MB). Film a shorter video or lower the quality in your camera settings.':' Mo, maximum 30 Mo). Filme une vidéo plus courte ou baisse la qualité dans les réglages de ta caméra.')+'</b>';return}
+  if(!confirm(E?'Upload this video? Only upload the video Coach Winner approved: you will not be able to remove it.':'Déposer cette vidéo ? Dépose seulement la vidéo que Coach Winner a validée : tu ne pourras plus la retirer.'))return;
+  st.innerHTML='⏳ '+(E?'Preparing…':'Préparation…');
+  var rd=new FileReader();
+  rd.onload=function(){
+    var b64=String(rd.result).split(',')[1], xhr=new XMLHttpRequest();
+    xhr.open('POST',C.suiviURL);xhr.setRequestHeader('Content-Type','text/plain;charset=utf-8');
+    xhr.upload.onprogress=function(e){if(e.lengthComputable)st.innerHTML='⏳ '+(E?'Uploading… ':'Envoi en cours… ')+Math.round(100*e.loaded/e.total)+' %'};
+    xhr.onload=function(){var ok=false;try{ok=JSON.parse(xhr.responseText).ok}catch(e){ok=xhr.status>=200&&xhr.status<400}
+      if(ok){P.vid=P.vid||{};P.vid[L.id]=1;save();st.innerHTML='<b style="color:var(--ok)">✅ '+(E?'Video uploaded!':'Vidéo déposée !')+'</b>';setTimeout(function(){dayWork(L)},1200)}
+      else st.innerHTML='<b style="color:var(--p)">'+(E?'Upload failed. Check your connection and try again.':'L\'envoi a échoué. Vérifie ta connexion et réessaie.')+'</b>'};
+    xhr.onerror=function(){st.innerHTML='<b style="color:var(--p)">'+(E?'Upload failed. Check your connection and try again.':'L\'envoi a échoué. Vérifie ta connexion et réessaie.')+'</b>'};
+    xhr.send(JSON.stringify({type:'video',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L)+' – '+L.title,mime:file.type||'video/mp4',ext:(file.name.split('.').pop()||'mp4'),data:b64}));
+  };
+  rd.readAsDataURL(file);
+}
+var VIDS=null;
+function getVideos(cb){if(!C.suiviURL||ME.coach)return cb([]);var n='vl'+Date.now(),s=document.createElement('script');window[n]=function(d){delete window[n];s.remove();VIDS=(d&&d.videos)||[];cb(VIDS)};s.onerror=function(){cb(VIDS||[])};s.src=C.suiviURL+'?action=videos&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s)}
+function vidHTML(v){return '<div class="vid"><p><b>🎬 '+esc(v.lecon)+'</b><br><small class="muted">'+esc(v.date)+'</small></p><button class="btn b-g vp" data-id="'+esc(v.id)+'">▶ '+(isFR()?'Watch':'Regarder')+'</button><div class="vf"></div></div>'}
+function wireVids(root){root.querySelectorAll('.vp').forEach(function(b){b.onclick=function(){b.nextElementSibling.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.id+'/preview" allow="autoplay" allowfullscreen></iframe>';b.remove()}})}
+function listVideos(L){var el=document.getElementById('vlist');if(!el)return;getVideos(function(v){var mine=v.filter(function(x){return x.lecon.indexOf(lname(L)+' –')===0});if(mine.length&&!(P.vid&&P.vid[L.id])){P.vid=P.vid||{};P.vid[L.id]=1;save()}el.innerHTML=mine.map(vidHTML).join('');wireVids(el)})}
+function myVideosCard(){
+  var el=document.getElementById('myv');if(!el)return;
+  getVideos(function(v){if(!v.length){el.style.display='none';return}el.style.display='';el.innerHTML='<h3>🎬 '+(isFR()?'My videos':'Mes vidéos')+'</h3>'+v.map(vidHTML).join('');wireVids(el)});
+}
+
 /* ---------- Fiche de l'étudiant ---------- */
 function profil(first){
   var E=isFR(), f=P.profil||{}, nm=f.nom||(/test|invit|démo|demo/i.test(ME.nom)?'':ME.nom);
@@ -214,13 +281,17 @@ function reminders(){
   return out.slice(0,4).join('');
 }
 function home(){
+  window.__dw=null;
   var tot=nSteps(), dn=totalDone(), pc=Math.round(100*dn/tot), nx=nextStep();
   var lessonsDone=COURSE.lessons.filter(function(L){return stepsDone(L.id)===ST(L).length}).length;
   var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+esc((P.profil&&P.profil.nom)||ME.nom)+' 👋</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
-    (nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur ton téléphone, à télécharger ou à imprimer quand tu veux.':'À lire sur ton téléphone ou à télécharger quand tu veux.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
+    '<button class="btn b-a" id="cj" style="background:#fff;color:var(--d)">📚 '+(isFR()?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</button>'+(nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur ton téléphone, à télécharger ou à imprimer quand tu veux.':'À lire sur ton téléphone ou à télécharger quand tu veux.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
+  var CJ=P.cj&&COURSE.lessons.filter(function(L){return L.id===P.cj.id})[0];
+  if(CJ){var dd=dwDone(CJ).filter(Boolean).length;if(dd<4)h+='<div class="card" style="border:2px solid var(--a)"><h3>📌 '+(isFR()?'My work for today':'Mon travail du jour')+'</h3><p>'+esc(lname(CJ))+' — '+esc(CJ.title)+'</p><div class="bar2"><i style="width:'+(25*dd)+'%"></i></div><p class="muted">'+dd+' / 4</p><button class="btn b-d" id="cjo">'+(isFR()?'Continue →':'Continuer →')+'</button></div>'}
   var r=ME.coach?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
   h+=progCard();
+  h+='<div class="card" id="myv" style="display:none"></div>';
   if(!nx)h+=endCard();
   h+='<div class="card"><h3>📚 Mon cours</h3>';
   var u=null;
@@ -234,6 +305,9 @@ function home(){
   document.getElementById('mi').onclick=function(e){e.preventDefault();profil(false)};
   APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
+  document.getElementById('cj').onclick=coursDuJour;
+  if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
+  myVideosCard();
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Ta progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }
@@ -275,7 +349,8 @@ function lesson(L,step){
   ST(L).forEach(function(s){h+='<button data-s="'+s[0]+'" class="'+(s[0]===step?'on ':'')+(x.s[s[0]]?'done':'')+'">'+(x.s[s[0]]?'✓ ':'')+s[1]+'</button>'});
   h+='</div><div id="body"></div>';
   APP.innerHTML=h; window.scrollTo(0,0);
-  document.getElementById('bk').onclick=home;
+  document.getElementById('bk').onclick=function(){if(window.__dw){var w=window.__dw;dayWork(w)}else home()};
+  if(window.__dw)document.getElementById('bk').textContent='← '+(isFR()?'My work for today':'Mon travail du jour');
   document.getElementById('pr').onclick=function(){isZ()?printZ(L):printSheet(L)};
   APP.querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
   var on=APP.querySelector('.steps .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'});

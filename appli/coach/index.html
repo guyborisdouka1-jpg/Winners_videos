@@ -72,6 +72,7 @@ function load(first){
     if(!d){if(DATA){render();return}login('Impossible de joindre le suivi. Vérifie ta connexion internet.');return}
     if(!d.ok){ls('wec_coach',null);login(first?'Code incorrect.':'');return}
     ls('wec_coach',KEY);DATA=d;document.getElementById('out').style.display='';render();
+    jsonp(C.suiviURL+'?action=videos&key='+encodeURIComponent(KEY),function(v){VIDS=(v&&v.videos)||[];render()});
   });
 }
 function etat(s){var j=s.jours===''||s.jours==null?null:+s.jours;if(!s.last)return['n','Rien fait'];if(j<=3)return['g',j===0?"Aujourd'hui":'Il y a '+j+' j'];if(j<7)return['o','Il y a '+j+' j'];return['r','Il y a '+j+' j']}
@@ -94,7 +95,7 @@ function render(){
       '<div class="muted"><b>'+esc(s.av||'0%')+'</b> du cours'+(s.lecon?' · '+esc(s.lecon)+(s.etape?' · '+esc(ET[s.etape]||s.etape):''):'')+(s.score?' · dernière note : <b>'+esc(s.score)+'</b>':'')+'</div>'+
       '<div class="det"><p>📞 '+esc(s.tel||'—')+(s.email?' · ✉️ '+esc(s.email):'')+'</p>'+(s.objectif?'<p>🎯 Objectif : '+esc(s.objectif)+'</p>':'')+(s.inscrit?'<p>🗓️ Inscrit le '+esc(s.inscrit)+'</p>':'')+'<p class="muted">Code : '+esc(s.code)+(s.rappels==='non'?' · rappels coupés':'')+'</p>'+
       (ph?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+ph+'?text='+encodeURIComponent('Bonjour '+pr+', c\'est Coach Winner 👋 Je vois que tu en es à '+(s.av||'0%')+' de ton cours. Où en es-tu cette semaine ? Ton espace : https://winnersenglishcenter.com/appli/student/')+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+ph+'">📞 Appeler</a></div>':'')+
-      '<div class="shw" data-i="'+i+'"></div><p style="margin-top:10px"><a href="#" class="acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+';font-weight:700">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer son accès (ex. : n\'a pas payé)')+'</a>'+(s.acces==='non'?' <span class="muted">· accès bloqué</span>':'')+'</p><p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
+      (function(){var mv=VIDS.filter(function(v){return String(v.code).toUpperCase()===String(s.code).toUpperCase()});return '<p style="margin-top:10px"><b>🎬 Vidéos de speaking ('+mv.length+')</b></p>'+(mv.length?mv.map(function(v){return '<div class="act"><b>'+esc(v.lecon)+'</b> · '+esc(v.date)+'<div class="row"><a href="#" class="btn tel vp" data-id="'+esc(v.id)+'">▶ Regarder</a><a href="#" class="btn tel vdel" data-id="'+esc(v.id)+'" style="color:var(--p)">🗑️ Supprimer</a></div><div class="vf"></div></div>'}).join(''):'<p class="muted">Aucune vidéo déposée.</p>')})()+'<div class="shw" data-i="'+i+'"></div><p style="margin-top:10px"><a href="#" class="acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+';font-weight:700">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer son accès (ex. : n\'a pas payé)')+'</a>'+(s.acces==='non'?' <span class="muted">· accès bloqué</span>':'')+'</p><p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
   });
   h+='<button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
@@ -106,9 +107,13 @@ function render(){
   try{var lc=JSON.parse(ls('wec_last')||'null');if(lc)showCreated(document.getElementById('addf'),lc.code,lc.nom,lc.prog,lc.tel)}catch(e){}
   APP.querySelectorAll('.st').forEach(function(el){el.onclick=function(e){if(e.target.closest('a'))return;el.classList.toggle('open')}});
   APP.querySelectorAll('.shw').forEach(function(el){var s=V[+el.dataset.i];var sb=shareBox(s.code,s.nom,s.prog||s.cours,s.tel);el.innerHTML='<p style="margin-top:10px"><b>🔗 Accès de l\'étudiant</b></p>'+sb.html;sb.wire(el);el.onclick=function(e){e.stopPropagation()}});
+  APP.querySelectorAll('.vp').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();a.closest('.act').querySelector('.vf').innerHTML='<iframe src="https://drive.google.com/file/d/'+a.dataset.id+'/preview" allow="autoplay" allowfullscreen style="width:100%;aspect-ratio:9/16;max-height:520px;border:0;border-radius:12px;margin-top:8px"></iframe>'}});
+  APP.querySelectorAll('.vdel').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();if(!confirm('Supprimer définitivement cette vidéo ? L\'étudiant ne la verra plus.'))return;a.textContent='⏳…';
+    jsonp(C.suiviURL+'?action=delvideo&key='+encodeURIComponent(KEY)+'&id='+encodeURIComponent(a.dataset.id),function(d){if(d&&d.ok){VIDS=VIDS.filter(function(v){return v.id!==a.dataset.id});render()}else{alert('Suppression impossible. Réessaie.');a.textContent='🗑️ Supprimer'}})}});
   APP.querySelectorAll('.acc').forEach(function(a){a.onclick=function(e){e.preventDefault();if(a.dataset.v==='non'&&!confirm('Bloquer l\'accès de cet étudiant à son espace ?'))return;a.textContent='⏳…';
     jsonp(C.suiviURL+'?action=acces&key='+encodeURIComponent(KEY)+'&code='+encodeURIComponent(a.dataset.c)+'&v='+a.dataset.v,function(){load()})}});
 }
+var VIDS=[];
 var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
 function welcome(code,nom,prog){
   var link='https://winnersenglishcenter.com/appli/student/?code='+code, pr=String(nom||'').split(' ')[0], en=/^fr/.test(prog||'')||/French/i.test(prog||'');
