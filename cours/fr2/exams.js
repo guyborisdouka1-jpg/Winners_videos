@@ -7,7 +7,7 @@ m1: {
     { id: "v", nom: "Vocabulary", consigne: "Choose the correct answer.", items: [
       { q: "« À cause de » means…", o: ["because of", "in spite of", "thanks to"], a: "because of", k: "cause and consequence" },
       { q: "« Donc » means…", o: ["so / therefore", "but", "although"], a: "so / therefore", k: "cause and consequence" },
-      { q: "« Grâce à » means…", o: ["thanks to", "because of (negative)", "instead of"], a: "thanks to", k: "cause and consequence" },
+      { q: "« Grâce à » means…", o: ["thanks to", "except", "instead of"], a: "thanks to", k: "cause and consequence" },
       { q: "« Moins cher » means…", o: ["cheaper", "more expensive", "as expensive"], a: "cheaper", k: "comparing" },
       { q: "« Le meilleur » means…", o: ["the best", "the better", "the worst"], a: "the best", k: "superlatives" },
       { q: "« Un conseil » is…", o: ["a piece of advice", "a council meeting", "a concert"], a: "a piece of advice", k: "advice" },
@@ -97,7 +97,7 @@ m2: {
         { q: "What did they do in the evening?", o: ["listened to music and talked about their plans", "watched a film", "went to a restaurant"], a: "listened to music and talked about their plans" }
       ]},
     { id: "g", nom: "Grammar", consigne: "Choose or write the correct form.", items: [
-      { q: "Elle a ___ yeux bleus.", o: ["les", "des", "ses"], a: "les", k: "describing appearance" },
+      { q: "Elle a ___ yeux bleus.", o: ["les", "le", "la"], a: "les", k: "describing appearance" },
       { q: "Mon frère est grand et ___. (strong)", o: ["fort", "forte", "forts"], a: "fort", k: "adjective agreement" },
       { q: "Ma sœur est très ___. (generous)", o: ["généreuse", "généreux", "généreuses"], a: "généreuse", k: "adjective agreement" },
       { q: "J'aime ___ de la guitare.", o: ["jouer", "joue", "joué"], a: "jouer", k: "aimer + infinitive" },

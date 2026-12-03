@@ -8,7 +8,7 @@ m1: {
       { q: "« Bonjour » means…", o: ["Hello / Good morning", "Good night", "Goodbye"], a: "Hello / Good morning", k: "greetings" },
       { q: "« Merci beaucoup » means…", o: ["Thank you very much", "You're welcome", "Excuse me"], a: "Thank you very much", k: "greetings" },
       { q: "17 in French is…", o: ["dix-sept", "soixante-dix", "sept"], a: "dix-sept", k: "numbers" },
-      { q: "70 in French is…", o: ["soixante-dix", "septante", "sept-dix"], a: "soixante-dix", k: "numbers" },
+      { q: "70 in French is…", o: ["soixante-dix", "soixante", "dix-sept"], a: "soixante-dix", k: "numbers" },
       { q: "The day after « lundi » is…", o: ["mardi", "mercredi", "dimanche"], a: "mardi", k: "days" },
       { q: "« L'hiver » is…", o: ["winter", "summer", "spring"], a: "winter", k: "seasons" },
       { q: "« Il fait chaud » means…", o: ["It's hot", "It's cold", "It's raining"], a: "It's hot", k: "the weather" },
