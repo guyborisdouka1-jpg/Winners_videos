@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>90 Listening Challenge · Winners' English Center</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2F3480">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--bg:#F5F5FA;--card:#fff;--ink:#1B1C33;--muted:#5E6080;--line:#DFE0EC;--soft:#ECEDF8}
+@media (prefers-color-scheme: dark){:root{--bg:#11132B;--card:#1C1F40;--ink:#EEF0FF;--muted:#A9ACCB;--line:#30345F;--soft:#262A55;--ok:#3ccf7d}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:40px}
+.top{background:var(--d);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.top img{width:40px;height:40px;border-radius:50%;background:#fff}.top b{display:block;font-size:15px}.top span{font-size:12.5px;opacity:.85}
+.top a{margin-left:auto;color:#fff;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,var(--d),#5b2a6b 70%,var(--p));color:#fff;border:0}
+.hero .muted{color:#fff;opacity:.85}
+h2{font-size:21px;margin:0 0 6px}h3{margin:0 0 8px;font-size:17px}p{margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none;font-family:inherit}
+.b-d{background:var(--d);color:#fff}.b-a{background:var(--a);color:#1B1C33}.b-g{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.dy{aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0}
+.dy small{font-size:10px;font-weight:600;color:var(--muted)}
+.dy.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dy.ok small{color:#fff}
+.dy.av{border-color:var(--d)}.dy.lk{opacity:.45;cursor:default}
+.lvl{font-weight:800;margin:14px 0 6px;color:var(--d)}
+audio{width:100%;margin-top:6px}
+.q{font-weight:700;margin:12px 0 6px}
+.op{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}
+.op input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--d)}
+.op.on{border-color:var(--d);background:var(--soft)}.op.good{border-color:var(--ok);background:rgba(31,157,85,.12)}.op.bad{border-color:var(--p);background:rgba(184,58,53,.1)}
+.voc{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.voc b{flex:1}.voc span{flex:1;color:var(--muted);text-align:right}
+.ln{margin:6px 0}.ln b{color:var(--d)}
+.mw.ok{color:var(--ok);font-weight:700}.mw.ko{color:var(--p);text-decoration:underline wavy}
+.step{display:inline-block;background:var(--a);color:#1B1C33;border-radius:99px;font-size:12px;font-weight:800;padding:2px 9px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:9}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt=""><div><b>🎧 90 LISTENING CHALLENGE</b><span>Winners' English Center</span></div><a href="appli/">← Appli</a></div>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script src="programmes.js"></script>
+<script src="eleves.js?v=7"></script>
+<script src="cours/challenge/days.js?v=1"></script>
+<script>
+(function(){
+var C=window.CENTRE||{},APP=document.getElementById('app'),CH=window.CHALLENGE,DAYS=CH.days,ME=null,P=null;
+var SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
+function shuf(a,seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var r=a.slice();for(var j=r.length-1;j>0;j--){h=Math.imul(h^(h>>>15),2246822519)>>>0;var k=h%(j+1),t=r[j];r[j]=r[k];r[k]=t}return r}
+function lvl(n){return n<=30?'A1-A2':n<=60?'B1-B2':'C1-C2'}
+/* Accès : pour l'instant, aperçu réservé à Coach Winner (Mode Coach) */
+function preview(){var me=ls('wec_eleve');return !!(me&&me.coach)}
+function avail(n){if(!DAYS[n-1])return false;if(preview())return true;var s=P.start||Date.now();return n<=Math.floor((Date.now()-s)/864e5)+1}
+function save(){ls('wec_chal',P)}
+function home(){
+  var done=Object.keys(P.done||{}).length,pc=Math.round(100*done/CH.total);
+  var h='<div class="card hero"><h2>🎧 90 Listening Challenge</h2><p class="muted">Un audio par jour pendant 90 jours, du niveau A1-A2 au niveau C1-C2. Écoutez, répondez aux questions, apprenez les mots clés, puis lisez le script.</p><div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+done+' / '+CH.total+' jours terminés</p>'+(preview()?'<p style="margin:8px 0 0;font-size:13px">👁️ Mode Coach : aperçu, tous les jours prêts sont ouverts.</p>':'')+'</div>';
+  var nx=0;for(var i=1;i<=DAYS.length;i++)if(avail(i)&&!(P.done||{})[i]){nx=i;break}
+  if(nx)h+='<button class="btn b-a" id="go" style="margin:0 0 12px">▶ Day '+nx+' : '+esc(DAYS[nx-1].titre)+'</button>';
+  h+='<div class="card">';
+  [['A1-A2',1],['B1-B2',31],['C1-C2',61]].forEach(function(L){h+='<div class="lvl">Niveau '+L[0]+'</div><div class="grid">';
+    for(var n=L[1];n<L[1]+30;n++){var ok=(P.done||{})[n],av=avail(n),ready=!!DAYS[n-1];h+='<button class="dy '+(ok?'ok':av?'av':'lk')+'" data-n="'+n+'"'+(av?'':' disabled')+'>'+n+'<small>'+(ok?'✓':av?'Day':ready?'🔒':'bientôt')+'</small></button>'}
+    h+='</div>'});
+  h+='<div class="lvl">Bonus</div><p class="muted">10 audios bonus, bientôt disponibles.</p></div>';
+  APP.innerHTML=h;window.scrollTo(0,0);
+  var g=document.getElementById('go');if(g)g.onclick=function(){day(nx)};
+  APP.querySelectorAll('.dy').forEach(function(b){b.onclick=function(){if(!b.disabled)day(+b.dataset.n)}});
+}
+function wnorm(s){return String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean)}
+function day(n){
+  var D=DAYS[n-1],st=(P.ans||{})[n]||{},checked=!!st.checked;
+  var h='<button class="btn b-g" id="bk" style="margin:0 0 12px;width:auto;padding:8px 14px">← Tous les jours</button><div class="card hero"><p class="muted" style="margin:0">Niveau '+D.niveau+' · '+esc(D.fr)+'</p><h2 style="margin:4px 0 0">Day '+n+' : '+esc(D.titre)+'</h2></div>';
+  h+='<div class="card"><span class="step">1</span><h3>🎧 Écoutez</h3><p class="muted">Écoutez l\'audio sans lire. Vous pouvez l\'écouter autant de fois que vous voulez.</p><audio controls preload="none" src="'+esc(D.audio)+'"></audio></div>';
+  h+='<div class="card"><span class="step">2</span><h3>✅ Répondez aux questions</h3>'+D.q.map(function(x,i){var o=shuf(x.o,'c'+n+'_'+i),v=st['q'+i];
+    return '<div class="qq" data-i="'+i+'"><p class="q">'+(i+1)+'. '+esc(x.q)+'</p>'+o.map(function(op){var cls=v===op?' on':'';if(checked){if(op===x.a)cls=' good';else if(v===op)cls=' bad'}return '<label class="op'+cls+'"><input type="radio" name="q'+i+'" value="'+esc(op)+'"'+(v===op?' checked':'')+(checked?' disabled':'')+'> '+esc(op)+'</label>'}).join('')+'</div>'}).join('')+
+    (checked?'<p style="font-weight:800;font-size:18px;margin-top:12px">Score : '+st.score+' / '+D.q.length+(st.score===D.q.length?' 🎉':'')+'</p><button class="btn b-g" id="redo">↺ Recommencer les questions</button>':'<button class="btn b-d" id="chk">✅ Corriger</button>')+'</div>';
+  h+='<div class="card"><span class="step">3</span><h3>📖 Les mots clés</h3>'+D.voc.map(function(v){return '<div class="voc"><b>'+esc(v[0])+'</b><span>'+esc(v[1])+'</span></div>'}).join('')+'</div>';
+  h+='<div class="card"><span class="step">4</span><h3>📜 Le script</h3>'+(checked?D.script.map(function(l){var m=l.match(/^([^:]{2,20}):\s*(.*)$/);return '<p class="ln">'+(m?'<b>'+esc(m[1])+' :</b> '+esc(m[2]):esc(l))+'</p>'}).join('')+'<p class="muted">Réécoutez l\'audio en suivant le script.</p>':'<p class="muted">🔒 Le script s\'affiche quand vous avez corrigé vos réponses.</p>')+'</div>';
+  h+='<div class="card"><span class="step">5</span><h3>🎙️ Répétez</h3><p style="font-size:18px;font-weight:700">'+esc(D.rep)+'</p><div id="mr"></div>'+(SRC?'<button class="btn b-a" id="mic">🎙️ Je le dis</button>':'<p class="muted">Lisez la phrase à voix haute 3 fois, en imitant l\'audio.</p>')+'</div>';
+  h+='<button class="btn b-d" id="fin"'+(checked?'':' disabled')+'>'+((P.done||{})[n]?'✅ Day '+n+' terminé':'🏁 J\'ai terminé le Day '+n)+'</button>';
+  if(n<DAYS.length&&avail(n+1))h+='<button class="btn b-g" id="nx">Day '+(n+1)+' →</button>';
+  APP.innerHTML=h;window.scrollTo(0,0);
+  document.getElementById('bk').onclick=home;
+  APP.querySelectorAll('.op input').forEach(function(r){r.onchange=function(){P.ans=P.ans||{};P.ans[n]=P.ans[n]||{};P.ans[n][r.name]=r.value;save();r.closest('.qq').querySelectorAll('.op').forEach(function(l){l.classList.toggle('on',l.contains(r))})}});
+  var c=document.getElementById('chk');if(c)c.onclick=function(){var a=(P.ans||{})[n]||{},miss=D.q.filter(function(_,i){return !a['q'+i]}).length;if(miss&&!confirm(miss+' question(s) sans réponse. Corriger quand même ?'))return;
+    var s=0;D.q.forEach(function(x,i){if(a['q'+i]===x.a)s++});P.ans=P.ans||{};P.ans[n]=a;a.checked=1;a.score=s;save();day(n);setTimeout(function(){var e=document.querySelector('.step:nth-of-type(1)');var q=document.querySelectorAll('.card')[2];if(q)q.scrollIntoView({behavior:'smooth'})},50)};
+  var rd=document.getElementById('redo');if(rd)rd.onclick=function(){P.ans[n]={};save();day(n)};
+  var f=document.getElementById('fin');f.onclick=function(){P.done=P.done||{};if(!P.done[n]){P.done[n]=Date.now();save();toast('🎉 Day '+n+' terminé !')}home()};
+  var x=document.getElementById('nx');if(x)x.onclick=function(){day(n+1)};
+  var m=document.getElementById('mic');if(m)m.onclick=function(){var r=new SRC(),box=document.getElementById('mr'),got=false;r.lang='en-US';r.maxAlternatives=3;m.disabled=true;m.textContent='👂 Je vous écoute…';
+    r.onresult=function(ev){got=true;var t=ev.results[0][0].transcript,T=wnorm(D.rep),H=wnorm(t),pool={};H.forEach(function(w){pool[w]=(pool[w]||0)+1});var ok=0;
+      var html=D.rep.split(/(\s+)/).map(function(tok){var w=wnorm(tok)[0];if(!w)return esc(tok);if(pool[w]){pool[w]--;ok++;return '<span class="mw ok">'+esc(tok)+'</span>'}return '<span class="mw ko">'+esc(tok)+'</span>'}).join('');
+      var pc=Math.round(100*ok/T.length);box.innerHTML='<p style="font-size:17px">'+html+'</p><p class="muted">L\'appli a entendu : « '+esc(t)+' »</p><p style="font-weight:700;color:'+(pc>=80?'var(--ok)':'var(--p)')+'">'+(pc>=80?'✅ Très bien !':'🔁 Réessayez lentement.')+' ('+pc+' %)</p>'};
+    r.onerror=function(ev){got=true;box.innerHTML='<p class="muted">'+(ev.error==='not-allowed'?'Autorisez le micro (cadenas 🔒 à côté de l\'adresse).':'Je n\'ai rien entendu. Réessayez.')+'</p>'};
+    r.onend=function(){m.disabled=false;m.textContent='🎙️ Recommencer';if(!got)box.innerHTML='<p class="muted">Je n\'ai rien entendu. Réessayez.</p>'};try{r.start()}catch(e){m.disabled=false}};
+}
+P=ls('wec_chal')||{done:{},ans:{}};
+if(!preview()){
+  APP.innerHTML='<div class="card hero"><h2>🎧 90 Listening Challenge</h2><p class="muted">Un audio par jour pendant 90 jours pour enfin comprendre l\'anglais à l\'oral, du niveau débutant au niveau avancé.</p></div><div class="card"><h3>Bientôt disponible</h3><p>Le Challenge ouvre très bientôt. Pour être prévenu(e) en premier, écrivez à Coach Winner.</p><a class="btn b-a" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent('Bonjour Coach Winner, je veux être prévenu(e) de l\'ouverture du 90 Listening Challenge.')+'">💬 Me prévenir</a><p class="muted" style="margin-top:12px">Coach Winner ? Entrez d\'abord votre code Mode Coach dans <a href="appli/student/">l\'espace étudiant</a>, puis revenez ici.</p></div>';
+}else home();
+})();
+</script>
+</body>
+</html>
