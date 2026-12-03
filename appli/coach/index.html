@@ -315,7 +315,7 @@ function paneAll(P){
 
 
 /* ---------- 📝 Examens ---------- */
-var EXPROGS={a1a2:1}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
+var EXPROGS={a1a2:'Anglais A1-A2',b1b2:'Anglais B1-B2',pro:'Professional English',zero:'English From Zero',fr1:'Français 1',fr2:'Français 2'}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
 function exOf(s){return (EXS||[]).filter(function(x){return String(x.code).toUpperCase()===String(s.code).toUpperCase()})}
 function exBox(s){
   if(!EXPROGS[s.prog])return '<p style="margin-top:12px"><b>📝 Examens</b></p><p class="muted">Les examens de ce programme arrivent bientôt.</p>';
@@ -374,12 +374,13 @@ function paneExa(P){
   if(!EXS){P.innerHTML='<div class="card empty">⏳ Chargement des examens…</div>';loadEx(render);return}
   var L=actifs(),by={};L.forEach(function(s){by[String(s.code).toUpperCase()]=s});
   var done=EXS.filter(function(x){return x.statut==='fait'&&by[String(x.code).toUpperCase()]}),open=EXS.filter(function(x){return x.statut==='ouvert'&&by[String(x.code).toUpperCase()]});
-  var h='<div class="card"><h2>📝 Examens</h2><p class="muted">Pour ouvrir un examen : onglet « Étudiants » → touchez l\'étudiant → « 📝 Examens » → « 🔓 Ouvrir ». Vous recevez un email dès qu\'un examen est terminé.</p><p style="margin:8px 0 0"><b>Version papier (au cabinet)</b></p><a class="btn b-g" target="_blank" rel="noopener" href="'+SITE+'cours/a1a2/examen-final-a1a2.pdf">🖨️ A1-A2 : examen final à imprimer</a><a class="btn b-g" target="_blank" rel="noopener" href="'+SITE+'cours/a1a2/examen-final-a1a2-corrige.pdf">🔑 A1-A2 : corrigé et grille de l\'oral</a></div>';
+  var h='<div class="card"><h2>📝 Examens</h2><p class="muted">Pour ouvrir un examen : onglet « Étudiants » → touchez l\'étudiant → « 📝 Examens » → « 🔓 Ouvrir ». Vous recevez un email dès qu\'un examen est terminé.</p><p style="margin:8px 0 0"><b>Version papier de l\'examen final (au cabinet)</b></p>'+Object.keys(EXPROGS).map(function(p){return '<div class="it"><span style="flex:1"><b>'+EXPROGS[p]+'</b></span><a class="mini" target="_blank" rel="noopener" href="'+SITE+'cours/'+p+'/examen-final-'+p+'.pdf">🖨️ Sujet</a><a class="mini" target="_blank" rel="noopener" href="'+SITE+'cours/'+p+'/examen-final-'+p+'-corrige.pdf">🔑 Corrigé</a></div>'}).join('')+'</div>';
   h+='<div class="card"><h3>✅ Résultats ('+done.length+')</h3>'+(done.length?done.sort(function(a,b){return String(b.fait).split('/').reverse().join('').localeCompare(String(a.fait).split('/').reverse().join(''))}).map(function(x){return '<div class="it"><span style="flex:1"><b>'+esc(x.nom)+'</b> · '+EXN[x.ex]+'<br><small class="muted">'+esc(x.fait)+' · '+String(x.note).replace('.',',')+' / 20 · '+esc(x.mention)+(x.sections.s&&x.sections.s[2]!=='coach'?' · <b style="color:#E58A00">Speaking à écouter</b>':'')+'</small></span><button class="mini exv" data-c="'+esc(by[String(x.code).toUpperCase()].code)+'" data-k="'+x.ex+'">👁️ Voir</button></div>'}).join(''):'<p class="muted">Aucun examen terminé pour l\'instant.</p>')+'</div>';
   h+='<div class="card"><h3>🟡 Ouverts, pas encore faits ('+open.length+')</h3>'+(open.length?open.map(function(x){return '<div class="it"><span style="flex:1"><b>'+esc(x.nom)+'</b> · '+EXN[x.ex]+'<br><small class="muted">ouvert le '+esc(x.ouvert)+'</small></span></div>'}).join(''):'<p class="muted">Aucun.</p>')+'</div>';
-  h+='<div class="card"><h3>📜 Scripts du Listening (A1-A2)</h3><p class="muted">Pour lire le texte à voix haute si besoin, ou vérifier les réponses.</p><div id="scr">⏳</div></div>';
+  h+='<div class="card"><h3>📜 Scripts du Listening</h3><p class="muted">Pour lire le texte à voix haute si besoin, ou vérifier les réponses.</p><select id="scp" style="margin-bottom:8px">'+Object.keys(EXPROGS).filter(function(p){return p!=='zero'}).map(function(p){return '<option value="'+p+'"'+(p===(F.scp||'a1a2')?' selected':'')+'>'+EXPROGS[p]+'</option>'}).join('')+'</select><div id="scr">⏳</div></div>';
   P.innerHTML=h;wireEx(P,L);
-  var sc=document.createElement('script');sc.src='cours/a1a2/exams.js?v=2';sc.onload=function(){var X=(window.EXAMS||{}).a1a2,el=document.getElementById('scr');if(!X||!el)return;var o='';
+  document.getElementById('scp').onchange=function(){F.scp=this.value;render()};
+  var pp=F.scp||'a1a2',sc=document.createElement('script');sc.src='cours/'+pp+'/exams.js?v=3';sc.onload=function(){var X=(window.EXAMS||{})[pp],el=document.getElementById('scr');if(!X||!el)return;var o='';
     ['m1','m2','final'].forEach(function(k){X[k].sections.forEach(function(S){(S.audio?[S]:(S.audios||[])).forEach(function(A){if(A.script)o+='<details style="margin:6px 0"><summary style="font-weight:700;cursor:pointer">'+EXN[k]+' · '+esc(A.titre||'Listening')+'</summary><p class="muted" style="margin:4px 0">🎧 <a href="'+SITE+A.audio+'" target="_blank" rel="noopener">Écouter l\'audio</a></p><div class="act"><div class="t">'+esc(A.script)+'</div></div></details>'})})});el.innerHTML=o};document.body.appendChild(sc);
 }
 

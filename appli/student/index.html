@@ -345,7 +345,7 @@ function micTeaser(L){var E=isFR(),d=P.mic&&P.mic[L.id];return '<div class="card
 
 /* ---------- 📝 Examens (mois 1, mois 2, final) et attestation ---------- */
 var EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXL=null;
-function exData(cb){if((window.EXAMS||{})[window.PID])return cb(window.EXAMS[window.PID]);var sc=document.createElement('script');sc.src='cours/'+window.PID+'/exams.js?v=2';sc.onload=function(){cb((window.EXAMS||{})[window.PID]||null)};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
+function exData(cb){if((window.EXAMS||{})[window.PID])return cb(window.EXAMS[window.PID]);var sc=document.createElement('script');sc.src='cours/'+window.PID+'/exams.js?v=3';sc.onload=function(){cb((window.EXAMS||{})[window.PID]||null)};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
 function exList(cb){if(!C.suiviURL||ME.coach)return cb([]);var n='ex'+Date.now(),s=document.createElement('script'),fin=false;window[n]=function(d){fin=true;delete window[n];s.remove();EXL=(d&&d.exams)||[];cb(EXL)};s.onerror=function(){if(!fin){fin=true;cb(EXL||[])}};s.src=C.suiviURL+'?action=exams&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!fin){fin=true;cb(EXL||[])}},15000)}
 function fmtN(n){return String(Math.round(n*10)/10).replace('.',',')}
 function examsCard(){
@@ -385,6 +385,7 @@ function examIntro(k){
     document.getElementById('exs').onclick=function(){if(!ME.coach&&!confirm(E?'Start now? The timer starts and you have only one attempt.':'Commencer maintenant ? Le chronomètre démarre et vous n\'avez qu\'une seule tentative.'))return;EXLAST=null;window.__exnorec=0;ls(exKey(k),{start:Date.now(),ans:{},sp:{},plays:{},sec:0});examRun(k)};
   });
 }
+function exShuf(a,seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var r=a.slice();for(var j=r.length-1;j>0;j--){h=Math.imul(h^(h>>>15),2246822519)>>>0;var k=h%(j+1),t=r[j];r[j]=r[k];r[k]=t}return r}
 function exItems(S){var a=[];(S.items||[]).forEach(function(it,i){a.push({it:it,key:S.id+i})});(S.audios||[]).forEach(function(au,j){au.items.forEach(function(it,i){a.push({it:it,key:S.id+j+'_'+i,au:j})})});return a}
 function exOk(it,v){v=String(v==null?'':v).trim();if(!v)return false;if(it.t)return it.a.some(function(x){return x.toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ')===v.toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ').replace(/[.!?]$/,'')});return v===it.a}
 var EXREC=null,EXTK=null,EXBLOBCB=null,EXLAST=null;
@@ -400,7 +401,7 @@ function examRun(k){
       IT.forEach(function(x,i){
         if(AUD&&x.au!==undefined&&x.au!==cur||AUD&&x.au===undefined&&cur===-1){cur=x.au===undefined?0:x.au;var A=AUD[cur],pk=S.id+cur,left=(S.ecoutes||2)-(st.plays[pk]||0);h+=(A.titre?'<h4 style="margin:14px 0 4px">'+esc(A.titre)+'</h4>':'')+'<button class="btn b-a expl" data-p="'+pk+'" data-a="'+esc(A.audio)+'"'+(left<=0?' disabled':'')+'>▶ '+(E?'Listen':'Écouter')+' ('+left+' '+(E?'left':'restante(s)')+')</button>'}
         var it=x.it,v=st.ans[x.key];
-        h+='<div class="exq fr-content"><p class="q">'+(i+1)+'. '+esc(it.q)+'</p>'+(it.t?'<input class="zi exi" data-k="'+x.key+'" value="'+esc(v||'')+'" autocomplete="off" autocapitalize="off">':it.o.map(function(o){return '<label class="exo'+(v===o?' on':'')+'"><input type="radio" name="'+x.key+'" value="'+esc(o)+'"'+(v===o?' checked':'')+'> '+esc(o)+'</label>'}).join(''))+'</div>';
+        h+='<div class="exq fr-content"><p class="q">'+(i+1)+'. '+esc(it.q)+'</p>'+(it.t?'<input class="zi exi" data-k="'+x.key+'" value="'+esc(v||'')+'" autocomplete="off" autocapitalize="off">':exShuf(it.o,ME.code+x.key).map(function(o){return '<label class="exo'+(v===o?' on':'')+'"><input type="radio" name="'+x.key+'" value="'+esc(o)+'"'+(v===o?' checked':'')+'> '+esc(o)+'</label>'}).join(''))+'</div>';
       });
     }else{
       h+=(SRC?'':'<p class="mf">'+(E?'Your browser cannot check speech: your answers will be recorded and Coach Winner will mark them.':'Votre navigateur ne peut pas vérifier la parole : vos réponses seront enregistrées et Coach Winner les notera.')+'</p>');
@@ -1154,7 +1155,7 @@ var I18N=[
 ["Prononciation","Pronunciation"],["Expression orale","Speaking"],["Texte à trous","Fill in the blanks"],["Devoir écrit","Written homework"],
 ["Écoute et répétition","Listen and repeat"],["Phrases dans l'ordre","Sentence order"],["Écoute","Listening"],
 ["Français pour anglophones","French for English speakers"],["3 mois · 18 leçons","3 months · 18 lessons"],["← Appli","← App"],
-["Winners' English Center","Winners' English Center"],["Partie ","Part "],["(texte «","(text «"]
+["Winners' English Center","Winners' English Center"],["Partie ","Part "],["Examen du mois 1","Month 1 exam"],["Examen du mois 2","Month 2 exam"],["Examen final","Final exam"],["(texte «","(text «"]
 ];
 I18N.sort(function(a,b){return b[0].length-a[0].length});
 var I18N_SUB={'% du cours':1,'Score :':1,'étapes':1,' jours !':1,'Ça fait':1,'ça fait':1,'(texte «':1};
