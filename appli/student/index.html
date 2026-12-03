@@ -218,7 +218,7 @@ function home(){
   var lessonsDone=COURSE.lessons.filter(function(L){return stepsDone(L.id)===ST(L).length}).length;
   var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+esc((P.profil&&P.profil.nom)||ME.nom)+' 👋</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
-    (nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a><p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':'À lire sur ton téléphone ou à télécharger quand tu veux.')+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
+    (nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur ton téléphone, à télécharger ou à imprimer quand tu veux.':'À lire sur ton téléphone ou à télécharger quand tu veux.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
   var r=ME.coach?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
   h+=progCard();
   if(!nx)h+=endCard();
@@ -237,6 +237,7 @@ function home(){
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Ta progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }
+var GRAM={zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',pro:'intermediaire'};
 var PROGS_ALL=[
   ['zero','🌱','English From Zero','Grand débutant : partir de zéro, avec la prononciation écrite en français','Complete beginner English'],
   ['a1a2','🇬🇧','Anglais A1-A2','Débutant : se présenter, parler du quotidien, voyager','Beginner English (A1-A2)'],
