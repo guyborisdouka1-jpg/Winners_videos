@@ -531,6 +531,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
     <h3>🎁 Ce que vous recevez</h3>
     <ul class="list">
       <li>📘 <span><b>Une leçon d'anglais gratuite</b> par email, toutes les 2 semaines</span></li>
+      <li>📬 <span><b>Les nouvelles de Winners</b> chaque jeudi : un défi dans l'appli, une expression utile et nos activités</span></li>
       <li>🎁 <span><b>Un cadeau de bienvenue</b> dès votre inscription</span></li>
       <li>📱 <span><b>L'application gratuite</b> : test de niveau, leçons, flashcards, actu en anglais</span></li>
       <li>🔔 <span><b>En priorité</b> : nos nouveaux programmes et nos places limitées</span></li>
@@ -1149,7 +1150,7 @@ const standalone=window.matchMedia('(display-mode: standalone)').matches||naviga
 if(standalone)$('instDone').classList.remove('hidden');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone){$('installBar').classList.remove('hidden');$('instBtn').classList.remove('hidden')}});
 (function(){let seen;try{seen=localStorage.getItem('wec_hello')}catch(e){}
-  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer|guide|club)/.test(location.hash)){h.classList.remove('hidden');}
+  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer|guide|club|videos|parrain)/.test(location.hash)){h.classList.remove('hidden');}
   const close=()=>{h.classList.add('hidden');try{localStorage.setItem('wec_hello','1')}catch(e){}};
   $('helloGo').onclick=close;
   $('helloInst').onclick=()=>{close();installer();};
