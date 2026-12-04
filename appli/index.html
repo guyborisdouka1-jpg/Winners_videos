@@ -209,6 +209,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <section class="view on" id="v-home">
   <div class="install hidden" id="installBar"><span style="font-size:26px">📲</span><div><b>Installez l'appli</b><span style="font-size:13px">Sur votre écran d'accueil, en 1 clic</span></div><button onclick="installer()">Installer</button></div>
   <a href="appli/student/" class="card" style="display:flex;align-items:center;gap:12px;text-decoration:none;border:2px solid var(--a)"><span style="font-size:30px">🎓</span><span style="flex:1"><b style="display:block">Mon espace étudiant</b><span class="muted">Déjà inscrit(e) ? Votre cours, vos audios et vos exercices</span></span><span style="font-size:20px">→</span></a>
+  <button class="card" onclick="go('guide')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer"><span style="font-size:30px">📘</span><span style="flex:1"><b style="display:block">Découvrir Winners' English Center</b><span class="muted">Nos services, nos cours, notre fonctionnement et tout ce que contient l'application</span></span><span style="font-size:22px;color:var(--muted)">›</span></button>
   <div id="homeProg"></div>
   <div class="card gam" id="gamCard"></div>
   <div class="grid">
@@ -385,6 +386,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <section class="view" id="v-plus">
   <a class="menu" href="appli/student/" style="text-decoration:none"><i>🎓</i><span>Mon espace étudiant<small>Cours, audios et exercices des inscrits</small></span></a>
   <a class="menu" href="appli/challenge/" style="text-decoration:none"><i>🎧</i><span>90 Listening Challenge<small>Un audio par jour pendant 90 jours</small></span></a>
+  <button class="menu" onclick="go('guide')"><i>📘</i><span>Guide complet<small>Services, cours, modalités, tarifs</small></span></button>
   <button class="menu" onclick="go('videos')"><i>🎬</i><span>Vidéos<small>Nos apprenants en action</small></span></button>
   <button class="menu" onclick="go('galerie')"><i>🖼️</i><span>Galerie<small>Cours, sorties, remises d'attestations</small></span></button>
   <button class="menu" onclick="go('agenda')"><i>📅</i><span>Agenda<small>Les dates à retenir</small></span></button>
@@ -507,6 +509,158 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
       <li>☀️ <span><b>60 000 F</b> la journée (10 h)</span></li>
     </ul>
     <a class="btn b-wa" id="sSalle" target="_blank" rel="noopener">Réserver la salle</a>
+  </div>
+</section>
+
+<!-- Guide complet -->
+<section class="view" id="v-guide">
+  <style>
+  #v-guide .gimg{width:100%;border-radius:14px;display:block;margin:10px 0}
+  #v-guide .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+  #v-guide .g3 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}
+  #v-guide .sv{margin:10px 0 0}
+  #v-guide .sv b{display:block;background:var(--d);color:#fff;font-size:12.5px;letter-spacing:.4px;padding:6px 10px;border-radius:8px;text-transform:uppercase}
+  #v-guide .sv p{margin:6px 2px 0;font-size:14.5px}
+  #v-guide table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  #v-guide th{background:var(--d);color:#fff;text-align:left;padding:8px 10px;font-size:13px}
+  #v-guide td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  #v-guide td.t{text-align:right;font-weight:700;color:var(--d);white-space:nowrap}
+  @media (prefers-color-scheme: dark){#v-guide td.t{color:var(--a)}}
+  #v-guide .sec{font-size:13px;font-weight:800;color:var(--p);letter-spacing:.5px;margin-bottom:2px}
+  #v-guide .tour{display:flex;align-items:center;gap:12px;width:100%;background:var(--soft);border:0;border-radius:12px;padding:11px 12px;margin-top:8px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;font-size:14.5px;text-decoration:none}
+  #v-guide .tour i{font-style:normal;font-size:24px}
+  #v-guide .tour span{flex:1}
+  #v-guide .tour small{display:block;color:var(--muted);font-size:12.5px}
+  #v-guide .tour em{font-style:normal;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:20px;background:var(--ok);color:#fff;white-space:nowrap}
+  #v-guide .tour em.lk{background:var(--d)}
+  </style>
+  <button class="back" onclick="go('home')">‹ Accueil</button>
+  <div class="card" style="padding:0;overflow:hidden">
+    <img src="g/guide/couverture.jpg" alt="Cours au centre Winners' English Center" style="width:100%;display:block">
+    <div style="padding:16px 18px">
+      <div class="sec">GUIDE COMPLET D'INFORMATION</div>
+      <h2>Bienvenue chez Winners' English Center</h2>
+      <p class="muted">Anglais • Français • Traduction • Interprétariat</p>
+      <p>Ce guide vous permet de découvrir tous nos services et de comprendre comment nous accompagnons nos apprenants et nos clients.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec">01</div><h2>Nos services</h2>
+    <p class="muted">Winners' English Center intervient dans plusieurs domaines liés aux langues et à la communication linguistique.</p>
+    <div class="sv"><b>Formations en anglais</b><p>Pour <strong>adultes, adolescents et enfants</strong> qui veulent apprendre, améliorer ou pratiquer leur anglais. Cours en présentiel, en ligne ou hors cabinet.</p></div>
+    <div class="sv"><b>Cours de français</b><p>Cours de français proposés par Winners' English Center.</p></div>
+    <div class="sv"><b>Traduction</b><p>Service de traduction de documents.</p></div>
+    <div class="sv"><b>Escorte bilingue</b><p>Accompagnement linguistique bilingue lors de vos déplacements, rendez-vous ou événements.</p></div>
+    <div class="sv"><b>Cours à domicile</b><p>Cours donnés directement chez l'apprenant, à son domicile.</p></div>
+    <div class="sv"><b>Interprétariat</b><p>Service d'interprétariat.</p></div>
+    <div class="g3">
+      <img src="g/guide/s1.jpg" alt="Séance au centre" onclick="gZoom(this)" loading="lazy">
+      <img src="g/guide/s2.jpg" alt="Notre salle de cours" onclick="gZoom(this)" loading="lazy">
+      <img src="g/guide/s3.jpg" alt="Apprenants en cours" onclick="gZoom(this)" loading="lazy">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec">02</div><h2>Nos cours d'anglais</h2>
+    <p class="muted">Plusieurs formats, pour s'adapter aux préférences et aux contraintes de chacun.</p>
+    <ul class="list">
+      <li>👥 <span><b>Cours au cabinet, en groupe</b> : en présentiel avec d'autres apprenants.</span></li>
+      <li>👤 <span><b>Cours au cabinet, en privé</b> : en présentiel, seul avec le professeur.</span></li>
+      <li>💻 <span><b>Cours en ligne, en groupe</b> : à distance avec d'autres apprenants.</span></li>
+      <li>🎧 <span><b>Cours en ligne, en privé</b> : à distance, seul avec le professeur.</span></li>
+      <li>🏢 <span><b>Cours en entreprise</b> : directement au sein de votre entreprise.</span></li>
+      <li>🏠 <span><b>Cours à domicile</b> : chez l'apprenant.</span></li>
+    </ul>
+    <img class="gimg" src="g/guide/cours.jpg" alt="Cours en groupe au centre" loading="lazy">
+  </div>
+
+  <div class="card">
+    <div class="sec">03</div><h2>Modalités de la formation</h2>
+    <table>
+      <tr><td><b>Fréquence</b></td><td>2 jours de cours par semaine + 1 séance de renforcement sur WhatsApp + 1 appel surprise du professeur pour pratiquer la leçon.</td></tr>
+      <tr><td><b>Durée</b></td><td>2 heures de cours par séance.</td></tr>
+      <tr><td><b>Jours de cours</b></td><td>À choisir avec le ou les apprenants.</td></tr>
+      <tr><td><b>Certificat</b></td><td>Délivré après les 3 mois de cours suivis.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="sec">04</div><h2>Ce qui est inclus</h2>
+    <ul class="list">
+      <li>📅 <span><b>Organisation régulière</b> : 2 jours de cours par semaine.</span></li>
+      <li>💬 <span><b>Renforcement</b> : 1 séance sur WhatsApp.</span></li>
+      <li>📞 <span><b>Pratique</b> : 1 appel surprise du professeur pour pratiquer la leçon.</span></li>
+      <li>📱 <span><b>L'application</b> : votre cours, vos audios, vos exercices et vos examens dans votre espace étudiant.</span></li>
+      <li>🎓 <span><b>Certificat</b> : après 3 mois de cours, si le suivi est respecté.</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="sec">05</div><h2>Notre fondateur</h2>
+    <h3 style="color:var(--d)">Guy Boris Douka</h3>
+    <p><b>Coach Winner</b>, enseignant fondateur de Winners' English Center</p>
+    <p class="muted">Formateur ESL • Traducteur • Interprète • Répétiteur</p>
+  </div>
+
+  <div class="card">
+    <div class="sec">06</div><h2>Tout ce qui vous attend dans l'application</h2>
+    <p class="muted">Touchez une ligne pour l'ouvrir. Tout ce qui est marqué <b>Gratuit</b> est ouvert à tous, dès maintenant.</p>
+    <button class="tour" onclick="go('test')"><i>📝</i><span><b>Test de niveau</b><small>Connaître votre niveau en 5 minutes</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('learn');learnTab('lecons')"><i>📚</i><span><b>Leçons</b><small>Du niveau débutant au niveau avancé</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('learn');learnTab('flash')"><i>🃏</i><span><b>Flashcards</b><small>Le vocabulaire par thème</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('learn');learnTab('jour')"><i>💡</i><span><b>Phrase du jour</b><small>Une expression utile chaque jour</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('learn');learnTab('actu')"><i>📰</i><span><b>L'actu en anglais</b><small>Le quiz de la semaine</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('videos')"><i>🎬</i><span><b>Vidéos</b><small>Nos apprenants en action</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('galerie')"><i>🖼️</i><span><b>Galerie</b><small>Cours, sorties, remises d'attestations</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('avis')"><i>⭐</i><span><b>Avis des apprenants</b><small>Ce qu'ils disent de nous</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('parrain')"><i>👫</i><span><b>Parrainage</b><small>Invitez un ami, gagnez tous les deux</small></span><em>Gratuit</em></button>
+    <button class="tour" onclick="go('certif')"><i>🔎</i><span><b>Vérifier une attestation</b><small>Pour les employeurs et les écoles</small></span><em>Gratuit</em></button>
+    <a class="tour" href="appli/student/"><i>🎓</i><span><b>Espace étudiant</b><small>Votre cours, vos audios, vos exercices, la pratique de l'oral avec le micro, vos examens et votre attestation numérique</small></span><em class="lk">🔒 Inscrits</em></a>
+    <a class="tour" href="appli/challenge/"><i>🎧</i><span><b>90 Listening Challenge</b><small>Un audio par jour pendant 90 jours pour entraîner votre oreille</small></span><em class="lk">🔒 Sur inscription</em></a>
+  </div>
+
+  <div class="card">
+    <div class="sec">07</div><h2>Nos tarifs</h2>
+    <table><tr><th>Cours au cabinet</th><th style="text-align:right">Tarif</th></tr>
+      <tr><td>Cours en groupe, 1 mois</td><td class="t">40 000 FCFA</td></tr>
+      <tr><td>Cours privé (vous seul), 1 mois</td><td class="t">70 000 FCFA</td></tr></table>
+    <table><tr><th>Cours en ligne</th><th style="text-align:right">Tarif</th></tr>
+      <tr><td>Cours en ligne en groupe, 1 mois</td><td class="t">35 000 FCFA</td></tr>
+      <tr><td>Cours en ligne privé (vous seul), 1 mois</td><td class="t">65 000 FCFA</td></tr></table>
+    <table><tr><th>Cours à domicile</th><th style="text-align:right">Tarif</th></tr>
+      <tr><td>Zone Riviera Palmeraie</td><td class="t">75 000 FCFA / mois</td></tr>
+      <tr><td>Zone Cocody</td><td class="t">85 000 FCFA / mois</td></tr>
+      <tr><td>Hors Cocody</td><td class="t">90 000 FCFA / mois</td></tr></table>
+    <table><tr><th>Cours pour étudiants</th><th style="text-align:right">Tarif</th></tr>
+      <tr><td>Cours en groupe au cabinet, réduction 3 mois</td><td class="t">100 000 FCFA</td></tr>
+      <tr><td>Cours en groupe en ligne, réduction 3 mois</td><td class="t">90 000 FCFA</td></tr></table>
+    <table><tr><th>Anglais professionnel &amp; spécialité</th><th style="text-align:right">Tarif</th></tr>
+      <tr><td>Cours privé au cabinet</td><td class="t">85 000 FCFA / mois</td></tr>
+      <tr><td>Cours privé en ligne</td><td class="t">80 000 FCFA / mois</td></tr>
+      <tr><td>Cours privé hors cabinet</td><td class="t">95 000 FCFA / mois</td></tr></table>
+    <table><tr><th>Anglais pour enfants</th><th style="text-align:right">Tarif</th></tr>
+      <tr><td>Tarif</td><td class="t">À discuter</td></tr></table>
+    <p class="muted" style="margin-top:10px"><b>NB :</b> supports de cours : <b>10 000 FCFA</b> • Certificat : <b>après 3 mois</b> de cours.</p>
+  </div>
+
+  <div class="card">
+    <div class="sec">08</div><h2>Contact &amp; inscription</h2>
+    <p class="muted">Pour connaître les disponibilités et organiser votre inscription :</p>
+    <ul class="list">
+      <li>🌐 <span><a href="./">winnersenglishcenter.com</a></span></li>
+      <li>💬 <span>WhatsApp : <a href="https://wa.me/2250767037284" target="_blank" rel="noopener">+225 07 67 03 72 84</a></span></li>
+      <li>📞 <span>Téléphone : <a href="tel:+2250141817078">+225 01 41 81 70 78</a></span></li>
+      <li>✉️ <span><a href="mailto:winnersenglish04@gmail.com">winnersenglish04@gmail.com</a></span></li>
+      <li>📘 <span><a id="gFb" target="_blank" rel="noopener">Facebook : Winners' English Center</a></span></li>
+      <li>🎵 <span><a id="gTt" target="_blank" rel="noopener">TikTok : @winnersenglish</a></span></li>
+      <li>📍 <span>Cocody Riviera Palmeraie, Abidjan</span></li>
+    </ul>
+    <img class="gimg" src="g/guide/equipe.jpg" alt="Les apprenants de Winners' English Center" loading="lazy">
+    <button class="btn b-p" onclick="go('promo')">🎓 Voir nos formations et s'inscrire</button>
+    <button class="btn b-d" onclick="go('test')">📝 Faire le test de niveau gratuit</button>
+    <button class="btn b-ghost" onclick="go('home')">📱 Découvrir l'application</button>
+    <p style="text-align:center;font-weight:700;color:var(--d);margin-top:14px">Winners' English Center — Votre partenaire pour les langues.</p>
   </div>
 </section>
 
@@ -655,7 +809,7 @@ function tick(){
 tick();setInterval(tick,1000);
 
 /* ---------- navigation ---------- */
-const NAVMAP={videos:'plus',galerie:'plus',avis:'plus',agenda:'plus',parrain:'plus',certif:'plus',services:'plus',contact:'plus',installer:'plus'};
+const NAVMAP={guide:'home',videos:'plus',galerie:'plus',avis:'plus',agenda:'plus',parrain:'plus',certif:'plus',services:'plus',contact:'plus',installer:'plus'};
 function go(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   const nv=NAVMAP[v]||v;
@@ -853,6 +1007,8 @@ $('lnkFb').href=C.facebook;$('lnkTt').href=C.tiktok;
 /* ---------- Galerie ---------- */
 const G=[["site/img/fb/cours_adultes.jpg","Cours d'anglais pour adultes"],["site/img/fb/apprenante.jpg","Une apprenante en cours présentiel"],["site/img/fb/enfants_coach.jpg","Cours pour enfants"],["site/img/fb/banco.jpg","Sortie au Banco"],["site/img/fb/attestation.jpg","Remise d'attestation"],["g/groupe.jpg","Un groupe en plein cours"],["g/aide.jpg","Coach Winner aide un apprenant"],["g/remise.jpg","Remise d'attestation"],["g/banco.jpg","Sortie au Parc National du Banco"],["g/bureau.jpg","Préparation des cours"],["g/coulisses.jpg","Dans les coulisses"],["g/enseigne.jpg","Le centre, à Cocody Riviera Palmeraie"],["g/interpretariat.jpg","Coach Winner en mission d'interprétariat"],["site/img/fb/fondateur.jpg","Coach Winner, fondateur"]];
 $('gal').innerHTML=G.map((g,k)=>'<figure><img src="'+g[0]+'" alt="'+esc(g[1])+'" loading="lazy" onclick="lb('+k+')"><figcaption>'+esc(g[1])+'</figcaption></figure>').join('');
+function gZoom(i){$('lbImg').src=i.src;$('lbCap').textContent=i.alt;$('lb').classList.add('on')}
+$('gFb').href=C.facebook;$('gTt').href=C.tiktok;
 function lb(k){$('lbImg').src=G[k][0];$('lbCap').textContent=G[k][1];$('lb').classList.add('on')}
 
 /* ---------- Avis ---------- */
@@ -926,7 +1082,7 @@ const standalone=window.matchMedia('(display-mode: standalone)').matches||naviga
 if(standalone)$('instDone').classList.remove('hidden');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone){$('installBar').classList.remove('hidden');$('instBtn').classList.remove('hidden')}});
 (function(){let seen;try{seen=localStorage.getItem('wec_hello')}catch(e){}
-  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer)/.test(location.hash)){h.classList.remove('hidden');}
+  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer|guide)/.test(location.hash)){h.classList.remove('hidden');}
   const close=()=>{h.classList.add('hidden');try{localStorage.setItem('wec_hello','1')}catch(e){}};
   $('helloGo').onclick=close;
   $('helloInst').onclick=()=>{close();installer();};
