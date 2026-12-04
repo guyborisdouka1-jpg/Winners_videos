@@ -209,6 +209,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <section class="view on" id="v-home">
   <div class="install hidden" id="installBar"><span style="font-size:26px">📲</span><div><b>Installez l'appli</b><span style="font-size:13px">Sur votre écran d'accueil, en 1 clic</span></div><button onclick="installer()">Installer</button></div>
   <a href="appli/student/" class="card" style="display:flex;align-items:center;gap:12px;text-decoration:none;border:2px solid var(--a)"><span style="font-size:30px">🎓</span><span style="flex:1"><b style="display:block">Mon espace étudiant</b><span class="muted">Déjà inscrit(e) ? Votre cours, vos audios et vos exercices</span></span><span style="font-size:20px">→</span></a>
+  <div id="clubHome"></div>
   <button class="card" onclick="go('guide')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer"><span style="font-size:30px">📘</span><span style="flex:1"><b style="display:block">Découvrir Winners' English Center</b><span class="muted">Nos services, nos cours, notre fonctionnement et tout ce que contient l'application</span></span><span style="font-size:22px;color:var(--muted)">›</span></button>
   <div id="homeProg"></div>
   <div class="card gam" id="gamCard"></div>
@@ -241,17 +242,20 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
   <div id="t1" class="card">
     <h2>📝 Test rapide (5 min)</h2>
     <p class="muted">20 questions, du niveau débutant au niveau avancé. Répondez sans dictionnaire : le but est de vous placer dans le bon groupe.</p>
-    <label for="nom">Ton nom et prénom</label>
+    <label for="nom">Votre nom et prénom</label>
     <input id="nom" autocomplete="name" placeholder="Ex : Emma Smith">
-    <label for="tel">Ton numéro WhatsApp</label>
+    <label for="tel">Votre numéro WhatsApp</label>
     <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 07 00 00 00 00">
-    <label for="mode">Tu préfères les cours…</label>
+    <label for="temail">Votre email</label>
+    <input id="temail" type="email" inputmode="email" autocomplete="email" placeholder="exemple@gmail.com">
+    <p class="muted" style="font-size:12.5px;margin-top:4px">🎁 Avec votre email, vous rejoignez gratuitement le Winners' English Club : une leçon offerte toutes les 2 semaines.</p>
+    <label for="mode">Vous préférez les cours…</label>
     <select id="mode">
       <option>En présentiel (Cocody Riviera Palmeraie)</option>
       <option>En ligne</option>
       <option>Je ne sais pas encore</option>
     </select>
-    <div id="err1" class="err hidden">Merci d'indiquer votre nom et votre numéro WhatsApp.</div>
+    <div id="err1" class="err hidden">Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.</div>
     <div id="keyBox"></div>
     <button class="btn b-p" id="start">Commencer le test →</button>
   </div>
@@ -264,10 +268,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
   </div>
   <div id="t3" class="hidden">
     <div class="card">
-      <div class="muted" style="text-align:center">Ton score</div>
+      <div class="muted" style="text-align:center">Votre score</div>
       <div class="score" id="score"></div>
       <div class="level" id="level"></div>
       <p id="advice" style="text-align:center"></p>
+      <div id="clubTest" class="okmsg hidden" style="margin-top:10px;text-align:center"></div>
     </div>
     <div id="testProg"></div>
     <a class="btn b-wa" id="waTest" target="_blank" rel="noopener">📲 Envoyer mon résultat à Coach Winner</a>
@@ -386,6 +391,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <section class="view" id="v-plus">
   <a class="menu" href="appli/student/" style="text-decoration:none"><i>🎓</i><span>Mon espace étudiant<small>Cours, audios et exercices des inscrits</small></span></a>
   <a class="menu" href="appli/challenge/" style="text-decoration:none"><i>🎧</i><span>90 Listening Challenge<small>Un audio par jour pendant 90 jours</small></span></a>
+  <button class="menu" onclick="go('club')"><i>🎁</i><span>Winners' English Club<small>Leçons gratuites par email</small></span></button>
   <button class="menu" onclick="go('guide')"><i>📘</i><span>Guide complet<small>Services, cours, modalités, tarifs</small></span></button>
   <button class="menu" onclick="go('videos')"><i>🎬</i><span>Vidéos<small>Nos apprenants en action</small></span></button>
   <button class="menu" onclick="go('galerie')"><i>🖼️</i><span>Galerie<small>Cours, sorties, remises d'attestations</small></span></button>
@@ -428,9 +434,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
   <div class="card"><h2>⭐ Avis des apprenants</h2><div id="avisList"></div></div>
   <div class="card">
     <h3>✍️ Vous avez suivi nos cours ? Donnez votre avis</h3>
-    <label for="aNom">Ton prénom</label><input id="aNom" autocomplete="given-name">
+    <label for="aNom">Votre prénom</label><input id="aNom" autocomplete="given-name">
     <label for="aProg">Programme suivi</label><input id="aProg" placeholder="Ex : English Sprint">
-    <label for="aTxt">Ton avis</label><textarea id="aTxt" rows="4" placeholder="Ce que vous avez aimé, ce que vous avez appris…"></textarea>
+    <label for="aTxt">Votre avis</label><textarea id="aTxt" rows="4" placeholder="Ce que vous avez aimé, ce que vous avez appris…"></textarea>
     <div id="err4" class="err hidden">Merci d'écrire votre prénom et votre avis.</div>
     <button class="btn b-wa" id="aSend">Envoyer mon avis à Coach Winner</button>
     <p class="muted" style="text-align:center">Votre avis sera publié ici avec votre accord.</p>
@@ -449,11 +455,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
   <div class="card">
     <h2>👫 Parrainage</h2>
     <p id="parrainTxt"></p>
-    <label for="parNom">Ton nom et prénom</label>
+    <label for="parNom">Votre nom et prénom</label>
     <input id="parNom" autocomplete="name" placeholder="Ex : Emma Smith">
     <button class="btn b-d" id="parGen">Créer mon lien</button>
     <div id="parOut" class="hidden">
-      <p class="muted" style="margin-top:14px">Ton lien personnel :</p>
+      <p class="muted" style="margin-top:14px">Votre lien personnel :</p>
       <input id="parLien" readonly onclick="this.select()">
       <a class="btn b-wa" id="parWa" target="_blank" rel="noopener">Partager sur WhatsApp</a>
       <button class="btn b-ghost" id="parCopy">Copier le lien</button>
@@ -510,6 +516,38 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
     </ul>
     <a class="btn b-wa" id="sSalle" target="_blank" rel="noopener">Réserver la salle</a>
   </div>
+</section>
+
+<!-- Winners' English Club -->
+<section class="view" id="v-club">
+  <button class="back" onclick="go('home')">‹ Accueil</button>
+  <div class="card hero">
+    <img src="logo.png" alt="">
+    <h1>Winners' English Club</h1>
+    <div class="slogan">Apprenez l'anglais gratuitement</div>
+    <p style="opacity:.92">Rejoignez la communauté de Coach Winner : c'est gratuit et sans engagement.</p>
+  </div>
+  <div class="card" id="clubForm">
+    <h3>🎁 Ce que vous recevez</h3>
+    <ul class="list">
+      <li>📘 <span><b>Une leçon d'anglais gratuite</b> par email, toutes les 2 semaines</span></li>
+      <li>🎁 <span><b>Un cadeau de bienvenue</b> dès votre inscription</span></li>
+      <li>📱 <span><b>L'application gratuite</b> : test de niveau, leçons, flashcards, actu en anglais</span></li>
+      <li>🔔 <span><b>En priorité</b> : nos nouveaux programmes et nos places limitées</span></li>
+    </ul>
+    <label for="kNom">Votre nom et prénom</label><input id="kNom" autocomplete="name">
+    <label for="kTel">Votre numéro WhatsApp</label><input id="kTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 07 00 00 00 00">
+    <label for="kMail">Votre email</label><input id="kMail" type="email" inputmode="email" autocomplete="email" placeholder="exemple@gmail.com">
+    <label for="kCom">Votre commune</label><input id="kCom" placeholder="Ex : Cocody, Yopougon…">
+    <label for="kNiv">Votre niveau en anglais</label>
+    <select id="kNiv"><option>Débutant</option><option>Je me débrouille un peu</option><option>Intermédiaire</option><option>Avancé</option><option>Je ne sais pas</option></select>
+    <label for="kObj">Pourquoi voulez-vous apprendre l'anglais ?</label>
+    <select id="kObj"><option>Pour le travail</option><option>Pour voyager</option><option>Pour les études ou un examen</option><option>Pour mes enfants</option><option>Pour le plaisir</option><option>Autre</option></select>
+    <div id="kErr" class="err hidden"></div>
+    <button class="btn b-p" id="kGo">🎉 Rejoindre le club gratuitement</button>
+    <p class="muted" style="text-align:center;font-size:12.5px">Vos coordonnées restent chez Winners' English Center et ne sont jamais partagées. Vous pouvez vous désinscrire à tout moment, en un clic depuis nos emails.</p>
+  </div>
+  <div class="card hidden" id="clubOk"></div>
 </section>
 
 <!-- Guide complet -->
@@ -659,6 +697,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
     <img class="gimg" src="g/guide/equipe.jpg" alt="Les apprenants de Winners' English Center" loading="lazy">
     <button class="btn b-p" onclick="go('promo')">🎓 Voir nos formations et s'inscrire</button>
     <button class="btn b-d" onclick="go('test')">📝 Faire le test de niveau gratuit</button>
+    <button class="btn b-a" onclick="go('club')">🎁 Rejoindre le Winners' English Club (gratuit)</button>
     <button class="btn b-ghost" onclick="go('home')">📱 Découvrir l'application</button>
     <p style="text-align:center;font-weight:700;color:var(--d);margin-top:14px">Winners' English Center — Votre partenaire pour les langues.</p>
   </div>
@@ -774,8 +813,8 @@ function rendreProgramme(){
   if(P&&OUVERT){
     h+=(P.visuel?'<img class="visuel" src="'+P.visuel+'" alt="">':'')+'<div class="card promo"><h2>'+(P.emoji||'')+' '+esc(P.nom)+'</h2>'+(P.duree?'<div class="price" style="font-size:20px">📅 '+esc(P.duree)+'</div>':'')+'<p>'+esc(P.accroche||'')+'</p></div>';
     if(P.details&&P.details.length)h+='<div class="card"><h3>📋 Le programme</h3><ul class="list">'+P.details.filter(x=>x[0]!=='💳').map(x=>'<li>'+x[0]+' <span>'+x[1]+'</span></li>').join('')+'</ul></div>';
-    if(P.bonus&&P.bonus.length)h+='<div class="card"><h3>🎁 Tes bonus</h3><ul class="list">'+P.bonus.map(x=>'<li>'+x[0]+' <span>'+x[1]+'</span></li>').join('')+'</ul></div>';
-    h+='<div class="card"><h3>💰 Ton investissement pour les 2 mois</h3>'+(P.prix?'<div class="price" style="color:var(--p)">'+fmt(P.prix)+(P.prixBarre?' <s style="font-size:16px;opacity:.6">'+fmt(P.prixBarre)+'</s>':'')+'</div>':'')+'<p>'+esc(P.paiementTexte||'')+'</p><a class="btn b-a" href="brochure.pdf" download style="display:inline-block;text-decoration:none;margin-top:6px">📄 Télécharger la brochure (PDF)</a></div>';
+    if(P.bonus&&P.bonus.length)h+='<div class="card"><h3>🎁 Vos bonus</h3><ul class="list">'+P.bonus.map(x=>'<li>'+x[0]+' <span>'+x[1]+'</span></li>').join('')+'</ul></div>';
+    h+='<div class="card"><h3>💰 Votre investissement pour les 2 mois</h3>'+(P.prix?'<div class="price" style="color:var(--p)">'+fmt(P.prix)+(P.prixBarre?' <s style="font-size:16px;opacity:.6">'+fmt(P.prixBarre)+'</s>':'')+'</div>':'')+'<p>'+esc(P.paiementTexte||'')+'</p><a class="btn b-a" href="brochure.pdf" download style="display:inline-block;text-decoration:none;margin-top:6px">📄 Télécharger la brochure (PDF)</a></div>';
     $('formTitre').textContent='✍️ Je réserve ma place';
     $('inscrire').textContent='📲 Envoyer ma pré-inscription sur WhatsApp';
     const opts=[];if(P.acompte)opts.push('Acompte : '+fmt(P.acompte));if(P.prix&&P.acompte)opts.push('Solde : '+fmt(P.prix-P.acompte));if(P.prix)opts.push('Totalité : '+fmt(P.prix));opts.push('Autre montant');
@@ -809,7 +848,7 @@ function tick(){
 tick();setInterval(tick,1000);
 
 /* ---------- navigation ---------- */
-const NAVMAP={guide:'home',videos:'plus',galerie:'plus',avis:'plus',agenda:'plus',parrain:'plus',certif:'plus',services:'plus',contact:'plus',installer:'plus'};
+const NAVMAP={guide:'home',club:'home',videos:'plus',galerie:'plus',avis:'plus',agenda:'plus',parrain:'plus',certif:'plus',services:'plus',contact:'plus',installer:'plus'};
 function go(v){
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   const nv=NAVMAP[v]||v;
@@ -823,7 +862,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v)
 const Q=window.TEST_Q;
 let qi=0,ans=[],pick=null;
 $('start').onclick=()=>{
-  if($('nom').value.trim().length<2||$('tel').value.replace(/\D/g,'').length<8){$('err1').classList.remove('hidden');return}
+  if($('nom').value.trim().length<2||$('tel').value.replace(/\D/g,'').length<8||!okMail($('temail').value)){$('err1').classList.remove('hidden');return}
   $('err1').classList.add('hidden');
   $('iNom').value=$('nom').value;$('iTel').value=$('tel').value;$('pNom').value=$('nom').value;
   $('t1').classList.add('hidden');$('t2').classList.remove('hidden');showQ();
@@ -854,6 +893,7 @@ function finish(){
   if(parrain())m+="\n👫 Parrainé(e) par : "+parrain();
   m+=(P&&OUVERT)?"\n\nJe veux m'inscrire à la "+P.nom+" "+(P.emoji||""):"\n\nJe veux être prévenu(e) de la prochaine session.";
   $('waTest').href=wa(m);
+  clubJoin({nom:$('nom').value.trim(),tel:$('tel').value.trim(),email:$('temail').value.trim(),niveau:lvl,objectif:'',commune:'',source:'test rapide ('+s+'/20)'},function(r){const b=$('clubTest');if(b&&r&&r.ok){b.innerHTML='🎉 <b>Vous faites maintenant partie du Winners\' English Club.</b> Vérifiez votre boîte mail : votre première leçon gratuite vous attend'+(r.cadeau?', avec votre cadeau de bienvenue':'')+'.';b.classList.remove('hidden')}});
   window.scrollTo({top:0});
 }
 function resetTest(){qi=0;ans=[];$('t3').classList.add('hidden');$('t1').classList.remove('hidden')}
@@ -896,7 +936,7 @@ function showNiveaux(){
   const p=prog(), mine=store('wec_niv');
   $('lecNiveaux').innerHTML='<div class="card"><h2>📚 Leçons d\'anglais</h2><p class="muted">Choisissez votre niveau. Chaque leçon finit par un petit quiz : réussissez-le pour la valider ✅.'+(mine?'':' Pas sûr(e) de votre niveau ? <a href="#" onclick="go(\'test\');return false">Faites le test</a>.')+'</p></div>'+
     NIVEAUX.map(n=>{const L=LECONS.filter(l=>l.niveau===n.id),ok=L.filter(l=>(p[l.id]||0)>=3).length;
-      return '<button class="lvl" onclick="showListe(\''+n.id+'\')"><i>'+n.emoji+'</i><span style="flex:1"><b>'+n.nom+(mine===n.id?' <span class="pill">Ton niveau</span>':'')+'</b><small>'+n.sous+' • '+L.length+' leçons</small><div class="bar"><div style="width:'+(L.length?ok/L.length*100:0)+'%"></div></div></span><span class="done">'+ok+'/'+L.length+'</span></button>'}).join('');
+      return '<button class="lvl" onclick="showListe(\''+n.id+'\')"><i>'+n.emoji+'</i><span style="flex:1"><b>'+n.nom+(mine===n.id?' <span class="pill">Votre niveau</span>':'')+'</b><small>'+n.sous+' • '+L.length+' leçons</small><div class="bar"><div style="width:'+(L.length?ok/L.length*100:0)+'%"></div></div></span><span class="done">'+ok+'/'+L.length+'</span></button>'}).join('');
 }
 function showListe(nid){
   const n=NIVEAUX.find(x=>x.id===nid),p=prog();
@@ -1007,6 +1047,32 @@ $('lnkFb').href=C.facebook;$('lnkTt').href=C.tiktok;
 /* ---------- Galerie ---------- */
 const G=[["site/img/fb/cours_adultes.jpg","Cours d'anglais pour adultes"],["site/img/fb/apprenante.jpg","Une apprenante en cours présentiel"],["site/img/fb/enfants_coach.jpg","Cours pour enfants"],["site/img/fb/banco.jpg","Sortie au Banco"],["site/img/fb/attestation.jpg","Remise d'attestation"],["g/groupe.jpg","Un groupe en plein cours"],["g/aide.jpg","Coach Winner aide un apprenant"],["g/remise.jpg","Remise d'attestation"],["g/banco.jpg","Sortie au Parc National du Banco"],["g/bureau.jpg","Préparation des cours"],["g/coulisses.jpg","Dans les coulisses"],["g/enseigne.jpg","Le centre, à Cocody Riviera Palmeraie"],["g/interpretariat.jpg","Coach Winner en mission d'interprétariat"],["site/img/fb/fondateur.jpg","Coach Winner, fondateur"]];
 $('gal').innerHTML=G.map((g,k)=>'<figure><img src="'+g[0]+'" alt="'+esc(g[1])+'" loading="lazy" onclick="lb('+k+')"><figcaption>'+esc(g[1])+'</figcaption></figure>').join('');
+/* ---------- Winners' English Club ---------- */
+const okMail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
+function clubJoin(d,cb){const U=(window.CENTRE||{}).suiviURL;if(!U||!okMail(d.email)){cb&&cb(null);return}
+  d.type='club';if(parrain&&parrain())d.source=(d.source||'appli')+' • parrain : '+parrain();
+  fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(r&&r.ok){store('wec_club',JSON.stringify({nom:d.nom,email:d.email,cadeau:r.cadeau||''}));clubHome()}cb&&cb(r)}).catch(()=>cb&&cb(null))}
+function clubMe(){try{return JSON.parse(store('wec_club')||'null')}catch(e){return null}}
+function clubOkHtml(me){return '<h2>🎉 Bienvenue au club, '+esc(String(me.nom||'').split(' ')[0])+' !</h2><p>Un email de bienvenue vient de partir vers <b>'+esc(me.email)+'</b>, avec votre <b>première leçon gratuite</b>. Pensez à regarder aussi dans vos spams ou l\'onglet « Promotions ».</p>'+
+  (me.cadeau?'<a class="btn b-a" href="'+esc(me.cadeau)+'" target="_blank" rel="noopener">🎁 Ouvrir mon cadeau de bienvenue</a>':'')+
+  '<p class="muted" style="margin-top:12px">📞 Enregistrez le numéro de Coach Winner <b>'+esc(C.telAffiche)+'</b> pour recevoir aussi nos actualités sur WhatsApp.</p>'+
+  '<button class="btn b-d" onclick="go(\'test\')">📝 Faire le test de niveau gratuit</button><button class="btn b-ghost" onclick="go(\'learn\');learnTab(\'lecons\')">📚 Commencer les leçons gratuites</button>'}
+function clubHome(){const me=clubMe(),h=$('clubHome');if(!h)return;
+  h.innerHTML=me?'<div class="card" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">✅</span><span style="flex:1"><b style="display:block">Membre du Winners\' English Club</b><span class="muted">Votre prochaine leçon gratuite arrive par email.</span></span></div>'
+   :'<button class="card" onclick="go(\'club\')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--d));border:0"><span style="font-size:32px">🎁</span><span style="flex:1"><b style="display:block;font-size:17px">Rejoignez le Winners\' English Club</b><span style="opacity:.9;font-size:13.5px">Gratuit : une leçon d\'anglais par email toutes les 2 semaines + un cadeau de bienvenue</span></span><span style="font-size:22px">›</span></button>';
+  $('clubForm').classList.toggle('hidden',!!me);$('clubOk').classList.toggle('hidden',!me);if(me)$('clubOk').innerHTML=clubOkHtml(me)}
+$('kGo').onclick=()=>{const d={nom:$('kNom').value.trim(),tel:$('kTel').value.trim(),email:$('kMail').value.trim(),commune:$('kCom').value.trim(),niveau:$('kNiv').value,objectif:$('kObj').value,source:'appli'};
+  const e=$('kErr');if(d.nom.length<2||d.tel.replace(/\D/g,'').length<8||!okMail(d.email)){e.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.";e.classList.remove('hidden');return}
+  e.classList.add('hidden');$('kGo').disabled=true;$('kGo').textContent='⏳ Inscription…';
+  clubJoin(d,r=>{$('kGo').disabled=false;$('kGo').textContent='🎉 Rejoindre le club gratuitement';
+    if(r&&r.ok){window.scrollTo({top:0});if(typeof fbq==='function')try{fbq('track','Lead')}catch(x){}}else{e.textContent="La connexion a échoué. Vérifiez votre internet et réessayez.";e.classList.remove('hidden')}})};
+['kNom','kTel','kMail'].forEach(i=>$(i).addEventListener('input',()=>$('kErr').classList.add('hidden')));
+clubHome();
+(function(){const m=location.search.match(/[?&]stop=([^&]+)/);if(!m)return;const U=(window.CENTRE||{}).suiviURL;if(!U)return;
+  const cb='stop'+Date.now(),sc=document.createElement('script');
+  window[cb]=d=>{delete window[cb];sc.remove();if(d&&d.ok){try{localStorage.removeItem('wec_club')}catch(e){}clubHome()}const h=$('clubHome');if(h)h.insertAdjacentHTML('afterbegin','<div class="card" style="border-color:var(--ok)">'+(d&&d.ok?'✅ <b>C\'est fait :</b> vous ne recevrez plus les emails du Winners\' English Club. Vous pouvez revenir quand vous voulez.':'Ce lien de désinscription n\'est plus valable. Écrivez à Coach Winner si vous recevez encore nos emails.')+'</div>')};
+  sc.src=U+'?action=clubstop&t='+encodeURIComponent(decodeURIComponent(m[1]))+'&callback='+cb;document.body.appendChild(sc)})();
+
 function gZoom(i){$('lbImg').src=i.src;$('lbCap').textContent=i.alt;$('lb').classList.add('on')}
 $('gFb').href=C.facebook;$('gTt').href=C.tiktok;
 function lb(k){$('lbImg').src=G[k][0];$('lbCap').textContent=G[k][1];$('lb').classList.add('on')}
@@ -1082,7 +1148,7 @@ const standalone=window.matchMedia('(display-mode: standalone)').matches||naviga
 if(standalone)$('instDone').classList.remove('hidden');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone){$('installBar').classList.remove('hidden');$('instBtn').classList.remove('hidden')}});
 (function(){let seen;try{seen=localStorage.getItem('wec_hello')}catch(e){}
-  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer|guide)/.test(location.hash)){h.classList.remove('hidden');}
+  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer|guide|club)/.test(location.hash)){h.classList.remove('hidden');}
   const close=()=>{h.classList.add('hidden');try{localStorage.setItem('wec_hello','1')}catch(e){}};
   $('helloGo').onclick=close;
   $('helloInst').onclick=()=>{close();installer();};

@@ -87,7 +87,7 @@ function login(msg){
   APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé à Coach Winner. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
-function load(first){
+function load(first){CLUB=null;
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
   if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
   api('action=coach',function(d){
@@ -106,13 +106,13 @@ function anciens(){return all().filter(retire)}
 function nouveaux(){var lim=Date.now()-30*864e5;return actifs().filter(function(s){var a=acc(s);if(a.done)return false;if(Object.keys(a).length)return true;var d=dateFr(s.inscrit);return d&&d.getTime()>lim})}
 function demOpen(){return (DEMS||[]).filter(function(d){return !/^(Inscrit|Supprim|Annul)/i.test(d.statut)})}
 function render(){
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['all','📣 Message à tous',''],['vcf','📇 Contacts','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['all','📣 Message à tous',''],['vcf','📇 Contacts','']];
   var h='<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,club:paneClub})[TAB](P);
 }
 
 /* ---------- 👥 Étudiants ---------- */
@@ -386,6 +386,43 @@ function paneExa(P){
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
 function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+/* ---------- 🎁 Winners' English Club ---------- */
+var CLUB=null,CF={niv:'',obj:'',com:'',st:'actif',q:''};
+function clubRows(){return (CLUB&&CLUB.club||[]).filter(function(x){var t=(x.nom+' '+x.email+' '+x.tel+' '+x.commune).toLowerCase();
+  return (!CF.st||x.statut===CF.st)&&(!CF.niv||x.niveau===CF.niv)&&(!CF.obj||x.objectif===CF.obj)&&(!CF.com||String(x.commune).toLowerCase().indexOf(CF.com.toLowerCase())>-1)&&(!CF.q||t.indexOf(CF.q.toLowerCase())>-1)})}
+function paneClub(P){
+  if(!CLUB){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement du club…</p></div>';api('action=clubliste',function(d){if(d&&d.ok){CLUB=d;render()}else P.innerHTML='<div class="card">Impossible de charger le club. Touchez « Actualiser ».</div>'});return}
+  var A=CLUB.club,uniq=function(k){var o={};A.forEach(function(x){if(x[k])o[x[k]]=1});return Object.keys(o).sort()},opt=function(L,v,lab){return '<option value="">'+lab+'</option>'+L.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'}).join('')};
+  var n=function(st){return A.filter(function(x){return x.statut===st}).length},R=clubRows();
+  var h='<div class="card"><h2>🎁 Winners\' English Club</h2><p class="muted">Les personnes inscrites depuis l\'appli et le test rapide. Elles reçoivent une leçon gratuite par email toutes les 2 semaines ('+CLUB.total+' leçons prévues).</p>'+
+    '<div class="row3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px">'+[['Membres actifs',n('actif')],['Devenus étudiants',n('étudiant')],['Désinscrits',n('désinscrit')]].map(function(x){return '<div style="background:var(--soft);border-radius:12px;padding:10px 4px"><b style="font-size:22px;display:block">'+x[1]+'</b><span class="muted" style="font-size:12px">'+x[0]+'</span></div>'}).join('')+'</div>'+
+    '<p class="muted" style="margin-top:10px">📧 Emails encore disponibles aujourd\'hui : <b>'+CLUB.quota+'</b>'+(CLUB.attente?' · ⏳ <b>'+CLUB.attente+'</b> en attente (partent automatiquement les jours suivants)':'')+'</p>'+
+    '<p class="muted">🔗 Lien à partager : <b>winnersenglishcenter.com/appli/#club</b> <button class="mini" id="kcp">📋 Copier</button></p></div>';
+  h+='<div class="card"><h3>🎁 Cadeau de bienvenue</h3><p class="muted">Collez le lien de votre PDF cadeau (publication Facebook, Drive…). Il part dans l\'email de bienvenue et s\'affiche dans l\'appli après l\'inscription.</p><input id="kcad" placeholder="https://…" value="'+esc(CLUB.cadeau||'')+'"><button class="btn b-d" id="kcadok">Enregistrer le lien</button></div>';
+  h+='<div class="card"><h3>🔎 Trier</h3><select id="fst">'+['actif','étudiant','désinscrit'].map(function(x){return '<option'+(CF.st===x?' selected':'')+'>'+x+'</option>'}).join('')+'<option value=""'+(CF.st===''?' selected':'')+'>tous les statuts</option></select>'+
+    '<select id="fniv" style="margin-top:8px">'+opt(uniq('niveau'),CF.niv,'Tous les niveaux')+'</select><select id="fobj" style="margin-top:8px">'+opt(uniq('objectif'),CF.obj,'Tous les objectifs')+'</select>'+
+    '<input id="fcom" placeholder="Commune (ex : Cocody)" style="margin-top:8px" value="'+esc(CF.com)+'"><input id="fq" placeholder="Rechercher un nom, un email…" style="margin-top:8px" value="'+esc(CF.q)+'"></div>';
+  h+='<div class="card"><h3>📣 Annoncer un programme à ces '+R.length+' personnes</h3><p class="muted">L\'email commence par « Bonjour + prénom » et se termine par votre signature et le lien de désinscription.</p>'+
+    '<input id="ksuj" placeholder="Objet (ex : 🎓 Nouvelle cohorte Anglais Business en janvier)"><textarea id="ktxt" rows="6" style="margin-top:8px" placeholder="Votre message…"></textarea><input id="klien" style="margin-top:8px" placeholder="Lien du programme (ex : https://winnersenglishcenter.com/)" value="https://winnersenglishcenter.com/">'+
+    '<button class="btn b-d" id="ksend">📧 Envoyer à '+R.length+' personne'+(R.length>1?'s':'')+'</button><button class="btn b-g" id="kvcf">⬇️ Contacts de ces personnes (fichier pour WhatsApp)</button><div id="kres"></div></div>';
+  h+='<div class="card"><h3>👥 Liste ('+R.length+')</h3>'+(R.length?R.map(function(x){return '<div style="border-bottom:1px dashed var(--line);padding:9px 0"><b>'+esc(x.nom)+'</b> <span class="muted" style="font-size:12.5px">· '+esc(x.statut)+' · '+esc(x.date.slice(0,10))+'</span><br><span class="muted" style="font-size:13px">'+esc(x.niveau)+(x.objectif?' · '+esc(x.objectif):'')+(x.commune?' · '+esc(x.commune):'')+' · leçons reçues : '+esc(x.lecons||0)+'</span><br><span style="font-size:13.5px">'+esc(x.email)+'</span>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+(wa(x.tel)?'<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/'+wa(x.tel)+'?text='+encodeURIComponent('Bonjour '+String(x.nom).split(' ')[0]+' 👋 ')+'">💬 '+esc(x.tel)+'</a>':'')+
+    (x.statut!=='étudiant'?'<button class="mini kst" data-r="'+x.r+'" data-s="étudiant">🎓 Devenu étudiant</button>':'')+(x.statut!=='désinscrit'?'<button class="mini kst" data-r="'+x.r+'" data-s="désinscrit">🚫 Désinscrire</button>':'<button class="mini kst" data-r="'+x.r+'" data-s="actif">↩️ Réactiver</button>')+'</div></div>'}).join(''):'<p class="muted">Personne pour l\'instant.</p>')+'</div>';
+  P.innerHTML=h;
+  var $=function(i){return document.getElementById(i)};
+  $('kcp').onclick=function(){try{navigator.clipboard.writeText('https://winnersenglishcenter.com/appli/#club');this.textContent='✅ Copié'}catch(e){}};
+  $('kcadok').onclick=function(){var b=this;b.disabled=true;api('action=clubcadeau&url='+encodeURIComponent($('kcad').value.trim()),function(d){b.disabled=false;if(d&&d.ok){CLUB.cadeau=d.cadeau;b.textContent='✅ Enregistré'}else alert('Échec, réessayez.')})};
+  [['fst','st'],['fniv','niv'],['fobj','obj']].forEach(function(x){$(x[0]).onchange=function(){CF[x[1]]=this.value;render()}});
+  [['fcom','com'],['fq','q']].forEach(function(x){$(x[0]).onchange=function(){CF[x[1]]=this.value.trim();render()}});
+  $('kvcf').onclick=function(){var t=vcf(R.map(function(x){return {nom:x.nom,tel:x.tel,email:x.email,cours:'Winners English Club'}}));if(!t){alert('Aucun numéro dans cette liste.');return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard'}));a.download='club-winners.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)};
+  $('ksend').onclick=function(){var s=$('ksuj').value.trim(),t=$('ktxt').value.trim(),rows=R.filter(function(x){return x.statut!=='désinscrit'}).map(function(x){return x.r});
+    if(!s||!t){alert('Écrivez l\'objet et le message.');return}if(!rows.length){alert('Personne à qui envoyer.');return}
+    if(!confirm('Envoyer cet email à '+rows.length+' personne(s) ?'))return;var b=this;b.disabled=true;b.textContent='⏳ Envoi…';
+    api('action=clubannonce&sujet='+encodeURIComponent(s)+'&texte='+encodeURIComponent(t)+'&lien='+encodeURIComponent($('klien').value.trim())+'&rows='+rows.join(','),function(d){b.disabled=false;b.textContent='📧 Envoyer';
+      $('kres').innerHTML=d&&d.ok?'<p class="ok" style="color:var(--ok);font-weight:700">✅ '+d.envoyes+' email(s) envoyé(s)'+(d.attente?', '+d.attente+' en attente : ils partent automatiquement les jours suivants (limite Gmail).':'.')+'</p>':'<p style="color:#c00">Échec de l\'envoi. Réessayez.</p>';CLUB=null})};
+  P.querySelectorAll('.kst').forEach(function(b){b.onclick=function(){b.disabled=true;api('action=clubstatut&r='+b.dataset.r+'&s='+encodeURIComponent(b.dataset.s),function(d){if(d&&d.ok){CLUB.club.forEach(function(x){if(String(x.r)===b.dataset.r)x.statut=b.dataset.s});render()}else{b.disabled=false;alert('Échec.')}})}});
+}
 function paneVcf(P){
   var h='<div class="card"><h2>📇 Contacts de vos étudiants</h2><p class="muted">Un seul fichier ajoute tous vos étudiants dans les contacts de votre téléphone (le nom finit par « – WEC » pour les retrouver).</p>'+
     [['actifs','Étudiants actuels',actifs()],['anciens','Anciens étudiants',anciens()],['tous','Tout le monde',all()]].map(function(x){return '<button class="btn b-g dl" data-c="'+x[0]+'">⬇️ '+x[1]+' ('+x[2].filter(function(s){return wa(s.tel)}).length+')</button>'}).join('')+'</div>'+
