@@ -893,7 +893,7 @@ function finish(){
   if(parrain())m+="\n👫 Parrainé(e) par : "+parrain();
   m+=(P&&OUVERT)?"\n\nJe veux m'inscrire à la "+P.nom+" "+(P.emoji||""):"\n\nJe veux être prévenu(e) de la prochaine session.";
   $('waTest').href=wa(m);
-  clubJoin({nom:$('nom').value.trim(),tel:$('tel').value.trim(),email:$('temail').value.trim(),niveau:lvl,objectif:'',commune:'',source:'test rapide ('+s+'/20)'},function(r){const b=$('clubTest');if(b&&r&&r.ok){b.innerHTML='🎉 <b>Vous faites maintenant partie du Winners\' English Club.</b> Vérifiez votre boîte mail : votre première leçon gratuite vous attend'+(r.cadeau?', avec votre cadeau de bienvenue':'')+'.';b.classList.remove('hidden')}});
+  clubJoin({nom:$('nom').value.trim(),tel:$('tel').value.trim(),email:$('temail').value.trim(),niveau:lvl,objectif:'',commune:'',source:'test rapide ('+s+'/20)'},function(r){const b=$('clubTest');if(b&&r&&r.ok){b.innerHTML='🎉 <b>Vous faites maintenant partie du Winners\' English Club.</b> Vérifiez votre boîte mail : votre première leçon gratuite vous attend'+(r.cadeau?', avec votre cadeau de bienvenue':'')+'.'+(r.wa?'<a class="btn b-wa" href="'+esc(r.wa)+'" target="_blank" rel="noopener">💬 Rejoindre le groupe WhatsApp du club</a>':'');b.classList.remove('hidden')}});
   window.scrollTo({top:0});
 }
 function resetTest(){qi=0;ans=[];$('t3').classList.add('hidden');$('t1').classList.remove('hidden')}
@@ -1051,9 +1051,10 @@ $('gal').innerHTML=G.map((g,k)=>'<figure><img src="'+g[0]+'" alt="'+esc(g[1])+'"
 const okMail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v||'').trim());
 function clubJoin(d,cb){const U=(window.CENTRE||{}).suiviURL;if(!U||!okMail(d.email)){cb&&cb(null);return}
   d.type='club';if(parrain&&parrain())d.source=(d.source||'appli')+' • parrain : '+parrain();
-  fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(r&&r.ok){store('wec_club',JSON.stringify({nom:d.nom,email:d.email,cadeau:r.cadeau||''}));clubHome()}cb&&cb(r)}).catch(()=>cb&&cb(null))}
+  fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json()).then(r=>{if(r&&r.ok){store('wec_club',JSON.stringify({nom:d.nom,email:d.email,cadeau:r.cadeau||'',wa:r.wa||''}));clubHome()}cb&&cb(r)}).catch(()=>cb&&cb(null))}
 function clubMe(){try{return JSON.parse(store('wec_club')||'null')}catch(e){return null}}
 function clubOkHtml(me){return '<h2>🎉 Bienvenue au club, '+esc(String(me.nom||'').split(' ')[0])+' !</h2><p>Un email de bienvenue vient de partir vers <b>'+esc(me.email)+'</b>, avec votre <b>première leçon gratuite</b>. Pensez à regarder aussi dans vos spams ou l\'onglet « Promotions ».</p>'+
+  (me.wa?'<a class="btn b-wa" href="'+esc(me.wa)+'" target="_blank" rel="noopener">💬 Rejoindre le groupe WhatsApp du club</a>':'')+
   (me.cadeau?'<a class="btn b-a" href="'+esc(me.cadeau)+'" target="_blank" rel="noopener">🎁 Ouvrir mon cadeau de bienvenue</a>':'')+
   '<p class="muted" style="margin-top:12px">📞 Enregistrez le numéro de Coach Winner <b>'+esc(C.telAffiche)+'</b> pour recevoir aussi nos actualités sur WhatsApp.</p>'+
   '<button class="btn b-d" onclick="go(\'test\')">📝 Faire le test de niveau gratuit</button><button class="btn b-ghost" onclick="go(\'learn\');learnTab(\'lecons\')">📚 Commencer les leçons gratuites</button>'}
