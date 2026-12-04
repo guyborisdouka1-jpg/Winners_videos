@@ -63,7 +63,7 @@ function toast(t){var e=document.getElementById('toast');e.textContent=t;e.class
 function shuf(a,seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var r=a.slice();for(var j=r.length-1;j>0;j--){h=Math.imul(h^(h>>>15),2246822519)>>>0;var k=h%(j+1),t=r[j];r[j]=r[k];r[k]=t}return r}
 function lvl(n){return n<=30?'A1-A2':n<=60?'B1-B2':'C1-C2'}
 /* Accès : pour l'instant, aperçu réservé à Coach Winner (Mode Coach) */
-function preview(){var me=ls('wec_eleve');return !!(me&&me.coach)}
+function preview(){var me=ls('wec_eleve');var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}return !!((me&&me.coach)||ck)}
 function avail(n){if(!DAYS[n-1])return false;if(preview())return true;var s=P.start||Date.now();return n<=Math.floor((Date.now()-s)/864e5)+1}
 function save(){ls('wec_chal',P)}
 function home(){

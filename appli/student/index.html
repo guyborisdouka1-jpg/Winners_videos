@@ -1186,7 +1186,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 var me=ls('wec_eleve'), qc=(location.search.match(/[?&]code=([^&]+)/)||[])[1];
 if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',location.pathname)}catch(e){}
   if(!me||norm(me.code)!==qc){login();document.getElementById('code').value=qc;check(qc)} else enter(me);}
-else if(me&&me.code)enter(me); else login();
+else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}if(ck){login();document.getElementById('code').value='WEC-COACH';check('WEC-COACH')}else login();}
 })();
 </script>
 </body>

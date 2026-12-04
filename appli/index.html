@@ -209,6 +209,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <section class="view on" id="v-home">
   <div class="install hidden" id="installBar"><span style="font-size:26px">📲</span><div><b>Installez l'appli</b><span style="font-size:13px">Sur votre écran d'accueil, en 1 clic</span></div><button onclick="installer()">Installer</button></div>
   <a href="appli/student/" class="card" style="display:flex;align-items:center;gap:12px;text-decoration:none;border:2px solid var(--a)"><span style="font-size:30px">🎓</span><span style="flex:1"><b style="display:block">Mon espace étudiant</b><span class="muted">Déjà inscrit(e) ? Votre cours, vos audios et vos exercices</span></span><span style="font-size:20px">→</span></a>
+  <div id="coachHome"></div>
   <div id="clubHome"></div>
   <button class="card" onclick="go('guide')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer"><span style="font-size:30px">📘</span><span style="flex:1"><b style="display:block">Découvrir Winners' English Center</b><span class="muted">Nos services, nos cours, notre fonctionnement et tout ce que contient l'application</span></span><span style="font-size:22px;color:var(--muted)">›</span></button>
   <div id="homeProg"></div>
@@ -390,6 +391,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <!-- ======================= PLUS ======================= -->
 <section class="view" id="v-plus">
   <a class="menu" href="appli/student/" style="text-decoration:none"><i>🎓</i><span>Mon espace étudiant<small>Cours, audios et exercices des inscrits</small></span></a>
+  <a class="menu" href="appli/coach/" style="text-decoration:none"><i>🧑‍🏫</i><span>Espace Coach 🔒<small>Réservé à Coach Winner : étudiants, club, examens</small></span></a>
   <a class="menu" href="appli/challenge/" style="text-decoration:none"><i>🎧</i><span>90 Listening Challenge<small>Un audio par jour pendant 90 jours</small></span></a>
   <button class="menu" onclick="go('club')"><i>🎁</i><span>Winners' English Club<small>Leçons gratuites par email</small></span></button>
   <button class="menu" onclick="go('guide')"><i>📘</i><span>Guide complet<small>Services, cours, modalités, tarifs</small></span></button>
@@ -402,7 +404,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
   <button class="menu" onclick="go('contact')"><i>📞</i><span>Contact<small>WhatsApp, appel, adresse</small></span></button>
   <button class="menu" onclick="go('installer')"><i>📲</i><span>Installer l'application<small>Sur votre écran d'accueil</small></span></button>
   <footer>— Coach Winner • Winners' English Center</footer>
-  <a class="menu" href="appli/coach/" style="text-decoration:none"><i>🧑‍🏫</i><span>Espace Coach<small>Réservé à Coach Winner (suivi des étudiants)</small></span></a>
 </section>
 
 <!-- Vidéos -->
@@ -1069,6 +1070,7 @@ $('kGo').onclick=()=>{const d={nom:$('kNom').value.trim(),tel:$('kTel').value.tr
   clubJoin(d,r=>{$('kGo').disabled=false;$('kGo').textContent='🎉 Rejoindre le club gratuitement';
     if(r&&r.ok){window.scrollTo({top:0});if(typeof fbq==='function')try{fbq('track','Lead')}catch(x){}}else{e.textContent="La connexion a échoué. Vérifiez votre internet et réessayez.";e.classList.remove('hidden')}})};
 ['kNom','kTel','kMail'].forEach(i=>$(i).addEventListener('input',()=>$('kErr').classList.add('hidden')));
+(function(){let k=null;try{k=localStorage.getItem('wec_coach')}catch(e){}if(k)$('coachHome').innerHTML='<a class="card" href="appli/coach/" style="display:flex;align-items:center;gap:12px;text-decoration:none;border:2px solid var(--d)"><span style="font-size:30px">🧑‍🏫</span><span style="flex:1"><b style="display:block">Espace Coach</b><span class="muted">Étudiants, nouveaux inscrits, club, examens</span></span><span style="font-size:22px;color:var(--muted)">›</span></a>'})();
 clubHome();
 (function(){const m=location.search.match(/[?&]stop=([^&]+)/);if(!m)return;const U=(window.CENTRE||{}).suiviURL;if(!U)return;
   const cb='stop'+Date.now(),sc=document.createElement('script');
