@@ -16,7 +16,7 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 .bar{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--ok));border-radius:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.wc{border:2px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;background:#fff;user-select:none;transition:transform .15s}.wc:active{transform:scale(.94)}.wc .e{font-size:44px;line-height:1.2}.wc b{display:block;color:var(--d);font-size:16px}.rp{color:var(--p);font-weight:800;margin-top:4px}.wc.seen{border-color:var(--ok);background:#f2fbf5}
 .game{text-align:center}.say{font-size:22px;font-weight:800;color:var(--d);margin:6px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.op{font-size:64px;border:3px solid var(--line);border-radius:22px;background:#fff;padding:10px 0;cursor:pointer;user-select:none}.op.good{border-color:var(--ok);background:#e3f6ea;animation:pop .4s}.op.bad{animation:shake .4s;border-color:var(--p)}
-.stars{font-size:26px;letter-spacing:4px;min-height:34px}.big{font-size:70px;animation:pop .6s}.done{background:#e3f6ea;color:var(--ok);font-weight:800}
+.dot{display:inline-block;width:70px;height:70px;border-radius:50%;vertical-align:middle}.cnt{font-size:30px;line-height:1.15;display:inline-block}.op{min-height:100px;display:flex;align-items:center;justify-content:center}.stars{font-size:26px;letter-spacing:4px;min-height:34px}.big{font-size:70px;animation:pop .6s}.done{background:#e3f6ea;color:var(--ok);font-weight:800}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style></head><body>
 <div class="top"><span>🦜 English for Little Ones</span><a href="/appli/">← Appli</a></div>
@@ -41,16 +41,25 @@ function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||localSto
 // voix (ElevenLabs) : un fichier par mot ; silence si le fichier manque
 var AUD={},FB=['/cours/kids/audio/fb_0.mp3','/cours/kids/audio/fb_1.mp3','/cours/kids/audio/fb_2.mp3','/cours/kids/audio/fb_3.mp3','/cours/kids/audio/fb_4.mp3'];
 function key(t){return String(t).toLowerCase().replace(/[^a-z]/g,'')}
-function buildAud(){W.forEach(function(w){w.mots.forEach(function(m,i){var k=key(m[0]);if(k&&!AUD[k])AUD[k]='/cours/kids/audio/w'+w.n+'_'+(i+1)+'.mp3'})})}
+function buildAud(){['pip','tom','lily'].forEach(function(k){AUD[k]='/cours/kids/audio/w1_'+k+'.mp3'});W.forEach(function(w){w.mots.forEach(function(m,i){var k=key(m[0]);if(k&&!AUD[k])AUD[k]='/cours/kids/audio/w'+w.n+'_'+(i+1)+'.mp3'})})}
 var player=new Audio();function play(src){if(!src)return;try{player.pause();player.src=src;player.play().catch(function(){})}catch(e){}}
 function sayWord(t){play(AUD[key(t)])}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
-var POOL=['🍎','🚗','⭐','🐱','🔵','⚽','🐟','👟','🌸','🦁','🍌','🧸'];
-function rounds(w){var em=w.em||[],cnt={};w.mots.forEach(function(m,i){cnt[em[i]]=(cnt[em[i]]||0)+1});
-  var uniq=w.mots.map(function(m,i){return{t:m[0],e:em[i]}}).filter(function(x){return x.e&&cnt[x.e]===1&&x.t.length<16});
-  var R=shuffle(uniq).slice(0,5).map(function(x){var others=uniq.filter(function(y){return y.e!==x.e}).map(function(y){return y.e});
-    others=shuffle(others).concat(shuffle(POOL.filter(function(e){return e!==x.e&&others.indexOf(e)<0})));return{t:x.t,e:x.e,o:shuffle([x.e].concat(others.slice(0,3)))}});
-  if(R.length<3)R=(w.ex||[]).map(function(x){return{t:x[0],e:x[1][0],o:shuffle(x[1])}});return R}
+function dot(c){return '<span class="dot" style="background:'+c+'"></span>'}
+function shp(k){var f='#2F3480';return '<svg viewBox="0 0 100 100" width="70" height="70">'+({circle:'<circle cx="50" cy="50" r="40" fill="'+f+'"/>',square:'<rect x="12" y="12" width="76" height="76" fill="'+f+'"/>',triangle:'<polygon points="50,8 92,90 8,90" fill="'+f+'"/>',star:'<polygon points="50,5 61,38 96,38 68,59 79,93 50,72 21,93 32,59 4,38 39,38" fill="'+f+'"/>'})[k]+'</svg>'}
+function cnt(e,n){var h='<span class="cnt"'+(n>5?' style="font-size:20px"':'')+'>';for(var i=0;i<n;i++)h+=e+(i===4?'<br>':'');return h+'</span>'}
+var IT={Pip:'🦜',Tom:'👦🏾',Lily:'👧🏾',red:dot('#e53935'),blue:dot('#1e66d0'),yellow:dot('#fdd835'),green:dot('#43a047'),orange:dot('#fb8c00'),pink:dot('#f48fb1'),
+one:cnt('🍎',1),two:cnt('🍎',2),three:cnt('🍎',3),four:cnt('🍎',4),five:cnt('🍎',5),eyes:'👀',nose:'👃🏾',mouth:'👄',hands:'🙌🏾',feet:'🦶🏾',
+cat:'🐱',dog:'🐶',cow:'🐮',hen:'🐔',duck:'🦆',lion:'🦁',apple:'🍎',banana:'🍌',mango:'🥭',pineapple:'🍍',
+six:cnt('⭐',6),seven:cnt('⭐',7),eight:cnt('⭐',8),nine:cnt('⭐',9),ten:cnt('⭐',10),mummy:'👩🏾',daddy:'👨🏾',baby:'👶🏾',brother:'👦🏾',sister:'👧🏾',
+circle:shp('circle'),square:shp('square'),triangle:shp('triangle'),star:shp('star'),ball:'⚽',car:'🚗',teddy:'🧸',
+'T-shirt':'👕',shoes:'👟',hat:'👒',sunny:'☀️',rainy:'🌧️'};
+IT['orange ']='🍊';
+var GW={1:['Pip','Tom','Lily'],2:['red','blue','yellow','green','orange','pink'],3:['one','two','three','four','five'],4:['eyes','nose','mouth','hands','feet'],
+5:['cat','dog','cow','hen','duck','lion'],6:['apple','banana','orange ','mango','pineapple'],7:['six','seven','eight','nine','ten'],8:['mummy','daddy','baby','brother','sister'],
+9:['circle','square','triangle','star'],10:['ball','car','teddy','cat','dog'],11:['T-shirt','shoes','hat','sunny','rainy'],12:['cat','lion','red','blue','apple','car','three']};
+function rounds(w){var L=GW[w.n]||[],no=L.length<4?L.length:4;
+  return shuffle(L).slice(0,6).map(function(x){var d=shuffle(L.filter(function(y){return y!==x})).slice(0,no-1);return{t:x.trim(),k:x,o:shuffle([x].concat(d))}})}
 function home(){
   var h='<div class="card hero"><img src="/cours/kids/persos.jpg" alt="Pip, Tom et Lily"></div><div class="card"><h1>Hello! 👋</h1><p style="margin:6px 0 0">Avec <b>Pip</b> le perroquet, <b>Tom</b> et <b>Lily</b>, votre enfant découvre l\'anglais en chantant et en jouant. Chaque semaine : une vidéo, des mots qui parlent, un chant, un jeu et une page du livre.</p><p style="margin:12px 0 0"><b>⭐ '+nDone()+' étoiles</b> · progression '+pct()+'%</p><div class="bar"><i style="width:'+pct()+'%"></i></div><a class="btn b-d" href="/cours/kids/livre-enfant.pdf" target="_blank">📕 Mon livre d\'anglais (à imprimer)</a>'+(localStorage.getItem('wec_coach')?'<a class="btn b-g" href="/cours/kids/guide-coach.pdf" target="_blank">🧑‍🏫 Guide du coach (déroulé des 24 leçons)</a>':'')+'</div><div class="card"><h2>📅 Les 12 semaines</h2>';
   W.forEach(function(w){var d=(PR[w.n]||[]).length;h+='<div class="wk" data-n="'+w.n+'"><span class="num">'+(d===STEPS.length?'✅':w.n)+'</span><span style="flex:1"><b>'+esc(w.t)+'</b><br><span class="muted">'+esc(w.fr)+(VID[w.n]?' · 🎬':'')+' · '+'⭐'.repeat(d)+'<span style="opacity:.25">'+'⭐'.repeat(STEPS.length-d)+'</span></span></span><span>›</span></div>'});
@@ -77,9 +86,9 @@ function refreshOk(k){var b=document.querySelector('[data-ok="'+k+'"]');if(b&&!b
 function bravo(){play(FB[3]);$('bv').innerHTML='<div class="big">🦜🏆</div><p class="say">Yay! Well done!</p><p class="muted">Bravo ! Pip est très fier de votre enfant.</p>'}
 function game(w,r,R,st){var g=$('gm');if(!g)return;
   if(r>=R.length){mark(w.n,'j');play(FB[0]);g.innerHTML='<h2>👂 4. Écoute et touche</h2><div class="big">🎉</div><p class="say">Well done!</p><div class="stars">'+'⭐'.repeat(st)+'</div><button class="btn b-g" id="ag">🔁 Rejouer</button>';$('ag').onclick=function(){game(w,0,rounds(w),0)};return}
-  var x=R[r];g.innerHTML='<h2>👂 4. Écoute et touche</h2><p class="muted" style="margin:0">Touchez 🔊 : votre enfant écoute et touche la bonne image.</p><button class="btn b-d" id="ls" style="font-size:20px">🔊 '+esc(x.t)+'</button><div class="opts">'+x.o.map(function(e){return '<div class="op" data-e="'+e+'">'+e+'</div>'}).join('')+'</div><p class="muted">Image '+(r+1)+' / '+R.length+'</p><div class="stars">'+'⭐'.repeat(st)+'</div>';
+  var x=R[r];g.innerHTML='<h2>👂 4. Écoute et touche</h2><p class="muted" style="margin:0">Touchez 🔊 : votre enfant écoute et touche la bonne image.</p><button class="btn b-d" id="ls" style="font-size:20px">🔊 '+esc(x.t)+'</button><div class="opts">'+x.o.map(function(k){return '<div class="op" data-e="'+esc(k)+'">'+IT[k]+'</div>'}).join('')+'</div><p class="muted">Image '+(r+1)+' / '+R.length+'</p><div class="stars">'+'⭐'.repeat(st)+'</div>';
   $('ls').onclick=function(){sayWord(x.t)};setTimeout(function(){sayWord(x.t)},300);var tries=0;
-  [].forEach.call(g.querySelectorAll('.op'),function(o){o.onclick=function(){if(o.dataset.e===x.e){o.classList.add('good');play(FB[tries?1:0]);setTimeout(function(){game(w,r+1,R,st+(tries?0:1))},1300)}else{tries++;o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');play(FB[2])}}})
+  [].forEach.call(g.querySelectorAll('.op'),function(o){o.onclick=function(){if(o.dataset.e===x.k){o.classList.add('good');play(FB[tries?1:0]);setTimeout(function(){game(w,r+1,R,st+(tries?0:1))},1300)}else{tries++;o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');play(FB[2])}}})
 }
 window.onhashchange=function(){if(!W.length)return;var m=location.hash.match(/w(\d+)/);m?week(+m[1]):home()};
 function lock(){app.innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>English for Little Ones</h1><p>L\'anglais en s\'amusant pour les enfants de <b>3 à 5 ans</b> : 12 semaines de vidéos animées, chants et jeux, avec Coach Winner.</p><p class="muted">Cet espace est réservé aux familles inscrites. Entrez le code personnel donné par Coach Winner.</p><a class="btn b-d" href="/appli/student/">🔑 J\'ai un code</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour Coach Winner, je souhaite inscrire mon enfant au programme English for Little Ones.')+'">💬 Inscrire mon enfant</a></div>'}
