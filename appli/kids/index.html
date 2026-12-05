@@ -12,28 +12,76 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 .chant{white-space:pre-wrap;background:#fffaf0;border-left:4px solid var(--a);padding:10px 12px;font-style:italic;border-radius:8px}.home{background:#f2fbf5;border-left:4px solid var(--ok);padding:10px 12px;border-radius:8px}
 .btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}.b-d{background:var(--d);color:#fff}.b-g{background:var(--soft);color:var(--d)}.wa{background:#25D366;color:#fff}
 .muted{color:#666a80;font-size:13.5px}.soon{background:var(--soft);border-radius:12px;padding:20px;text-align:center;color:#666a80}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.st{font-size:13px;padding:6px 10px;border-radius:20px;background:var(--soft);color:#666a80}.st.ok{background:#e3f6ea;color:var(--ok);font-weight:700}
+.bar{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--ok));border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.wc{border:2px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;background:#fff;user-select:none;transition:transform .15s}.wc:active{transform:scale(.94)}.wc .e{font-size:44px;line-height:1.2}.wc b{display:block;color:var(--d);font-size:16px}.wc.seen{border-color:var(--ok);background:#f2fbf5}
+.game{text-align:center}.say{font-size:22px;font-weight:800;color:var(--d);margin:6px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.op{font-size:64px;border:3px solid var(--line);border-radius:22px;background:#fff;padding:10px 0;cursor:pointer;user-select:none}.op.good{border-color:var(--ok);background:#e3f6ea;animation:pop .4s}.op.bad{animation:shake .4s;border-color:var(--p)}
+.stars{font-size:26px;letter-spacing:4px;min-height:34px}.big{font-size:70px;animation:pop .6s}.done{background:#e3f6ea;color:var(--ok);font-weight:800}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style></head><body>
 <div class="top"><span>🦜 English for Little Ones</span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
+<script src="/programmes.js"></script>
 <script>
 var VID={1:'/pub/kids/w1_hello.mp4',2:'/pub/kids/w2_colours.mp4',3:'/pub/kids/w3_numbers.mp4'};
 var W=[],$=function(i){return document.getElementById(i)},app=$('app');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var me=null,ok=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');ok=!!localStorage.getItem('wec_coach')||(me&&me.prog==='kids')}catch(e){}
+var STEPS=[['v','🎬','Vidéo'],['m','👀','Mots'],['c','🎵','Chant'],['j','👂','Jeu'],['l','🖍️','Livre'],['i','⭐','I can']];
+var PR={};try{PR=JSON.parse(localStorage.getItem('wec_kids')||'{}')}catch(e){}
+function isDone(n,k){return (PR[n]||[]).indexOf(k)>=0}
+function nDone(){var t=0;for(var n in PR)t+=PR[n].length;return t}
+function pct(){return Math.round(100*nDone()/(W.length*STEPS.length||72))}
+function mark(n,k){if(isDone(n,k))return;(PR[n]=PR[n]||[]).push(k);try{localStorage.setItem('wec_kids',JSON.stringify(PR))}catch(e){}
+  var el=document.querySelector('.st[data-k="'+k+'"]');if(el)el.classList.add('ok');var w=W[n-1],st=STEPS.filter(function(s){return s[0]===k})[0];
+  send({etape:'cours',lecon:'Week '+n+' – '+w.t,detail:st[2]+(PR[n].length===STEPS.length?' · semaine terminée ✅':'')})}
+function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||localStorage.getItem('wec_coach'))return;
+  o.type='suivi';o.code=me.code;o.nom=me.nom||'';o.programme='English for Little Ones';o.email=me.email||'';o.date=new Date().toISOString();o.avancement=pct()+'%';
+  try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
+// voix (ElevenLabs) : un fichier par mot ; silence si le fichier manque
+var AUD={},FB=['/cours/kids/audio/fb_0.mp3','/cours/kids/audio/fb_1.mp3','/cours/kids/audio/fb_2.mp3','/cours/kids/audio/fb_3.mp3','/cours/kids/audio/fb_4.mp3'];
+function key(t){return String(t).toLowerCase().replace(/[^a-z]/g,'')}
+function buildAud(){W.forEach(function(w){if(w.n>11)return;w.mots.forEach(function(m,i){var k=key(m[0]);if(k&&!AUD[k])AUD[k]='/cours/kids/audio/w'+w.n+'_'+(i+1)+'.mp3'})})}
+var player=new Audio();function play(src){if(!src)return;try{player.pause();player.src=src;player.play().catch(function(){})}catch(e){}}
+function sayWord(t){play(AUD[key(t)])}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+var POOL=['🍎','🚗','⭐','🐱','🔵','⚽','🐟','👟','🌸','🦁','🍌','🧸'];
+function rounds(w){var em=w.em||[],cnt={};w.mots.forEach(function(m,i){cnt[em[i]]=(cnt[em[i]]||0)+1});
+  var uniq=w.mots.map(function(m,i){return{t:m[0],e:em[i]}}).filter(function(x){return x.e&&cnt[x.e]===1&&x.t.length<16});
+  var R=shuffle(uniq).slice(0,5).map(function(x){var others=uniq.filter(function(y){return y.e!==x.e}).map(function(y){return y.e});
+    others=shuffle(others).concat(shuffle(POOL.filter(function(e){return e!==x.e&&others.indexOf(e)<0})));return{t:x.t,e:x.e,o:shuffle([x.e].concat(others.slice(0,3)))}});
+  if(R.length<3)R=(w.ex||[]).map(function(x){return{t:x[0],e:x[1][0],o:shuffle(x[1])}});return R}
 function home(){
-  var h='<div class="card hero"><img src="/cours/kids/persos.jpg" alt="Pip, Tom et Lily"></div><div class="card"><h1>Hello! 👋</h1><p style="margin:6px 0 0">Avec <b>Pip</b> le perroquet, <b>Tom</b> et <b>Lily</b>, votre enfant découvre l\'anglais en chantant et en jouant. Chaque semaine : une vidéo animée, les mots, le chant et un petit jeu à faire à la maison.</p><a class="btn b-d" href="/cours/kids/livre-enfant.pdf" target="_blank">📕 Mon livre d\'anglais (à imprimer)</a>'+(localStorage.getItem('wec_coach')?'<a class="btn b-g" href="/cours/kids/guide-coach.pdf" target="_blank">🧑‍🏫 Guide du coach (déroulé des 24 leçons)</a>':'')+'</div><div class="card"><h2>📅 Les 12 semaines</h2>';
-  W.forEach(function(w){h+='<div class="wk" data-n="'+w.n+'"><span class="num">'+w.n+'</span><span style="flex:1"><b>'+esc(w.t)+'</b><br><span class="muted">'+esc(w.fr)+(VID[w.n]?' · 🎬 vidéo':'')+'</span></span><span>›</span></div>'});
-  app.innerHTML=h+'</div>';[].forEach.call(document.querySelectorAll('.wk'),function(b){b.onclick=function(){week(+b.dataset.n)}});scrollTo(0,0)
+  var h='<div class="card hero"><img src="/cours/kids/persos.jpg" alt="Pip, Tom et Lily"></div><div class="card"><h1>Hello! 👋</h1><p style="margin:6px 0 0">Avec <b>Pip</b> le perroquet, <b>Tom</b> et <b>Lily</b>, votre enfant découvre l\'anglais en chantant et en jouant. Chaque semaine : une vidéo, des mots qui parlent, un chant, un jeu et une page du livre.</p><p style="margin:12px 0 0"><b>⭐ '+nDone()+' étoiles</b> · progression '+pct()+'%</p><div class="bar"><i style="width:'+pct()+'%"></i></div><a class="btn b-d" href="/cours/kids/livre-enfant.pdf" target="_blank">📕 Mon livre d\'anglais (à imprimer)</a>'+(localStorage.getItem('wec_coach')?'<a class="btn b-g" href="/cours/kids/guide-coach.pdf" target="_blank">🧑‍🏫 Guide du coach (déroulé des 24 leçons)</a>':'')+'</div><div class="card"><h2>📅 Les 12 semaines</h2>';
+  W.forEach(function(w){var d=(PR[w.n]||[]).length;h+='<div class="wk" data-n="'+w.n+'"><span class="num">'+(d===STEPS.length?'✅':w.n)+'</span><span style="flex:1"><b>'+esc(w.t)+'</b><br><span class="muted">'+esc(w.fr)+(VID[w.n]?' · 🎬':'')+' · '+'⭐'.repeat(d)+'<span style="opacity:.25">'+'⭐'.repeat(STEPS.length-d)+'</span></span></span><span>›</span></div>'});
+  app.innerHTML=h+'</div>';[].forEach.call(document.querySelectorAll('.wk'),function(b){b.onclick=function(){location.hash='w'+b.dataset.n}});scrollTo(0,0)
 }
-function week(n){var w=W[n-1];
-  var h='<div class="card"><p class="muted" style="margin:0">Semaine '+n+'</p><h1>'+esc(w.t)+'</h1><p class="muted" style="margin:2px 0 0">'+esc(w.fr)+' · '+esc(w.obj)+'</p></div>';
-  h+='<div class="card"><h2>🎬 La vidéo</h2>'+(VID[n]?'<video src="'+VID[n]+'" controls playsinline preload="metadata" poster="/cours/kids/persos.jpg"></video><p class="muted">Regardez-la 2 fois dans la semaine : votre enfant répète pendant les pauses.</p>':'<div class="soon">🎨 La vidéo animée de cette semaine arrive bientôt.</div>')+'</div>';
-  h+='<div class="card"><h2>📖 Les mots</h2><table>'+w.mots.map(function(m){return '<tr><td><b>'+esc(m[0])+'</b><br><span class="pron">'+esc(m[1])+'</span></td><td>'+esc(m[2])+'</td></tr>'}).join('')+'</table><p class="muted">La prononciation est écrite comme on la dit en français.</p></div>';
-  h+='<div class="card"><h2>🎵 Le chant</h2><div class="chant">'+esc(w.chant)+'</div></div>';
-  h+='<div class="card"><h2>🏠 À la maison</h2><div class="home">'+esc(w.maison)+'</div><h3>🎲 Un jeu à faire ensemble</h3><p style="margin:0">'+esc(w.jeu2)+'</p></div>';
+function okBtn(k,label){return '<button class="btn b-g'+(isDone(CUR,k)?' done':'')+'" data-ok="'+k+'">'+(isDone(CUR,k)?'✅ ':'')+label+'</button>'}
+var CUR=0;
+function week(n){var w=W[n-1];CUR=n;
+  var h='<div class="card"><p class="muted" style="margin:0">Semaine '+n+'</p><h1>'+esc(w.t)+'</h1><p class="muted" style="margin:2px 0 0">'+esc(w.fr)+' · '+esc(w.obj)+'</p><div class="steps">'+STEPS.map(function(s){return '<span class="st'+(isDone(n,s[0])?' ok':'')+'" data-k="'+s[0]+'">'+s[1]+' '+s[2]+'</span>'}).join('')+'</div></div>';
+  h+='<div class="card"><h2>🎬 1. La vidéo</h2>'+(VID[n]?'<video id="vd" src="'+VID[n]+'" controls playsinline preload="metadata" poster="/cours/kids/persos.jpg"></video><p class="muted">Regardez-la 2 fois dans la semaine : votre enfant répète pendant les pauses.</p>':'<div class="soon">🎨 La vidéo animée de cette semaine arrive bientôt. En attendant, chantez le chant ci-dessous.</div>')+okBtn('v','On a regardé la vidéo')+'</div>';
+  h+='<div class="card"><h2>👀 2. Les mots qui parlent</h2><p class="muted" style="margin-top:0">Votre enfant touche chaque image : il écoute et répète à voix haute.</p><div class="cards">'+w.mots.map(function(m,i){return '<div class="wc" data-i="'+i+'"><div class="e">'+((w.em||[])[i]||'🔊')+'</div><b>'+esc(m[0])+'</b><span class="pron">'+esc(m[1])+'</span><br><span class="muted">'+esc(m[2])+'</span></div>'}).join('')+'</div></div>';
+  h+='<div class="card"><h2>🎵 3. Le chant</h2><div class="chant">'+esc(w.chant)+'</div><p class="muted">Chantez ensemble en faisant les gestes.</p>'+okBtn('c','On a chanté ensemble')+'</div>';
+  h+='<div class="card game" id="gm"></div>';
+  h+='<div class="card"><h2>🖍️ 5. Le livre et la maison</h2><p style="margin-top:0">Faites la page de la semaine '+n+' dans <a href="/cours/kids/livre-enfant.pdf" target="_blank">le livre</a> (colorier, dessiner, tracer).</p><div class="home">'+esc(w.maison)+'</div><h3>🎲 Un jeu à faire ensemble</h3><p style="margin:0">'+esc(w.jeu2)+'</p>'+okBtn('l','On a fait la page du livre')+'</div>';
+  h+='<div class="card" style="text-align:center"><h2>⭐ 6. I can!</h2><p style="margin:0">Votre enfant montre ce qu\'il sait, puis il gagne son étoile :</p><p class="say">« '+esc(w.can||w.obj)+' »</p>'+okBtn('i','⭐ Mon enfant a gagné son étoile')+'<div id="bv"></div></div>';
   h+='<div class="card">'+(n<12?'<button class="btn b-d" id="nx">Semaine '+(n+1)+' →</button>':'')+'<button class="btn b-g" id="bk">← Toutes les semaines</button></div>';
-  app.innerHTML=h;scrollTo(0,0);$('bk').onclick=home;if($('nx'))$('nx').onclick=function(){week(n+1)}
+  app.innerHTML=h;scrollTo(0,0);$('bk').onclick=function(){location.hash=''};if($('nx'))$('nx').onclick=function(){location.hash='w'+(n+1)};
+  if($('vd'))$('vd').addEventListener('ended',function(){mark(n,'v');refreshOk('v')});
+  var seen={};[].forEach.call(document.querySelectorAll('.wc'),function(c){c.onclick=function(){var i=+c.dataset.i;sayWord(w.mots[i][0]);c.classList.add('seen');seen[i]=1;if(Object.keys(seen).length===w.mots.length)mark(n,'m')}});
+  [].forEach.call(document.querySelectorAll('[data-ok]'),function(b){b.onclick=function(){var k=b.dataset.ok;mark(n,k);refreshOk(k);if(k==='i')bravo()}});
+  game(w,0,rounds(w),0)
 }
+function refreshOk(k){var b=document.querySelector('[data-ok="'+k+'"]');if(b&&!b.classList.contains('done')){b.classList.add('done');b.innerHTML='✅ '+b.innerHTML}}
+function bravo(){play(FB[3]);$('bv').innerHTML='<div class="big">🦜🏆</div><p class="say">Yay! Well done!</p><p class="muted">Bravo ! Pip est très fier de votre enfant.</p>'}
+function game(w,r,R,st){var g=$('gm');if(!g)return;
+  if(r>=R.length){mark(w.n,'j');play(FB[0]);g.innerHTML='<h2>👂 4. Écoute et touche</h2><div class="big">🎉</div><p class="say">Well done!</p><div class="stars">'+'⭐'.repeat(st)+'</div><button class="btn b-g" id="ag">🔁 Rejouer</button>';$('ag').onclick=function(){game(w,0,rounds(w),0)};return}
+  var x=R[r];g.innerHTML='<h2>👂 4. Écoute et touche</h2><p class="muted" style="margin:0">Touchez 🔊 : votre enfant écoute et touche la bonne image.</p><button class="btn b-d" id="ls" style="font-size:20px">🔊 '+esc(x.t)+'</button><div class="opts">'+x.o.map(function(e){return '<div class="op" data-e="'+e+'">'+e+'</div>'}).join('')+'</div><p class="muted">Image '+(r+1)+' / '+R.length+'</p><div class="stars">'+'⭐'.repeat(st)+'</div>';
+  $('ls').onclick=function(){sayWord(x.t)};setTimeout(function(){sayWord(x.t)},300);var tries=0;
+  [].forEach.call(g.querySelectorAll('.op'),function(o){o.onclick=function(){if(o.dataset.e===x.e){o.classList.add('good');play(FB[tries?1:0]);setTimeout(function(){game(w,r+1,R,st+(tries?0:1))},1300)}else{tries++;o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');play(FB[2])}}})
+}
+window.onhashchange=function(){if(!W.length)return;var m=location.hash.match(/w(\d+)/);m?week(+m[1]):home()};
 function lock(){app.innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>English for Little Ones</h1><p>L\'anglais en s\'amusant pour les enfants de <b>3 à 5 ans</b> : 12 semaines de vidéos animées, chants et jeux, avec Coach Winner.</p><p class="muted">Cet espace est réservé aux familles inscrites. Entrez le code personnel donné par Coach Winner.</p><a class="btn b-d" href="/appli/student/">🔑 J\'ai un code</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour Coach Winner, je souhaite inscrire mon enfant au programme English for Little Ones.')+'">💬 Inscrire mon enfant</a></div>'}
-if(!ok)lock();else fetch('/cours/kids/data.json').then(function(r){return r.json()}).then(function(d){W=d;var m=location.hash.match(/w(\d+)/);m?week(+m[1]):home()}).catch(function(){app.innerHTML='<div class="card">Connexion impossible. Réessayez.</div>'});
+if(!ok)lock();else fetch('/cours/kids/data.json').then(function(r){return r.json()}).then(function(d){W=d;buildAud();onhashchange()}).catch(function(){app.innerHTML='<div class="card">Connexion impossible. Réessayez.</div>'});
 </script></body></html>
