@@ -453,6 +453,28 @@ function hero(){
     '<div class="stats">'+(G.stats||[]).map(function(s){return '<div><b>'+esc(s.n)+'</b><span>'+esc(s.l)+'</span></div>';}).join('')+'</div>'+
     '</div></div></section>';
 }
+function miniClub(prog,mode){var id='mc'+Math.random().toString(36).slice(2,8),pv=mode==='prevenir';
+  return '<div class="card mini-club" data-prog="'+esc(prog||'')+'" data-mode="'+(pv?'prevenir':'gratuit')+'" id="'+id+'" style="margin-top:16px;background:#fff;color:#1d1d2b;border-radius:16px;padding:16px;text-align:left'+(pv?';display:none':'')+'">'+
+    '<b style="display:block;font-size:16px;margin-bottom:4px">'+(pv?'🔔 Être prévenu(e) de la prochaine session':'🎁 Pas encore prêt(e) ? Commencez gratuitement dès aujourd\'hui avec l\'application')+'</b>'+
+    '<span style="font-size:13.5px;color:#666a80">'+(pv?'Laissez vos coordonnées : vous recevrez l\'annonce par email en priorité.':'Leçons gratuites par email, test de niveau et accès à l\'appli. Vous serez aussi prévenu(e) des prochaines sessions.')+'</span>'+
+    '<input class="mc-n" placeholder="Nom et prénom" autocomplete="name" style="display:block;width:100%;margin-top:10px;padding:11px;border:1.5px solid #e3e5ef;border-radius:10px;font-size:16px">'+
+    '<input class="mc-t" placeholder="Numéro WhatsApp" type="tel" inputmode="tel" style="display:block;width:100%;margin-top:8px;padding:11px;border:1.5px solid #e3e5ef;border-radius:10px;font-size:16px">'+
+    '<input class="mc-e" placeholder="Email" type="email" inputmode="email" style="display:block;width:100%;margin-top:8px;padding:11px;border:1.5px solid #e3e5ef;border-radius:10px;font-size:16px">'+
+    '<p class="mc-err" style="color:#B83A35;font-weight:700;display:none;margin:8px 0 0"></p>'+
+    '<button type="button" class="btn btn-red mc-go" style="margin-top:10px;width:100%">'+(pv?'🔔 Me prévenir':'🎁 Commencer gratuitement')+'</button></div>';}
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest&&ev.target.closest('.mc-open');if(t){ev.preventDefault();var b=document.getElementById(t.getAttribute('data-for'));if(b){b.style.display='block';b.scrollIntoView({behavior:'smooth',block:'center'});}return;}
+  var g=ev.target.closest&&ev.target.closest('.mc-go');if(!g)return;var box=g.closest('.mini-club'),q=function(c){return box.querySelector(c)},err=q('.mc-err');
+  var d={type:'club',nom:q('.mc-n').value.trim(),tel:q('.mc-t').value.trim(),email:q('.mc-e').value.trim(),niveau:'',objectif:'',commune:''};
+  var pv=box.getAttribute('data-mode')==='prevenir',pg=box.getAttribute('data-prog');d.profil=pv?'prevenir':'programme';d.programme=pg;d.source='site | profil:'+(pv?'prevenir':'programme')+(pg?' | prog:'+pg:'');
+  if(d.nom.length<2||d.tel.replace(/\D/g,'').length<8||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.";err.style.display='block';return}
+  err.style.display='none';g.disabled=true;g.textContent='⏳ …';
+  fetch((window.CENTRE||{}).suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)throw 0;
+    try{localStorage.setItem('wec_club',JSON.stringify({nom:d.nom,email:d.email,cadeau:r.cadeau||'',wa:r.wa||''}))}catch(x){}
+    box.innerHTML='<b style="font-size:16px">🎉 C\'est noté, '+esc(d.nom.split(' ')[0])+' !</b><p style="margin:6px 0 0">'+(pv?'Vous serez prévenu(e) en priorité par email.':'Un email de bienvenue vient de partir, avec votre première leçon gratuite.')+'</p>'+(r.wa?'<a class="btn btn-wa" style="margin-top:10px;display:inline-block" target="_blank" rel="noopener" href="'+r.wa+'">💬 Rejoindre le groupe WhatsApp</a>':'')+'<a class="btn btn-ghost" style="margin-top:10px;display:inline-block;color:#2F3480" href="appli/">📱 Ouvrir l\'appli gratuite</a>';
+    if(window.wecTrack)try{wecTrack('Lead',{content_name:pv?'prevenir':'club_gratuit'})}catch(x){}
+  }).catch(function(){g.disabled=false;g.textContent=pv?'🔔 Me prévenir':'🎁 Commencer gratuitement';err.textContent='La connexion a échoué. Réessayez.';err.style.display='block'});
+});
 function secSpot(){
   var o=currentProg(); if(!o) return '';
   var it=o.it, F=DATA.specialFeatured||{}, img=it.image||it.cover||(slugOf(F)===slugOf(it)?F.image:'')||'';
@@ -460,7 +482,7 @@ function secSpot(){
   return '<section class="spot" id="p-'+esc(slugOf(it))+'"><div class="wrap"><div class="spot-in"><div><span class="label">'+esc(o.kind)+'</span><h1>'+esc(it.title)+'</h1>'+(it.audience?'<span class="badge">'+esc(it.audience)+'</span>':'')+(it.level?'<span class="badge">Niveau '+esc(it.level)+'</span>':'')+
     (it.price?'<span class="price" style="display:block;margin-top:12px">'+esc(it.price)+'</span>':'')+
     '<div class="hero-cta" style="margin-top:8px"><a class="btn btn-red" target="_blank" rel="noopener" href="'+wa(msg)+'">Je m\'inscris sur WhatsApp</a><a class="btn btn-ghost" href="'+mail('Inscription : '+it.title,msg)+'">Par email</a><a class="btn btn-ghost" href="#test">Tester mon niveau</a></div>'+
-    '<p style="margin-top:18px">'+nl(it.desc)+'</p>'+
+    '<p style="margin-top:18px">'+nl(it.desc)+'</p>'+miniClub(it.title,'gratuit')+
     '<p class="note" style="color:#b9c2d6;margin-top:16px">Découvrez ci-dessous tout Winners\' English Center : nos services, nos vidéos et notre fondateur.</p></div>'+
     (img?'<div class="media"><img src="'+safeUrl(img)+'" alt=""></div>':'')+'</div></div></section>';
 }
@@ -617,7 +639,7 @@ function secPromo(){
       '<div class="pm-amount">'+(P.prixBarre?'<s>'+fcfa(P.prixBarre)+'</s> ':'')+'<b>'+fcfa(P.prix)+'</b></div>'+
       '<p>'+esc(P.paiementTexte||'')+'</p><p class="pm-dead">⏳ Inscriptions jusqu\'au '+esc(jourFr(P.inscriptions[1]))+'</p>'+
       '<div class="row-btns" style="justify-content:flex-start"><a class="btn btn-red" onclick="window.wecTrack&&wecTrack(\'InitiateCheckout\',{content_name:\'formulaire_inscription\'})" href="/inscription/?p='+encodeURIComponent(P.id)+'">📝 Je m\'inscris (formulaire)</a><a class="btn btn-wa" target="_blank" rel="noopener" href="'+wa(msg)+'">Je réserve ma place sur WhatsApp</a><a class="btn btn-ghost" href="brochure.pdf" download>📄 Brochure PDF</a></div>'+payBlock(P)+'</div>'
-    :'<div class="pm-price"><span class="label">Programme en cours</span><p>Les inscriptions sont closes. Écris-nous pour être prévenu(e) en premier de la prochaine session.</p><div class="row-btns" style="justify-content:flex-start"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+wa("Bonjour Coach Winner ! Je veux être prévenu(e) de la prochaine session.")+'">Me prévenir</a></div></div>';
+    :'<div class="pm-price"><span class="label">Programme en cours</span><p>Les inscriptions sont closes. Écris-nous pour être prévenu(e) en premier de la prochaine session.</p><div class="row-btns" style="justify-content:flex-start"><a class="btn btn-wa mc-open" href="#" data-for="'+(window.__mcp='mcp'+Date.now())+'">🔔 Me prévenir</a></div>'+miniClub(P.nom,'prevenir').replace(/id="mc[a-z0-9]+"/,'id="'+window.__mcp+'"')+'</div>';
   return '<section class="sec pm" id="promo"><div class="wrap"><div class="pm-in">'+
     '<div class="pm-txt"><span class="label">Programme du moment</span><h2>'+esc((P.emoji?P.emoji+' ':'')+P.nom)+'</h2>'+
     '<p class="pm-duree">'+esc(P.duree||'')+'</p>'+months+

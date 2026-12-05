@@ -392,7 +392,7 @@ function dg(t){return String(t||'').replace(/\D/g,'').slice(-8)}
 function clubGrp(x){var e=String(x.email||'').trim().toLowerCase(),d=dg(x.tel),S=(DATA&&DATA.etudiants)||[];
   if(S.some(function(s){return (e&&String(s.email||'').trim().toLowerCase()===e)||(d.length===8&&dg(s.tel)===d)})||x.statut==='étudiant')return 'Étudiants';
   var m=String(x.source||'').match(/profil:(\w+)/),p=x.profil||(m?m[1]:'');
-  if(/^(ancien)$/.test(p))return 'Anciens étudiants';if(/^(etudiant|étudiant)$/.test(p))return 'Étudiants';
+  if(/^(ancien)$/.test(p))return 'Anciens étudiants';if(p==='prevenir')return 'Attend le prochain programme';if(/^(etudiant|étudiant)$/.test(p))return 'Étudiants';
   var g=clubProg(x);if(g)return 'Programme : '+g;return 'Intéressés'}
 function clubProg(x){if(x.programme)return x.programme;var m=String(x.source||'').match(/prog:([^|]+)/);return m?m[1].trim():''}
 function clubRows(){return (CLUB&&CLUB.club||[]).filter(function(x){var t=(x.nom+' '+x.email+' '+x.tel+' '+x.commune).toLowerCase();
