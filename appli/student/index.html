@@ -1028,7 +1028,7 @@ function sExtra(L,b,sub){
   }
   if(sub==='r'){
     var tf=L.tf||[], ss=sentences(L);
-    box.innerHTML='<p class="q">Partie 1 : vrai ou faux ? (texte « '+esc(L.reading.title)+' »)</p><div id="qz"></div><div id="ord" class="hidden"></div>';
+    box.innerHTML='<details class="model" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:700">📖 Relire le texte « '+esc(L.reading.title)+' »</summary>'+L.reading.paras.map(function(p){return '<p style="margin:8px 0 0">'+esc(p)+'</p>'}).join('')+'</details><p class="q">Partie 1 : vrai ou faux ? (texte « '+esc(L.reading.title)+' »)</p><div id="qz"></div><div id="ord" class="hidden"></div>';
     var g1=0;
     if(!tf.length){document.getElementById('qz').innerHTML='';box.querySelector('.q').classList.add('hidden');setTimeout(order,0)} else mcq(document.getElementById('qz'),tf.map(function(t){return [t[0],['True (vrai)','False (faux)'],t[1]?'True (vrai)':'False (faux)',t[2]]}),function(g,n){g1=g;order()});
     function order(){
@@ -1057,7 +1057,7 @@ function sExtra(L,b,sub){
     }
   }
   if(sub==='l'){
-    box.innerHTML='<p class="muted">Écoutez l\'audio de la leçon et complétez les phrases.</p><audio controls preload="none" src="'+esc(L.audio)+'"></audio><div id="qz"></div>';
+    box.innerHTML='<p class="muted">Écoutez l\'audio de la leçon et complétez les phrases.</p><audio controls preload="none" src="'+esc(L.audio)+'"></audio>'+(L.listening&&L.listening.script?'<details class="model" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">📜 Voir le texte de l\'audio</summary><p style="margin:8px 0 0;white-space:pre-line">'+esc(L.listening.script)+'</p></details>':'')+'<div id="qz"></div>';
     mcq(document.getElementById('qz'),L.gaps.map(function(g){return ['« '+g[0]+' »',g[1],g[2]]}),function(g,n){fin('l',g,n)});
   }
 }
