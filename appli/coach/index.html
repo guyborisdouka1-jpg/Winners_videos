@@ -86,7 +86,7 @@ function dateFr(t){var m=String(t||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);re
 function cp(t,b){var done=function(){if(b){var o=b.textContent;b.textContent='✅ Copié !';setTimeout(function(){b.textContent=o},1500)}};try{navigator.clipboard.writeText(t).then(done,function(){fb(t);done()})}catch(e){fb(t);done()}}
 function fb(t){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy')}catch(e){}x.remove()}
 function login(msg){
-  APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé à Coach Winner. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
+  APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé aux coachs de Winners\' English Center. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
 function load(first){CLUB=null;
