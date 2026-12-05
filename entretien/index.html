@@ -96,6 +96,8 @@ select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px
       <label for="nMail">Votre email</label><input id="nMail" type="email" inputmode="email" autocomplete="email" placeholder="exemple@gmail.com">
       <label for="nFmt">Vous préférez</label>
       <select id="nFmt"><option value="Présentiel (Cocody)">En présentiel à Cocody</option><option value="En ligne">En ligne</option><option value="Peu importe">Peu importe</option></select>
+      <label for="nFor">Formule</label>
+      <select id="nFor"><option>En groupe</option><option>En privé</option><option>Coaching express</option><option>Je ne sais pas encore</option></select>
       <div id="nErr" class="err hidden"></div>
       <button class="btn b-p" id="nGo">✅ Envoyer</button>
       <p class="muted" style="text-align:center">Vos coordonnées restent chez Winners' English Center et ne sont jamais partagées.</p>
@@ -109,7 +111,7 @@ select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px
   </div>
 
   <div class="card price">
-    <b>💳 Tarif</b><br><span class="muted">Communiqué à l'inscription, selon la formule (présentiel ou en ligne).</span>
+    <b>💳 Tarifs</b><br>👥 En groupe : <b>20 000 F</b><br>👤 En privé : <b>40 000 F</b><br>⚡ Coaching express (2 séances juste avant votre entretien) : <b>15 000 F</b><br><span class="muted">Présentiel à Cocody ou en ligne. Livret, audios et attestation inclus.</span>
   </div>
 
   <div class="foot muted">
@@ -126,7 +128,7 @@ select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px
   ["nNom","nTel","nMail"].forEach(function(i){$(i).addEventListener("input",function(){$("nErr").classList.add("hidden")})});
   $("nGo").onclick=function(){
     var prof=FREE?"decouvre":"programme",prog="English for Job Interviews";
-    var d={type:"club",nom:$("nNom").value.trim(),tel:$("nTel").value.trim(),email:$("nMail").value.trim(),commune:"",niveau:"",objectif:"Entretien d'embauche ("+$("nFmt").value+")",profil:prof,programme:prog,source:"entretien | profil:"+prof+" | prog:"+prog+(FREE?" (leçon gratuite)":"")+" | "+$("nFmt").value};
+    var d={type:"club",nom:$("nNom").value.trim(),tel:$("nTel").value.trim(),email:$("nMail").value.trim(),commune:"",niveau:"",objectif:"Entretien d'embauche ("+$("nFmt").value+", "+$("nFor").value+")",profil:prof,programme:prog,source:"entretien | profil:"+prof+" | prog:"+prog+(FREE?" (leçon gratuite)":"")+" | "+$("nFmt").value+" | "+$("nFor").value};
     var e=$("nErr");
     if(d.nom.length<2||d.tel.replace(/\D/g,"").length<8||!okMail(d.email)){e.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.";e.classList.remove("hidden");return}
     var b=this,t=b.textContent;b.disabled=true;b.textContent="⏳ Envoi…";
