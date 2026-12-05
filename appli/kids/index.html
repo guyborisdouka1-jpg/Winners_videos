@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>English for Little Ones — Winners' English Center</title><link rel="icon" href="/img/icon-192.png">
+<title>English for Preschoolers — Winners' English Center</title><link rel="icon" href="/img/icon-192.png">
 <style>
 :root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--soft:#f3f4fa;--line:#e3e5ef}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef7fd;color:#1d1d2b;line-height:1.5}
@@ -19,7 +19,7 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 .dot{display:inline-block;width:70px;height:70px;border-radius:50%;vertical-align:middle}.cnt{font-size:30px;line-height:1.15;display:inline-block}.op{min-height:100px;display:flex;align-items:center;justify-content:center}.stars{font-size:26px;letter-spacing:4px;min-height:34px}.big{font-size:70px;animation:pop .6s}.done{background:#e3f6ea;color:var(--ok);font-weight:800}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style></head><body>
-<div class="top"><span>🦜 English for Little Ones</span><a href="/appli/">← Appli</a></div>
+<div class="top"><span>🦜 English for Preschoolers</span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
 <script src="/programmes.js"></script>
 <script>
@@ -36,7 +36,7 @@ function mark(n,k){if(isDone(n,k))return;(PR[n]=PR[n]||[]).push(k);try{localStor
   var el=document.querySelector('.st[data-k="'+k+'"]');if(el)el.classList.add('ok');var w=W[n-1],st=STEPS.filter(function(s){return s[0]===k})[0];
   send({etape:'cours',lecon:'Week '+n+' – '+w.t,detail:st[2]+(PR[n].length===STEPS.length?' · semaine terminée ✅':'')})}
 function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||localStorage.getItem('wec_coach'))return;
-  o.type='suivi';o.code=me.code;o.nom=me.nom||'';o.programme='English for Little Ones';o.email=me.email||'';o.date=new Date().toISOString();o.avancement=pct()+'%';
+  o.type='suivi';o.code=me.code;o.nom=me.nom||'';o.programme='English for Preschoolers';o.email=me.email||'';o.date=new Date().toISOString();o.avancement=pct()+'%';
   try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
 // voix (ElevenLabs) : un fichier par mot ; silence si le fichier manque
 var AUD={},FB=['/cours/kids/audio/fb_0.mp3','/cours/kids/audio/fb_1.mp3','/cours/kids/audio/fb_2.mp3','/cours/kids/audio/fb_3.mp3','/cours/kids/audio/fb_4.mp3'];
@@ -93,7 +93,7 @@ function game(w,r,R,st){var g=$('gm');if(!g)return;
   [].forEach.call(g.querySelectorAll('.op'),function(o){o.onclick=function(){if(o.dataset.e===x.k){o.classList.add('good');play(FB[tries?1:0]);setTimeout(function(){game(w,r+1,R,st+(tries?0:1))},1300)}else{tries++;o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');play(FB[2])}}})
 }
 window.onhashchange=function(){if(!W.length)return;var m=location.hash.match(/w(\d+)/);m?week(+m[1]):home()};
-function lock(){app.innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>English for Little Ones</h1><p>L\'anglais en s\'amusant pour les enfants de <b>3 à 5 ans</b> : 12 semaines de vidéos animées, chants et jeux, avec Coach Winner.</p><p class="muted">Cet espace est réservé aux familles inscrites. Entrez le code personnel donné par Coach Winner.</p><form id="cf"><input id="cc" placeholder="Votre code (ex. WEC-…)" autocomplete="off" style="width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px;text-transform:uppercase"><button class="btn b-d">🔑 Entrer</button></form><p id="cm" class="muted" style="color:var(--p)"></p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour Coach Winner, je souhaite inscrire mon enfant au programme English for Little Ones.')+'">💬 Inscrire mon enfant</a></div>';$('cf').onsubmit=function(e){e.preventDefault();var c=$('cc').value.trim();if(!c)return;var bt=this.querySelector('button');bt.disabled=true;bt.textContent='⏳…';tryCode(c,function(m){bt.disabled=false;bt.textContent='🔑 Entrer';$('cm').textContent=m})}}
+function lock(){app.innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>English for Preschoolers</h1><p>L\'anglais en s\'amusant pour les enfants de <b>3 à 5 ans</b> : 12 semaines de vidéos animées, chants et jeux, avec Coach Winner.</p><p class="muted">Cet espace est réservé aux familles inscrites. Entrez le code personnel donné par Coach Winner.</p><form id="cf"><input id="cc" placeholder="Votre code (ex. WEC-…)" autocomplete="off" style="width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px;text-transform:uppercase"><button class="btn b-d">🔑 Entrer</button></form><p id="cm" class="muted" style="color:var(--p)"></p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour Coach Winner, je souhaite inscrire mon enfant au programme English for Preschoolers.')+'">💬 Inscrire mon enfant</a></div>';$('cf').onsubmit=function(e){e.preventDefault();var c=$('cc').value.trim();if(!c)return;var bt=this.querySelector('button');bt.disabled=true;bt.textContent='⏳…';tryCode(c,function(m){bt.disabled=false;bt.textContent='🔑 Entrer';$('cm').textContent=m})}}
 function jp(q,cb){var C=window.CENTRE||{},n='kj'+Date.now()+Math.floor(Math.random()*999),sc=document.createElement('script'),t=setTimeout(function(){delete window[n];cb(null)},15000);window[n]=function(d){clearTimeout(t);delete window[n];sc.remove();cb(d)};sc.src=C.suiviURL+'?'+q+'&callback='+n;document.body.appendChild(sc)}
 function tryCode(c,fail){jp('action=login&code='+encodeURIComponent(c),function(d){
   if(d&&d.ok){if(d.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify({code:c.toUpperCase(),nom:d.nom||'',prog:'kids',email:d.email||''}))}catch(e){}location.reload()}else fail('Ce code est celui d\'un autre cours : ouvrez votre espace étudiant sur winnersenglishcenter.com/appli/student/');return}
