@@ -456,16 +456,17 @@ function exComment(S,pct,miss,E){
 function examFinish(k,auto){
   clearInterval(EXTK);
   exData(function(D){var X=D[k],E=isFR(),st=ls(exKey(k));if(!st)return home();
-    var sec={},com={},detail={};
+    var sec={},com={},detail={},ERR=[];
     X.sections.forEach(function(S){
       if(S.id==='s'){var pts=0,max=0,rec=!SRC;S.items.forEach(function(it,i){var r=st.sp[i];max+=5;if(r)pts+=r.pts});
         var p=Math.round(pts/max*200)/10;sec.s=rec?[0,0,'attente']:[p,20,'auto'];com.s=rec?(E?'To be marked by Coach Winner.':'À noter par Coach Winner.'):exComment(S,pts/max,[],E);
         detail.s=S.items.map(function(it,i){var r=st.sp[i]||{};return [r.pts||0,r.n||0,(r.t||'').slice(0,400)]});return}
-      var IT=exItems(S),g=0,miss=[];IT.forEach(function(x){if(exOk(x.it,st.ans[x.key]))g++;else miss.push(x.it.k)});
+      var IT=exItems(S),g=0,miss=[];IT.forEach(function(x){if(exOk(x.it,st.ans[x.key]))g++;else{miss.push(x.it.k);if(ERR.length<40)ERR.push([S.id,String(x.it.q||'').replace(/<[^>]+>/g,''),String(st.ans[x.key]==null?'':st.ans[x.key]),x.it.t?x.it.a[0]:x.it.a])}});
       sec[S.id]=[g,IT.length];com[S.id]=exComment(S,g/IT.length,miss,E);
     });
     var note=0,n=0;for(var s in sec)if(sec[s][1]>0){note+=Math.min(1,sec[s][0]/sec[s][1]);n++}note=n?Math.round(note/n*200)/10:0;
-    var res={ex:k,statut:'fait',sections:sec,commentaires:com,note:note,mention:note>=16?'Très bien':note>=14?'Bien':note>=12?'Assez bien':note>=10?'Passable':'Non admis',attestation:'',coach:'',fait:new Date().toLocaleDateString('fr-FR'),detail:detail};
+    var res={ex:k,statut:'fait',sections:sec,commentaires:com,note:note,mention:note>=16?'Très bien':note>=14?'Bien':note>=12?'Assez bien':note>=10?'Passable':'Non admis',attestation:'',coach:'',fait:new Date().toLocaleDateString('fr-FR'),detail:detail,err:ERR};
+    if(ME.coach&&k==='final'&&note>=10)res.attestation='APERÇU-COACH';
     if(ME.coach){localStorage.removeItem(exKey(k));if(EXREC){EXREC.stop();EXREC=null}return examResult(res,true)}
     APP.innerHTML='<div class="card hero"><h2>⏳ '+(auto?(E?'Time is up! ':'Temps écoulé ! '):'')+(E?'Sending your exam…':'Envoi de votre examen…')+'</h2><p id="exst" style="opacity:.9">'+(E?'Do not close the app.':'Ne fermez pas l\'appli.')+'</p></div>';
     function post(audio){
@@ -493,6 +494,7 @@ function examResult(x,preview){
       h+='<div style="margin:10px 0"><b>'+N[S.id]+'</b> <span class="muted">'+(att?(E?'to be marked by Coach Winner':'à noter par Coach Winner'):S.id==='s'?fmtN(s[0])+' / 20'+(s[2]==='coach'?(E?' (marked by Coach Winner)':' (noté par Coach Winner)'):(E?' (provisional, Coach Winner will check)':' (provisoire, Coach Winner va écouter)')):s[0]+' / '+s[1])+'</span><div class="bar2"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:2px 0">'+esc(cm[S.id]||'')+'</p></div>'});
     h+='</div>';
     if(x.coach)h+='<div class="card" style="border:2px solid var(--a)"><h3>💬 '+(E?'Coach Winner\'s comment':'Le commentaire de Coach Winner')+'</h3><p>'+esc(x.coach)+'</p></div>';
+    h+='<div class="card" style="text-align:center"><h3>📄 '+(E?'My results sheet':'Mon relevé de résultats')+'</h3><p class="muted">'+(E?'Download it and share your progress.':'Téléchargez-le et montrez vos progrès.')+'</p><button class="btn b-d" id="rel">'+(E?'Download my results sheet':'Télécharger mon relevé')+'</button></div>';
     if(x.attestation)h+='<div class="card" style="text-align:center"><h3>🎓 '+(E?'Your certificate is ready!':'Votre attestation est prête !')+'</h3><button class="btn b-a" id="att">'+(E?'See and download my certificate':'Voir et télécharger mon attestation')+'</button></div>';
     else if(x.ex==='final'&&x.note<10)h+='<div class="card"><p>'+(E?'Keep going! Review your lessons and talk to Coach Winner about taking the exam again.':'Courage ! Revoyez vos leçons et parlez avec Coach Winner pour repasser l\'examen.')+'</p></div>';
     if(x.ex==='final'&&x.note>=10)h+='<div class="card"><h3>🚀 '+(E?'And now, the next level!':'Et maintenant, le niveau suivant !')+'</h3><p class="muted">'+(E?'Coach Winner takes you to the next level, in class at Cocody Riviera Palmeraie or online.':'Coach Winner vous accompagne vers le niveau suivant, au cabinet à Cocody Riviera Palmeraie ou en ligne.')+'</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent(E?'Hello Coach Winner, I passed my final exam! I would like to continue with the next level.':'Bonjour Coach Winner, j\'ai réussi mon examen final ! Je voudrais continuer au niveau suivant.')+'">💬 '+(E?'I want to continue':'Je veux continuer')+'</a></div>';
@@ -501,7 +503,25 @@ function examResult(x,preview){
     APP.innerHTML=h;window.scrollTo(0,0);
     document.getElementById('bk').onclick=home;
     var a=document.getElementById('att');if(a)a.onclick=function(){attestation(x)};
+    var rl=document.getElementById('rel');if(rl)rl.onclick=function(){releve(x,X,preview)};
   });
+}
+function releve(x,X,preview){
+  var E=isFR(),N={v:'Vocabulary',r:'Reading',l:'Listening',g:'Grammar',s:'Speaking'},nom=(P.profil&&P.profil.nom)||ME.nom,cm=(x.commentaires&&x.commentaires.c)||x.commentaires||{};
+  var w=window.open('','_blank');if(!w){toast(E?'Allow pop-ups to download.':'Autorisez les fenêtres pour télécharger.');return}
+  var rows=X.sections.map(function(S){var s=(x.sections||{})[S.id];if(!s)return '';var att=s[2]==='attente';return '<tr><td><b>'+N[S.id]+'</b></td><td>'+(att?(E?'to be marked':'à noter'):S.id==='s'?fmtN(s[0])+' / 20':s[0]+' / '+s[1])+'</td><td>'+esc(cm[S.id]||'')+'</td></tr>'}).join('');
+  var err=(x.err||[]).map(function(e){return '<tr><td>'+N[e[0]]+'</td><td>'+esc(e[1])+'</td><td style="color:#B83A35">'+esc(e[2]||'—')+'</td><td style="color:#1f9d55"><b>'+esc(e[3])+'</b></td></tr>'}).join('');
+  var num=preview?'APERÇU':'WEC-R-'+String(ME.code).replace(/[^A-Z0-9]/gi,'').slice(-6)+'-'+x.ex.toUpperCase();
+  w.document.write('<!doctype html><html lang="'+(E?'en':'fr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(E?'Results':'Relevé')+' '+esc(X.titre)+'</title><style>@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;color:#1B1C33;max-width:780px;margin:0 auto;padding:16px}h1{color:#2F3480;margin:0}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}th{background:#2F3480;color:#fff}.big{font-size:40px;font-weight:800;color:#2F3480}.hd{display:flex;align-items:center;gap:14px;border-bottom:4px solid #B83A35;padding-bottom:10px}.hd img{width:70px}.wm{color:#B83A35;font-weight:800}.no{display:inline-block;margin-top:14px}@media print{.no{display:none}}</style></head><body>'+
+    '<div class="hd"><img src="https://winnersenglishcenter.com/logo.png" alt=""><div><h1>'+(E?'Results sheet':'Relevé de résultats')+'</h1><div>Winners\' English Center · Cocody Riviera Palmeraie, Abidjan</div>'+(preview?'<div class="wm">APERÇU / TEST</div>':'')+'</div></div>'+
+    '<p><b>'+(E?'Name':'Nom')+' :</b> '+esc(nom)+'<br><b>'+(E?'Programme':'Programme')+' :</b> '+esc(COURSE.nom)+'<br><b>'+(E?'Exam':'Examen')+' :</b> '+esc(X.titre)+'<br><b>Date :</b> '+esc(x.fait||'')+'<br><b>N° :</b> '+num+'</p>'+
+    '<p><span class="big">'+fmtN(x.note)+' / 20</span> &nbsp; <b>'+esc(x.mention||'')+'</b></p>'+
+    '<h3>'+(E?'Results by part':'Résultats par partie')+'</h3><table><tr><th>'+(E?'Part':'Partie')+'</th><th>Score</th><th>'+(E?'Comment':'Commentaire')+'</th></tr>'+rows+'</table>'+
+    (x.coach?'<h3>'+(E?'Coach Winner\'s comment':'Commentaire de Coach Winner')+'</h3><p>'+esc(x.coach)+'</p>':'')+
+    (err?'<h3>'+(E?'My mistakes and the right answers':'Mes erreurs et les bonnes réponses')+'</h3><table><tr><th>'+(E?'Part':'Partie')+'</th><th>Question</th><th>'+(E?'My answer':'Ma réponse')+'</th><th>'+(E?'Right answer':'Bonne réponse')+'</th></tr>'+err+'</table>':'')+
+    '<p style="margin-top:18px;font-size:13px">'+(E?'Keep going! Coach Winner takes you to the next level: ':'Continuez ! Coach Winner vous accompagne vers le niveau suivant : ')+'winnersenglishcenter.com · WhatsApp 07 67 03 72 84</p>'+
+    '<button class="no" onclick="print()">🖨️ '+(E?'Print / save as PDF':'Imprimer / enregistrer en PDF')+'</button></body></html>');
+  w.document.close();
 }
 function attestation(x){
   var E=isFR(),nom=(P.profil&&P.profil.nom)||ME.nom,url='https://winnersenglishcenter.com/appli/?verif='+encodeURIComponent(x.attestation);
