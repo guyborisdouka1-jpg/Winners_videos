@@ -16,7 +16,7 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 <div class="top"><span>🦜 English for Little Ones</span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
 <script>
-var VID={1:'/pub/kids/w1_hello.mp4'};
+var VID={1:'/pub/kids/w1_hello.mp4',2:'/pub/kids/w2_colours.mp4',3:'/pub/kids/w3_numbers.mp4'};
 var W=[],$=function(i){return document.getElementById(i)},app=$('app');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var me=null,ok=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');ok=!!localStorage.getItem('wec_coach')||(me&&me.prog==='kids')}catch(e){}
