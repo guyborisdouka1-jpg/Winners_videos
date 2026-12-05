@@ -54,19 +54,20 @@ input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radiu
 .mod{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.mod .card{max-width:460px;width:100%;max-height:90vh;overflow:auto}
 textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
 .lb{display:block;font-weight:700;margin:12px 0 6px}
+body.adj .own{display:none!important}
 </style>
 </head>
 <body>
 <div class="top">
   <img src="logo.png" alt="">
   <div><b>ESPACE COACH</b><span>Suivi des étudiants · Winners' English Center</span></div>
-  <a href="/appli/parcours/" style="color:#fff;font-size:13px;margin-right:10px;white-space:nowrap">📚 Mon parcours</a>
+  <a href="/appli/parcours/" class="own" style="color:#fff;font-size:13px;margin-right:10px;white-space:nowrap">📚 Mon parcours</a>
   <a href="#" id="out" style="display:none">Se déconnecter</a>
 </div>
 <main id="app"></main>
 <script src="programmes.js"></script>
 <script>
-var C=window.CENTRE||{}, APP=document.getElementById('app'), KEY='', DATA=null, DEMS=null, F={c:'',q:'',s:'retard'}, TAB='etu', VIDS=[];
+var C=window.CENTRE||{}, APP=document.getElementById('app'), KEY='', ROLE='', CNOM='', DATA=null, DEMS=null, F={c:'',q:'',s:'retard'}, TAB='etu', VIDS=[];
 var SITE='https://winnersenglishcenter.com/', STU=SITE+'appli/student/';
 var ET={voc:'Vocabulaire',read:'Lecture',listen:'Écoute',gram:'Grammaire',write:'Écriture',speak:'Oral & devoir',extra:'Approfondissement',pron:'Prononciation',oral:'Oral',trous:'Textes à trous',devoir:'Devoir écrit',rep:'Écouter et répéter',zl:'Leçon & exercices',zx:'Exercices supplémentaires',zq:'Mini-quiz',zb:'Bilan',connexion:'Première connexion',texte:'Texte écrit',cours:'A eu cours',imprime:'A imprimé',micro:'Exercice au micro'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -94,7 +95,7 @@ function load(first){CLUB=null;
   api('action=coach',function(d){
     if(!d){if(DATA){render();return}login('Impossible de joindre le suivi. Vérifiez votre connexion internet.');return}
     if(!d.ok){ls('wec_coach',null);login(first?'Code incorrect.':'');return}
-    ls('wec_coach',KEY);DATA=d;document.getElementById('out').style.display='';render();
+    ls('wec_coach',KEY);DATA=d;ROLE=d.role||'owner';CNOM=d.coachNom||'';document.body.classList.toggle('adj',ROLE==='adjoint');document.getElementById('out').style.display='';render();
     api('action=videos',function(v){VIDS=(v&&v.videos)||[];if(TAB==='etu')render()});
     api('action=demandes',function(v){if(v&&v.ok){DEMS=v.demandes;render()}});
     loadEx(render);
@@ -108,7 +109,8 @@ function nouveaux(){var lim=Date.now()-30*864e5;return actifs().filter(function(
 function demOpen(){return (DEMS||[]).filter(function(d){return !/^(Inscrit|Supprim|Annul)/i.test(d.statut)})}
 function render(){
   var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['all','📣 Message à tous',''],['vcf','📇 Contacts','']];
-  var h='<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
+  if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'});if(TAB!=='etu'&&TAB!=='exa')TAB='etu'}
+  var h=(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
@@ -122,7 +124,7 @@ function paneEtu(P){
   var k={tot:L.length,g:0,o:0,r:0};L.forEach(function(s){var e=etat(s)[0];if(e==='g')k.g++;else if(e==='o')k.o++;else k.r++});
   var V=L.filter(function(s){return(!F.c||s.cours===F.c)&&(!F.q||(s.nom+' '+s.tel+' '+s.code).toLowerCase().indexOf(F.q.toLowerCase())>=0)});
   V.sort(function(a,b){if(F.s==='nom')return String(a.nom).localeCompare(b.nom);if(F.s==='av')return parseFloat(b.av)-parseFloat(a.av);var ja=a.last?+a.jours:9999,jb=b.last?+b.jours:9999;return jb-ja});
-  var h='<button class="btn b-d" id="add" style="margin:0 0 12px">➕ Ajouter un étudiant (créer son code)</button><div id="addf"></div><div class="kpis"><div class="kpi"><b>'+k.tot+'</b><span>étudiants</span></div><div class="kpi g"><b>'+k.g+'</b><span>actifs (≤ 3 j)</span></div><div class="kpi o"><b>'+k.o+'</b><span>à relancer (4-6 j)</span></div><div class="kpi r"><b>'+k.r+'</b><span>décrochés / pas commencé</span></div></div>';
+  var h='<button class="btn b-d own" id="add" style="margin:0 0 12px">➕ Ajouter un étudiant (créer son code)</button><div id="addf"></div><div class="kpis"><div class="kpi"><b>'+k.tot+'</b><span>étudiants</span></div><div class="kpi g"><b>'+k.g+'</b><span>actifs (≤ 3 j)</span></div><div class="kpi o"><b>'+k.o+'</b><span>à relancer (4-6 j)</span></div><div class="kpi r"><b>'+k.r+'</b><span>décrochés / pas commencé</span></div></div>';
   h+='<div class="tools"><select id="fc"><option value="">Tous les cours</option>'+Object.keys(cours).sort().map(function(c){return'<option'+(F.c===c?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select><select id="fs"><option value="retard"'+(F.s==='retard'?' selected':'')+'>Les plus en retard d\'abord</option><option value="av"'+(F.s==='av'?' selected':'')+'>Les plus avancés d\'abord</option><option value="nom"'+(F.s==='nom'?' selected':'')+'>Par nom</option></select><input id="fq" placeholder="🔎 Chercher un nom" value="'+esc(F.q)+'"></div>';
   if(!V.length)h+='<div class="card empty">'+(L.length?'Aucun étudiant pour ce filtre.':'Aucun étudiant pour l\'instant.')+'</div>';
   V.forEach(function(s,i){var e=etat(s),av=parseFloat(s.av)||0,ph=wa(s.tel),pr=pren(s.nom),en=isEn(s);
@@ -134,13 +136,13 @@ function paneEtu(P){
       '<div class="muted">'+esc(s.cours||'')+(s.formule?' · '+esc(s.formule):'')+(s.acces==='non'?' · <b style="color:var(--p)">accès bloqué</b>':'')+'</div>'+
       '<div class="bar"><i style="width:'+Math.min(100,av)+'%"></i></div>'+
       '<div class="muted"><b>'+esc(s.av||'0%')+'</b> du cours'+(s.lecon?' · '+esc(s.lecon)+(s.etape?' · '+esc(ET[s.etape]||s.etape):''):'')+(s.score?' · dernière note : <b>'+esc(s.score)+'</b>':'')+'</div>'+
-      '<div class="det"><p>📞 '+esc(s.tel||'—')+(s.email?' · ✉️ '+esc(s.email):'')+'</p>'+(s.objectif?'<p>🎯 Objectif : '+esc(s.objectif)+'</p>':'')+(s.inscrit?'<p>🗓️ Inscrit le '+esc(s.inscrit)+'</p>':'')+'<p class="muted">Code : '+esc(s.code)+(s.rappels==='non'?' · rappels coupés':'')+'</p>'+
-      (ph?'<div class="row"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,rel)+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+ph+'">📞 Appeler</a></div>':'')+
-      '<p style="margin-top:10px"><b>🎬 Vidéos de speaking ('+mv.length+')</b></p>'+(mv.length?mv.map(function(v){return '<div class="act"><b>'+esc(v.lecon)+'</b> · '+esc(v.date)+'<div class="row"><a href="#" class="btn tel vp" data-id="'+esc(v.id)+'">▶ Regarder</a><a href="#" class="btn tel vdel" data-id="'+esc(v.id)+'" style="color:var(--p)">🗑️ Supprimer</a></div><div class="vf"></div></div>'}).join(''):'<p class="muted">Aucune vidéo déposée.</p>')+
-      '<div class="shw" data-i="'+i+'"></div>'+
+      '<div class="det"><p class="own">📞 '+esc(s.tel||'—')+(s.email?' · ✉️ '+esc(s.email):'')+'</p>'+(s.objectif?'<p>🎯 Objectif : '+esc(s.objectif)+'</p>':'')+(s.inscrit?'<p>🗓️ Inscrit le '+esc(s.inscrit)+'</p>':'')+'<p class="muted">Code : '+esc(s.code)+(s.rappels==='non'?' · rappels coupés':'')+'</p>'+
+      (ph?'<div class="row own"><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(s.tel,rel)+'">💬 WhatsApp</a><a class="btn tel" href="tel:+'+ph+'">📞 Appeler</a></div>':'')+
+      '<p style="margin-top:10px"><b>🎬 Vidéos de speaking ('+mv.length+')</b></p>'+(mv.length?mv.map(function(v){return '<div class="act"><b>'+esc(v.lecon)+'</b> · '+esc(v.date)+'<div class="row"><a href="#" class="btn tel vp" data-id="'+esc(v.id)+'">▶ Regarder</a><a href="#" class="btn tel vdel own" data-id="'+esc(v.id)+'" style="color:var(--p)">🗑️ Supprimer</a></div><div class="vf"></div></div>'}).join(''):'<p class="muted">Aucune vidéo déposée.</p>')+
+      '<div class="shw own" data-i="'+i+'"></div>'+
       exBox(s)+
-      '<p style="margin-top:12px"><b>⚙️ Accès</b></p><div class="row" style="flex-wrap:wrap"><button class="btn tel acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+'">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer (ex. : n\'a pas payé)')+'</button><button class="btn tel webb" data-c="'+esc(s.code)+'" data-v="'+(/^oui/i.test(s.web)?'non':'oui')+'">'+(/^oui/i.test(s.web)?'📱 Exiger l\'appli':'🌐 Autoriser sans l\'appli')+'</button></div>'+
-      '<button class="btn tel ret" data-i="'+i+'" style="color:var(--p);margin-top:8px">🚪 Retirer l\'étudiant (n\'est plus étudiant)</button>'+
+      '<div class="own"><p style="margin-top:12px"><b>⚙️ Accès</b></p><div class="row" style="flex-wrap:wrap"><button class="btn tel acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+'">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer (ex. : n\'a pas payé)')+'</button><button class="btn tel webb" data-c="'+esc(s.code)+'" data-v="'+(/^oui/i.test(s.web)?'non':'oui')+'">'+(/^oui/i.test(s.web)?'📱 Exiger l\'appli':'🌐 Autoriser sans l\'appli')+'</button></div>'+
+      '<button class="btn tel ret" data-i="'+i+'" style="color:var(--p);margin-top:8px">🚪 Retirer l\'étudiant (n\'est plus étudiant)</button></div>'+
       '<p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
   });
   P.innerHTML=h;
