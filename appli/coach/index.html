@@ -108,14 +108,33 @@ function anciens(){return all().filter(retire)}
 function nouveaux(){var lim=Date.now()-30*864e5;return actifs().filter(function(s){var a=acc(s);if(a.done)return false;if(Object.keys(a).length)return true;var d=dateFr(s.inscrit);return d&&d.getTime()>lim})}
 function demOpen(){return (DEMS||[]).filter(function(d){return !/^(Inscrit|Supprim|Annul)/i.test(d.statut)})}
 function render(){
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['all','📣 Message à tous',''],['vcf','📇 Contacts','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['all','📣 Message à tous',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
   if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'});if(TAB!=='etu'&&TAB!=='exa')TAB='etu'}
   var h=(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,club:paneClub})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,club:paneClub,adj:paneAdj})[TAB](P);
+}
+
+
+/* ---------- 👤 Coach adjoint (réservé à Coach Winner) ---------- */
+function paneAdj(P){
+  P.innerHTML='<div class="card empty">⏳…</div>';
+  api('action=adjkey',function(d){
+    if(!d||!d.ok){P.innerHTML='<div class="card">Impossible de joindre le serveur. Réessayez.</div>';return}
+    var h='<div class="card"><h2>👤 Coach adjoint</h2><p class="muted">Votre collègue suit les étudiants (avancement, examens) avec sa propre clé. Il ne voit pas : inscriptions, paiements, relances, contacts, Club, message à tous.</p>';
+    h+=d.actif?'<p style="font-weight:700;color:var(--ok)">✅ Accès actif : '+esc(d.nom||'Coach adjoint')+'</p><p class="muted">Il se connecte ici : '+SITE+'appli/coach/ avec sa clé.</p><button class="btn b-d" id="adel" style="background:var(--p)">🚫 Retirer son accès maintenant</button><p class="muted" style="margin-top:14px">Ou changer sa clé :</p>'
+      :'<p style="font-weight:700">Aucun coach adjoint pour l\'instant.</p>';
+    h+='<form id="aform"><input name="nom" placeholder="Son nom" value="'+esc(d.nom||'Kone Cyril')+'"><input name="v" type="password" placeholder="Sa clé (au moins 6 caractères)" autocomplete="new-password" style="margin-top:8px"><button class="btn b-d">'+(d.actif?'Changer sa clé':'✅ Activer son accès')+'</button></form><p class="fb" id="ares"></p></div>';
+    P.innerHTML=h;
+    var f=document.getElementById('aform');
+    f.onsubmit=function(e){e.preventDefault();var v=f.v.value.trim();if(v.length<6){document.getElementById('ares').textContent='La clé doit avoir au moins 6 caractères.';return}
+      var bt=f.querySelector('button');bt.disabled=true;bt.textContent='⏳…';
+      api('action=adjkey&v='+enc(v)+'&nom='+enc(f.nom.value.trim()),function(r){if(r&&r.ok)paneAdj(P);else{bt.disabled=false;bt.textContent='Réessayer';document.getElementById('ares').textContent=(r&&r.err==='cle')?'Clé refusée : au moins 6 caractères, et pas la même que la vôtre.':'Erreur, réessayez.'}})};
+    var x=document.getElementById('adel');if(x)x.onclick=function(){if(!confirm('Retirer l\'accès du coach adjoint ? Sa clé ne marchera plus.'))return;x.textContent='⏳…';api('action=adjkey&del=1',function(){paneAdj(P)})};
+  });
 }
 
 /* ---------- 👥 Étudiants ---------- */
