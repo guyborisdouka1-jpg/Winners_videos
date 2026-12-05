@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mon parcours de coach — Winners' English Center</title>
+<link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--ink:#1d1d2b;--muted:#666a80;--soft:#f3f4fa;--line:#e3e5ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f5fa;color:var(--ink);line-height:1.5}
+.top{background:var(--d);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.top a{color:#fff;text-decoration:none;font-weight:400;font-size:14px}
+.w{max-width:640px;margin:0 auto;padding:0 12px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h1{font-size:22px;margin:0 0 4px;color:var(--d)}h2{font-size:18px;margin:0 0 8px;color:var(--d)}h3{font-size:15px;margin:12px 0 6px;color:var(--p)}
+.tabs{display:flex;gap:8px;margin-top:12px;overflow-x:auto}.tab{border:0;border-radius:20px;padding:8px 14px;background:#fff;color:var(--d);font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--d);color:#fff}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.ex{color:var(--muted);font-style:italic;font-size:13.5px}
+details{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--d)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px;border:1.5px dashed var(--line);border-radius:12px;cursor:pointer;font-weight:700}
+.chk.ok{border-color:var(--ok);background:#f2fbf5;color:var(--ok)}
+.lk{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;text-decoration:none;color:var(--ink)}.lk b{color:var(--d)}
+.q{margin-top:12px}.q p{margin:0 0 6px;font-weight:600}.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;margin-top:6px;font-size:15px;cursor:pointer;font-family:inherit}
+.op.g{border-color:var(--ok);background:#f2fbf5}.op.b{border-color:var(--p);background:#fdf1f1}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer;background:var(--p);color:#fff;font-family:inherit}
+.muted{color:var(--muted);font-size:13.5px}.lock{text-align:center;padding:40px 16px}
+</style>
+</head>
+<body>
+<div class="top"><span>🧑‍🏫 Mon parcours de coach</span><a href="/appli/coach/">← Espace Coach</a></div>
+<div class="w" id="app"></div>
+<script>
+/* ========== CONTENU : une semaine = un objet. Ajouter les semaines suivantes à la fin. ========== */
+var WEEKS=[
+{n:1,titre:"Semaine 1 · ONG, missions et réunions",
+ mots:[["fellowship","1) moment de communion / de partage (milieu chrétien) ; 2) bourse (de recherche)","We'll have a time of fellowship after the service. / She won a fellowship to study in Boston."],
+  ["to touch base","faire un point rapide","Let's touch base on Monday about the budget."],
+  ["stakeholder","partie prenante","We met all the stakeholders before the launch."],
+  ["outreach","actions de proximité / de sensibilisation","Our outreach team visits ten villages a month."],
+  ["to follow up","faire le suivi, relancer","I'll follow up with an email tonight."],
+  ["capacity building","renforcement des capacités","The grant covers capacity building for local staff."],
+  ["debrief","réunion-bilan (après une mission)","We'll have a short debrief at 5 pm."],
+  ["on the same page","sur la même longueur d'onde","Before we start, let's make sure we're all on the same page."]],
+ culture:{t:"Le temps des fêtes chez les anglophones",p:["Aux États-Unis, la saison commence avec <b>Thanksgiving</b> (4e jeudi de novembre) : repas en famille, dinde, et on dit ce pour quoi on est reconnaissant. Le lendemain, c'est <b>Black Friday</b>.","Au Royaume-Uni, le <b>26 décembre</b> s'appelle <b>Boxing Day</b> : jour férié, soldes et football. Beaucoup de Britanniques regardent le <b>King's Christmas Message</b> le 25 à 15 h.","Formules utiles : <i>Happy holidays!</i> (neutre, très courant aux USA), <i>Merry Christmas!</i>, <i>Season's greetings</i> (cartes, emails pro), <i>All the best for the New Year</i>. En email professionnel de fin d'année : <i>Wishing you a restful holiday season.</i>"]},
+ interp:{t:"Interprétariat : ONG et missions",gl:[["implementing partner","partenaire de mise en œuvre"],["field visit","visite de terrain"],["beneficiaries","bénéficiaires"],["needs assessment","évaluation des besoins"],["logframe","cadre logique"],["sustainability","durabilité / pérennité"],["grant proposal","proposition de financement"],["monitoring and evaluation (M&E)","suivi-évaluation"],["to scale up","étendre / passer à l'échelle"],["in-kind donation","don en nature"]],
+  ex:"Traduisez à voix haute, sans écrire, puis comparez :",
+  phr:[["Nous remercions nos partenaires de mise en œuvre pour leur engagement sur le terrain.","We thank our implementing partners for their commitment in the field."],["L'évaluation des besoins a montré que les bénéficiaires manquent surtout d'eau potable.","The needs assessment showed that the beneficiaries mainly lack safe drinking water."],["Notre objectif est d'étendre le projet à trois nouvelles régions l'année prochaine.","Our goal is to scale up the project to three new regions next year."]]},
+ lecture:{t:"The Interpreter in the Room",
+  txt:["When people imagine an interpreter, they often picture a booth, headphones and a large conference hall. In reality, many interpreters work in much smaller rooms: a meeting between a charity and a village committee, a doctor's visit during a medical mission, or a dinner where a foreign donor meets local partners.","In these settings, the interpreter is not invisible. Everyone can see them, and everyone reads their face. A good interpreter therefore stays calm, speaks in the first person (« I am pleased to be here », not « he says he is pleased »), and keeps the same tone as the speaker. If the speaker is warm, the interpreter is warm. If the speaker is firm, the interpreter is firm.","Preparation is the secret. Before a field visit, professional interpreters ask for the programme, the names of the people they will meet and any reports or documents. They build a short glossary of ten to twenty key terms. They also check names: nothing loses trust faster than a wrong name or a wrong title.","Finally, good interpreters know their limits. When they do not understand a word, they ask for clarification politely: « The interpreter would like to check a term. » This is not a weakness. It is what professionals do to protect the message."],
+  q:[["Where do many interpreters actually work?",["Only in large conference halls","In small rooms such as meetings, medical visits and dinners","Only on television"],1],["Which person should the interpreter use?",["The first person (I)","The third person (he/she says)","It does not matter"],0],["What do professionals build before a field visit?",["A short glossary of key terms","A new speech","A list of questions for the donor"],0],["What should an interpreter do when they do not understand a word?",["Guess quickly","Skip it","Ask politely for clarification"],2]],
+  mots:[["booth","cabine"],["setting","contexte / cadre"],["donor","bailleur / donateur"],["firm","ferme"],["trust","confiance"],["to check","vérifier"]]},
+ liens:[["🎓 Commission européenne : démo d'interprétation consécutive FR → EN et EN → FR","Discours original, prestation de l'interprète puis analyse. Idéal pour comparer avec votre propre version.","https://commission.europa.eu/education/skills-and-qualifications/develop-your-language-skills/scictrain-training-modules-interpreting-students/module-5-consecutive-interpretation_en"],
+  ["🎙️ Speech Repository (UE) : discours d'entraînement classés par niveau","Choisissez « English », niveau « Beginner » ou « Intermediate », mode « Consecutive ».","https://knowledge-centre-translation-interpretation.ec.europa.eu/en/training-tools-and-support/training-tools"]],
+ quiz:[["« Let's touch base tomorrow » veut dire :",["Faisons un point rapide demain","Allons au terrain demain","Signons le contrat demain"],0],["« Stakeholder » se traduit par :",["Actionnaire uniquement","Partie prenante","Bénévole"],1],["Le 26 décembre au Royaume-Uni s'appelle :",["Thanksgiving","Boxing Day","Black Friday"],1],["« Needs assessment » :",["Évaluation des besoins","Rapport financier","Cadre logique"],0],["Un interprète doit parler :",["À la 3e personne","À la 1re personne","En résumant librement"],1],["« In-kind donation » :",["Don en espèces","Don en nature","Don anonyme"],1],["« Capacity building » :",["Construction d'un bâtiment","Renforcement des capacités","Augmentation du budget"],1],["Pour vérifier un terme en réunion, l'interprète dit :",["« The interpreter would like to check a term. »","« I don't know. »","Rien, il devine."],0]]},
+{n:2,titre:"Semaine 2 · Santé et missions médicales",
+ mots:[["to reach out","prendre contact","Feel free to reach out if you need anything."],
+  ["heads-up","petit avertissement / info à l'avance","Just a heads-up: the meeting starts 30 minutes earlier."],
+  ["bandwidth","disponibilité (au sens figuré)","I don't have the bandwidth for a new project this week."],
+  ["to circle back","revenir sur un sujet plus tard","Let's circle back to this after lunch."],
+  ["takeaway","point à retenir","The key takeaway is that prevention costs less."],
+  ["wellbeing","bien-être","Staff wellbeing is a priority for our team."],
+  ["to roll out","déployer","The vaccine campaign will roll out in March."],
+  ["going forward","désormais / à l'avenir","Going forward, all reports will be shared online."]],
+ culture:{t:"Le « small talk » et la politesse britannique",p:["Avant une réunion, les anglophones parlent souvent de choses légères : la météo, le voyage, le week-end. C'est le <b>small talk</b>. Ne pas y participer peut paraître froid.","Les Britanniques adoucissent beaucoup leurs phrases : <i>I was wondering if…</i>, <i>Would you mind…?</i>, <i>That's quite interesting</i> (qui peut vouloir dire « je ne suis pas d'accord »). Les Américains sont souvent plus directs et enthousiastes : <i>That's awesome!</i>","Sujets à éviter au premier contact : salaire, religion, politique, âge. Bons sujets : le voyage, la ville, la nourriture, le sport, les projets du week-end."]},
+ interp:{t:"Interprétariat : santé et missions médicales",gl:[["symptoms","symptômes"],["to prescribe","prescrire"],["dosage","posologie"],["side effects","effets secondaires"],["blood pressure","tension artérielle"],["to be admitted (to hospital)","être hospitalisé(e)"],["outpatient","patient en consultation externe"],["follow-up appointment","rendez-vous de contrôle"],["immunisation","vaccination"],["shortness of breath","essoufflement"]],
+  ex:"Interprétez ce dialogue médecin-patient à voix haute, puis comparez :",
+  phr:[["Depuis combien de temps avez-vous ces symptômes ?","How long have you had these symptoms?"],["Prenez un comprimé deux fois par jour, après le repas.","Take one tablet twice a day, after meals."],["Si vous avez des effets secondaires, revenez nous voir immédiatement.","If you have any side effects, come back and see us immediately."]]},
+ lecture:{t:"Small Words, Big Mistakes",
+  txt:["In medical interpreting, small words matter. « Twice a day » and « every two days » sound similar to a tired listener, but they lead to very different treatments. That is why medical interpreters repeat numbers and times very clearly, and sometimes ask the doctor to confirm them.","Another trap is false friends. In English, « a drug » can mean a medicine, not only an illegal substance. « To be constipated » has nothing to do with a cold. And « a sensible patient » is a patient who makes good decisions, not a sensitive one.","Culture also plays a role. Some patients do not want to say that they have not taken their medicine, because they feel ashamed. A good interpreter does not judge and does not add comments. The interpreter's job is to make sure that the doctor and the patient really understand each other.","Finally, medical interpreters protect confidentiality. What they hear in the consultation room stays there. This rule is as important as speaking both languages well."],
+  q:[["Why do medical interpreters repeat numbers clearly?",["To fill time","Because small differences can change the treatment","Because doctors speak too fast"],1],["In English, « a drug » can mean:",["Only an illegal substance","A medicine","A doctor"],1],["What should the interpreter avoid?",["Judging the patient or adding comments","Repeating numbers","Speaking both languages"],0],["What rule is as important as language skills?",["Speed","Confidentiality","Using notes"],1]],
+  mots:[["tired","fatigué"],["treatment","traitement"],["false friend","faux ami"],["ashamed","honteux"],["to judge","juger"],["confidentiality","confidentialité"]]},
+ liens:[["🗣️ American Rhetoric : grands discours en anglais (audio + texte)","Parfait pour le shadowing : écoutez une phrase, répétez-la en même temps que l'orateur.","https://www.americanrhetoric.com/speechbank.htm"],
+  ["🎙️ Speech Repository (UE) : discours d'entraînement","Cette semaine, cherchez un discours sur le thème « Health ».","https://knowledge-centre-translation-interpretation.ec.europa.eu/en/training-tools-and-support/training-tools"]],
+ quiz:[["« Just a heads-up » veut dire :",["Juste pour vous prévenir","Levez la tête","Bonne chance"],0],["« Let's circle back to this » :",["Abandonnons ce point","Revenons-y plus tard","Faisons un cercle"],1],["« Twice a day » :",["Tous les deux jours","Deux fois par jour","Deux jours de suite"],1],["« Side effects » :",["Effets secondaires","Effets de bord","Contre-indications"],0],["« A sensible patient » est un patient :",["Sensible","Raisonnable","Malade"],1],["Un sujet à éviter au premier contact :",["La météo","Le salaire","Le voyage"],1],["« Follow-up appointment » :",["Rendez-vous de contrôle","Première consultation","Urgence"],0],["« I don't have the bandwidth » :",["Je n'ai pas internet","Je n'ai pas la disponibilité","Je n'ai pas le budget"],1]]}
+];
+/* ========== APPLI ========== */
+var K='wec_parcours',S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var PARTS=[['mots','🗞️ Mots du moment'],['culture','🌍 Culture anglophone'],['interp','🎧 Interprétariat'],['lecture','📖 Reading intensif'],['liens','▶️ Vidéos et podcasts'],['quiz','✅ Quiz de la semaine']];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function wk(n){S[n]=S[n]||{};return S[n]}
+function pct(n){var w=wk(n),d=PARTS.filter(function(p){return w[p[0]]}).length;return Math.round(100*d/PARTS.length)}
+var cur=Math.min(WEEKS.length,Math.max(1,S.cur||1));
+function chk(n,k){var on=!!wk(n)[k];return '<div class="chk'+(on?' ok':'')+'" data-k="'+k+'">'+(on?'✅ Fait':'⬜ Je marque cette partie comme faite')+'</div>'}
+function render(){
+  var W=WEEKS[cur-1],w=wk(cur),h='';
+  h+='<div class="card"><h1>Bonjour Coach Winner 👋</h1><p class="muted" style="margin:0">Un peu chaque week-end : rappels le vendredi soir, le samedi matin et soir, et le dimanche matin.</p></div>';
+  h+='<div class="tabs">'+WEEKS.map(function(x){return '<button class="tab'+(x.n===cur?' on':'')+'" data-w="'+x.n+'">Semaine '+x.n+' · '+pct(x.n)+' %</button>'}).join('')+'</div>';
+  h+='<div class="card"><h2>'+esc(W.titre)+'</h2><div class="bar"><i style="width:'+pct(cur)+'%"></i></div><p class="muted">'+pct(cur)+' % fait'+(w.quiz?' · Quiz : '+w.quiz+'/'+W.quiz.length:'')+'</p></div>';
+  h+='<div class="card"><h2>🗞️ Mots du moment</h2><table>'+W.mots.map(function(m){return '<tr><td><b>'+esc(m[0])+'</b><br>'+esc(m[1])+'<div class="ex">'+esc(m[2])+'</div></td></tr>'}).join('')+'</table>'+chk(cur,'mots')+'</div>';
+  h+='<div class="card"><h2>🌍 '+esc(W.culture.t)+'</h2>'+W.culture.p.map(function(p){return '<p>'+p+'</p>'}).join('')+chk(cur,'culture')+'</div>';
+  h+='<div class="card"><h2>🎧 '+esc(W.interp.t)+'</h2><h3>Glossaire</h3><table>'+W.interp.gl.map(function(g){return '<tr><td><b>'+esc(g[0])+'</b></td><td>'+esc(g[1])+'</td></tr>'}).join('')+'</table><h3>Exercice</h3><p class="muted">'+esc(W.interp.ex)+'</p>'+W.interp.phr.map(function(p){return '<p style="margin:10px 0 0">🇫🇷 '+esc(p[0])+'</p><details><summary>Voir une version anglaise</summary>'+esc(p[1])+'</details>'}).join('')+chk(cur,'interp')+'</div>';
+  var L=W.lecture;
+  h+='<div class="card"><h2>📖 '+esc(L.t)+'</h2>'+L.txt.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'<details><summary>Mots utiles</summary>'+L.mots.map(function(m){return '<b>'+esc(m[0])+'</b> : '+esc(m[1])}).join(' · ')+'</details>'+L.q.map(function(q,i){return '<div class="q" data-r="'+i+'"><p>'+(i+1)+'. '+esc(q[0])+'</p>'+q[1].map(function(o,j){return '<button class="op" data-rq="'+i+'" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>'}).join('')+chk(cur,'lecture')+'</div>';
+  h+='<div class="card"><h2>▶️ Vidéos et podcasts</h2>'+W.liens.map(function(l){return '<a class="lk" href="'+l[2]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'</b><br><span class="muted">'+esc(l[1])+'</span></a>'}).join('')+chk(cur,'liens')+'</div>';
+  h+='<div class="card" id="qz"><h2>✅ Quiz de la semaine</h2>'+W.quiz.map(function(q,i){return '<div class="q"><p>'+(i+1)+'. '+esc(q[0])+'</p>'+q[1].map(function(o,j){return '<button class="op" data-qq="'+i+'" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div>'}).join('')+'<button class="btn" id="qok">Voir mon score</button><p id="qres" style="font-weight:700"></p></div>';
+  if(cur<WEEKS.length)h+='<div class="card"><button class="btn" style="background:var(--d)" data-w="'+(cur+1)+'">Semaine suivante →</button></div>';
+  document.getElementById('app').innerHTML=h;
+  [].forEach.call(document.querySelectorAll('[data-w]'),function(b){b.onclick=function(){cur=+b.dataset.w;S.cur=cur;save();render();scrollTo(0,0)}});
+  [].forEach.call(document.querySelectorAll('.chk'),function(b){b.onclick=function(){var k=b.dataset.k;wk(cur)[k]=!wk(cur)[k];save();render()}});
+  [].forEach.call(document.querySelectorAll('[data-rq]'),function(b){b.onclick=function(){var q=L.q[+b.dataset.rq],ok=+b.dataset.j===q[2];b.classList.add(ok?'g':'b');if(!ok)b.parentNode.querySelectorAll('.op')[q[2]].classList.add('g')}});
+  var A={};[].forEach.call(document.querySelectorAll('[data-qq]'),function(b){b.onclick=function(){var i=+b.dataset.qq;A[i]=+b.dataset.j;[].forEach.call(b.parentNode.querySelectorAll('.op'),function(x){x.style.borderColor=''});b.style.borderColor='var(--d)'}});
+  document.getElementById('qok').onclick=function(){var sc=0;W.quiz.forEach(function(q,i){var bs=document.querySelectorAll('[data-qq="'+i+'"]');[].forEach.call(bs,function(x,j){x.classList.remove('g','b');if(j===q[2])x.classList.add('g');else if(A[i]===j)x.classList.add('b')});if(A[i]===q[2])sc++});
+    var done=sc>=6;w.quiz=Math.max(w.quiz||0,sc);if(done)w.quizPart=1;save();
+    document.getElementById('qres').textContent='Score : '+sc+'/'+W.quiz.length+(done?' ✅ Bravo, partie validée !':' · Il faut 6/8 pour valider : réessayez.');
+  };
+}
+/* la partie « quiz » est validée par un score d'au moins 6/8 */
+pct=function(n){var w=wk(n),d=PARTS.filter(function(p){return p[0]==='quiz'?w.quizPart:w[p[0]]}).length;return Math.round(100*d/PARTS.length)};
+var ok=null;try{ok=localStorage.getItem('wec_coach')}catch(e){}
+if(!ok)document.getElementById('app').innerHTML='<div class="card lock"><h2>🔒 Espace réservé au coach</h2><p class="muted">Ouvrez d\'abord l\'Espace Coach avec votre code, puis revenez ici.</p><a class="btn" style="text-decoration:none;display:block" href="/appli/student/">Entrer mon code coach</a></div>';
+else render();
+</script>
+</body>
+</html>
