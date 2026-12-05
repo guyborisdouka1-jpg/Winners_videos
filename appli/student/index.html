@@ -163,7 +163,7 @@ function check(code,fresh){
   }).catch(function(){login('Votre navigateur est trop ancien pour l\'espace étudiant. Ouvrez l\'appli avec Chrome.')});
 }
 function enter(me){
-  var pid=/^(a1a2|b1b2|fr1|fr2|zero|pro)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
+  var pid=/^(a1a2|b1b2|fr1|fr2|zero|pro|jobs)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de votre cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=6';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   if(window.__g!==me.code){window.__g=me.code;return gate(me,function(){enter(me)})}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
@@ -662,12 +662,13 @@ function home(){
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }
-var GRAM={zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',pro:'intermediaire'};
+var GRAM={zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',pro:'intermediaire',jobs:'intermediaire'};
 var PROGS_ALL=[
   ['zero','🌱','English From Zero','Grand débutant : partir de zéro, avec la prononciation écrite en français','Complete beginner English'],
   ['a1a2','🇬🇧','Anglais A1-A2','Débutant : se présenter, parler du quotidien, voyager','Beginner English (A1-A2)'],
   ['b1b2','🚀','Anglais B1-B2','Intermédiaire : parler avec aisance, travail et études','Intermediate English (B1-B2)'],
   ['pro','💼','Professional English','Anglais professionnel : réunions, emails, entretiens','Business English'],
+  ['jobs','🤝','English for Job Interviews','Réussir son entretien d\'embauche en anglais (6 leçons)','English for job interviews'],
   ['fr1','🇫🇷','French 1','Français pour anglophones, niveau 1','French for English speakers, level 1'],
   ['fr2','🇫🇷','French 2','Français pour anglophones, niveau 2','French for English speakers, level 2']];
 function progCard(){
