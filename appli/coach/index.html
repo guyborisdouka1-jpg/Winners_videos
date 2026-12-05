@@ -179,8 +179,8 @@ function retirerModal(s){
 }
 
 /* ---------- 📥 Demandes d'inscription ---------- */
-var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['jobs','English for Job Interviews'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
-function guessProg(t){t=String(t||'');return /Zero/i.test(t)?'zero':/A1/i.test(t)?'a1a2':/B1/i.test(t)?'b1b2':/interview|entretien/i.test(t)?'jobs':/pro/i.test(t)?'pro':/Français/i.test(t)?'fr1':''}
+var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['jobs','English for Job Interviews'],['kids','English for Little Ones (3-5 ans)'],['b1b2','Anglais B1-B2 (Intermediate)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)']];
+function guessProg(t){t=String(t||'');return /Zero/i.test(t)?'zero':/A1/i.test(t)?'a1a2':/B1/i.test(t)?'b1b2':/little|maternelle|3-5/i.test(t)?'kids':/interview|entretien/i.test(t)?'jobs':/pro/i.test(t)?'pro':/Français/i.test(t)?'fr1':''}
 function paneDem(P){
   if(!DEMS){P.innerHTML='<div class="card empty">⏳ Chargement des demandes…</div>';return}
   var L=F.dall?DEMS.filter(function(d){return !/^Supprim/i.test(d.statut)}):demOpen();

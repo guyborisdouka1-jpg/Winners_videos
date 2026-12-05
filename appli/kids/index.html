@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>English for Little Ones — Winners' English Center</title><link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--soft:#f3f4fa;--line:#e3e5ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef7fd;color:#1d1d2b;line-height:1.5}
+.top{background:var(--d);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.top a{color:#fff;font-weight:400;font-size:14px;text-decoration:none}
+.w{max-width:640px;margin:0 auto;padding:0 12px 40px}.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.hero{padding:0;overflow:hidden}.hero img{width:100%;display:block}h1{color:var(--d);font-size:24px;margin:0}h2{color:var(--d);font-size:19px;margin:0 0 8px}h3{color:var(--p);font-size:15px;margin:14px 0 6px}
+.wk{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;background:#fff}.wk b{color:var(--d)}.num{width:40px;height:40px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;font-weight:800}
+video{width:100%;border-radius:14px;background:#000}table{width:100%;border-collapse:collapse;font-size:15px}td{border-bottom:1px solid var(--line);padding:7px 4px}.pron{color:#666a80;font-style:italic}
+.chant{white-space:pre-wrap;background:#fffaf0;border-left:4px solid var(--a);padding:10px 12px;font-style:italic;border-radius:8px}.home{background:#f2fbf5;border-left:4px solid var(--ok);padding:10px 12px;border-radius:8px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}.b-d{background:var(--d);color:#fff}.b-g{background:var(--soft);color:var(--d)}.wa{background:#25D366;color:#fff}
+.muted{color:#666a80;font-size:13.5px}.soon{background:var(--soft);border-radius:12px;padding:20px;text-align:center;color:#666a80}
+</style></head><body>
+<div class="top"><span>🦜 English for Little Ones</span><a href="/appli/">← Appli</a></div>
+<div class="w" id="app"></div>
+<script>
+var VID={1:'/pub/kids/w1_hello.mp4'};
+var W=[],$=function(i){return document.getElementById(i)},app=$('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var me=null,ok=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');ok=!!localStorage.getItem('wec_coach')||(me&&me.prog==='kids')}catch(e){}
+function home(){
+  var h='<div class="card hero"><img src="/cours/kids/persos.jpg" alt="Pip, Tom et Lily"></div><div class="card"><h1>Hello! 👋</h1><p style="margin:6px 0 0">Avec <b>Pip</b> le perroquet, <b>Tom</b> et <b>Lily</b>, votre enfant découvre l\'anglais en chantant et en jouant. Chaque semaine : une vidéo animée, les mots, le chant et un petit jeu à faire à la maison.</p><a class="btn b-g" href="/cours/kids/livre.pdf" target="_blank">📕 Le livret du programme (PDF)</a></div><div class="card"><h2>📅 Les 12 semaines</h2>';
+  W.forEach(function(w){h+='<div class="wk" data-n="'+w.n+'"><span class="num">'+w.n+'</span><span style="flex:1"><b>'+esc(w.t)+'</b><br><span class="muted">'+esc(w.fr)+(VID[w.n]?' · 🎬 vidéo':'')+'</span></span><span>›</span></div>'});
+  app.innerHTML=h+'</div>';[].forEach.call(document.querySelectorAll('.wk'),function(b){b.onclick=function(){week(+b.dataset.n)}});scrollTo(0,0)
+}
+function week(n){var w=W[n-1];
+  var h='<div class="card"><p class="muted" style="margin:0">Semaine '+n+'</p><h1>'+esc(w.t)+'</h1><p class="muted" style="margin:2px 0 0">'+esc(w.fr)+' · '+esc(w.obj)+'</p></div>';
+  h+='<div class="card"><h2>🎬 La vidéo</h2>'+(VID[n]?'<video src="'+VID[n]+'" controls playsinline preload="metadata" poster="/cours/kids/persos.jpg"></video><p class="muted">Regardez-la 2 fois dans la semaine : votre enfant répète pendant les pauses.</p>':'<div class="soon">🎨 La vidéo animée de cette semaine arrive bientôt.</div>')+'</div>';
+  h+='<div class="card"><h2>📖 Les mots</h2><table>'+w.mots.map(function(m){return '<tr><td><b>'+esc(m[0])+'</b><br><span class="pron">'+esc(m[1])+'</span></td><td>'+esc(m[2])+'</td></tr>'}).join('')+'</table><p class="muted">La prononciation est écrite comme on la dit en français.</p></div>';
+  h+='<div class="card"><h2>🎵 Le chant</h2><div class="chant">'+esc(w.chant)+'</div></div>';
+  h+='<div class="card"><h2>🏠 À la maison</h2><div class="home">'+esc(w.maison)+'</div><h3>🎲 Un jeu à faire ensemble</h3><p style="margin:0">'+esc(w.jeu2)+'</p></div>';
+  h+='<div class="card">'+(n<12?'<button class="btn b-d" id="nx">Semaine '+(n+1)+' →</button>':'')+'<button class="btn b-g" id="bk">← Toutes les semaines</button></div>';
+  app.innerHTML=h;scrollTo(0,0);$('bk').onclick=home;if($('nx'))$('nx').onclick=function(){week(n+1)}
+}
+function lock(){app.innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>English for Little Ones</h1><p>L\'anglais en s\'amusant pour les enfants de <b>3 à 5 ans</b> : 12 semaines de vidéos animées, chants et jeux, avec Coach Winner.</p><p class="muted">Cet espace est réservé aux familles inscrites. Entrez le code personnel donné par Coach Winner.</p><a class="btn b-d" href="/appli/student/">🔑 J\'ai un code</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour Coach Winner, je souhaite inscrire mon enfant au programme English for Little Ones.')+'">💬 Inscrire mon enfant</a></div>'}
+if(!ok)lock();else fetch('/cours/kids/data.json').then(function(r){return r.json()}).then(function(d){W=d;var m=location.hash.match(/w(\d+)/);m?week(+m[1]):home()}).catch(function(){app.innerHTML='<div class="card">Connexion impossible. Réessayez.</div>'});
+</script></body></html>

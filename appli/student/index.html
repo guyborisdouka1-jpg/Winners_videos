@@ -165,6 +165,7 @@ function check(code,fresh){
   }).catch(function(){login('Votre navigateur est trop ancien pour l\'espace étudiant. Ouvrez l\'appli avec Chrome.')});
 }
 function enter(me){
+  if(me.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/kids/';return}
   var pid=/^(a1a2|b1b2|fr1|fr2|zero|pro|jobs)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de votre cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=6';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   if(window.__g!==me.code){window.__g=me.code;return gate(me,function(){enter(me)})}
@@ -657,7 +658,7 @@ function home(){
   APP.innerHTML=h; window.scrollTo(0,0);
   document.getElementById('mi').onclick=function(e){e.preventDefault();profil(false)};
   var vb=document.getElementById('vcf');if(vb)vb.onclick=function(){coachVcf();toast(isFR()?'📇 Open the file to add the contact':'📇 Ouvrez le fichier pour ajouter le contact');setTimeout(home,1500)};
-  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
+  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(el.dataset.p==='kids'&&ME.coach){location.href='/appli/kids/'}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
   document.getElementById('cj').onclick=coursDuJour;
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
@@ -671,6 +672,7 @@ var PROGS_ALL=[
   ['a1a2','🇬🇧','Anglais A1-A2','Débutant : se présenter, parler du quotidien, voyager','Beginner English (A1-A2)'],
   ['b1b2','🚀','Anglais B1-B2','Intermédiaire : parler avec aisance, travail et études','Intermediate English (B1-B2)'],
   ['pro','💼','Professional English','Anglais professionnel : réunions, emails, entretiens','Business English'],
+  ['kids','🦜','English for Little Ones','Enfants de 3 à 5 ans : vidéos animées, chants et jeux','English for little ones (3-5)'],
   ['jobs','🤝','English for Job Interviews','Réussir son entretien d\'embauche en anglais (6 leçons)','English for job interviews'],
   ['fr1','🇫🇷','French 1','Français pour anglophones, niveau 1','French for English speakers, level 1'],
   ['fr2','🇫🇷','French 2','Français pour anglophones, niveau 2','French for English speakers, level 2']];
