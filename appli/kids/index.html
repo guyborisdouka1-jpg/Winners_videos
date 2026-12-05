@@ -94,5 +94,10 @@ function game(w,r,R,st){var g=$('gm');if(!g)return;
 }
 window.onhashchange=function(){if(!W.length)return;var m=location.hash.match(/w(\d+)/);m?week(+m[1]):home()};
 function lock(){app.innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>English for Little Ones</h1><p>L\'anglais en s\'amusant pour les enfants de <b>3 à 5 ans</b> : 12 semaines de vidéos animées, chants et jeux, avec Coach Winner.</p><p class="muted">Cet espace est réservé aux familles inscrites. Entrez le code personnel donné par Coach Winner.</p><a class="btn b-d" href="/appli/student/">🔑 J\'ai un code</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour Coach Winner, je souhaite inscrire mon enfant au programme English for Little Ones.')+'">💬 Inscrire mon enfant</a></div>'}
+/* accès retiré par le coach (Bloquer l'accès / code supprimé) : vérifié à chaque ouverture */
+function recheck(){if(localStorage.getItem('wec_coach')||!me||!me.code||!(window.CENTRE||{}).suiviURL)return;var n='kc'+Date.now(),sc=document.createElement('script');
+  window[n]=function(d){delete window[n];sc.remove();if(d&&(d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve')}catch(e){}ok=false;lock()}};
+  sc.src=CENTRE.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&callback='+n;document.body.appendChild(sc)}
+if(ok)recheck();
 if(!ok)lock();else fetch('/cours/kids/data.json').then(function(r){return r.json()}).then(function(d){W=d;buildAud();onhashchange()}).catch(function(){app.innerHTML='<div class="card">Connexion impossible. Réessayez.</div>'});
 </script></body></html>
