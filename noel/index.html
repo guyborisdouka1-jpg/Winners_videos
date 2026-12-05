@@ -98,7 +98,7 @@ input{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;
   try{if(localStorage.getItem("wec_noel")){ $("fForm").classList.add("hidden"); $("fOk").classList.remove("hidden"); }}catch(e){}
   ["nNom","nTel","nMail"].forEach(function(i){$(i).addEventListener("input",function(){$("nErr").classList.add("hidden")})});
   $("nGo").onclick=function(){
-    var d={type:"club",nom:$("nNom").value.trim(),tel:$("nTel").value.trim(),email:$("nMail").value.trim(),commune:$("nCom").value.trim(),niveau:"Débutant",objectif:"",profil:"programme",programme:"Anglais Noël",source:"Anglais Noël (cours gratuits)"};
+    var d={type:"club",nom:$("nNom").value.trim(),tel:$("nTel").value.trim(),email:$("nMail").value.trim(),commune:$("nCom").value.trim(),niveau:"Débutant",objectif:"",profil:"programme",programme:"Anglais Noël",source:"noel | profil:programme | prog:Anglais Noël (cours gratuits)"};
     var e=$("nErr");
     if(d.nom.length<2||d.tel.replace(/\D/g,"").length<8||!okMail(d.email)){e.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.";e.classList.remove("hidden");return}
     var b=this;b.disabled=true;b.textContent="⏳ Inscription…";

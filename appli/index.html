@@ -537,6 +537,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
       <li>📱 <span><b>L'application gratuite</b> : test de niveau, leçons, flashcards, actu en anglais</span></li>
       <li>🔔 <span><b>En priorité</b> : nos nouveaux programmes et nos places limitées</span></li>
     </ul>
+    <label for="kProf">Vous êtes…</label>
+    <select id="kProf"><option value="">— Choisissez —</option><option value="decouvre">🌱 Je découvre Winners' English Center</option><option value="etudiant">🎓 Je suis étudiant(e) à Winners' English Center en ce moment</option><option value="ancien">🏅 J'ai déjà suivi une formation chez Winners' English Center</option><option value="programme">🎯 Je viens pour un programme précis</option></select>
+    <div id="kProgBox" class="hidden"><label for="kProg">Quel programme ?</label>
+    <select id="kProg"><option>Anglais Noël (cours gratuits)</option><option>Speaking Weekend</option><option>30 jours d'écoute anglophone</option><option>Anglais professionnel</option><option>Cours à domicile</option><option>TOEFL / IELTS</option><option>Traduction de documents</option><option value="autre">Autre</option></select>
+    <input id="kProgAutre" class="hidden" placeholder="Écrivez le programme" style="margin-top:8px"></div>
     <label for="kNom">Votre nom et prénom</label><input id="kNom" autocomplete="name">
     <label for="kTel">Votre numéro WhatsApp</label><input id="kTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 07 00 00 00 00">
     <label for="kMail">Votre email</label><input id="kMail" type="email" inputmode="email" autocomplete="email" placeholder="exemple@gmail.com">
@@ -1064,8 +1069,11 @@ function clubHome(){const me=clubMe(),h=$('clubHome');if(!h)return;
   h.innerHTML=me?'<div class="card" style="display:flex;align-items:center;gap:12px"><span style="font-size:28px">✅</span><span style="flex:1"><b style="display:block">Membre du Winners\' English Club</b><span class="muted">Votre prochaine leçon gratuite arrive par email.</span></span></div>'
    :'<button class="card" onclick="go(\'club\')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--d));border:0"><span style="font-size:32px">🎁</span><span style="flex:1"><b style="display:block;font-size:17px">Rejoignez le Winners\' English Club</b><span style="opacity:.9;font-size:13.5px">Gratuit : une leçon d\'anglais par email toutes les 2 semaines + un cadeau de bienvenue</span></span><span style="font-size:22px">›</span></button>';
   $('clubForm').classList.toggle('hidden',!!me);$('clubOk').classList.toggle('hidden',!me);if(me)$('clubOk').innerHTML=clubOkHtml(me)}
-$('kGo').onclick=()=>{const d={nom:$('kNom').value.trim(),tel:$('kTel').value.trim(),email:$('kMail').value.trim(),commune:$('kCom').value.trim(),niveau:$('kNiv').value,objectif:$('kObj').value,source:'appli'};
-  const e=$('kErr');if(d.nom.length<2||d.tel.replace(/\D/g,'').length<8||!okMail(d.email)){e.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.";e.classList.remove('hidden');return}
+$('kProf').onchange=function(){$('kProgBox').classList.toggle('hidden',this.value!=='programme');$('kErr').classList.add('hidden')};
+$('kProg').onchange=function(){$('kProgAutre').classList.toggle('hidden',this.value!=='autre')};
+$('kGo').onclick=()=>{const pf=$('kProf').value,pg=pf==='programme'?($('kProg').value==='autre'?$('kProgAutre').value.trim():$('kProg').value):'';
+  const d={nom:$('kNom').value.trim(),tel:$('kTel').value.trim(),email:$('kMail').value.trim(),commune:$('kCom').value.trim(),niveau:$('kNiv').value,objectif:$('kObj').value,profil:pf,programme:pg,source:'appli | profil:'+pf+(pg?' | prog:'+pg:'')};
+  const e=$('kErr');if(!pf){e.textContent="Merci d'indiquer qui vous êtes (première question).";e.classList.remove('hidden');return}if(pf==='programme'&&!pg){e.textContent="Merci d'indiquer le programme.";e.classList.remove('hidden');return}if(d.nom.length<2||d.tel.replace(/\D/g,'').length<8||!okMail(d.email)){e.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.";e.classList.remove('hidden');return}
   e.classList.add('hidden');$('kGo').disabled=true;$('kGo').textContent='⏳ Inscription…';
   clubJoin(d,r=>{$('kGo').disabled=false;$('kGo').textContent='🎉 Rejoindre le club gratuitement';
     if(r&&r.ok){window.scrollTo({top:0});if(typeof fbq==='function')try{fbq('track','Lead')}catch(x){}}else{e.textContent="La connexion a échoué. Vérifiez votre internet et réessayez.";e.classList.remove('hidden')}})};
