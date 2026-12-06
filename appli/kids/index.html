@@ -16,11 +16,12 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 .bar{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--ok));border-radius:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.wc{border:2px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;background:#fff;user-select:none;transition:transform .15s}.wc:active{transform:scale(.94)}.wc .e{font-size:44px;line-height:1.2}.wc b{display:block;color:var(--d);font-size:16px}.rp{color:var(--p);font-weight:800;margin-top:4px}.wc.seen{border-color:var(--ok);background:#f2fbf5}
 .lvt{display:flex;gap:6px;margin-top:12px}.lvb{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 4px;font-weight:800;color:var(--d);font-family:inherit;font-size:14px;cursor:pointer}.lvb small{display:block;font-weight:400;color:#666a80;font-size:12px}.lvb.on{background:var(--d);color:#fff;border-color:var(--d)}.lvb.on small{color:#dde}.wk.ex{border-color:var(--d);background:#f6f7ff}
+.drum{font-size:90px;animation:shake .25s infinite}.rv{position:relative;overflow:hidden;text-align:center}.rvimg{width:100%;border-radius:16px;animation:pop .6s}.badge{font-size:64px;margin-top:-46px;position:relative;animation:pop .8s}.rvt{font-size:30px;font-weight:900;color:var(--p);letter-spacing:1px;animation:pop .9s}.ring{width:130px;height:130px;border-radius:50%;margin:10px auto;border:10px solid var(--a);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--d);background:#fffaf0}.cf{position:absolute;inset:0;pointer-events:none;z-index:2}.cf span{position:absolute;top:-30px;animation:fall 2.8s ease-in forwards}@keyframes fall{to{transform:translateY(520px) rotate(360deg);opacity:0}}
 .game{text-align:center}.say{font-size:22px;font-weight:800;color:var(--d);margin:6px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.op{font-size:64px;border:3px solid var(--line);border-radius:22px;background:#fff;padding:10px 0;cursor:pointer;user-select:none}.op.good{border-color:var(--ok);background:#e3f6ea;animation:pop .4s}.op.bad{animation:shake .4s;border-color:var(--p)}
 .dot{display:inline-block;width:70px;height:70px;border-radius:50%;vertical-align:middle}.cnt{font-size:30px;line-height:1.15;display:inline-block}.op{min-height:100px;display:flex;align-items:center;justify-content:center}.stars{font-size:26px;letter-spacing:4px;min-height:34px}.big{font-size:70px;animation:pop .6s}.done{background:#e3f6ea;color:var(--ok);font-weight:800}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style></head><body>
-<div class="top"><span>🦜 English for Preschoolers</span><a href="/appli/">← Appli</a></div>
+<div class="top"><span>🦜 English for Preschoolers</span><a href="/appli/">🏠 Appli</a></div>
 <div class="w" id="app"></div>
 <script src="/programmes.js"></script>
 <script>
@@ -71,7 +72,7 @@ function home(){
   var l=lv(LVL),P=pct(l);
   var h='<div class="card hero"><img src="/cours/kids/persos.jpg" alt="Pip, Tom et Lily"></div><div class="card"><h1>Hello! 👋</h1><p style="margin:6px 0 0">Avec <b>Pip</b> le perroquet, <b>Tom</b> et <b>Lily</b>, votre enfant découvre l\'anglais en chantant et en jouant. <b>3 niveaux de 2 mois</b> : chaque semaine, un thème en <b>2 cours</b> (même vidéo, même chanson), et un petit examen à la fin de chaque mois.</p>';
   h+='<div class="lvt">'+LV.map(function(x){return '<button class="lvb'+(x.id===LVL?' on':'')+'" data-l="'+x.id+'">'+x.nom+'<small>'+x.age+'</small></button>'}).join('')+'</div>';
-  h+='<p style="margin:12px 0 0"><b>⭐ '+nDone(l)+' étoiles</b> · '+esc(l.nom)+' : '+P+'%</p><div class="bar"><i style="width:'+P+'%"></i></div>'+(l.id!=='gs'?'<a class="btn b-d" href="/cours/kids/livre-enfant.pdf" target="_blank">📕 Mon livre d\'anglais (à imprimer)</a>':'')+(localStorage.getItem('wec_coach')?'<a class="btn b-g" href="/cours/kids/guide-coach.pdf" target="_blank">🧑‍🏫 Guide du coach</a>':'')+'</div>';
+  h+='<p style="margin:12px 0 0"><b>⭐ '+nDone(l)+' étoiles</b> · '+esc(l.nom)+' : '+P+'%</p><div class="bar"><i style="width:'+P+'%"></i></div>'+'<a class="btn b-d" href="/cours/kids/livre-'+l.id+'.pdf?v=2" target="_blank">📕 Mon livre d\'anglais · '+esc(l.nom)+' (à imprimer)</a>'+(localStorage.getItem('wec_coach')?'<a class="btn b-g" href="/cours/kids/guide-coach.pdf" target="_blank">🧑‍🏫 Guide du coach</a>':'')+'</div>';
   [0,1].forEach(function(m){h+='<div class="card"><h2>📅 Mois '+(m+1)+'</h2>';
     l.weeks.slice(m*4,m*4+4).forEach(function(n,i){var w=WK[n],d=wDone(n),k=m*4+i+1;h+='<div class="wk" data-h="'+l.id+'-'+k+'"><span class="num">'+(d===ALLK.length?'✅':k)+'</span><span style="flex:1"><b>'+esc(w.t)+'</b><br><span class="muted">'+esc(w.fr)+(VID[n]?' · 🎬':'')+' · '+d+'/'+ALLK.length+' ⭐</span></span><span>›</span></div>'});
     var xs=PR['x'+l.id+(m+1)];h+='<div class="wk ex" data-h="'+l.id+'-x'+(m+1)+'"><span class="num" style="background:var(--d);color:#fff">🏅</span><span style="flex:1"><b>Examen du mois '+(m+1)+'</b><br><span class="muted">'+(xs!=null?'Note : '+xs+'%':'À faire à la fin du mois')+(m===1?' · 🎓 diplôme':'')+'</span></span><span>›</span></div></div>'});
@@ -95,7 +96,7 @@ function week(k,c){var l=lv(LVL),n=l.weeks[k-1];if(!n){home();return}var w=WK[n]
     h+=vidCard(n,'v2','1. On revoit la vidéo','Cette fois, votre enfant dit les mots en même temps que Pip.');
     h+=songCard(n,'c2','2. On rechante la chanson',w);
     h+='<div class="card game" id="gm"></div>';
-    h+='<div class="card"><h2>🖍️ 4. L\'activité</h2>'+(n<=11?'<p style="margin-top:0">Faites la page « '+esc(w.t)+' » dans <a href="/cours/kids/livre-enfant.pdf" target="_blank">le livre</a> (colorier, dessiner, tracer).</p>':'')+'<p style="margin-top:0">✂️ '+esc(w.creatif)+'</p><h3>🎲 Un jeu à faire ensemble</h3><p style="margin:0">'+esc(w.jeu2)+'</p><h3>🏠 À la maison</h3><div class="home">'+esc(w.maison)+'</div>'+okBtn(n,'l','On a fait l\'activité')+'</div>';
+    h+='<div class="card"><h2>🖍️ 4. L\'activité</h2>'+'<p style="margin-top:0">📕 Faites les 2 pages « '+esc(w.t)+' » dans <a href="/cours/kids/livre-'+LVL+'.pdf?v=2" target="_blank">le livre '+esc(lv(LVL).nom)+'</a> (colorier, dessiner, entourer).</p>'+'<p style="margin-top:0">✂️ '+esc(w.creatif)+'</p><h3>🎲 Un jeu à faire ensemble</h3><p style="margin:0">'+esc(w.jeu2)+'</p><h3>🏠 À la maison</h3><div class="home">'+esc(w.maison)+'</div>'+okBtn(n,'l','On a fait l\'activité')+'</div>';
     h+='<div class="card" style="text-align:center"><h2>⭐ 5. I can!</h2><p style="margin:0">Votre enfant montre ce qu\'il sait, puis il gagne son étoile :</p><p class="say">« '+esc(w.can||w.obj)+' »</p>'+okBtn(n,'i','⭐ Mon enfant a gagné son étoile')+'<div id="bv"></div></div>';
     h+='<div class="card">'+(k<8?'<button class="btn b-d" id="nx">Semaine '+(k+1)+' →</button>':'')+(k%4===0?'<button class="btn b-d" id="ex">🏅 Examen du mois '+(k/4)+'</button>':'')+'<button class="btn b-g" id="bk">← '+esc(l.nom)+'</button></div>';
   }
@@ -133,14 +134,31 @@ function exam(m){var l=lv(LVL),ns=l.weeks.slice((m-1)*4,(m-1)*4+4),pool=[];ns.fo
   $('bk').onclick=function(){location.hash=''};var miss=0;
   var G={title:'Question',hint:'Écoute et touche.',done:function(){},end:function(st,tot){var p=Math.round(100*st/tot);PR['x'+l.id+m]=Math.max(p,PR['x'+l.id+m]||0);save();
     send({etape:'examen',lecon:l.nom+' · Examen du mois '+m,detail:'Note : '+p+'%',score:p+'%'});
-    var ok=p>=60;$('gm').innerHTML='<div class="big">'+(ok?'🏆':'💪🏾')+'</div><p class="say">'+(ok?'Well done!':'Good try!')+'</p><p style="font-size:20px;font-weight:800">Note : '+p+'% ('+st+'/'+tot+')</p><div class="stars">'+'⭐'.repeat(st)+'</div><p class="muted">'+(ok?'Examen réussi ! ':'Revoyez les semaines du mois avec les jeux, puis repassez l\'examen.')+'</p>'+(ok&&m===2?'<button class="btn b-d" id="dip">🎓 Voir le diplôme</button>':'')+'<button class="btn b-g" id="ag">🔁 Repasser l\'examen</button>';
-    $('ag').onclick=function(){exam(m)};if($('dip'))$('dip').onclick=function(){diploma(l,p)}}};
+    reveal(p,st,tot,m,l)}};
   // une seule chance : une erreur = question perdue
   (function q(r,st){var g=$('gm');if(r>=R.length){G.end(st,R.length);return}var x=R[r];
     g.innerHTML='<h2>Question '+(r+1)+' / '+R.length+'</h2><button class="btn b-d" id="ls" style="font-size:20px">🔊 '+esc(x.t)+'</button><div class="opts">'+x.o.map(function(k){return '<div class="op" data-e="'+esc(k)+'">'+IT[k]+'</div>'}).join('')+'</div>';
     $('ls').onclick=function(){sayWord(x.t)};setTimeout(function(){sayWord(x.t)},300);var lockd=false;
     [].forEach.call(g.querySelectorAll('.op'),function(o){o.onclick=function(){if(lockd)return;lockd=true;var good=o.dataset.e===x.k;o.classList.add(good?'good':'bad');if(!good){var c=g.querySelector('.op[data-e="'+x.k.replace(/"/g,'')+'"]');if(c)c.classList.add('good')}play(FB[good?0:2]);setTimeout(function(){q(r+1,st+(good?1:0))},1200)}})})(0,0);
 }
+
+function reveal(p,st,tot,m,l){var g=$('gm'),ok=p>=60,nm=(me&&me.nom)?me.nom.split(' ')[0]:'';
+  var B=p>=100?['🌟','SUPERSTAR!','Parfait ! Tu as tout trouvé ! Pip danse de joie !','Votre enfant a reconnu tous les mots du mois. Félicitations, c\'est remarquable !',5]
+   :p>=80?['🏆','Excellent!','Bravo ! Presque tout juste, tu es un vrai Winner !','Très beau travail. Continuez à chanter les chansons à la maison pour tout retenir.',4]
+   :p>=60?['👏','Well done!','Bien joué ! Examen réussi !','Examen réussi ! Revoyez avec lui les mots qui lui ont posé problème, avec le jeu « Écoute et touche ».',3]
+   :p>=40?['💪','Good try!','Encore un petit effort, tu y es presque !','Refaites les jeux des 4 semaines pendant 2 ou 3 jours, puis repassez l\'examen : il va réussir.',2]
+   :['🌱','Keep going!','On recommence ensemble, tu vas y arriver !','Pas d\'inquiétude : à cet âge, on apprend en répétant. Revoyez les vidéos et les chansons, puis réessayez.',1];
+  g.innerHTML='<div class="drum">🥁</div><p class="say">And the score is…</p><p class="muted">Et la note est…</p>';
+  setTimeout(function(){
+    if(ok)play(FB[3]);
+    var h='<div class="rv">'+(ok?confetti():'')+'<img src="/cours/kids/'+(ok?'chant.jpg':'pip.jpg')+'" class="rvimg" alt=""><div class="badge">'+B[0]+'</div><div class="rvt">'+B[1]+'</div><div class="ring"><span id="pc">0</span>%</div><div class="stars" style="font-size:34px">'+'⭐'.repeat(B[4])+'<span style="opacity:.2">'+'⭐'.repeat(5-B[4])+'</span></div>';
+    h+='<p class="say" style="font-size:20px">'+(nm?esc(nm)+', ':'')+B[2]+'</p><p class="muted">'+st+' bonnes réponses sur '+tot+' · '+esc(l.nom)+' · Examen du mois '+m+'</p>';
+    h+='<div class="home" style="text-align:left;margin-top:10px"><b>👨‍👩‍👧 Pour les parents :</b> '+B[3]+'</div>';
+    h+=(ok&&m===2?'<button class="btn b-d" id="dip">🎓 Voir et imprimer le diplôme</button>':'')+(ok&&m===1?'<button class="btn b-d" id="nxm">Mois 2 →</button>':'')+'<button class="btn b-g" id="ag">🔁 Repasser l\'examen</button></div>';
+    g.innerHTML=h;var c=0,t=setInterval(function(){c=Math.min(p,c+Math.max(1,Math.round(p/30)));$('pc').textContent=c;if(c>=p)clearInterval(t)},40);
+    $('ag').onclick=function(){exam(m)};if($('dip'))$('dip').onclick=function(){diploma(l,p)};if($('nxm'))$('nxm').onclick=function(){location.hash=l.id+'-5'};
+  },2200)}
+function confetti(){var e=['🎉','⭐','🎊','✨','🌟','🎈'],h='<div class="cf">';for(var i=0;i<26;i++)h+='<span style="left:'+Math.round(Math.random()*96)+'%;animation-delay:'+(Math.random()*1.5).toFixed(2)+'s;font-size:'+(18+Math.round(Math.random()*16))+'px">'+e[i%e.length]+'</span>';return h+'</div>'}
 function diploma(l,p){var nm=(me&&me.nom)||'';nm=prompt('Prénom et nom de l\'enfant pour le diplôme :',nm)||nm;
   var w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pour voir le diplôme.');return}
   w.document.write('<!doctype html><meta charset="utf-8"><title>Diplôme</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Georgia,serif;text-align:center;color:#2F3480}.d{border:10px double #F2B33D;padding:30px;margin:10px}h1{font-size:44px;margin:10px 0;color:#B83A35}.n{font-size:36px;border-bottom:2px solid #2F3480;display:inline-block;padding:0 30px;margin:14px 0}.s{display:inline-block;margin-top:20px;background:#F2B33D;color:#fff;border-radius:50%;width:110px;height:110px;line-height:110px;font-weight:bold}</style><div class="d"><img src="'+location.origin+'/img/icon-512.png" style="width:80px"><div>Winners\' English Center</div><h1>Diploma 🎓</h1><div>English for Preschoolers · '+esc(l.nom)+'</div><p>is proudly awarded to</p><div class="n">'+esc(nm||'________________')+'</div><p>for completing the level with a score of '+p+'%. Well done!</p><p>'+new Date().toLocaleDateString('fr-FR')+'</p><div class="s">★ WINNER ★</div><p style="margin-top:20px">Coach Winner</p></div><script>setTimeout(function(){print()},600)<\/script>');w.document.close()}
@@ -157,4 +175,4 @@ function recheck(){if(localStorage.getItem('wec_coach')||!me||!me.code||!(window
   sc.src=CENTRE.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&callback='+n;document.body.appendChild(sc)}
 if(ok)recheck();
 if(!ok)lock();else fetch('/cours/kids/data.json').then(function(r){return r.json()}).then(function(d){LV=d.levels;d.weeks.forEach(function(w){WK[w.n]=w});buildAud(d.weeks);onhashchange()}).catch(function(){app.innerHTML='<div class="card">Connexion impossible. Réessayez.</div>'});
-</script></body></html>
+</script><script src="/appli/back.js"></script><script>window.wecBack=function(){if(location.hash&&location.hash.length>1){location.hash='';return}location.href='/appli/'}</script></body></html>
