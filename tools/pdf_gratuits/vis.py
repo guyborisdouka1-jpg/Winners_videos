@@ -43,6 +43,13 @@ B={
 "noel-en-anglais":("Noël en anglais","22 mots + les vœux",["🎄 Le vocabulaire de Noël","🎉 Merry Christmas!","💌 Le modèle de carte","🔊 Prononciation en français"]),
 "remplacer-very":("Arrête de dire « very »","16 mots plus forts",["🚀 very big → huge","😋 very tasty → delicious","⚠️ La règle d'or","✍️ Exercice + réponses"]),
 "reunion-en-anglais":("La réunion en anglais","16 phrases sans stress",["🚀 Ouvrir la réunion","💬 Donner ton avis","❓ Demander, clarifier","🔊 Prononciation en français"]),
+"comparatifs":("Plus grand, le plus grand","comparatifs et superlatifs",["📏 tall → taller → the tallest","💎 more / the most","⭐ good → better → the best","✍️ Exercice + réponses"]),
+"famille-anglais":("La famille en anglais","24 mots + les phrases",["👨‍👩‍👧 mother, uncle, niece…","⚠️ parents ≠ relatives","💬 Le modèle pour te présenter","🔊 Prononciation en français"]),
+"dialogue-taxi":("Dans un taxi","un dialogue complet en anglais",["🚕 Donner l'adresse","⏱️ Combien de temps ?","💷 Payer la course","🔊 Prononciation en français"]),
+"anglais-uk-us":("Anglais UK ou US ?","20 mots qui changent",["🇬🇧 flat · 🇺🇸 apartment","🍟 Le piège des « chips »","✏️ colour ou color ?","🔊 Prononciation en français"]),
+"quiz-temps":("Quiz : présent, passé ou futur ?","15 questions sur les temps",["🎯 15 questions A, B, C","✅ Les réponses","💡 Les explications express","📊 Ton résultat à la fin"]),
+"lettre-motivation":("La lettre de motivation","en anglais, avec le modèle",["📄 Le modèle à copier","🧩 Les 4 parties","💬 10 phrases utiles","⚠️ Les erreurs à éviter"]),
+"resolutions-2027":("Mes résolutions 2027","15 phrases pour tes projets",["🎯 I'm going to…","💭 I'd like to… / I hope to…","🎬 Un mini-dialogue","🔊 Prononciation en français"]),
 }
 import sys
 NEW=sys.argv[1:] or list(B)

@@ -645,3 +645,106 @@ D.append(dict(slug='reunion-en-anglais',date='2026-12-15',title="La réunion en 
 <tr><td><b>the agenda</b> (eu-djèn-deu) = l'ordre du jour</td><td><b>the minutes</b> (mi-nits) = le compte rendu</td></tr>
 <tr><td><b>to postpone</b> (post-pon) = reporter</td><td><b>a deadline</b> (dèd-laïn) = une date limite</td></tr></table>
 <h2>🎬 Mini-dialogue</h2><div class="ex2">👨‍💼 <b>Mr Harris:</b> Let's get started. The aim of this meeting is to plan the new project.<br>👩‍💼 <b>Emily:</b> In my opinion, we need more time.<br>👨 <b>David:</b> I agree with you. Can I add something? The deadline is too short.<br>👨‍💼 <b>Mr Harris:</b> That's a good point. Let's meet again next week. Thanks, everyone.</div>'''))
+# ---------- Semaine 7 : 16 au 22 décembre ----------
+def cmpt(rows):
+    h='<table class="vb"><tr><th>Adjectif</th><th>Comparatif</th><th>Superlatif</th><th>Français</th></tr>'
+    for a,b,c,d in rows: h+=f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td class="fr">{d}</td></tr>'
+    return h+'</table>'
+D.append(dict(slug='comparatifs',date='2026-12-16',title="Plus grand, le plus grand",sub="la mini-leçon des comparatifs et superlatifs",emoji='📏',
+ tip="Pour comparer en anglais, tout dépend de la longueur de l'adjectif : mot court → -er / -est ; mot long → more / the most. C'est tout !",
+ p1='''<h2>1️⃣ Mots courts (1 syllabe) : -er / the -est</h2>'''+cmpt([("tall","taller","the tallest","grand"),("cheap","cheaper","the cheapest","bon marché"),("nice","nicer","the nicest","sympa"),("big","bigger","the biggest","grand, gros"),("hot","hotter","the hottest","chaud")])+
+'''<p class="mu">⚠️ Consonne – voyelle – consonne : on double la dernière lettre (big → bi<b>gg</b>er).</p>
+<h2>2️⃣ Mots en -y : -ier / the -iest</h2>'''+cmpt([("happy","happier","the happiest","heureux"),("easy","easier","the easiest","facile"),("busy","busier","the busiest","occupé")])+
+'''<h2>3️⃣ Mots longs : more / the most</h2>'''+cmpt([("expensive","more expensive","the most expensive","cher"),("beautiful","more beautiful","the most beautiful","beau"),("interesting","more interesting","the most interesting","intéressant")])+
+'''<h2>4️⃣ Les irréguliers (à connaître par cœur)</h2>'''+cmpt([("good","better","the best","bon → meilleur"),("bad","worse","the worst","mauvais → pire"),("far","further","the furthest","loin")]),
+ p2='''<h2>🔎 Les petits mots qui vont avec</h2><table>
+<tr><td><b>than</b><span class="pr">🔊 zèn</span></td><td class="fr">que (comparaison)</td><td>London is <b>bigger than</b> Bristol.</td></tr>
+<tr><td><b>as … as</b><span class="pr">🔊 èz … èz</span></td><td class="fr">aussi … que</td><td>Tom is <b>as tall as</b> his father.</td></tr>
+<tr><td><b>not as … as</b><span class="pr">🔊 not èz … èz</span></td><td class="fr">moins … que</td><td>This phone is <b>not as expensive as</b> that one.</td></tr>
+<tr><td><b>the … in</b></td><td class="fr">le plus … de</td><td>It's <b>the tallest</b> building <b>in</b> the city.</td></tr></table>
+<h2>⚠️ Les erreurs à éviter</h2>'''+errt([("She is more tall than me.","She is taller than me.","Mot court : on ajoute -er, sans « more »."),("It's more better.","It's better.","« Better » est déjà un comparatif."),("He is older that me.","He is older than me.","« Que » se dit <i>than</i>, pas <i>that</i>."),("The more beautiful city of the world","The most beautiful city in the world","Superlatif : <i>the most</i> … <i>in</i>.")],1)+
+'''<h2>✍️ À toi !</h2><p>1. A car is (fast) ______ than a bike. · 2. This is (good) ______ restaurant in town. · 3. English is (easy) ______ than you think! · 4. It's (expensive) ______ hotel in New York. · 5. Today is (hot) ______ than yesterday.</p>
+<p class="mu">Réponses : 1. faster · 2. the best · 3. easier · 4. the most expensive · 5. hotter</p>'''))
+fam=[("👩","mother / mum","meu-zeur / meum","mère / maman"),("👨","father / dad","fâ-zeur / dèd","père / papa"),("👫","parents","pè-reunts","les parents (père et mère)"),("👦","son","seun","fils"),("👧","daughter","dô-teur","fille (enfant)"),("🧒","brother","breu-zeur","frère"),("👧","sister","sis-teur","sœur"),("👬","siblings","si-blingz","frères et sœurs"),("🤵","husband","heuz-beund","mari"),("👰","wife","waïf","épouse"),("👵","grandmother","grèn-meu-zeur","grand-mère"),("👴","grandfather","grèn-fâ-zeur","grand-père"),
+("👶","grandchildren","grèn-tchil-dreun","petits-enfants"),("🧔","uncle","eun-keul","oncle"),("👩‍🦱","aunt","ânt","tante"),("🧑","cousin","keu-zeun","cousin / cousine"),("👦","nephew","nè-fyou","neveu"),("👧","niece","nîss","nièce"),("👯","twins","twinz","jumeaux"),("👤","only child","on-li tchaïld","enfant unique"),("💍","mother-in-law","meu-zeur in lô","belle-mère (mère du conjoint)"),("🤝","brother-in-law","breu-zeur in lô","beau-frère"),("🏠","stepmother","stèp-meu-zeur","belle-mère (nouvelle femme du père)"),("🌳","relatives","rè-leu-tivz","les proches, la famille")]
+D.append(dict(slug='famille-anglais',date='2026-12-17',title="La famille en anglais",sub="24 mots + les phrases pour la présenter",emoji='👨‍👩‍👧',
+ tip="Les fêtes, c'est le moment des réunions de famille ! Entraîne-toi à présenter ta famille en anglais avec le modèle de la page 2.",
+ p1=voct(fam),p2='''<h2>⚠️ Le piège : parents ≠ parents</h2><p>En anglais, <b>parents</b> = seulement ton père et ta mère. Pour « toute la famille, les proches », on dit <b>relatives</b> (rè-leu-tivz).</p>
+<div class="ex2">❌ All my parents came to the wedding. → ✅ All my <b>relatives</b> came to the wedding.</div>
+<h2>🗣️ Les phrases utiles</h2>'''+table([("Do you have any brothers or sisters?","dou you hèv è-ni breu-zeurz or sis-teurz ?","As-tu des frères et sœurs ?"),("I'm an only child.","aïm eun on-li tchaïld","Je suis enfant unique."),("I have two older sisters.","aï hèv tou ol-deur sis-teurz","J'ai deux sœurs plus âgées."),("My brother is younger than me.","maï breu-zeur iz yeun-gueur zèn mi","Mon frère est plus jeune que moi."),("How many children do you have?","haou mè-ni tchil-dreun dou you hèv ?","Combien d'enfants as-tu ?"),("We're a big family.","wîr eu big fè-mi-li","Nous sommes une grande famille.")])+
+'''<h2>💬 Le modèle pour te présenter</h2><div class="ex2">Hi! My name is Laura. I come from a big family. I have one brother and two sisters. My brother, Ryan, is older than me. I'm married and my husband's name is Mark. We have two children: a son and a daughter.</div>
+<h2>✍️ Traduis en anglais</h2><p>1. Ma tante est la sœur de ma mère. · 2. J'ai trois cousins. · 3. Elle est enfant unique.</p><p class="mu">Réponses : 1. My aunt is my mother's sister. · 2. I have three cousins. · 3. She's an only child.</p>'''))
+tx=[("Daniel","Hello! Are you free?","hè-lo ! âr you frî ?","Bonjour ! Vous êtes libre ?"),
+("Driver","Yes, hop in! Where to?","yèss, hop in ! wèr tou ?","Oui, montez ! Vous allez où ?"),
+("Daniel","To the Grand Hotel on Queen Street, please.","tou zeu grènd ho-tèl on kwîn strît, plîz","À l'hôtel Grand, rue Queen, s'il vous plaît."),
+("Driver","No problem. Can you put your seatbelt on, please?","no pro-bleum. kèn you pout yor sît-bèlt on, plîz ?","Pas de problème. Pouvez-vous attacher votre ceinture ?"),
+("Daniel","Sure. How long will it take?","chour. haou long wil it téïk ?","Bien sûr. Combien de temps ça va prendre ?"),
+("Driver","About twenty minutes. The traffic is heavy today.","eu-baout twèn-ti mi-nits. zeu trè-fik iz hè-vi tou-déï","Environ vingt minutes. Il y a beaucoup de circulation aujourd'hui."),
+("Daniel","Could you turn on the air conditioning, please?","koud you teurn on zi èr keun-di-cheu-ning, plîz ?","Pourriez-vous mettre la clim, s'il vous plaît ?"),
+("Driver","Of course. … Here we are. That's the Grand Hotel.","ov korss. … hîr wi âr. zèts zeu grènd ho-tèl","Bien sûr. … Nous y voilà. C'est l'hôtel Grand."),
+("Daniel","Great! How much is it?","gréït ! haou meutch iz it ?","Super ! C'est combien ?"),
+("Driver","That's eighteen pounds fifty.","zèts éï-tîn paoundz fif-ti","Ça fait dix-huit livres cinquante."),
+("Daniel","Here's twenty. Keep the change!","hîrz twèn-ti. kîp zeu tchéïndj !","Voici vingt. Gardez la monnaie !"),
+("Driver","Thank you very much. Have a good stay!","ssènk you vè-ri meutch. hèv eu goud stéï !","Merci beaucoup. Bon séjour !")]
+D.append(dict(slug='dialogue-taxi',date='2026-12-18',title="Dans un taxi",sub="un dialogue complet, avec la prononciation",emoji='🚕',
+ tip="Lis le dialogue à deux : une personne fait Daniel, l'autre fait le chauffeur. Puis remplace l'adresse par un autre lieu et recommence !",
+ p1=diat(tx[:7]),p2=diat(tx[7:])+'''<h2>📌 Les mots à retenir</h2><table>
+<tr><td><b>Where to?</b> (wèr tou) = Vous allez où ?</td><td><b>the fare</b> (fèr) = le prix de la course</td></tr>
+<tr><td><b>a seatbelt</b> (sît-bèlt) = une ceinture</td><td><b>traffic</b> (trè-fik) = la circulation</td></tr>
+<tr><td><b>Keep the change</b> (kîp zeu tchéïndj) = Gardez la monnaie</td><td><b>Can you stop here?</b> (kèn you stop hîr) = Arrêtez-vous ici</td></tr>
+<tr><td><b>a receipt</b> (ri-sît) = un reçu</td><td><b>the airport</b> (èr-port) = l'aéroport</td></tr></table>
+<h2>✍️ Traduis en anglais</h2><p>1. À l'aéroport, s'il vous plaît. · 2. C'est combien ? · 3. Pouvez-vous vous arrêter ici ? · 4. Puis-je avoir un reçu ?</p><p class="mu">Réponses : 1. To the airport, please. · 2. How much is it? · 3. Can you stop here? · 4. Can I have a receipt, please?</p>'''))
+uk=[("appartement","flat","flèt","apartment","eu-pârt-meunt"),("ascenseur","lift","lift","elevator","è-li-véï-teur"),("vacances","holiday","ho-li-déï","vacation","véï-kéï-cheun"),("biscuit","biscuit","bis-kit","cookie","kou-ki"),("frites","chips","tchips","French fries","frèntch fraïz"),("chips (paquet)","crisps","krisps","chips","tchips"),("téléphone portable","mobile phone","mo-baïl fon","cell phone","sèl fon"),("essence","petrol","pè-treul","gas","guèss"),("autoroute","motorway","mo-teur-wéï","highway","haï-wéï"),("métro","underground / tube","eun-deur-graound / tyoub","subway","seub-wéï"),
+("pantalon","trousers","traou-zeurz","pants","pènts"),("poubelle, ordures","rubbish","reu-bich","trash","trèch"),("file d'attente","queue","kyou","line","laïn"),("football","football","fout-bôl","soccer","so-keur"),("automne","autumn","ô-teum","fall","fôl"),("bonbons","sweets","swîts","candy","kèn-di"),("film","film","film","movie","mou-vi"),("magasin","shop","chop","store","stor"),("l'addition","the bill","zeu bil","the check","zeu tchèk"),("rez-de-chaussée","ground floor","graound flor","first floor","feurst flor")]
+def ukt(rows,s):
+    h='<table class="vb"><tr><th></th><th>Français</th><th>🇬🇧 UK</th><th>🇺🇸 US</th></tr>'
+    for k,(fr,a,pa,b,pb) in enumerate(rows): h+=f'<tr><td class="n">{s+k}</td><td class="fr">{fr}</td><td><b>{a}</b><span class="pr">🔊 {pa}</span></td><td><b>{b}</b><span class="pr">🔊 {pb}</span></td></tr>'
+    return h+'</table>'
+D.append(dict(slug='anglais-uk-us',date='2026-12-19',title="Anglais UK ou US ?",sub="20 mots qui changent selon le pays",emoji='🇬🇧',
+ tip="Les Britanniques et les Américains se comprennent très bien… mais n'utilisent pas toujours les mêmes mots ! Les deux versions sont correctes : choisis-en une et reste cohérent.",
+ p1=ukt(uk[:11],1),p2=ukt(uk[11:],12)+'''<h2>⚠️ Le piège des « chips »</h2><p>À Londres, <b>chips</b> = des frites 🍟. À New York, <b>chips</b> = des chips en paquet. Et au Royaume-Uni, le « first floor » est… le 1er étage, pas le rez-de-chaussée !</p>
+<h2>✏️ L'orthographe change aussi</h2><table>
+<tr><td>🇬🇧 colo<b>u</b>r, favo<b>u</b>rite</td><td>🇺🇸 color, favorite</td></tr>
+<tr><td>🇬🇧 cent<b>re</b>, theat<b>re</b></td><td>🇺🇸 cent<b>er</b>, theat<b>er</b></td></tr>
+<tr><td>🇬🇧 organi<b>s</b>e, reali<b>s</b>e</td><td>🇺🇸 organi<b>z</b>e, reali<b>z</b>e</td></tr></table>
+<h2>✍️ Version américaine ?</h2><p>1. Let's take the lift. · 2. I'm going on holiday. · 3. Can we have the bill, please?</p><p class="mu">Réponses : 1. Let's take the elevator. · 2. I'm going on vacation. · 3. Can we have the check, please?</p>'''))
+qt=[("I ___ to work every day.","go","going","am go","A"),("Look! It ___ .","rains","is raining","rain","B"),("Yesterday, we ___ a film.","watch","watched","have watch","B"),("She ___ TV at the moment.","watches","is watching","watched","B"),("Don't worry, I ___ you tomorrow.","call","will call","called","B"),("Did you ___ Tom last week?","see","saw","seen","A"),("He ___ like coffee.","don't","doesn't","isn't","B"),("Look at those clouds! It ___ rain.","is going to","will to","goes to","A"),
+("When I was a child, I ___ in Manchester.","live","lived","was live","B"),("___ you speak English?","Do","Are","Does","A"),("I have lived here ___ 2020.","for","since","during","B"),("We ___ at home last night.","was","were","are","B"),("Have you ever ___ to London?","be","been","went","B"),("What ___ you doing now?","do","are","is","B"),("Next year, I ___ thirty.","am","will be","was","B")]
+qta=' · '.join(f'{i+1}. {r[4]}' for i,r in enumerate(qt))
+D.append(dict(slug='quiz-temps',date='2026-12-20',title="Quiz : présent, passé ou futur ?",sub="15 questions pour tester tes temps",emoji='⏳',
+ tip="Réponds sans regarder la correction, compte tes points, puis lis les explications : c'est là que tu progresses !",
+ p1=quizt(qt[:10],1),p2=quizt(qt[10:],11)+f'''<p class="mu">Réponses : {qta}</p>
+<h2>💡 Les explications express</h2><table>
+<tr><td><b>Habitude</b> (every day)</td><td class="fr">present simple : I <b>go</b>, he <b>doesn't</b> like</td></tr>
+<tr><td><b>En ce moment</b> (now, look!)</td><td class="fr">present continuous : it <b>is raining</b></td></tr>
+<tr><td><b>Passé terminé</b> (yesterday, last…)</td><td class="fr">past simple : we <b>watched</b>, we <b>were</b> · après <i>did</i> : base (see)</td></tr>
+<tr><td><b>Depuis / expérience</b></td><td class="fr">present perfect : I have lived here <b>since</b> 2020 · have you ever <b>been</b></td></tr>
+<tr><td><b>Futur</b></td><td class="fr"><b>will</b> (décision, promesse, fait futur) · <b>going to</b> (on voit que ça va arriver)</td></tr></table>
+<h2>📊 Ton résultat</h2><table><tr><td><b>0 à 6</b></td><td class="fr">Revois les bases des temps, pas à pas 💪</td></tr><tr><td><b>7 à 11</b></td><td class="fr">Bon niveau : il reste quelques pièges à éviter 🎯</td></tr><tr><td><b>12 à 15</b></td><td class="fr">Excellent ! Maintenant, utilise-les à l'oral 🔥</td></tr></table>'''))
+D.append(dict(slug='lettre-motivation',date='2026-12-21',title="La lettre de motivation",sub="en anglais (cover letter), avec le modèle à copier",emoji='📝',
+ tip="Une « cover letter » en anglais est courte : 3 à 4 paragraphes, une seule page. On va droit au but et on montre ce qu'on peut apporter à l'entreprise.",
+ p1='''<h2>📄 Le modèle à copier</h2><div class="ex2" style="line-height:1.55">Dear Mr Collins,<br><br>
+<b>①</b> I am writing to apply for the position of <b>Sales Assistant</b>, which I saw on your website.<br><br>
+<b>②</b> I have three years of experience in customer service. In my current job, I help customers every day, I manage orders and I work closely with my team. I am organised, reliable and I enjoy learning new things.<br><br>
+<b>③</b> I would love to join Brightway because your company is known for its excellent service. I am sure I can help your team to grow.<br><br>
+<b>④</b> Please find my CV attached. I would be happy to meet you for an interview. Thank you for your time and consideration.<br><br>
+Yours sincerely,<br>Sarah Mitchell</div>
+<h2>🧩 Les 4 parties</h2><table>
+<tr><td class="n">①</td><td><b>Le poste</b> : quel poste, où tu as vu l'annonce.</td></tr>
+<tr><td class="n">②</td><td><b>Toi</b> : ton expérience et tes qualités (avec des exemples).</td></tr>
+<tr><td class="n">③</td><td><b>Eux</b> : pourquoi cette entreprise t'intéresse.</td></tr>
+<tr><td class="n">④</td><td><b>La fin</b> : CV joint, disponibilité pour un entretien, remerciements.</td></tr></table>''',
+ p2='<h2>💬 10 phrases utiles</h2>'+table([("I am writing to apply for…","aï èm raï-ting tou eu-plaï for","Je vous écris pour postuler à…"),("I have … years of experience in…","aï hèv … yîrz ov ik-spî-ri-euns in","J'ai … ans d'expérience en…"),("I am responsible for…","aï èm ris-pon-si-beul for","Je suis responsable de…"),("I am good at…","aï èm goud èt","Je suis doué(e) pour…"),("I am a quick learner.","aï èm eu kwik leur-neur","J'apprends vite."),("I work well in a team.","aï weurk wèl in eu tîm","Je travaille bien en équipe."),("I am available from…","aï èm eu-véï-leu-beul from","Je suis disponible à partir de…"),("Please find my CV attached.","plîz faïnd maï si-vi eu-tètcht","Veuillez trouver mon CV en pièce jointe."),("I look forward to hearing from you.","aï louk for-weurd tou hî-ring from you","Dans l'attente de votre réponse."),("Yours sincerely,","yorz sin-sîr-li","Veuillez agréer… (formule finale)")])+
+'''<h2>⚠️ Les erreurs à éviter</h2><p>❌ « Dear Sir, I am very motivated » sans exemple → ✅ montre un fait concret.<br>❌ « I have the honour to… » (trop formel, traduit du français) → ✅ « I am writing to… »<br>❌ « Dear Mr Collins … Yours faithfully » → ✅ avec un nom : <b>Yours sincerely</b> ; sans nom (Dear Sir or Madam) : <b>Yours faithfully</b>.</p>
+<h2>✍️ À toi !</h2><p>Écris ta phrase ① et ta phrase ② avec ton poste rêvé et ton expérience. Garde-la : elle te servira !</p>'''))
+rs=[("I want to learn English.","aï wont tou leurn in-glich","Je veux apprendre l'anglais."),("I'm going to save money.","aïm go-ing tou séïv meu-ni","Je vais économiser de l'argent."),("I'd like to travel more.","aïd laïk tou trè-veul mor","J'aimerais voyager plus."),("I hope to find a new job.","aï hop tou faïnd eu nyou djob","J'espère trouver un nouveau travail."),("I'm going to read more books.","aïm go-ing tou rîd mor bouks","Je vais lire plus de livres."),("I will try to exercise every week.","aï wil traï tou èk-seur-saïz è-vri wîk","Je vais essayer de faire du sport chaque semaine."),("I want to spend more time with my family.","aï wont tou spènd mor taïm wiz maï fè-mi-li","Je veux passer plus de temps avec ma famille."),
+("I'm going to start my own business.","aïm go-ing tou stârt maï on biz-neuss","Je vais lancer ma propre entreprise."),("I'd like to eat healthier.","aïd laïk tou ît hèl-ssi-eur","J'aimerais manger plus sainement."),("I'm going to stop wasting time on my phone.","aïm go-ing tou stop wéïs-ting taïm on maï fon","Je vais arrêter de perdre du temps sur mon téléphone."),("I hope to pass my exam.","aï hop tou pâss maï ig-zèm","J'espère réussir mon examen."),("I will speak English with confidence.","aï wil spîk in-glich wiz kon-fi-deunss","Je parlerai anglais avec assurance."),("This year, I'm going to be more patient.","ziss yîr, aïm go-ing tou bi mor péï-cheunt","Cette année, je vais être plus patient."),("My goal is to get a promotion.","maï gol iz tou guèt eu pro-mo-cheun","Mon objectif est d'obtenir une promotion."),("Happy New Year! What are your resolutions?","hè-pi nyou yîr ! wot âr yor rè-zeu-lou-cheunz ?","Bonne année ! Quelles sont tes résolutions ?")]
+D.append(dict(slug='resolutions-2027',date='2026-12-22',title="Mes résolutions 2027",sub="15 phrases pour parler de tes projets en anglais",emoji='🎯',
+ tip="Fin d'année = résolutions ! Choisis 3 phrases qui te ressemblent, écris-les sur un papier et colle-le sur ton miroir. Et la résolution n°1 : parler anglais en 2027 !",
+ p1='''<h2>🧩 5 façons de parler de tes projets</h2><table>
+<tr><td><b>I want to…</b><span class="pr">🔊 aï wont tou</span></td><td class="fr">Je veux…</td><td><b>I'd like to…</b><span class="pr">🔊 aïd laïk tou</span></td><td class="fr">J'aimerais…</td></tr>
+<tr><td><b>I'm going to…</b><span class="pr">🔊 aïm go-ing tou</span></td><td class="fr">Je vais… (c'est décidé)</td><td><b>I hope to…</b><span class="pr">🔊 aï hop tou</span></td><td class="fr">J'espère…</td></tr>
+<tr><td><b>I will try to…</b><span class="pr">🔊 aï wil traï tou</span></td><td class="fr">Je vais essayer de…</td><td></td><td></td></tr></table>
+<p class="mu">⚠️ Après ces 5 expressions, le verbe reste à la base : I want to <b>learn</b> (jamais <i>to learning</i>).</p>
+<h2>🎯 Les phrases</h2>'''+table(rs[:7]),p2=table(rs[7:],start=8)+'''<h2>🎬 Mini-dialogue</h2><div class="ex2">👩 <b>Olivia:</b> Happy New Year, Jack! What are your resolutions for 2027?<br>👨 <b>Jack:</b> I'm going to save money and I'd like to travel more. And you?<br>👩 <b>Olivia:</b> I want to learn English. I hope to speak with confidence by June!<br>👨 <b>Jack:</b> Great idea! Good luck!</div>
+<h2>✍️ À toi !</h2><p>Complète tes 3 résolutions : 1. I want to ______ · 2. I'm going to ______ · 3. I'd like to ______</p>'''))
