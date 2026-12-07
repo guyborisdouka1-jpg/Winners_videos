@@ -12,6 +12,6 @@
       '<p style="margin:10px 0 0;font-size:12.5px;color:#777">Sur iPhone : touchez « Télécharger », puis le document se trouve dans l\'app <b>Fichiers</b> › Téléchargements.</p></div>';
     o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'||e.target.tagName==='A')setTimeout(function(){o.remove()},50)};document.body.appendChild(o)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-nopdf')||a.closest('#pdfSheet'))return;
-    var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
+    var u;try{u=new URL(a.href)}catch(x){return}
     if(!/\.pdf$/i.test(u.pathname)||u.origin!==location.origin)return;e.preventDefault();sheet(a,u)},true);
 })();
