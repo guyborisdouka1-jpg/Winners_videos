@@ -175,4 +175,4 @@ function recheck(){if(localStorage.getItem('wec_coach')||!me||!me.code||!(window
   sc.src=CENTRE.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&callback='+n;document.body.appendChild(sc)}
 if(ok)recheck();
 if(!ok)lock();else fetch('/cours/kids/data.json').then(function(r){return r.json()}).then(function(d){LV=d.levels;d.weeks.forEach(function(w){WK[w.n]=w});buildAud(d.weeks);onhashchange()}).catch(function(){app.innerHTML='<div class="card">Connexion impossible. Réessayez.</div>'});
-</script><script src="/appli/back.js"></script><script>window.wecBack=function(){if(location.hash&&location.hash.length>1){location.hash='';return}location.href='/appli/'}</script></body></html>
+</script><script src="/appli/back.js"></script><script>window.wecBack=function(){if(location.hash&&location.hash.length>1){location.hash='';return}location.href='/appli/'}</script><script src="/pdfdl.js"></script></body></html>
