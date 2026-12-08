@@ -168,7 +168,7 @@ function jp(q,cb){var C=window.CENTRE||{},n='kj'+Date.now()+Math.floor(Math.rand
 function tryCode(c,fail){jp('action=login&code='+encodeURIComponent(c),function(d){
   if(d&&d.ok){if(d.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify({code:c.toUpperCase(),nom:d.nom||'',prog:'kids',email:d.email||''}))}catch(e){}location.reload()}else fail('Ce code est celui d\'un autre cours : ouvrez votre espace étudiant sur winnersenglishcenter.com/appli/student/');return}
   if(d&&(d.retire||d.bloque)){fail('Cet accès est en pause. Contactez Coach Winner.');return}
-  jp('action=coachok&k='+encodeURIComponent(c),function(r){if(r&&r.ok){try{localStorage.setItem('wec_coach','1')}catch(e){}location.reload()}else fail(d===null&&r===null?'Connexion impossible, réessayez.':'Code incorrect. Vérifiez et réessayez.')})})}
+  jp('action=coachok&k='+encodeURIComponent(c),function(r){if(r&&r.ok){try{if(!localStorage.getItem('wec_coach'))localStorage.setItem('wec_coach','1')}catch(e){}location.reload()}else fail(d===null&&r===null?'Connexion impossible, réessayez.':'Code incorrect. Vérifiez et réessayez.')})})}
 /* accès retiré par le coach (Bloquer l'accès / code supprimé) : vérifié à chaque ouverture */
 function recheck(){if(localStorage.getItem('wec_coach')||!me||!me.code||!(window.CENTRE||{}).suiviURL)return;var n='kc'+Date.now(),sc=document.createElement('script');
   window[n]=function(d){delete window[n];sc.remove();if(d&&(d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve')}catch(e){}ok=false;lock()}};

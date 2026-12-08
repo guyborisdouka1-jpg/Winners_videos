@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accès coach · Winners' English Center</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2F3480">
+<link rel="icon" href="img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--bg:#F5F5FA;--card:#fff;--ink:#1B1C33;--muted:#5E6080;--line:#DFE0EC}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.top{background:var(--d);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}.top img{width:40px;height:40px;border-radius:50%;background:#fff}.top b{display:block}.top span{font-size:12.5px;opacity:.85}
+main{max-width:560px;margin:0 auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{margin:0 0 6px;font-size:20px}.muted{color:var(--muted);font-size:14px}
+input{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:17px;margin-top:8px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px;text-align:center;text-decoration:none}
+.b-d{background:var(--d);color:#fff}.b-g{background:#ECEDF8;color:var(--ink)}
+.l{display:flex;align-items:center;gap:12px;padding:13px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;text-decoration:none;color:var(--ink);background:#fff}
+.l span.i{font-size:28px}.l b{display:block}.l small{color:var(--muted)}.l em{margin-left:auto;font-style:normal;font-weight:800;color:var(--d)}
+.err{color:var(--p);font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt=""><div><b>🧑‍🏫 ACCÈS COACH</b><span>Winners' English Center</span></div></div>
+<main id="app"></main>
+<script src="programmes.js"></script>
+<script>
+(function(){
+var C=window.CENTRE||{},APP=document.getElementById('app');
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function key(){var v=get('wec_coach');try{v=JSON.parse(v)}catch(e){}return typeof v==='string'&&v.length>=4?v:''}
+function reset(){['wec_eleve','wec_coach'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
+var LINKS=[['🧑‍🏫','Espace Coach','Étudiants, suivi, examens','appli/coach/'],
+  ['🎓','Espace étudiant','Tous les programmes ouverts (A1-A2, B1-B2, Pro, Noël…)','appli/student/'],
+  ['🎄','Anglais Noël','Les cours gratuits de décembre','appli/noel/'],
+  ['🎧','90 Listening Challenge','Tous les jours prêts','appli/challenge/'],
+  ['🦜','English for Preschoolers','Le programme des 3-5 ans','appli/kids/'],
+  ['📱','L\'application Winners','Accueil de l\'appli','appli/']];
+function menu(){
+  APP.innerHTML='<div class="card"><h2>✅ Vous avez accès à tout</h2><p class="muted">Touchez un espace pour l\'ouvrir. Sur ce téléphone, vous n\'aurez plus de code à taper.</p>'+
+    LINKS.map(function(l){return '<a class="l" href="'+l[3]+'"><span class="i">'+l[0]+'</span><span><b>'+l[1]+'</b><small>'+l[2]+'</small></span><em>→</em></a>'}).join('')+
+    '<p class="muted" style="margin-top:12px">Astuce : ajoutez cette page à l\'écran d\'accueil de votre téléphone pour tout retrouver en un clic.</p></div>'+
+    '<button class="btn b-g" id="rs">🔄 Réinitialiser l\'accès sur ce téléphone</button>';
+  document.getElementById('rs').onclick=function(){if(confirm('Effacer l\'accès sur ce téléphone ? Il faudra retaper votre clé.')){reset();form('')}};
+}
+function form(msg){
+  APP.innerHTML='<div class="card"><h2>🔑 Votre clé coach</h2><p class="muted">Tapez la clé que Coach Winner vous a donnée. Vous la tapez <b>une seule fois</b> : ensuite, tout s\'ouvre sans code sur ce téléphone.</p><input id="k" type="password" autocomplete="off" placeholder="Votre clé"><button class="btn b-d" id="go">Ouvrir mon accès</button><p class="err" id="m">'+(msg||'')+'</p></div>';
+  var b=document.getElementById('go'),i=document.getElementById('k');
+  i.onkeydown=function(e){if(e.key==='Enter')b.click()};
+  b.onclick=function(){var k=i.value.trim();if(k.length<4){document.getElementById('m').textContent='Clé trop courte.';return}
+    b.disabled=true;b.textContent='Vérification…';
+    fetch(C.suiviURL+'?action=coachok&k='+encodeURIComponent(k)).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.ok){reset();try{localStorage.setItem('wec_coach',JSON.stringify(k))}catch(e){}menu()}
+      else{b.disabled=false;b.textContent='Ouvrir mon accès';document.getElementById('m').textContent='Clé incorrecte. Vérifiez-la avec Coach Winner.'}
+    }).catch(function(){b.disabled=false;b.textContent='Ouvrir mon accès';document.getElementById('m').textContent='Pas de connexion internet. Réessayez.'})};
+}
+if(/[?&]reset/.test(location.search)){reset();try{history.replaceState(null,'',location.pathname)}catch(e){}}
+if(key())menu();else{reset();form('')}
+})();
+</script>
+</body>
+</html>

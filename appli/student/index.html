@@ -151,7 +151,7 @@ function check(code,fresh){
       sc.onerror=function(){if(!fin){fin=true;window.__sv=2;check(code,true)}};sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(code)+'&callback='+n;document.body.appendChild(sc);
       setTimeout(function(){if(!fin){fin=true;window.__sv=2;check(code,true)}},15000);return}
     if(C.suiviURL&&code!=='WEC-COACH'&&!window.__ck){window.__ck=1;/* code coach : vérifié par le serveur */
-      fetch(C.suiviURL+'?action=coachok&k='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){try{localStorage.setItem('wec_coach','1')}catch(e){}window.__ck=0;window.__sv=0;check('WEC-COACH',true)}else check(code,true)}).catch(function(){check(code,true)});return}
+      fetch(C.suiviURL+'?action=coachok&k='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){try{if(!localStorage.getItem('wec_coach'))localStorage.setItem('wec_coach','1')}catch(e){}window.__ck=0;window.__sv=0;check('WEC-COACH',true)}else check(code,true)}).catch(function(){check(code,true)});return}
     window.__ck=0;window.__sv=0;
     if(!window.WEC)return login('Code incorrect. Vérifiez-le avec Coach Winner.');
     var done=false;
