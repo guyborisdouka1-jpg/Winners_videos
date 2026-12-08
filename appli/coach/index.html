@@ -419,6 +419,12 @@ function clubGrp(x){var e=String(x.email||'').trim().toLowerCase(),d=dg(x.tel),S
 function clubProg(x){if(x.programme)return x.programme;var m=String(x.source||'').match(/prog:([^|]+)/);return m?m[1].trim():''}
 function clubRows(){return (CLUB&&CLUB.club||[]).filter(function(x){var t=(x.nom+' '+x.email+' '+x.tel+' '+x.commune).toLowerCase();
   return (!CF.grp||clubGrp(x)===CF.grp)&&(!CF.st||x.statut===CF.st)&&(!CF.niv||x.niveau===CF.niv)&&(!CF.obj||x.objectif===CF.obj)&&(!CF.com||String(x.commune).toLowerCase().indexOf(CF.com.toLowerCase())>-1)&&(!CF.q||t.indexOf(CF.q.toLowerCase())>-1)})}
+
+/* Annonces prêtes à envoyer : /appli/coach/?annonce=noel */
+var ANN={noel:{s:"🎄 Anglais Noël : 6 cours 100 % gratuits, on commence aujourd'hui !",
+  t:"Vous êtes membre du Winners' English Club, alors nous vous gardons une place pour Anglais Noël 🎄\n\n✅ 6 cours d'anglais 100 % gratuits sur 2 semaines\n✅ À Cocody Riviera Palmeraie et en ligne\n✅ Spécial débutants : on part de zéro, sans pression\n🎁 Une surprise à la fin\n\n📅 Les cours commencent aujourd'hui ! Il est encore temps de réserver votre place.\n\nÀ très vite !",
+  l:"https://winnersenglishcenter.com/noel/"}};
+var ANNK=(location.search.match(/[?&]annonce=([a-z0-9]+)/)||[])[1];if(ANNK&&ANN[ANNK])TAB='club';
 function paneClub(P){
   if(!CLUB){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement du club…</p></div>';api('action=clubliste',function(d){if(d&&d.ok){CLUB=d;render()}else P.innerHTML='<div class="card">Impossible de charger le club. Touchez « Actualiser ».</div>'});return}
   var A=CLUB.club,uniq=function(k){var o={};A.forEach(function(x){if(x[k])o[x[k]]=1});return Object.keys(o).sort()},opt=function(L,v,lab){return '<option value="">'+lab+'</option>'+L.map(function(x){return '<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'}).join('')};
@@ -441,6 +447,7 @@ function paneClub(P){
     (x.statut!=='étudiant'?'<button class="mini kst" data-r="'+x.r+'" data-s="étudiant">🎓 Devenu étudiant</button>':'')+(x.statut!=='désinscrit'?'<button class="mini kst" data-r="'+x.r+'" data-s="désinscrit">🚫 Désinscrire</button>':'<button class="mini kst" data-r="'+x.r+'" data-s="actif">↩️ Réactiver</button>')+'</div></div>'}).join(''):'<p class="muted">Personne pour l\'instant.</p>')+'</div>';
   P.innerHTML=h;
   var $=function(i){return document.getElementById(i)};
+  if(ANNK&&ANN[ANNK]){var A0=ANN[ANNK];$('ksuj').value=A0.s;$('ktxt').value=A0.t;$('klien').value=A0.l;ANNK=null;setTimeout(function(){$('ksuj').scrollIntoView({block:'center'})},200)}
   $('kcp').onclick=function(){try{navigator.clipboard.writeText('https://winnersenglishcenter.com/appli/#club');this.textContent='✅ Copié'}catch(e){}};
   $('kcadok').onclick=function(){var b=this;b.disabled=true;api('action=clubcadeau&url='+encodeURIComponent($('kcad').value.trim())+'&wa='+encodeURIComponent($('kwa').value.trim()),function(d){b.disabled=false;if(d&&d.ok){if(CLUB){CLUB.cadeau=d.cadeau;CLUB.wa=d.wa}b.textContent='✅ Enregistré'}else alert('Échec, réessayez.')})};
   $('kmotok').onclick=function(){var b=this;b.disabled=true;api('action=clubmot&t='+encodeURIComponent($('kmot').value.trim()),function(d){b.disabled=false;if(d&&d.ok){if(CLUB)CLUB.mot=d.mot;b.textContent=d.mot?'✅ Enregistré pour jeudi':'✅ Effacé'}else alert('Échec, réessayez.')})};
