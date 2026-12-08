@@ -1073,7 +1073,7 @@ function clubHome(){const me=clubMe(),h=$('clubHome');if(!h)return;
 $('kProf').onchange=function(){$('kProgBox').classList.toggle('hidden',this.value!=='programme');$('kErr').classList.add('hidden')};
 $('kProg').onchange=function(){$('kProgAutre').classList.toggle('hidden',this.value!=='autre')};
 $('kGo').onclick=()=>{const pf=$('kProf').value,pg=pf==='programme'?($('kProg').value==='autre'?$('kProgAutre').value.trim():$('kProg').value):'';
-  const d={nom:$('kNom').value.trim(),tel:$('kTel').value.trim(),email:$('kMail').value.trim(),commune:$('kCom').value.trim(),niveau:$('kNiv').value,objectif:$('kObj').value,profil:pf,programme:pg,source:'appli | profil:'+pf+(pg?' | prog:'+pg:'')};
+  const d={nom:$('kNom').value.trim(),tel:$('kTel').value.trim(),email:$('kMail').value.trim(),commune:$('kCom').value.trim(),niveau:$('kNiv').value,objectif:$('kObj').value,profil:pf,programme:pg,source:((location.search.match(/[?&]src=([a-z0-9_-]+)/)||[])[1]||'appli')+' | profil:'+pf+(pg?' | prog:'+pg:'')};
   const e=$('kErr');if(!pf){e.textContent="Merci d'indiquer qui vous êtes (première question).";e.classList.remove('hidden');return}if(pf==='programme'&&!pg){e.textContent="Merci d'indiquer le programme.";e.classList.remove('hidden');return}if(d.nom.length<2||d.tel.replace(/\D/g,'').length<8||!okMail(d.email)){e.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et un email valide.";e.classList.remove('hidden');return}
   e.classList.add('hidden');$('kGo').disabled=true;$('kGo').textContent='⏳ Inscription…';
   clubJoin(d,r=>{$('kGo').disabled=false;$('kGo').textContent='🎉 Rejoindre le club gratuitement';

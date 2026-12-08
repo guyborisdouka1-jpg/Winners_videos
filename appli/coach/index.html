@@ -417,7 +417,7 @@ function clubGrp(x){var e=String(x.email||'').trim().toLowerCase(),d=dg(x.tel),S
   if(/^(ancien)$/.test(p))return 'Anciens étudiants';if(p==='prevenir')return 'Attend le prochain programme';if(/^(etudiant|étudiant)$/.test(p))return 'Étudiants';
   var g=clubProg(x);if(g)return 'Programme : '+g;return 'Intéressés'}
 function clubSrc(x){var t=String(x.source||'').split('|')[0].trim().toLowerCase().replace(/\s*\(.*$/,'');
-  var L={noel:'🎄 Pub Anglais Noël',appli:'📱 Appli (inscription Club)',entretien:'💼 Page Job Interviews','test rapide':'📝 Test rapide',site:'🌐 Site internet',ecoute:'🎧 30 jours d\'écoute',ielts:'🎓 Page IELTS',cadeau:'🎁 Cadeau',kids:'🦜 English for Preschoolers',preschool:'🦜 English for Preschoolers'};
+  var L={noel:'🎄 Pub Anglais Noël',appli:'📱 Appli (inscription Club)',entretien:'💼 Page Job Interviews','test rapide':'📝 Test rapide',site:'🌐 Site internet',ecoute:'🎧 30 jours d\'écoute',ielts:'🎓 Page IELTS',cadeau:'🎁 Cadeau',kids:'🦜 English for Preschoolers',whatsapp:'💬 Contact WhatsApp',preschool:'🦜 English for Preschoolers'};
   return L[t]||(t?t.charAt(0).toUpperCase()+t.slice(1):'Autre')}
 function clubProg(x){if(x.programme)return x.programme;var m=String(x.source||'').match(/prog:([^|]+)/);return m?m[1].trim():''}
 function clubRows(){return (CLUB&&CLUB.club||[]).filter(function(x){var t=(x.nom+' '+x.email+' '+x.tel+' '+x.commune).toLowerCase();
