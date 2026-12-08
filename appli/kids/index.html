@@ -25,7 +25,7 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 <div class="w" id="app"></div>
 <script src="/programmes.js"></script>
 <script>
-var SONG={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1};var VID={1:'/pub/kids/w1_hello.mp4?v=2',2:'/pub/kids/w2_colours.mp4?v=2',3:'/pub/kids/w3_numbers.mp4?v=2'};
+var SONG={1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1,20:1,21:1,22:1,23:1,24:1,25:1};var VID={1:'/pub/kids/w1_hello.mp4?v=2',2:'/pub/kids/w2_colours.mp4?v=2',3:'/pub/kids/w3_numbers.mp4?v=2'};
 var W=[],$=function(i){return document.getElementById(i)},app=$('app');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var me=null,ok=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');ok=!!localStorage.getItem('wec_coach')||(me&&me.prog==='kids')}catch(e){}
@@ -104,7 +104,7 @@ function week(k,c){var l=lv(LVL),n=l.weeks[k-1];if(!n){home();return}var w=WK[n]
   [].forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onclick=function(){location.hash=LVL+'-'+k+'-'+b.dataset.c}});
   $('bk').onclick=function(){location.hash=''};if($('nx'))$('nx').onclick=function(){location.hash=LVL+'-'+(k+1)};if($('go2'))$('go2').onclick=function(){location.hash=LVL+'-'+k+'-2'};if($('ex'))$('ex').onclick=function(){location.hash=LVL+'-x'+(k/4)};
   if(window.__sp)try{window.__sp.pause()}catch(e){};window.__sp=null;
-  if($('sg')){var sp=new Audio('/cours/kids/audio/song_'+n+'.mp3?v=3');window.__sp=sp;$('sg').onclick=function(){player.pause();if(sp.paused){sp.play().catch(function(){});this.textContent='⏸️ Pause'}else{sp.pause();this.textContent='▶️ Écouter la chanson'}};sp.onended=function(){$('sg').textContent='🔁 Réécouter la chanson'}}
+  if($('sg')){var sp=new Audio('/cours/kids/audio/song_'+n+'.mp3?v=4');window.__sp=sp;$('sg').onclick=function(){player.pause();if(sp.paused){sp.play().catch(function(){});this.textContent='⏸️ Pause'}else{sp.pause();this.textContent='▶️ Écouter la chanson'}};sp.onended=function(){$('sg').textContent='🔁 Réécouter la chanson'}}
   var vk=c===1?'v1':'v2';if($('vd'))$('vd').addEventListener('ended',function(){mark(n,vk);refreshOk(vk)});
   var seen={};[].forEach.call(document.querySelectorAll('.wc'),function(cd){cd.onclick=function(){var i=+cd.dataset.i;sayWord(w.mots[i][0]);cd.classList.add('seen');var t=cd.querySelector('.rp');if(!t){t=document.createElement('div');t.className='rp';cd.appendChild(t)}t.textContent='🗣️ Répète !';seen[i]=1;if(Object.keys(seen).length===w.mots.length)mark(n,'m')}});
   [].forEach.call(document.querySelectorAll('[data-ok]'),function(b){b.onclick=function(){var kk=b.dataset.ok;mark(n,kk);refreshOk(kk);if(kk==='i')bravo()}});
