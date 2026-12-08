@@ -114,5 +114,5 @@ var ok=null;try{ok=localStorage.getItem('wec_coach')}catch(e){}
 if(!ok)document.getElementById('app').innerHTML='<div class="card lock"><h2>🔒 Espace réservé au coach</h2><p class="muted">Ouvrez d\'abord l\'Espace Coach avec votre code, puis revenez ici.</p><a class="btn" style="text-decoration:none;display:block" href="/appli/student/">Entrer mon code coach</a></div>';
 else render();
 </script>
-<script src="/appli/back.js"></script></body>
+<script src="/appli/back.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
 </html>

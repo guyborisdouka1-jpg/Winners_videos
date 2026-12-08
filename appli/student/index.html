@@ -73,7 +73,7 @@ audio{width:100%;margin:8px 0}
 .exbar{position:sticky;top:0;z-index:4}.exbar b{display:inline-block;margin-right:8px}#extm{float:right;font-weight:800;font-size:18px}.exq{border-top:1px solid var(--line);padding:10px 0}.exo{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}.exo.on{border-color:var(--d);background:var(--soft)}.exo input{accent-color:var(--d);width:20px!important;height:20px;flex:none;margin:0;padding:0}.exo{justify-content:flex-start;text-align:left}
 </style>
 </head>
-<body>
+<body><script src="/appli/offline.js"></script>
 <div class="top">
   <img src="logo.png" alt="">
   <div><b>MON ESPACE ÉTUDIANT</b><span>Winners' English Center</span></div>
@@ -645,6 +645,7 @@ function home(){
   if(!ME.coach&&!P.vcf)h+='<div class="card"><h3>📲 '+(isFR()?'Save Coach Winner\'s number':'Enregistrez le numéro de Coach Winner')+'</h3><p class="muted" style="margin:0">'+(isFR()?'To receive his messages and the group news on WhatsApp.':'Pour recevoir ses messages et les nouvelles des étudiants sur WhatsApp.')+'</p><button class="btn b-g" id="vcf">📇 '+(isFR()?'Save the number':'Enregistrer le numéro')+'</button></div>';
   if(ME.coach)h+='<a class="card" href="appli/challenge/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border:2px solid var(--a)"><span style="font-size:30px">🎧</span><span style="flex:1"><b style="display:block">90 Listening Challenge</b><span class="muted">Aperçu coach : Day 1 à 18 prêts</span></span><b>→</b></a>';
   if(window.PID==='noel'&&window.NOEL){var NC=window.NOEL.cours[0];h+='<a class="card" href="appli/noel/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border:2px solid var(--a)"><span style="font-size:30px">🎯</span><span style="flex:1"><b style="display:block">Testez vos lacunes</b><span class="muted">Le mini-test du cours : 6 questions pièges</span></span><b>→</b></a><div class="card hero"><h3>🚀 Cohorte de janvier · '+esc(window.NOEL.cohorte)+'</h3><p style="opacity:.9">Dans notre local de Cocody Riviera Palmeraie, vous allez :</p><ul style="margin:6px 0 0;padding-left:20px">'+window.NOEL.cohorteList.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="btn b-a" href="site/cours-anglais-adultes/">Découvrir le programme</a></div>'}
+  if(window.wecOfflineCard)h+=wecOfflineCard('wof');
   h+=progCard();
   h+='<div class="card" id="myv" style="display:none"></div>';
   if(!nx)h+=endCard();
@@ -664,6 +665,7 @@ function home(){
   document.getElementById('cj').onclick=coursDuJour;
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
   examsCard();myVideosCard();
+  if(window.wecOfflineWire){var OF=[];COURSE.lessons.forEach(function(L){if(L.audio)OF.push(L.audio)});OF.push('cours/'+window.PID+'/livre.pdf');if(GRAM[window.PID])OF.push('cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1');wecOfflineWire('wof',OF)}
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }

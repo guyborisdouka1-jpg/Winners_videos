@@ -60,5 +60,5 @@ if(/[?&]reset/.test(location.search)){reset();try{history.replaceState(null,'',l
 if(key())menu();else{reset();form('')}
 })();
 </script>
-</body>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
 </html>

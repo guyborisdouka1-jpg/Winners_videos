@@ -493,5 +493,5 @@ function paneVcf(P){
 document.getElementById('out').onclick=function(e){e.preventDefault();ls('wec_coach',null);KEY='';DATA=null;this.style.display='none';login()};
 KEY=ls('wec_coach')||''; if(typeof KEY!=='string'||KEY.length<4)KEY=''; if(KEY)load(); else login();
 </script>
-<script src="/appli/back.js"></script><script src="/pdfdl.js"></script></body>
+<script src="/appli/back.js"></script><script src="/pdfdl.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
 </html>

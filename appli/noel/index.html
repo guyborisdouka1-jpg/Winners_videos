@@ -54,7 +54,7 @@ textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radiu
 .dl{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.dl b{display:block}
 </style>
 </head>
-<body>
+<body><script src="/appli/offline.js"></script>
 <div class="top"><img src="logo.png" alt=""><div><b>🎄 ANGLAIS NOËL</b><span>Winners' English Center · cours gratuits</span></div><a href="appli/">← Appli</a></div>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
@@ -76,8 +76,10 @@ function home(){
   var h='<div class="card hero"><h2>🎄 Anglais Noël</h2><p class="muted">6 cours gratuits dans notre local, spécial débutants. Refaites ici chaque cours : audios, quiz, prononciation et mini-test.</p><div class="bar"><i style="width:'+Math.round(100*done/6)+'%"></i></div><p class="muted" style="margin:0">'+done+' / 6 cours terminés</p></div>';
   h+='<div class="card"><h3>📚 Les 6 cours</h3>'+N.cours.map(function(c){var av=!!c.la,ok=(P.done||{})[c.n];return '<button class="co'+(ok?' ok':av?'':' lk')+'" data-n="'+c.n+'"'+(av?'':' disabled')+'><span class="n">'+(ok?'✓':c.n)+'</span><span><b>Cours '+c.n+' · '+esc(c.titre)+'</b><small>'+(av?(ok?'Terminé · à revoir quand vous voulez':'Ouvert'):'🔒 Bientôt, après le cours en salle')+'</small></span></button>'}).join('')+'</div>';
   h+='<div class="card"><h3>⬇️ À télécharger</h3><a class="dl" href="cours/noel/livre.pdf"><span style="font-size:26px">📄</span><span><b>Mon Course Book (les 6 cours)</b><small class="muted">PDF à imprimer ou à lire sur le téléphone</small></span></a><a class="dl" href="cours/grammaire/grammaire-debutant.pdf"><span style="font-size:26px">📘</span><span><b>Grammaire débutant</b><small class="muted">Toute la grammaire du niveau débutant · PDF</small></span></a></div>';
+  if(window.wecOfflineCard)h+=wecOfflineCard('wof');
   h+=cohorte();
   APP.innerHTML=h;window.scrollTo(0,0);
+  if(window.wecOfflineWire){var OF=['cours/noel/livre.pdf','cours/grammaire/grammaire-debutant.pdf'];N.cours.forEach(function(c){OF.push(c.a1,c.a2)});wecOfflineWire('wof',OF)}
   APP.querySelectorAll('.co').forEach(function(b){b.onclick=function(){if(!b.disabled)cours(+b.dataset.n)}});
 }
 function quiz(id,qs,st){var checked=!!st.checked;

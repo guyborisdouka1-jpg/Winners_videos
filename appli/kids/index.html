@@ -20,7 +20,7 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 .game{text-align:center}.say{font-size:22px;font-weight:800;color:var(--d);margin:6px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.op{font-size:64px;border:3px solid var(--line);border-radius:22px;background:#fff;padding:10px 0;cursor:pointer;user-select:none}.op.good{border-color:var(--ok);background:#e3f6ea;animation:pop .4s}.op.bad{animation:shake .4s;border-color:var(--p)}
 .dot{display:inline-block;width:70px;height:70px;border-radius:50%;vertical-align:middle}.cnt{font-size:30px;line-height:1.15;display:inline-block}.op{min-height:100px;display:flex;align-items:center;justify-content:center}.stars{font-size:26px;letter-spacing:4px;min-height:34px}.big{font-size:70px;animation:pop .6s}.done{background:#e3f6ea;color:var(--ok);font-weight:800}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-</style></head><body>
+</style></head><body><script src="/appli/offline.js"></script>
 <div class="top"><span>🦜 English for Preschoolers</span><a href="/appli/">🏠 Appli</a></div>
 <div class="w" id="app"></div>
 <script src="/programmes.js"></script>
@@ -76,8 +76,10 @@ function home(){
   [0,1].forEach(function(m){h+='<div class="card"><h2>📅 Mois '+(m+1)+'</h2>';
     l.weeks.slice(m*4,m*4+4).forEach(function(n,i){var w=WK[n],d=wDone(n),k=m*4+i+1;h+='<div class="wk" data-h="'+l.id+'-'+k+'"><span class="num">'+(d===ALLK.length?'✅':k)+'</span><span style="flex:1"><b>'+esc(w.t)+'</b><br><span class="muted">'+esc(w.fr)+(VID[n]?' · 🎬':'')+' · '+d+'/'+ALLK.length+' ⭐</span></span><span>›</span></div>'});
     var xs=PR['x'+l.id+(m+1)];h+='<div class="wk ex" data-h="'+l.id+'-x'+(m+1)+'"><span class="num" style="background:var(--d);color:#fff">🏅</span><span style="flex:1"><b>Examen du mois '+(m+1)+'</b><br><span class="muted">'+(xs!=null?'Note : '+xs+'%':'À faire à la fin du mois')+(m===1?' · 🎓 diplôme':'')+'</span></span><span>›</span></div></div>'});
+  if(window.wecOfflineCard)h+=wecOfflineCard('wof','Téléchargez une fois les vidéos, les chansons et les mots du niveau '+esc(l.nom)+' : ensuite, l\'appli marche même sans internet, sur téléphone comme sur ordinateur.');
   app.innerHTML=h;
   [].forEach.call(document.querySelectorAll('.wk'),function(b){b.onclick=function(){location.hash=b.dataset.h}});
+  if(window.wecOfflineWire){var OF=['/cours/kids/livre-'+l.id+'.pdf?v=2','/cours/kids/persos.jpg'].concat(FB);l.weeks.forEach(function(n){if(SONG[n])OF.push('/cours/kids/audio/song_'+n+'.mp3?v=4');if(VID[n])OF.push(VID[n]);(WK[n].mots||[]).forEach(function(m){var u=AUD[key(m[0])];if(u)OF.push(u)})});['pip','tom','lily'].forEach(function(k){OF.push(AUD[k])});wecOfflineWire('wof',OF)}
   [].forEach.call(document.querySelectorAll('.lvb'),function(b){b.onclick=function(){LVL=b.dataset.l;try{localStorage.setItem('wec_kids_lvl',LVL)}catch(e){}home()}});scrollTo(0,0)
 }
 function okBtn(n,k,label){return '<button class="btn b-g'+(isDone(n,k)?' done':'')+'" data-ok="'+k+'">'+(isDone(n,k)?'✅ ':'')+label+'</button>'}
