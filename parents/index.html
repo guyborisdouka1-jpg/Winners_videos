@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parents · English for Preschoolers · Winners' English Center</title>
+<meta name="description" content="Inscrivez votre enfant (3 à 5 ans) à English for Preschoolers et rejoignez le groupe des parents.">
+<meta property="og:title" content="English for Preschoolers · Espace parents">
+<meta property="og:description" content="L'anglais en s'amusant pour les enfants de 3 à 5 ans. Inscrivez votre enfant et rejoignez le groupe des parents.">
+<meta property="og:image" content="https://winnersenglishcenter.com/cours/kids/persos.jpg">
+<meta name="theme-color" content="#2F3480">
+<link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--bg:#F5F5FA;--ink:#1B1C33;--muted:#5E6080;--line:#DFE0EC}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.top{background:var(--d);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}.top img{width:40px;height:40px;border-radius:50%;background:#fff}.top b{display:block}.top span{font-size:12.5px;opacity:.85}
+main{max-width:560px;margin:0 auto;padding:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{padding:0;overflow:hidden}.hero img{width:100%;display:block}
+h1{font-size:22px;margin:0 0 6px;color:var(--d)}h2{font-size:18px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+.b-d{background:var(--d);color:#fff}.wa{background:#25D366;color:#fff}.b-g{background:#ECEDF8;color:var(--ink)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}.err{color:var(--p);font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><img src="/logo.png" alt=""><div><b>🦜 ENGLISH FOR PRESCHOOLERS</b><span>Winners' English Center · espace parents</span></div></div>
+<main id="app">
+  <div class="card hero"><img src="/cours/kids/persos.jpg" alt="Pip, Tom et Lily"></div>
+  <div class="card">
+    <h1>Espace parents</h1>
+    <p>L'anglais en s'amusant pour les enfants de <b>3 à 5 ans</b> : vidéos animées, chansons, jeux, un livre à imprimer et un petit examen chaque mois, en petite, moyenne et grande section.</p>
+    <ul><li>2 cours par semaine</li><li>Suivi des progrès de votre enfant dans l'application</li><li>Un diplôme à chaque niveau</li></ul>
+  </div>
+  <form class="card" id="f">
+    <h2>📝 Vos informations</h2>
+    <p class="muted">Remplissez ce petit formulaire : vous rejoindrez ensuite le groupe WhatsApp des parents.</p>
+    <label for="parent">Votre nom (parent)</label><input id="parent" required autocomplete="name">
+    <label for="enfant">Prénom de l'enfant</label><input id="enfant" required>
+    <label for="age">Âge de l'enfant</label><select id="age" required><option value="">Choisissez…</option><option>3 ans (petite section)</option><option>4 ans (moyenne section)</option><option>5 ans (grande section)</option><option>Autre âge</option></select>
+    <label for="tel">Votre numéro WhatsApp</label><input id="tel" type="tel" required autocomplete="tel" placeholder="07 00 00 00 00">
+    <label for="email">Votre email (pour recevoir le suivi)</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com">
+    <label for="commune">Votre commune</label><input id="commune" placeholder="Cocody, Riviera…">
+    <button class="btn b-d" id="go">Envoyer et rejoindre le groupe des parents</button>
+    <p class="err" id="m"></p>
+  </form>
+  <p class="muted" style="text-align:center"><a href="/">winnersenglishcenter.com</a> · Cocody Riviera Palmeraie</p>
+</main>
+<script src="/programmes.js"></script>
+<script>
+(function(){
+var GROUPE='https://chat.whatsapp.com/LV7ELIY3Ywc7LiNzfikxJj';
+var C=window.CENTRE||{},f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
+function v(id){return document.getElementById(id).value.trim()}
+function done(){document.getElementById('app').innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>🎉 Merci !</h1><p>Vos informations sont bien enregistrées. Coach Winner vous contacte très vite pour l\'inscription de votre enfant.</p><p><b>Dernière étape : rejoignez le groupe WhatsApp des parents.</b> Vous y recevrez les nouvelles des cours, les vidéos et les conseils pour pratiquer à la maison.</p><a class="btn wa" href="'+GROUPE+'" target="_blank" rel="noopener">💬 Rejoindre le groupe des parents</a><a class="btn b-g" href="/appli/kids/">🦜 Voir l\'espace English for Preschoolers</a></div>'}
+f.onsubmit=function(e){e.preventDefault();m.textContent='';
+  if(!v('parent')||!v('enfant')||!v('age')||!v('tel')){m.textContent='Merci de remplir votre nom, le prénom et l\'âge de l\'enfant, et votre numéro WhatsApp.';return}
+  if(v('email')&&!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='L\'email ne semble pas correct.';return}
+  go.disabled=true;go.textContent='Envoi…';
+  var src=((location.search.match(/[?&]src=([a-z0-9_-]+)/i)||[])[1]||'parents');
+  var d={type:'parent',parent:v('parent'),enfant:v('enfant'),age:v('age'),tel:v('tel'),email:v('email'),commune:v('commune'),source:src};
+  fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok)done();else{go.disabled=false;go.textContent='Envoyer et rejoindre le groupe des parents';m.textContent='Un problème est survenu. Réessayez.'}}).catch(function(){done()});
+};
+})();
+</script>
+</body>
+</html>

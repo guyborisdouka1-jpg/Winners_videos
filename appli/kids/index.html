@@ -167,11 +167,12 @@ function lock(){app.innerHTML='<div class="card hero"><img src="/cours/kids/pers
 function jp(q,cb){var C=window.CENTRE||{},n='kj'+Date.now()+Math.floor(Math.random()*999),sc=document.createElement('script'),t=setTimeout(function(){delete window[n];cb(null)},15000);window[n]=function(d){clearTimeout(t);delete window[n];sc.remove();cb(d)};sc.src=C.suiviURL+'?'+q+'&callback='+n;document.body.appendChild(sc)}
 function tryCode(c,fail){jp('action=login&code='+encodeURIComponent(c),function(d){
   if(d&&d.ok){if(d.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify({code:c.toUpperCase(),nom:d.nom||'',prog:'kids',email:d.email||''}))}catch(e){}location.reload()}else fail('Ce code est celui d\'un autre cours : ouvrez votre espace étudiant sur winnersenglishcenter.com/appli/student/');return}
+  if(d&&d.impaye){fail('La mensualité de ce mois n\'est pas encore réglée (à régler avant le 5 du mois). Dès que Coach Winner reçoit le paiement, l\'accès se rouvre tout seul.');return}
   if(d&&(d.retire||d.bloque)){fail('Cet accès est en pause. Contactez Coach Winner.');return}
   jp('action=coachok&k='+encodeURIComponent(c),function(r){if(r&&r.ok){try{if(!localStorage.getItem('wec_coach'))localStorage.setItem('wec_coach','1')}catch(e){}location.reload()}else fail(d===null&&r===null?'Connexion impossible, réessayez.':'Code incorrect. Vérifiez et réessayez.')})})}
 /* accès retiré par le coach (Bloquer l'accès / code supprimé) : vérifié à chaque ouverture */
 function recheck(){if(localStorage.getItem('wec_coach')||!me||!me.code||!(window.CENTRE||{}).suiviURL)return;var n='kc'+Date.now(),sc=document.createElement('script');
-  window[n]=function(d){delete window[n];sc.remove();if(d&&(d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve')}catch(e){}ok=false;lock()}};
+  window[n]=function(d){delete window[n];sc.remove();if(d&&d.impaye){ok=false;lock();var cm=document.getElementById('cm');if(cm)cm.textContent='💳 La mensualité de ce mois n\'est pas encore réglée (à régler avant le 5 du mois). Dès que Coach Winner reçoit le paiement, l\'accès se rouvre tout seul.';return}if(d&&(d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve')}catch(e){}ok=false;lock()}};
   sc.src=CENTRE.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&callback='+n;document.body.appendChild(sc)}
 if(ok)recheck();
 if(!ok)lock();else fetch('/cours/kids/data.json').then(function(r){return r.json()}).then(function(d){LV=d.levels;d.weeks.forEach(function(w){WK[w.n]=w});buildAud(d.weeks);onhashchange()}).catch(function(){app.innerHTML='<div class="card">Connexion impossible. Réessayez.</div>'});
