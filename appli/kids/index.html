@@ -46,7 +46,7 @@ function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||localSto
   try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
 var AUD={},FB=['/cours/kids/audio/fb_0.mp3','/cours/kids/audio/fb_1.mp3','/cours/kids/audio/fb_2.mp3','/cours/kids/audio/fb_3.mp3','/cours/kids/audio/fb_4.mp3'];
 function key(t){return String(t).toLowerCase().replace(/[^a-z]/g,'')}
-function buildAud(W){['pip','tom','lily'].forEach(function(k){AUD[k]='/cours/kids/audio/w1_'+k+'.mp3'});W.forEach(function(w){if(w.n>12)return;w.mots.forEach(function(m,i){var k=key(m[0]);if(k&&!AUD[k])AUD[k]='/cours/kids/audio/w'+w.n+'_'+(i+1)+'.mp3'})})}
+function buildAud(W){['pip','tom','lily'].forEach(function(k){AUD[k]='/cours/kids/audio/w1_'+k+'.mp3'});W.forEach(function(w){w.mots.forEach(function(m,i){var k=key(m[0]);if(k&&!AUD[k])AUD[k]='/cours/kids/audio/w'+w.n+'_'+(i+1)+'.mp3'})})}
 var player=new Audio();function play(src){if(!src)return;try{player.pause();player.src=src;player.play().catch(function(){})}catch(e){}}
 function hasAud(t){return !!AUD[key(t)]}
 function sayWord(t){play(AUD[key(t)])}
