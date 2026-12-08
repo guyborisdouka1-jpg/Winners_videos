@@ -59,7 +59,7 @@ textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radiu
 <main id="app"></main>
 <div class="toast" id="toast"></div>
 <script src="cours/challenge/days.js?v=1"></script>
-<script src="cours/noel/data.js?v=1"></script>
+<script src="cours/noel/data.js?v=2"></script>
 <script>
 (function(){
 var APP=document.getElementById('app'),N=window.NOEL,DAYS=window.CHALLENGE.days,P;
@@ -70,12 +70,12 @@ function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)|
 function save(){ls('wec_noel',P)}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
 function shuf(a,seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var r=a.slice();for(var j=r.length-1;j>0;j--){h=Math.imul(h^(h>>>15),2246822519)>>>0;var k=h%(j+1),t=r[j];r[j]=r[k];r[k]=t}return r}
-function cohorte(){var C=N.cours[0];return '<div class="card hero"><h3>🚀 Cohorte de janvier · '+esc(N.cohorte)+'</h3><p class="muted">Dans notre local de Cocody Riviera Palmeraie, vous allez :</p><ul style="margin:6px 0 0;padding-left:20px">'+C.cohorte.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="btn b-a" href="'+PROG+'">Découvrir le programme</a></div>'}
+function cohorte(){return '<div class="card hero"><h3>🚀 Cohorte de janvier · '+esc(N.cohorte)+'</h3><p class="muted">Dans notre local de Cocody Riviera Palmeraie, vous allez :</p><ul style="margin:6px 0 0;padding-left:20px">'+N.cohorteList.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="btn b-a" href="'+PROG+'">Découvrir le programme</a></div>'}
 function home(){
   var done=Object.keys(P.done||{}).length;
   var h='<div class="card hero"><h2>🎄 Anglais Noël</h2><p class="muted">6 cours gratuits dans notre local, spécial débutants. Refaites ici chaque cours : audios, quiz, prononciation et mini-test.</p><div class="bar"><i style="width:'+Math.round(100*done/6)+'%"></i></div><p class="muted" style="margin:0">'+done+' / 6 cours terminés</p></div>';
-  h+='<div class="card"><h3>📚 Les 6 cours</h3>'+N.cours.map(function(c){var av=!!c.d1,ok=(P.done||{})[c.n];return '<button class="co'+(ok?' ok':av?'':' lk')+'" data-n="'+c.n+'"'+(av?'':' disabled')+'><span class="n">'+(ok?'✓':c.n)+'</span><span><b>Cours '+c.n+' · '+esc(c.titre)+'</b><small>'+(av?(ok?'Terminé · à revoir quand vous voulez':'Ouvert'):'🔒 Bientôt, après le cours en salle')+'</small></span></button>'}).join('')+'</div>';
-  h+='<div class="card"><h3>⬇️ À télécharger</h3>'+N.cours.filter(function(c){return c.pdf}).map(function(c){return '<a class="dl" href="'+c.pdf+'"><span style="font-size:26px">📄</span><span><b>Document du cours '+c.n+'</b><small class="muted">'+esc(c.titre)+' · PDF</small></span></a>'}).join('')+'<a class="dl" href="cours/grammaire/grammaire-debutant.pdf"><span style="font-size:26px">📘</span><span><b>Grammaire débutant</b><small class="muted">Toute la grammaire du niveau débutant · PDF</small></span></a></div>';
+  h+='<div class="card"><h3>📚 Les 6 cours</h3>'+N.cours.map(function(c){var av=!!c.la,ok=(P.done||{})[c.n];return '<button class="co'+(ok?' ok':av?'':' lk')+'" data-n="'+c.n+'"'+(av?'':' disabled')+'><span class="n">'+(ok?'✓':c.n)+'</span><span><b>Cours '+c.n+' · '+esc(c.titre)+'</b><small>'+(av?(ok?'Terminé · à revoir quand vous voulez':'Ouvert'):'🔒 Bientôt, après le cours en salle')+'</small></span></button>'}).join('')+'</div>';
+  h+='<div class="card"><h3>⬇️ À télécharger</h3><a class="dl" href="cours/noel/livre.pdf"><span style="font-size:26px">📄</span><span><b>Mon Course Book (les 6 cours)</b><small class="muted">PDF à imprimer ou à lire sur le téléphone</small></span></a><a class="dl" href="cours/grammaire/grammaire-debutant.pdf"><span style="font-size:26px">📘</span><span><b>Grammaire débutant</b><small class="muted">Toute la grammaire du niveau débutant · PDF</small></span></a></div>';
   h+=cohorte();
   APP.innerHTML=h;window.scrollTo(0,0);
   APP.querySelectorAll('.co').forEach(function(b){b.onclick=function(){if(!b.disabled)cours(+b.dataset.n)}});
@@ -85,22 +85,23 @@ function quiz(id,qs,st){var checked=!!st.checked;
   (checked?'<p style="font-weight:800;font-size:18px;margin-top:12px">Score : '+st.score+' / '+qs.length+(st.score===qs.length?' 🎉':'')+'</p><button class="btn b-g" data-redo="'+id+'">↺ Recommencer</button>':'<button class="btn b-d" data-chk="'+id+'">✅ Corriger</button>')}
 function wnorm(s){return String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').trim().split(/\s+/).filter(Boolean)}
 function cours(n){
-  var C=N.cours[n-1],D1=DAYS[C.d1-1],D2=DAYS[C.d2-1],A=(P.ans[n]=P.ans[n]||{});
+  var C=N.cours[n-1],D1=DAYS[C.la-1],D2=DAYS[C.ra-1],A=(P.ans[n]=P.ans[n]||{});
   var Q={a:D1.q,b:C.gq,c:D2.q,d:C.lacunes};['a','b','c','d'].forEach(function(k){A[k]=A[k]||{}});
   var s=0,h='<button class="btn b-g" id="bk" style="margin:0 0 12px;width:auto;padding:8px 14px">← Tous les cours</button><div class="card hero"><p class="muted" style="margin:0">Cours '+n+' sur 6 · '+esc(C.en)+'</p><h2 style="margin:4px 0 0">'+esc(C.titre)+'</h2><ul style="margin:8px 0 0;padding-left:20px">'+C.obj.map(function(o){return '<li>'+esc(o)+'</li>'}).join('')+'</ul></div>';
   function st(t){s++;return '<span class="step">'+s+'</span><h3>'+t+'</h3>'}
-  h+='<div class="card">'+st('🎧 Écouter : Sarah et Mike')+'<p class="muted">Écoutez sans lire, puis répondez.</p><audio controls preload="none" src="'+esc(D1.audio)+'"></audio>'+quiz('a',Q.a,A.a)+'</div>';
-  h+='<div class="card">'+st('😎 Formel ou familier ?')+'<table><tr><th>👔 Formel (Sarah)</th><th>😎 Familier (Mike)</th></tr>'+C.formel.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table><div class="eb">« What\'s up? » est familier : répondez familier, par exemple <b>« Not much, just chilling! And you? »</b></div></div>';
+  function tb(hd,rows){return '<table><tr>'+hd.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i===0?' style="font-weight:700"':'')+'>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+  h+='<div class="card">'+st('🎧 Écouter : '+esc(C.lt))+'<p class="muted">Écoutez sans lire, puis répondez.</p><audio controls preload="none" src="'+esc(C.a1)+'"></audio>'+quiz('a',Q.a,A.a)+(A.a.checked?'<h3 style="margin-top:14px">📜 Le texte</h3>'+D1.script.map(function(l){var m=l.match(/^([^:]{2,24}):\s*(.*)$/);return '<p class="ln">'+(m?'<b>'+esc(m[1])+' :</b> '+esc(m[2]):esc(l))+'</p>'}).join(''):'')+'</div>';
+  h+='<div class="card">'+st(esc(C.tab.t))+'<p class="muted">'+esc(C.tab.intro)+'</p>'+tb(C.tab.h,C.tab.rows)+'<div class="eb"><b>⚡ Le test des 10 secondes :</b> '+C.rep10+'</div></div>';
   h+='<div class="card">'+st('📚 Vocabulaire')+'<p class="muted">La syllabe en MAJUSCULES est celle qu\'on appuie.</p><table><tr><th>Anglais</th><th>Prononciation</th><th>Français</th></tr>'+C.voc.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td class="pr">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'}).join('')+'</table></div>';
-  h+='<div class="card">'+st('🧩 Grammaire : TO BE')+'<table><tr><th>Sujet</th><th>TO BE</th><th>Court</th><th>Français</th></tr>'+C.be.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+' <span class="pr">('+esc(r[3])+')</span></td><td>'+esc(r[4])+'</td></tr>'}).join('')+'</table>';
-  h+='<h3 style="margin-top:14px">⚠️ Les pièges des francophones</h3>'+C.pieges.map(function(r){return '<p><span class="red">'+esc(r[0])+'</span><br><span class="grn">✅ '+esc(r[1])+'</span><br><span class="muted">'+esc(r[2])+'</span></p>'}).join('')+'<h3 style="margin-top:14px">✏️ Am, is ou are ?</h3>'+quiz('b',Q.b,A.b)+'</div>';
-  h+='<div class="card">'+st('📖 Écouter et lire : Alice se présente')+'<audio controls preload="none" src="'+esc(D2.audio)+'"></audio>'+quiz('c',Q.c,A.c)+(A.c.checked?'<h3 style="margin-top:14px">📜 Le texte</h3>'+D2.script.map(function(l){var m=l.match(/^([^:]{2,20}):\s*(.*)$/);return '<p class="ln">'+(m?'<b>'+esc(m[1])+' :</b> '+esc(m[2]):esc(l))+'</p>'}).join(''):'<p class="muted">🔒 Le texte s\'affiche quand vous avez corrigé.</p>')+'</div>';
+  h+='<div class="card">'+st('🧩 Grammaire : '+esc(C.gt.t))+tb(C.gt.h,C.gt.rows)+'<div class="eb">'+C.gt.note+'</div>';
+  h+='<h3 style="margin-top:14px">⚠️ Les pièges des francophones</h3>'+C.pieges.map(function(r){return '<p><span class="red">'+esc(r[0])+'</span><br><span class="grn">✅ '+esc(r[1])+'</span><br><span class="muted">'+esc(r[2])+'</span></p>'}).join('')+'<h3 style="margin-top:14px">✏️ À vous !</h3>'+quiz('b',Q.b,A.b)+'</div>';
+  h+='<div class="card">'+st('📖 Écouter et lire : '+esc(C.rt))+'<audio controls preload="none" src="'+esc(C.a2)+'"></audio>'+quiz('c',Q.c,A.c)+(A.c.checked?'<h3 style="margin-top:14px">📜 Le texte</h3>'+D2.script.map(function(l){var m=l.match(/^([^:]{2,24}):\s*(.*)$/);return '<p class="ln">'+(m?'<b>'+esc(m[1])+' :</b> '+esc(m[2]):esc(l))+'</p>'}).join(''):'<p class="muted">🔒 Le texte s\'affiche quand vous avez corrigé.</p>')+'</div>';
   h+='<div class="card">'+st('🗣️ Parler')+'<p class="muted">Lisez chaque phrase à voix haute'+(SRC?', puis touchez 🎙️ : l\'appli vous dit ce qu\'elle a compris.':' 3 fois.')+'</p>'+C.repeat.map(function(r,i){return '<p style="font-size:17px;font-weight:700;margin-top:12px">'+esc(r)+'</p><div id="mr'+i+'"></div>'+(SRC?'<button class="btn b-a" data-mic="'+i+'" style="margin-top:4px">🎙️ Je le dis</button>':'')}).join('')+'</div>';
-  h+='<div class="card">'+st('✍️ Écrire : ma présentation')+'<p class="muted">Présentez-vous en 6 phrases : nom, âge, origine, ville, métier ou études, loisirs.</p><textarea id="wr" placeholder="Good morning! My name is…">'+esc(A.w||'')+'</textarea><details style="margin-top:8px"><summary>Voir le modèle</summary><p>'+esc(C.write_model)+'</p></details></div>';
+  h+='<div class="card">'+st('✍️ Écrire')+'<p class="muted">'+esc(C.write_task)+'</p><textarea id="wr" placeholder="Écrivez en anglais ici…">'+esc(A.w||'')+'</textarea><details style="margin-top:8px"><summary>Voir le modèle</summary><p>'+esc(C.write_model)+'</p></details></div>';
   h+='<div class="card">'+st('🎯 Testez vos lacunes')+'<p class="muted">6 questions pièges. Répondez sans regarder le cours !</p>'+quiz('d',Q.d,A.d)+(A.d.checked?'<div class="eb"><b>'+(A.d.score===6?'🎉 Parfait ! Vous êtes prêt(e) pour aller plus loin.':'🤨 '+(6-A.d.score)+' erreur(s) : ce sont exactement les lacunes qu\'on corrige dans la cohorte du '+esc(N.cohorte)+'.')+'</b></div>':'')+'</div>';
   h+='<div class="eb"><b>🤨 Et maintenant, soyons honnêtes…</b><br>'+esc(C.sourcils)+'</div>'+cohorte();
-  h+='<div class="card"><h3>🏠 À faire avant le cours '+(n+1)+'</h3><ul style="padding-left:20px;margin:0">'+C.devoir.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="dl" href="'+C.pdf+'"><span style="font-size:26px">📄</span><span><b>Document du cours '+n+'</b><small class="muted">PDF</small></span></a></div>';
-  h+='<button class="btn b-d" id="fin">'+((P.done||{})[n]?'✅ Cours '+n+' terminé':'🏁 J\'ai terminé le cours '+n)+'</button>';
+  h+='<div class="card"><h3>🏠 '+(n<6?'À faire avant le cours '+(n+1):'Pour continuer')+'</h3><ul style="padding-left:20px;margin:0">'+C.devoir.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="dl" href="cours/noel/livre.pdf"><span style="font-size:26px">📄</span><span><b>Mon Course Book</b><small class="muted">PDF</small></span></a></div>';
+  h+='<button class="btn b-d" id="fin">'+((P.done||{})[n]?'✅ Cours '+n+' terminé':'🏁 J\'ai terminé le cours '+n)+'</button>'+(n<6?'<button class="btn b-g" id="nx">Cours '+(n+1)+' →</button>':'');
   APP.innerHTML=h;window.scrollTo(0,0);
   document.getElementById('bk').onclick=home;
   var wr=document.getElementById('wr');wr.oninput=function(){A.w=wr.value;save()};
@@ -113,10 +114,11 @@ function cours(n){
       var pc=Math.round(100*ok/TT.length);box.innerHTML='<p>'+html+'</p><p class="muted">L\'appli a entendu : « '+esc(t)+' »</p><p style="font-weight:700;color:'+(pc>=80?'var(--ok)':'var(--p)')+'">'+(pc>=80?'✅ Très bien !':'🔁 Réessayez lentement.')+' ('+pc+' %)</p>'};
     r.onerror=function(ev){got=true;box.innerHTML='<p class="muted">'+(ev.error==='not-allowed'?'Autorisez le micro (cadenas 🔒 à côté de l\'adresse).':'Je n\'ai rien entendu. Réessayez.')+'</p>'};
     r.onend=function(){m.disabled=false;m.textContent='🎙️ Recommencer';if(!got)box.innerHTML='<p class="muted">Je n\'ai rien entendu. Réessayez.</p>'};try{r.start()}catch(e){m.disabled=false}}});
+  var nxb=document.getElementById('nx');if(nxb)nxb.onclick=function(){cours(n+1)};
   document.getElementById('fin').onclick=function(){P.done=P.done||{};if(!P.done[n]){P.done[n]=Date.now();save();toast('🎉 Cours '+n+' terminé !')}home()};
 }
 P=ls('wec_noel')||{};P.done=P.done||{};P.ans=P.ans||{};
-var m=location.hash.match(/^#c(\d)$/);if(m&&N.cours[+m[1]-1]&&N.cours[+m[1]-1].d1)cours(+m[1]);else home();
+var m=location.hash.match(/^#c(\d)$/);if(m&&N.cours[+m[1]-1])cours(+m[1]);else home();
 })();
 </script>
 <script src="/pdfdl.js"></script>
