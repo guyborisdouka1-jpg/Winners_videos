@@ -64,6 +64,8 @@ function shuf(a,seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.ch
 function lvl(n){return n<=30?'A1-A2':n<=60?'B1-B2':'C1-C2'}
 /* Accès : pour l'instant, aperçu réservé à Coach Winner (Mode Coach) */
 function preview(){var me=ls('wec_eleve');var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}return !!((me&&me.coach)||ck)}
+/* Tous les étudiants inscrits (sauf cours gratuits Noël et enfants) ont le Challenge d'office, sans code */
+function student(){var me=ls('wec_eleve');return !!(me&&me.prog&&!/^(noel|kids)$/.test(me.prog))}
 function avail(n){if(!DAYS[n-1])return false;if(preview())return true;var s=P.start||Date.now();return n<=Math.floor((Date.now()-s)/864e5)+1}
 function save(){ls('wec_chal',P)}
 function home(){
@@ -109,7 +111,8 @@ function day(n){
     r.onend=function(){m.disabled=false;m.textContent='🎙️ Recommencer';if(!got)box.innerHTML='<p class="muted">Je n\'ai rien entendu. Réessayez.</p>'};try{r.start()}catch(e){m.disabled=false}};
 }
 P=ls('wec_chal')||{done:{},ans:{}};
-if(!preview()){
+if(student()&&!preview()&&!P.start){P.start=new Date(new Date().toDateString()).getTime();save()}
+if(!preview()&&!student()){
   APP.innerHTML='<div class="card hero"><h2>🎧 90 Listening Challenge</h2><p class="muted">Un audio par jour pendant 90 jours pour enfin comprendre l\'anglais à l\'oral, du niveau débutant au niveau avancé.</p></div><div class="card"><h3>Bientôt disponible</h3><p>Le Challenge ouvre très bientôt. Pour être prévenu(e) en premier, écrivez à Coach Winner.</p><a class="btn b-a" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent('Bonjour Coach Winner, je veux être prévenu(e) de l\'ouverture du 90 Listening Challenge.')+'">💬 Me prévenir</a><p class="muted" style="margin-top:12px">Coach Winner ? Entrez d\'abord votre code Mode Coach dans <a href="appli/student/">l\'espace étudiant</a>, puis revenez ici.</p></div>';
 }else home();
 })();
