@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oral d'anglais BEPC & BAC · Winners' English Center</title>
+<meta name="description" content="Préparez l'oral d'anglais du BEPC et du BAC : sujets, lecture à voix haute, questions de l'examinateur et oraux blancs notés sur 20.">
+<link rel="manifest" href="/appli/manifest.webmanifest"><meta name="theme-color" content="#2F3480"><link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--soft:#f3f4fa;--line:#e3e5ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5fb;color:#1d1d2b;line-height:1.5}
+.top{background:var(--d);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.top a{color:#fff;font-weight:400;font-size:14px;text-decoration:none}
+.w{max-width:680px;margin:0 auto;padding:0 12px 50px}.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h1{color:var(--d);font-size:23px;margin:0 0 6px}h2{color:var(--d);font-size:19px;margin:0 0 8px}h3{color:var(--p);font-size:15px;margin:14px 0 6px}
+.muted{color:#666a80;font-size:14px}.tabs{display:flex;gap:8px;margin-top:12px}.tab{flex:1;padding:12px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--d);cursor:pointer;font-size:16px}.tab.on{background:var(--d);color:#fff;border-color:var(--d)}
+.it{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;background:#fff}.it b{color:var(--d)}.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;font-weight:800}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}.b-d{background:var(--d);color:#fff}.b-g{background:var(--soft);color:var(--d)}.b-a{background:var(--a);color:var(--d)}.b-r{background:var(--p);color:#fff}
+.txt{font-size:17px;line-height:1.7;background:#fffaf0;border-left:4px solid var(--a);padding:12px;border-radius:8px}.txt .miss{background:#fde2e1;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:15px}td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}.pron{color:#666a80;font-style:italic}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.q b{color:var(--d)}.say{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px;min-height:20px}
+.ok{color:var(--ok);font-weight:800}.ko{color:var(--p);font-weight:800}.model{background:#f2fbf5;border-left:4px solid var(--ok);padding:8px 10px;border-radius:8px;margin-top:8px;font-size:15px}
+.mic{display:flex;gap:8px}.mic .btn{margin-top:8px}.rec{animation:pu 1s infinite}@keyframes pu{50%{opacity:.6}}
+.score{font-size:40px;font-weight:900;color:var(--d);text-align:center}.lock{opacity:.55}
+</style></head><body>
+<div class="top"><span>🎤 ORAL BEPC & BAC</span><a href="/appli/">← Appli</a></div>
+<main class="w" id="app"></main>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/oral/data.js"></script>
+<script>
+var app=document.getElementById('app'),$=function(i){return document.getElementById(i)},O=window.ORAL,INSC='/oral-bepc-bac/#inscription',WA='2250767037284';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var me=null,coach=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');coach=!!localStorage.getItem('wec_coach')||!!(me&&me.coach)}catch(e){}
+var FULL=coach||!!(me&&me.prog==='oral'),FREE={b1:1,t1:1};
+var EX='bepc';try{EX=localStorage.getItem('wec_oral_ex')||'bepc'}catch(e){}
+var PR={};try{PR=JSON.parse(localStorage.getItem('wec_oral')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('wec_oral',JSON.stringify(PR))}catch(e){}}
+function list(){return O[EX]}
+function byId(id){return O.bepc.concat(O.bac).filter(function(s){return s.id===id})[0]}
+function open(s){return FULL||FREE[s.id]}
+function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||coach)return;o.type='suivi';o.code=me.code;o.nom=me.nom||'';o.programme='Oral d\'anglais BEPC & BAC';o.email=me.email||'';o.date=new Date().toISOString();
+  try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
+
+/* ---------- Micro : reconnaissance vocale (anglais) ou, à défaut, enregistrement ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function words(t){return String(t||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)}
+function mic(box,onDone){/* box: élément ; onDone(texte, secondes) */
+  box.innerHTML='<div class="mic"><button class="btn b-r mgo">🎤 Parler</button></div><div class="say" style="display:none"></div>';
+  var b=box.querySelector('.mgo'),say=box.querySelector('.say'),on=false,r=null,txt='',t0=0,mr=null,chunks=[];
+  b.onclick=function(){
+    if(on){on=false;b.classList.remove('rec');b.textContent='🎤 Recommencer';if(r)try{r.stop()}catch(e){}if(mr&&mr.state!=='inactive')mr.stop();return}
+    on=true;txt='';t0=Date.now();b.classList.add('rec');b.textContent='⏹️ J\'ai fini';say.style.display='';say.textContent='… je vous écoute';
+    if(SR){r=new SR();r.lang='en-GB';r.continuous=true;r.interimResults=true;var fin='';
+      r.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else it+=e.results[i][0].transcript}txt=fin;say.textContent=(fin+it)||'…'};
+      r.onerror=function(e){if(e.error==='not-allowed'){say.textContent='Autorisez le micro pour cette page, puis réessayez.';on=false;b.classList.remove('rec');b.textContent='🎤 Parler'}};
+      r.onend=function(){if(on){try{r.start()}catch(e){}return}var s=(Date.now()-t0)/1000;say.textContent=txt.trim()?'🗣️ « '+txt.trim()+' »':'Je n\'ai rien entendu. Parlez plus fort, près du téléphone.';onDone(txt.trim(),s)};
+      try{r.start()}catch(e){}}
+    else if(navigator.mediaDevices&&window.MediaRecorder){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=function(e){chunks.push(e.data)};
+        mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});var u=URL.createObjectURL(new Blob(chunks));say.innerHTML='🔁 Réécoutez-vous :<br><audio controls src="'+u+'" style="width:100%;margin-top:6px"></audio><br><span class="muted">Ce téléphone ne permet pas la correction automatique : comparez avec le modèle. Pour la correction, ouvrez cette page dans Chrome.</span>';onDone(null,(Date.now()-t0)/1000)};mr.start()})
+      .catch(function(){say.textContent='Autorisez le micro pour cette page, puis réessayez.';on=false;b.classList.remove('rec');b.textContent='🎤 Parler'})}
+    else{say.textContent='Le micro n\'est pas disponible sur cet appareil.';on=false}
+  }}
+function readScore(text,said){var T=words(text),S=words(said),pool={};S.forEach(function(w){pool[w]=(pool[w]||0)+1});var miss={},hit=0;
+  T.forEach(function(w,i){if(pool[w]){pool[w]--;hit++}else miss[i]=1});return {acc:T.length?hit/T.length:0,miss:miss}}
+function qHit(q,said){var s=' '+words(said).join(' ')+' ';return q.k.some(function(k){return s.indexOf(' '+words(k).join(' ')+' ')>=0||s.indexOf(' '+words(k).join(' '))>=0})}
+
+/* ---------- Accueil ---------- */
+function jp(q,cb){var C=window.CENTRE||{},n='oj'+Date.now(),sc=document.createElement('script'),t=setTimeout(function(){delete window[n];cb(null)},15000);window[n]=function(d){clearTimeout(t);delete window[n];sc.remove();cb(d)};sc.src=C.suiviURL+'?'+q+'&callback='+n;document.body.appendChild(sc)}
+function home(){var L=list(),done=L.filter(function(s){return PR[s.id]}).length;
+  var h='<div class="card"><h1>🎤 Réussir l\'oral d\'anglais</h1><p>Entraînez-vous comme le jour de l\'examen : lisez le texte à voix haute, répondez aux questions de l\'examinateur et passez des <b>oraux blancs notés sur 20</b>. L\'application vous écoute et vous corrige.</p>'+
+   (FULL?'':'<p class="muted">👀 Version découverte : 1 sujet BEPC et 1 sujet BAC ouverts. <a href="'+INSC+'">Inscrivez-vous</a> pour tous les sujets et les oraux blancs.</p><form id="cf" style="display:flex;gap:6px"><input id="cc" placeholder="Code donné par Coach Winner" autocomplete="off" style="flex:1;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px;text-transform:uppercase"><button class="btn b-d" style="width:auto;margin:0;padding:12px 16px">🔑</button></form><p id="cm" class="muted" style="color:var(--p)"></p>')+'</div>'+
+   '<div class="tabs"><button class="tab'+(EX==='bepc'?' on':'')+'" data-x="bepc">BEPC · 3e</button><button class="tab'+(EX==='bac'?' on':'')+'" data-x="bac">BAC · Tle</button></div>'+
+   '<div class="card"><h2>📋 Comment l\'examinateur vous note</h2><p class="muted" style="margin-top:0">5 critères notés de 1 à 4, soit une note sur 20 :</p><table>'+O.grille.map(function(g){return '<tr><td><b>'+g[1]+'</b><br><span class="pron">'+g[0]+'</span></td><td>'+g[2]+'</td></tr>'}).join('')+'</table>'+
+   '<h3>Le jour J</h3><p style="margin:0">On vous donne un court texte. Vous le préparez, vous le <b>lisez à voix haute</b>, puis vous <b>répondez à des questions</b> sur le texte et sur vous-même. Parlez clairement, en phrases complètes, sans avoir peur de vous tromper.</p></div>'+
+   '<div class="card"><h2>📚 Sujets '+(EX==='bepc'?'BEPC':'BAC')+' <span class="muted">('+done+'/'+L.length+' travaillés)</span></h2>'+
+   L.map(function(s,i){var o=open(s);return '<div class="it'+(o?'':' lock')+'" data-s="'+s.id+'"><span class="num">'+(o?(PR[s.id]?'✅':i+1):'🔒')+'</span><span style="flex:1"><b>'+esc(s.titre)+'</b><br><span class="muted">'+esc(s.theme)+(PR[s.id]&&PR[s.id].lec?' · lecture '+Math.round(PR[s.id].lec*100)+' %':'')+'</span></span><span>›</span></div>'}).join('')+'</div>'+
+   '<div class="card"><h2>🏁 Oral blanc</h2><p class="muted" style="margin-top:0">Un sujet tiré au hasard, comme à l\'examen. Note sur 20 à la fin.'+(PR['blanc_'+EX]?' Dernière note : <b>'+PR['blanc_'+EX]+' / 20</b>.':'')+'</p><button class="btn '+(FULL?'b-a':'b-g lock')+'" id="ob">'+(FULL?'🎲 Commencer un oral blanc':'🔒 Oral blanc (après inscription)')+'</button></div>'+
+   '<div class="card"><h2>💬 Phrases utiles le jour de l\'oral</h2><table>'+O.phrases.map(function(p){return '<tr><td>'+esc(p[0])+'</td><td><b>'+esc(p[1])+'</b><br><span class="pron">'+esc(p[2])+'</span></td></tr>'}).join('')+'</table></div>'+
+   '<div class="card"><h2>🏫 Oraux blancs au cabinet</h2><p style="margin-top:0">Passez aussi l\'oral devant Coach Winner, en conditions réelles, à Cocody Riviera Palmeraie.</p><a class="btn b-d" href="'+(FULL?'https://wa.me/'+WA+'?text='+encodeURIComponent('Bonjour Coach Winner, je voudrais réserver un oral blanc d\'anglais ('+(EX==='bepc'?'BEPC':'BAC')+').'):INSC)+'" '+(FULL?'target="_blank" rel="noopener"':'')+'>📅 '+(FULL?'Réserver un oral blanc':'Découvrir les formules')+'</a></div>';
+  app.innerHTML=h;scrollTo(0,0);
+  app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){EX=t.dataset.x;try{localStorage.setItem('wec_oral_ex',EX)}catch(e){}home()}});
+  app.querySelectorAll('.it').forEach(function(d){d.onclick=function(){location.hash='s-'+d.dataset.s}});
+  if($('cf'))$('cf').onsubmit=function(e){e.preventDefault();var c=$('cc').value.trim();if(!c)return;var bt=this.querySelector('button');bt.disabled=true;bt.textContent='⏳';
+    jp('action=login&code='+encodeURIComponent(c),function(d){bt.disabled=false;bt.textContent='🔑';
+      if(d&&d.ok&&d.prog==='oral'){try{localStorage.setItem('wec_eleve',JSON.stringify({code:c.toUpperCase(),nom:d.nom||'',prog:'oral',email:d.email||''}))}catch(x){}location.reload();return}
+      $('cm').textContent=d&&d.ok?'Ce code est celui d\'un autre cours : ouvrez votre espace étudiant.':d&&d.impaye?'La mensualité n\'est pas encore réglée. L\'accès se rouvre dès le paiement reçu.':d?'Code inconnu. Vérifiez-le avec Coach Winner.':'Pas de connexion. Réessayez.'})};
+  $('ob').onclick=function(){if(!FULL){location.href=INSC;return}location.hash='blanc-'+EX};
+}
+function locked(s){app.innerHTML='<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h2>'+esc(s.titre)+'</h2><p>Ce sujet s\'ouvre après l\'inscription : '+O.bepc.length+' sujets BEPC, '+O.bac.length+' sujets BAC, des oraux blancs notés sur 20 et le suivi de Coach Winner.</p><a class="btn b-d" href="'+INSC+'">🎓 S\'inscrire</a><button class="btn b-g" onclick="location.hash=\'\'">← Retour</button></div>';scrollTo(0,0)}
+
+/* ---------- Un sujet ---------- */
+function sujet(id){var s=byId(id);if(!s){home();return}if(!open(s)){locked(s);return}var P=PR[id]||{};
+  var h='<button class="btn b-g" style="margin-top:12px" onclick="location.hash=\'\'">← Tous les sujets</button><div class="card"><span class="muted">'+(O.bepc.indexOf(s)>=0?'BEPC':'BAC')+' · '+esc(s.theme)+'</span><h1>'+esc(s.titre)+'</h1></div>';
+  if(s.ecoute)h+='<div class="card"><h2>🎧 Échauffement d\'écoute</h2><p class="muted" style="margin-top:0">Écoutez un dialogue sur le même thème pour mettre votre oreille en anglais.</p><audio controls preload="none" src="/cours/challenge/audio/day'+(s.ecoute<10?'0':'')+s.ecoute+'.mp3" style="width:100%"></audio></div>';
+  h+='<div class="card"><h2>1. 📖 Lisez le texte à voix haute</h2><div class="txt" id="tx">'+esc(s.texte)+'</div><p class="muted">Touchez « Parler », lisez tout le texte calmement, puis touchez « J\'ai fini ». Les mots mal prononcés ou oubliés s\'affichent en rouge.</p><div id="m0"></div><div id="r0"></div></div>';
+  h+='<div class="card"><h2>2. 📝 Vocabulaire du texte</h2><table>'+s.voc.map(function(v){return '<tr><td><b>'+esc(v[0])+'</b><br><span class="pron">'+esc(v[2])+'</span></td><td>'+esc(v[1])+'</td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card"><h2>3. ❓ Questions sur le texte</h2><p class="muted" style="margin-top:0">Répondez à voix haute, en phrases complètes.</p>'+s.q.map(function(q,i){return '<div class="q"><b>'+(i+1)+'. '+esc(q.q)+'</b><div id="mq'+i+'"></div><div id="rq'+i+'"></div></div>'}).join('')+'</div>';
+  h+='<div class="card"><h2>4. 🗣️ Questions de l\'examinateur sur vous</h2><p class="muted" style="margin-top:0">Pas de bonne ou de mauvaise réponse : parlez de vous, au moins 2 phrases.</p>'+s.p.map(function(q,i){return '<div class="q"><b>'+esc(q.q)+'</b><div id="mp'+i+'"></div><div id="rp'+i+'"></div></div>'}).join('')+'</div>';
+  h+='<button class="btn b-d" onclick="location.hash=\'\'">✅ J\'ai terminé ce sujet</button>';
+  app.innerHTML=h;scrollTo(0,0);
+  mic($('m0'),function(t,sec){if(t==null){P.vu=1;PR[id]=P;save();return}var r=readScore(s.texte,t),ws=s.texte.split(/\s+/);
+    $('tx').innerHTML=ws.map(function(w,i){return r.miss[i]?'<span class="miss">'+esc(w)+'</span>':esc(w)}).join(' ');
+    var pc=Math.round(r.acc*100),wpm=Math.round(ws.length/(sec/60));P.lec=Math.max(P.lec||0,r.acc);PR[id]=P;save();
+    $('r0').innerHTML='<p><span class="'+(pc>=80?'ok':'ko')+'">Lecture : '+pc+' % des mots reconnus</span> · '+wpm+' mots/minute</p><p class="muted">'+(pc>=80?'Très bien ! ':'Recommencez en articulant bien chaque mot. ')+(wpm<70?'Essayez de lire un peu plus vite, sans vous arrêter.':wpm>150?'Ralentissez un peu : l\'examinateur doit bien vous comprendre.':'Bon rythme.')+'</p>'});
+  s.q.forEach(function(q,i){mic($('mq'+i),function(t){var ok=t!=null&&qHit(q,t);$('rq'+i).innerHTML=(t==null?'':'<p class="'+(ok?'ok':'ko')+'">'+(ok?'✔️ Bonne réponse':'✘ Ce n\'est pas tout à fait ça')+'</p>')+'<div class="model">💡 '+esc(q.a)+'</div>';if(ok){P.q=P.q||{};P.q[i]=1;PR[id]=P;save()}})});
+  s.p.forEach(function(q,i){mic($('mp'+i),function(t){var n=words(t).length;$('rp'+i).innerHTML=(t==null?'':'<p class="'+(n>=8?'ok':'ko')+'">'+(n>=8?'✔️ Bien développé ('+n+' mots)':'✘ Trop court ('+n+' mots) : dites au moins 2 phrases')+'</p>')+'<div class="model">💡 Exemple : '+esc(q.a)+'</div>'})});
+}
+
+/* ---------- Oral blanc noté sur 20 ---------- */
+function blanc(ex){if(!FULL){location.href=INSC;return}var L=O[ex],s=L[Math.floor(Math.random()*L.length)],R={q:[],p:[]},step=0,PREP=ex==='bepc'?5:10;
+  function show(){var h='<div class="card"><span class="muted">Oral blanc '+(ex==='bepc'?'BEPC':'BAC')+' · '+esc(s.theme)+'</span><h1>'+esc(s.titre)+'</h1></div>';
+    if(step===0){h+='<div class="card"><h2>⏳ Préparation : '+PREP+' minutes</h2><div class="txt">'+esc(s.texte)+'</div><p class="muted">Lisez le texte en silence, cherchez le sens des mots difficiles, préparez-vous à le lire à voix haute.</p><p class="score" id="cd">'+PREP+':00</p><button class="btn b-d" id="nx">Je suis prêt(e) →</button></div>';}
+    else if(step===1){h+='<div class="card"><h2>📖 Lisez le texte à voix haute</h2><div class="txt">'+esc(s.texte)+'</div><div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Question suivante →</button></div>';}
+    else if(step<=1+s.q.length){var q=s.q[step-2];h+='<div class="card"><h2>❓ Question '+(step-1)+' / '+s.q.length+'</h2><p class="txt" style="font-weight:700">'+esc(q.q)+'</p><div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Suivante →</button></div>';}
+    else if(step<=1+s.q.length+2){var p=s.p[step-2-s.q.length];h+='<div class="card"><h2>🗣️ L\'examinateur vous demande</h2><p class="txt" style="font-weight:700">'+esc(p.q)+'</p><div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Suivante →</button></div>';}
+    else return result();
+    app.innerHTML=h;scrollTo(0,0);
+    if(step===0){var end=Date.now()+PREP*60000,ti=setInterval(function(){var r=Math.max(0,end-Date.now());if(!$('cd')){clearInterval(ti);return}$('cd').textContent=Math.floor(r/60000)+':'+('0'+Math.floor(r%60000/1000)).slice(-2);if(r<=0){clearInterval(ti);step=1;show()}},500);$('nx').onclick=function(){clearInterval(ti);step=1;show()};return}
+    mic($('mm'),function(t,sec){if(t==null){R.nosr=1}
+      if(step===1){R.lec=t==null?0:readScore(s.texte,t).acc;R.wpm=t==null?0:s.texte.split(/\s+/).length/(sec/60)}
+      else if(step<=1+s.q.length)R.q[step-2]=t!=null&&qHit(s.q[step-2],t);
+      else R.p.push(t||'');
+      $('nx').style.display='';$('nx').onclick=function(){step++;show()}});
+  }
+  function result(){if(R.nosr){app.innerHTML='<div class="card"><h2>Oral blanc terminé</h2><p>Ce téléphone ne permet pas la correction automatique, donc pas de note. Ouvrez l\'application dans <b>Chrome</b> pour être noté(e), ou réservez un oral blanc au cabinet.</p><button class="btn b-d" onclick="location.hash=\'\'">← Retour</button></div>';return}
+    function c4(x){return Math.max(1,Math.min(4,x))}
+    var comp=c4(R.q.filter(Boolean).length),pron=c4(Math.round(R.lec*4)),flu=c4(R.wpm>=100?4:R.wpm>=75?3:R.wpm>=50?2:1),
+      pw=words(R.p.join(' ')),uniq={};pw.forEach(function(w){uniq[w]=1});var nv=Object.keys(uniq).length,voc=c4(nv>=30?4:nv>=20?3:nv>=10?2:1),
+      gra=c4(Math.round((R.p.filter(function(t){return words(t).length>=8}).length/2)*4)),tot=comp+pron+flu+voc+gra;
+    PR['blanc_'+ex]=tot;save();send({etape:'Oral blanc '+(ex==='bepc'?'BEPC':'BAC'),lecon:s.titre,score:tot+' / 20'});
+    var rows=[['Compréhension',comp,R.q.filter(Boolean).length+' bonne(s) réponse(s) sur '+s.q.length],['Aisance',flu,Math.round(R.wpm)+' mots/minute en lecture'],['Prononciation',pron,Math.round(R.lec*100)+' % des mots bien reconnus'],['Vocabulaire',voc,nv+' mots différents dans vos réponses'],['Grammaire',gra,'phrases complètes et développées']];
+    app.innerHTML='<div class="card" style="text-align:center"><h2>🏁 Votre note indicative</h2><p class="score">'+tot+' / 20</p><p class="muted">'+(tot>=14?'Très bien, continuez comme ça !':tot>=10?'C\'est bien, mais vous pouvez faire mieux : retravaillez les sujets.':'Courage : entraînez-vous sur chaque sujet, puis refaites un oral blanc.')+'</p></div><div class="card"><table>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b><br><span class="muted">'+r[2]+'</span></td><td style="text-align:right;font-weight:800;color:var(--d)">'+r[1]+' / 4</td></tr>'}).join('')+'</table><p class="muted">Note calculée par l\'application, à titre d\'entraînement. Coach Winner reçoit votre résultat. Pour une note d\'examinateur, réservez un oral blanc au cabinet.</p></div><button class="btn b-a" onclick="blanc(\''+ex+'\')">🎲 Un autre oral blanc</button><button class="btn b-g" onclick="location.hash=\'\'">← Retour</button>';scrollTo(0,0)}
+  show();
+}
+function route(){var h=location.hash.slice(1);if(/^s-/.test(h))sujet(h.slice(2));else if(/^blanc-/.test(h))blanc(h.slice(6));else home()}
+window.onhashchange=route;route();
+</script>
+<script src="/pdfdl.js"></script></body></html>
