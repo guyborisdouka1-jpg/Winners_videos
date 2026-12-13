@@ -748,3 +748,115 @@ D.append(dict(slug='resolutions-2027',date='2026-12-22',title="Mes résolutions 
 <p class="mu">⚠️ Après ces 5 expressions, le verbe reste à la base : I want to <b>learn</b> (jamais <i>to learning</i>).</p>
 <h2>🎯 Les phrases</h2>'''+table(rs[:7]),p2=table(rs[7:],start=8)+'''<h2>🎬 Mini-dialogue</h2><div class="ex2">👩 <b>Olivia:</b> Happy New Year, Jack! What are your resolutions for 2027?<br>👨 <b>Jack:</b> I'm going to save money and I'd like to travel more. And you?<br>👩 <b>Olivia:</b> I want to learn English. I hope to speak with confidence by June!<br>👨 <b>Jack:</b> Great idea! Good luck!</div>
 <h2>✍️ À toi !</h2><p>Complète tes 3 résolutions : 1. I want to ______ · 2. I'm going to ______ · 3. I'd like to ______</p>'''))
+# ---------- Semaine 8 : 23 au 29 décembre ----------
+D.append(dict(slug='say-ou-tell',date='2026-12-23',title="Say ou tell ?",sub="la mini-leçon + l'exercice corrigé",emoji='🗣️',
+ tip="Les deux veulent dire « dire »… mais ils ne s'utilisent pas pareil ! Retiens la règle d'or : on <b>tell</b> QUELQU'UN, on <b>say</b> QUELQUE CHOSE.",
+ p1='''<h2>1️⃣ SAY = dire quelque chose</h2><p><b>say</b> 🔊 <span style="color:#B83A35">séï</span> – <b>said</b> 🔊 <span style="color:#B83A35">sèd</span> – <b>said</b>. On l'utilise pour <b>les mots</b> qu'on prononce.</p>
+<div class="ex2">She <b>said</b> “hello”. · What did you <b>say</b>? · He <b>said</b> (that) he was tired.</div>
+<p>Si tu ajoutes la personne, il faut <b>to</b> : She said <b>to me</b>… (mais c'est rare).</p>
+<h2>2️⃣ TELL = dire À quelqu'un, raconter</h2><p><b>tell</b> 🔊 <span style="color:#B83A35">tèl</span> – <b>told</b> 🔊 <span style="color:#B83A35">told</span> – <b>told</b>. Il est suivi directement de <b>la personne</b>, sans <i>to</i>.</p>
+<div class="ex2"><b>Tell me</b> your name. · She <b>told me</b> (that) she was tired. · Can you <b>tell us</b> the way?</div>
+<h2>❌ L'erreur n°1</h2><table class="err"><tr><td><span class="bad">❌ He said me the truth.</span><span class="good">✅ He told me the truth.</span><span class="ex">Une personne juste après le verbe → tell.</span></td></tr>
+<tr><td><span class="bad">❌ Tell hello to your mum.</span><span class="good">✅ Say hello to your mum.</span><span class="ex">On dit des mots (hello, sorry, thank you) → say.</span></td></tr></table>
+<h2>📌 Les expressions à connaître</h2><table>
+<tr><td><b>SAY</b> hello / goodbye · yes / no · sorry · thank you · something</td><td class="fr">dire bonjour, au revoir, oui, non, pardon, merci, quelque chose</td></tr>
+<tr><td><b>TELL</b> the truth · a lie · a story · a joke · the time · the difference</td><td class="fr">dire la vérité, mentir, raconter une histoire, une blague, lire l'heure, faire la différence</td></tr></table>''',
+ p2='''<h2>✍️ À toi de jouer : say ou tell ?</h2><table>
+<tr><td class="n">1</td><td>Can you ______ me your name?</td></tr><tr><td class="n">2</td><td>She ______ “good morning” to everyone. (passé)</td></tr>
+<tr><td class="n">3</td><td>Don't ______ lies!</td></tr><tr><td class="n">4</td><td>What did he ______ ?</td></tr>
+<tr><td class="n">5</td><td>My grandfather ______ us a funny story yesterday.</td></tr><tr><td class="n">6</td><td>I just want to ______ thank you.</td></tr>
+<tr><td class="n">7</td><td>He ______ me that he was busy. (passé)</td></tr><tr><td class="n">8</td><td>Please ______ hello to your mother.</td></tr>
+<tr><td class="n">9</td><td>Can you ______ the difference between them?</td></tr><tr><td class="n">10</td><td>She ______ that the shop was closed. (passé)</td></tr></table>
+<p class="mu">Réponses : 1. tell · 2. said · 3. tell · 4. say · 5. told · 6. say · 7. told · 8. say · 9. tell · 10. said</p>
+<h2>🔎 Le résumé en une image</h2><table>
+<tr><td>🗣️ <b>say</b> + ce qu'on dit</td><td class="fr">She said <b>“yes”</b>. · He said <b>sorry</b>.</td></tr>
+<tr><td>👤 <b>tell</b> + la personne</td><td class="fr">She told <b>me</b>. · Tell <b>him</b> the news.</td></tr></table>
+<h2>💬 Traduis en anglais</h2><p>1. Dis-moi la vérité. · 2. Qu'est-ce que tu as dit ? · 3. Il m'a raconté une blague.</p>
+<p class="mu">Réponses : 1. Tell me the truth. · 2. What did you say? · 3. He told me a joke.</p>'''))
+iv=[("Emily","Hi Ryan! Are you free on Christmas Eve?","haï raï-eunn ! âr you frî on kris-meuss îv ?","Salut Ryan ! Tu es libre le soir du réveillon de Noël ?"),
+("Ryan","I think so. Why?","aï ssink so. waï ?","Je pense que oui. Pourquoi ?"),
+("Emily","I'm having a small dinner party at my place. Would you like to come?","aïm hè-ving eu smôl di-neur pâr-ti èt maï pléïss. woud you laïk tou keum ?","J'organise un petit dîner chez moi. Tu aimerais venir ?"),
+("Ryan","I'd love to! Thanks for inviting me. What time?","aïd leuv tou ! ssènks for in-vaï-ting mi. wot taïm ?","Avec plaisir ! Merci de m'inviter. À quelle heure ?"),
+("Emily","Around seven. My address is 14 Rose Street.","eu-raound sè-veun. maï eu-drèss iz for-tîn roz strît","Vers sept heures. Mon adresse, c'est 14 Rose Street."),
+("Ryan","Great. Can I bring something?","gréït. kèn aï bring seum-ssing ?","Super. Je peux apporter quelque chose ?"),
+("Emily","Maybe a dessert, if you like.","méï-bi eu di-zeurt, if you laïk","Peut-être un dessert, si tu veux."),
+("Ryan","No problem. Is Sophie coming too?","no pro-bleum. iz so-fi keu-ming tou ?","Pas de problème. Sophie vient aussi ?"),
+("Emily","I invited her, but she can't make it. She's working that night.","aï in-vaï-tid heur, beut chi kânt méïk it. chiz weur-king zèt naït","Je l'ai invitée, mais elle ne peut pas venir. Elle travaille ce soir-là."),
+("Ryan","That's a shame. Should I dress up?","zèts eu chéïm. choud aï drèss eup ?","C'est dommage. Je dois m'habiller chic ?"),
+("Emily","No, it's casual. Just come as you are!","no, its kè-jou-eul. djeust keum èz you âr !","Non, c'est décontracté. Viens comme tu es !"),
+("Ryan","Perfect. See you on Thursday, then!","peur-fikt. sî you on sseurz-déï, zèn !","Parfait. À jeudi, alors !")]
+D.append(dict(slug='dialogue-invitation',date='2026-12-24',title="Une invitation",sub="un dialogue complet : inviter, accepter, refuser",emoji='🎉',
+ tip="C'est la saison des fêtes ! Lis le dialogue à deux (Emily et Ryan), puis rejoue-le en refusant poliment l'invitation avec les phrases de la page 2.",
+ p1=diat(iv[:7]),p2=diat(iv[7:])+'''<h2>📌 Inviter, accepter, refuser</h2><table>
+<tr><td>📨 <b>Inviter</b></td><td><b>Would you like to come?</b><span class="pr">🔊 woud you laïk tou keum ?</span><b>Do you want to join us?</b><span class="pr">🔊 dou you wont tou djoïn euss ?</span></td></tr>
+<tr><td>✅ <b>Accepter</b></td><td><b>I'd love to!</b><span class="pr">🔊 aïd leuv tou !</span><b>Count me in!</b> (je suis partant)<span class="pr">🔊 kaount mi in !</span></td></tr>
+<tr><td>🙏 <b>Refuser poliment</b></td><td><b>I'd love to, but I'm busy.</b><span class="pr">🔊 aïd leuv tou, beut aïm bi-zi</span><b>Sorry, I can't make it. Maybe next time!</b><span class="pr">🔊 so-ri, aï kânt méïk it. méï-bi nèkst taïm !</span></td></tr></table>
+<h2>✍️ Traduis en anglais</h2><p>1. Tu es libre samedi ? · 2. Je peux apporter quelque chose ? · 3. Désolé, je ne peux pas venir.</p><p class="mu">Réponses : 1. Are you free on Saturday? · 2. Can I bring something? · 3. Sorry, I can't make it.</p>'''))
+vt=[("👕","T-shirt","tî-cheurt","T-shirt"),("👔","shirt","cheurt","chemise"),("🧥","jacket","djè-kit","veste"),("🧥","coat","kot","manteau"),("👖","jeans","djînz","jean"),("👖","trousers","traou-zeurz","pantalon"),("🩳","shorts","chorts","short"),("👗","dress","drèss","robe"),("💃","skirt","skeurt","jupe"),("👚","blouse","blaouz","chemisier"),("🧶","sweater / jumper","swè-teur / djeum-peur","pull"),("🧦","socks","soks","chaussettes"),
+("👟","trainers / sneakers","tréï-neurz / snî-keurz","baskets"),("👞","shoes","chouz","chaussures"),("👠","high heels","haï hîlz","talons hauts"),("🩴","sandals","sèn-deulz","sandales"),("🥾","boots","bouts","bottes"),("🧢","cap","kèp","casquette"),("🎩","hat","hèt","chapeau"),("🧣","scarf","skârf","écharpe"),("🧤","gloves","gleuvz","gants"),("👜","handbag","hènd-bèg","sac à main"),("⌚","watch","wotch","montre"),("🕶️","sunglasses","seun-glâ-siz","lunettes de soleil"),
+("👙","swimsuit","swim-sout","maillot de bain"),("🩲","underwear","eun-deur-wèr","sous-vêtements"),("🪢","belt","bèlt","ceinture"),("👔","tie","taï","cravate"),("💍","ring","ring","bague"),("🛌","pyjamas","pi-djâ-meuz","pyjama")]
+D.append(dict(slug='30-mots-vetements',date='2026-12-25',title="30 mots des vêtements",sub="habits, chaussures et accessoires",emoji='👕',
+ tip="Le matin, en t'habillant, nomme en anglais chaque vêtement que tu mets : « T-shirt, jeans, socks… ». En une semaine, tu les connaîtras tous !",
+ p1=voct(vt[:24]),p2=voct(vt[24:])+'''<h2>🧩 Les 5 verbes à connaître</h2><table>
+<tr><td><b>to wear</b><span class="pr">🔊 tou wèr</span></td><td class="fr">porter</td><td><b>to put on</b><span class="pr">🔊 tou pout on</span></td><td class="fr">mettre</td></tr>
+<tr><td><b>to take off</b><span class="pr">🔊 tou téïk of</span></td><td class="fr">enlever</td><td><b>to try on</b><span class="pr">🔊 tou traï on</span></td><td class="fr">essayer</td></tr>
+<tr><td><b>to get dressed</b><span class="pr">🔊 tou guèt drèst</span></td><td class="fr">s'habiller</td><td></td><td></td></tr></table>
+<h2>⚠️ Le piège du pluriel</h2><p><b>jeans, trousers, shorts, pyjamas, sunglasses</b> sont toujours au pluriel : My jeans <b>are</b> blue. · <b>a pair of</b> trousers (un pantalon). Et <b>clothes</b> 🔊 <span style="color:#B83A35">klôz</span> (les vêtements) n'a pas de singulier !</p>
+<h2>✍️ Complète</h2><p>1. It's cold, put on your ______ (manteau). · 2. I'm wearing new ______ (baskets). · 3. Can I try on this ______ (robe)? · 4. Take off your ______ (chaussures), please.</p>
+<p class="mu">Réponses : 1. coat · 2. trainers / sneakers · 3. dress · 4. shoes</p>'''))
+D.append(dict(slug='since-for-ago',date='2026-12-26',title="Since, for ou ago ?",sub="la mini-leçon pour dire « depuis » et « il y a »",emoji='⏱️',
+ tip="Pose-toi une seule question : est-ce une <b>durée</b> (for), un <b>point de départ</b> (since) ou un <b>moment passé</b> (ago) ?",
+ p1='''<h2>1️⃣ FOR + une durée</h2><p><b>for</b> 🔊 <span style="color:#B83A35">for</span> = depuis / pendant + <b>combien de temps</b> : for two years, for three hours, for a long time.</p>
+<div class="ex2">I have lived here <b>for five years</b>. · She has worked at the bank <b>for six months</b>.</div>
+<h2>2️⃣ SINCE + un point de départ</h2><p><b>since</b> 🔊 <span style="color:#B83A35">sinss</span> = depuis + <b>quand ça a commencé</b> : since 2020, since Monday, since 8 a.m., since I was a child.</p>
+<div class="ex2">I have lived here <b>since 2021</b>. · He has been ill <b>since Friday</b>.</div>
+<h2>3️⃣ AGO = il y a</h2><p><b>ago</b> 🔊 <span style="color:#B83A35">eu-go</span> se place <b>après</b> la durée, avec le <b>past simple</b> (action terminée).</p>
+<div class="ex2">I arrived in London <b>three years ago</b>. · She called me <b>ten minutes ago</b>.</div>
+<h2>⚠️ Le piège du temps</h2><table class="err"><tr><td><span class="bad">❌ I live here since 2020.</span><span class="good">✅ I have lived here since 2020.</span><span class="ex">Avec for / since (ça continue encore), on utilise le present perfect : have / has + participe.</span></td></tr>
+<tr><td><span class="bad">❌ I came here since two years.</span><span class="good">✅ I came here two years ago.</span><span class="ex">« Il y a » + action terminée → ago + past simple.</span></td></tr></table>
+<h2>🔎 L'astuce des 3 questions</h2><table>
+<tr><td><b>How long?</b> (combien de temps ?)</td><td class="fr">→ <b>for</b> ten years</td></tr><tr><td><b>Since when?</b> (depuis quand ?)</td><td class="fr">→ <b>since</b> 2016</td></tr><tr><td><b>When?</b> (quand ? passé)</td><td class="fr">→ ten years <b>ago</b></td></tr></table>''',
+ p2='''<h2>✍️ À toi de jouer : since, for ou ago ?</h2><table>
+<tr><td class="n">1</td><td>I have known Tom ______ 2015.</td></tr><tr><td class="n">2</td><td>We have been married ______ ten years.</td></tr>
+<tr><td class="n">3</td><td>She left five minutes ______ .</td></tr><tr><td class="n">4</td><td>He has worked here ______ January.</td></tr>
+<tr><td class="n">5</td><td>I haven't seen her ______ a long time.</td></tr><tr><td class="n">6</td><td>They moved to Bristol two years ______ .</td></tr>
+<tr><td class="n">7</td><td>It has rained ______ this morning.</td></tr><tr><td class="n">8</td><td>I have studied English ______ six months.</td></tr>
+<tr><td class="n">9</td><td>My brother called me an hour ______ .</td></tr><tr><td class="n">10</td><td>She has been tired ______ she came back.</td></tr></table>
+<p class="mu">Réponses : 1. since · 2. for · 3. ago · 4. since · 5. for · 6. ago · 7. since · 8. for · 9. ago · 10. since</p>
+<h2>💬 Les questions à savoir poser</h2><table>
+<tr><td><b>How long have you lived here?</b><span class="pr">🔊 haou long hèv you livd hîr ?</span></td><td class="fr">Tu habites ici depuis combien de temps ? – For ten years.</td></tr>
+<tr><td><b>When did you start your job?</b><span class="pr">🔊 wèn did you stârt yor djob ?</span></td><td class="fr">Quand as-tu commencé ton travail ? – Two years ago.</td></tr></table>
+<h2>✍️ À toi !</h2><p>Écris 3 phrases sur toi : 1. I have lived in my house <b>for</b> … · 2. I have studied English <b>since</b> … · 3. I started my job … <b>ago</b>.</p>'''))
+idc=[("Break a leg!","brèïk eu lèg !","Bonne chance ! (avant un examen, un spectacle)","Your exam is today? Break a leg!"),("Learn by heart","leurn baï hârt","Apprendre par cœur","I learnt the poem by heart."),("Give someone a hand","guiv seum-weunn eu hènd","Donner un coup de main","Can you give me a hand with these boxes?"),("Get cold feet","guèt kold fît","Avoir peur au dernier moment","He got cold feet before the wedding."),("Pull someone's leg","poul seum-weunnz lèg","Faire marcher quelqu'un","Relax, I'm just pulling your leg!"),("I'm all ears","aïm ôl îrz","Je suis tout ouïe","Tell me everything, I'm all ears."),("See eye to eye","sî aï tou aï","Être du même avis","We don't always see eye to eye."),("Off the top of my head","of zeu top ov maï hèd","Comme ça, de tête","Off the top of my head, I'd say fifty people."),
+("Butterflies in my stomach","beu-teur-flaïz in maï steu-meuk","Avoir le trac","I have butterflies in my stomach before my interview."),("My lips are sealed","maï lips âr sîld","Motus et bouche cousue","Don't worry, my lips are sealed."),("Keep your fingers crossed","kîp yor fin-gueurz krost","Croiser les doigts","I'm keeping my fingers crossed for you!"),("Get it off your chest","guèt it of yor tchèst","Vider son sac","Talk to me, get it off your chest."),("Have a sweet tooth","hèv eu swît touss","Adorer les sucreries","I have a sweet tooth: I love cake!"),("Head over heels","hèd o-veur hîlz","Fou amoureux","He's head over heels in love with her."),("Keep your chin up","kîp yor tchin eup","Garde le moral","Keep your chin up, things will get better.")]
+D.append(dict(slug='idioms-corps',date='2026-12-27',title="15 idioms avec le corps",sub="les expressions imagées des natifs",emoji='✋',
+ tip="Ces expressions ne se traduisent jamais mot à mot ! « Break a leg » ne veut pas dire « casse-toi une jambe »… Apprends le sens et l'exemple ensemble.",
+ p1=idt(idc[:8],1),p2=idt(idc[8:],9)+'''<h2>✍️ Quelle expression ?</h2><p>1. Ton ami passe un examen demain. · 2. Tu promets de garder un secret. · 3. Tu adores le chocolat. · 4. Ton collègue porte des cartons lourds.</p>
+<p class="mu">Réponses : 1. Break a leg! · 2. My lips are sealed. · 3. I have a sweet tooth. · 4. Can I give you a hand?</p>'''))
+qm=[("« Tu peux me prêter ton stylo ? » Can you ___ me your pen?","borrow","lend","give back","B"),("« Je peux emprunter ta voiture ? » Can I ___ your car?","lend","borrow","rent","B"),("« J'ai perdu mes clés. » I ___ my keys.","lost","loosed","lose","A"),("« Ce pantalon est trop large. » These trousers are too ___ .","lose","loose","lost","B"),("« Ma sœur est plus âgée que moi. » My sister is older ___ me.","then","than","that","B"),("« Il fait trop chaud ! » It's ___ hot!","to","too","two","B"),("« Rappelle-moi de l'appeler. » ___ me to call him.","Remember","Remind","Memory","B"),("« Ils ont volé ma voiture. » They ___ my car.","robbed","stole","stealed","B"),
+("« Je regarde la télé. » I'm ___ TV.","looking","seeing","watching","C"),("« Tu m'entends ? » Can you ___ me?","listen","hear","listened","B"),("« Apporte ton livre demain. » ___ your book tomorrow.","Bring","Take","Carry","A"),("« Leur maison est grande. » ___ house is big.","There","Their","They're","B"),("« Il m'a appris l'anglais. » He ___ me English.","learned","taught","studied","B"),("« Pendant les vacances » ___ the holidays","During","While","Since","A"),("« Je suis venu aussi. » I came ___ .","also","too","either","B")]
+qma=' · '.join(f'{i+1}. {r[4]}' for i,r in enumerate(qm))
+D.append(dict(slug='quiz-mots-jumeaux',date='2026-12-28',title="Quiz : les mots jumeaux",sub="borrow ou lend ? 15 paires qu'on confond",emoji='🔀',
+ tip="Ces mots se ressemblent… mais ne veulent pas dire la même chose ! Réponds sans regarder la correction, puis lis les explications.",
+ p1=quizt(qm[:9],1),p2=quizt(qm[9:],10)+f'''<p class="mu">Réponses : {qma}</p>
+<h2>💡 Les explications express</h2><table>
+<tr><td><b>lend</b> / <b>borrow</b></td><td class="fr">prêter (donner) / emprunter (recevoir)</td></tr>
+<tr><td><b>lose</b> 🔊 louz / <b>loose</b> 🔊 louss</td><td class="fr">perdre / large, desserré</td></tr>
+<tr><td><b>than</b> / <b>then</b></td><td class="fr">que (comparaison) / puis, alors</td></tr>
+<tr><td><b>too</b> / <b>to</b> / <b>two</b></td><td class="fr">trop, aussi / à, vers / deux (même son : tou)</td></tr>
+<tr><td><b>remind</b> / <b>remember</b></td><td class="fr">rappeler à quelqu'un / se souvenir</td></tr>
+<tr><td><b>steal</b> / <b>rob</b></td><td class="fr">voler un objet / voler une personne, une banque</td></tr>
+<tr><td><b>watch</b> / <b>look at</b> / <b>see</b></td><td class="fr">regarder (TV, match) / regarder (image) / voir</td></tr>
+<tr><td><b>hear</b> / <b>listen to</b></td><td class="fr">entendre / écouter</td></tr>
+<tr><td><b>bring</b> / <b>take</b></td><td class="fr">apporter (vers ici) / emporter (vers là-bas)</td></tr>
+<tr><td><b>their</b> / <b>there</b> / <b>they're</b></td><td class="fr">leur / là / ils sont (même son : zèr)</td></tr>
+<tr><td><b>teach</b> / <b>learn</b></td><td class="fr">enseigner / apprendre</td></tr>
+<tr><td><b>during</b> / <b>while</b></td><td class="fr">pendant + nom / pendant que + phrase</td></tr></table>
+<h2>📊 Ton résultat</h2><p><b>0 à 7</b> : relis les paires ci-dessus 💪 · <b>8 à 12</b> : bon niveau 🎯 · <b>13 à 15</b> : excellent 🔥</p>'''))
+ab=[("ASAP · as soon as possible","éï-sèp · èz soun èz po-si-beul","dès que possible"),("BTW · by the way","baï zeu wéï","au fait"),("FYI · for your information","for yor in-for-méï-cheun","pour info"),("LOL · laughing out loud","lol · lâ-fing aout laoud","MDR (mort de rire)"),("OMG · oh my God","o-èm-dji · o maï god","oh mon Dieu"),("IDK · I don't know","aï dont no","je ne sais pas"),("TBH · to be honest","tou bi o-nist","pour être honnête"),("IMO · in my opinion","in maï o-pi-nyeunn","à mon avis"),("BRB · be right back","bi raït bèk","je reviens tout de suite"),("THX · thanks","ssènks","merci"),
+("PLS · please","plîz","s'il te plaît"),("NP · no problem","no pro-bleum","pas de problème"),("TTYL · talk to you later","tôk tou you léï-teur","on se parle plus tard"),("HBD · happy birthday","hè-pi beurss-déï","joyeux anniversaire"),("B4 · 2day · 2moro","bi-for · tou-déï · tou-mo-ro","avant · aujourd'hui · demain"),("U · R · Y","you · âr · waï","tu (you) · es (are) · pourquoi (why)"),("ETA · estimated time of arrival","î-ti-éï · ès-ti-méï-tid taïm ov eu-raï-veul","heure d'arrivée prévue"),("EOD · end of day","î-o-di · ènd ov déï","d'ici la fin de la journée"),("N/A · not applicable","èn-éï · not eu-pli-keu-beul","non applicable, sans objet"),("PS · postscript","pî-èss · post-skript","post-scriptum")]
+D.append(dict(slug='abreviations-anglais',date='2026-12-29',title="Les abréviations anglaises",sub="20 abréviations des SMS et des emails (ASAP, BTW…)",emoji='📱',
+ tip="Les anglophones écrivent vite ! Apprends à décoder leurs messages… et à choisir les bonnes abréviations : certaines sont pour les amis, d'autres pour le travail.",
+ p1='<h2>💬 Entre amis (SMS, WhatsApp)</h2>'+table(ab[:10]),p2=table(ab[10:16],start=11)+'<h2>💼 Au travail (emails)</h2>'+table(ab[16:],start=17)+'''<h2>⚠️ Attention</h2><p><b>LOL, OMG, U, R, 2day</b> : uniquement entre amis ! Dans un email professionnel, garde seulement <b>ASAP, FYI, ETA, EOD, N/A, PS</b>… et écris le reste en entier.</p>
+<h2>✍️ Décode ce message</h2><div class="ex2">“Hi Jack! BTW, I'll be late 2moro. My ETA is 6 p.m. Can U call me ASAP? THX, TTYL!”</div>
+<p class="mu">Réponse : Salut Jack ! Au fait, je serai en retard demain. J'arrive vers 18 h. Tu peux m'appeler dès que possible ? Merci, on se parle plus tard !</p>'''))

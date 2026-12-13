@@ -341,5 +341,54 @@
   "title": "Mes résolutions 2027",
   "sub": "15 phrases pour parler de tes projets en anglais",
   "emoji": "🎯"
+ },
+ {
+  "slug": "say-ou-tell",
+  "date": "2026-12-23",
+  "title": "Say ou tell ?",
+  "sub": "la mini-leçon + l'exercice corrigé",
+  "emoji": "🗣️"
+ },
+ {
+  "slug": "dialogue-invitation",
+  "date": "2026-12-24",
+  "title": "Une invitation",
+  "sub": "un dialogue complet : inviter, accepter, refuser",
+  "emoji": "🎉"
+ },
+ {
+  "slug": "30-mots-vetements",
+  "date": "2026-12-25",
+  "title": "30 mots des vêtements",
+  "sub": "habits, chaussures et accessoires",
+  "emoji": "👕"
+ },
+ {
+  "slug": "since-for-ago",
+  "date": "2026-12-26",
+  "title": "Since, for ou ago ?",
+  "sub": "la mini-leçon pour dire « depuis » et « il y a »",
+  "emoji": "⏱️"
+ },
+ {
+  "slug": "idioms-corps",
+  "date": "2026-12-27",
+  "title": "15 idioms avec le corps",
+  "sub": "les expressions imagées des natifs",
+  "emoji": "✋"
+ },
+ {
+  "slug": "quiz-mots-jumeaux",
+  "date": "2026-12-28",
+  "title": "Quiz : les mots jumeaux",
+  "sub": "borrow ou lend ? 15 paires qu'on confond",
+  "emoji": "🔀"
+ },
+ {
+  "slug": "abreviations-anglais",
+  "date": "2026-12-29",
+  "title": "Les abréviations anglaises",
+  "sub": "20 abréviations des SMS et des emails (ASAP, BTW…)",
+  "emoji": "📱"
  }
 ]

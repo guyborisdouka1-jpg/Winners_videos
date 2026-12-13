@@ -50,6 +50,13 @@ B={
 "quiz-temps":("Quiz : présent, passé ou futur ?","15 questions sur les temps",["🎯 15 questions A, B, C","✅ Les réponses","💡 Les explications express","📊 Ton résultat à la fin"]),
 "lettre-motivation":("La lettre de motivation","en anglais, avec le modèle",["📄 Le modèle à copier","🧩 Les 4 parties","💬 10 phrases utiles","⚠️ Les erreurs à éviter"]),
 "resolutions-2027":("Mes résolutions 2027","15 phrases pour tes projets",["🎯 I'm going to…","💭 I'd like to… / I hope to…","🎬 Un mini-dialogue","🔊 Prononciation en français"]),
+"say-ou-tell":("Say ou tell ?","la mini-leçon + exercice",["🗣️ say + ce qu'on dit","👤 tell + la personne","❌ « He said me »","✍️ Exercice + réponses"]),
+"dialogue-invitation":("Une invitation","un dialogue complet en anglais",["🎉 Inviter un ami","✅ Accepter : « I'd love to! »","🙏 Refuser poliment","🔊 Prononciation en français"]),
+"30-mots-vetements":("30 mots des vêtements","habits, chaussures, accessoires",["👕 shirt, dress, jacket…","👟 trainers, boots, socks…","⚠️ Le piège : my jeans are…","🔊 Prononciation en français"]),
+"since-for-ago":("Since, for ou ago ?","dire « depuis » et « il y a »",["⏱️ for + une durée","📅 since + un point de départ","⏪ ago = il y a","✍️ Exercice + réponses"]),
+"idioms-corps":("15 idioms avec le corps","les expressions des natifs",["🦵 « Break a leg! »","👂 « I'm all ears »","🍬 « A sweet tooth »","🔊 Prononciation en français"]),
+"quiz-mots-jumeaux":("Quiz : les mots jumeaux","15 paires qu'on confond",["🔀 borrow ou lend ?","🔑 lose ou loose ?","💡 Les explications","📊 Ton score à la fin"]),
+"abreviations-anglais":("Les abréviations anglaises","20 abréviations SMS et emails",["📱 BTW, LOL, IDK…","💼 ASAP, FYI, ETA…","⚠️ Amis ou travail ?","✍️ Décode le message"]),
 }
 import sys
 NEW=sys.argv[1:] or list(B)
