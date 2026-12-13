@@ -1230,7 +1230,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderGam(
 renderGam();
 
 /* ---------- ouverture directe d'un onglet : #test, #learn, #promo… ---------- */
-const h=location.hash.slice(1);if(h&&$('v-'+h))go(h);
+const h=location.hash.slice(1);if(h==='testrapide'){go('test');setTimeout(()=>{const t=$('t1');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},350)}else if(h&&$('v-'+h))go(h);
 </script>
 <script src="/pdfdl.js"></script></body>
 </html>
