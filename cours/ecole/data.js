@@ -7,7 +7,7 @@ classes:[
  {id:'ce2',nom:'CE2',cycle:'Primaire',titre:'My World',desc:'Bientôt disponible'},
  {id:'cm1',nom:'CM1',cycle:'Primaire',titre:'Little Dialogues',desc:'Bientôt disponible'},
  {id:'cm2',nom:'CM2',cycle:'Primaire',titre:'Ready for 6e',desc:'Bientôt disponible'},
- {id:'6e',nom:'6e',cycle:'Collège',titre:'Win in 6e',desc:'Le programme de 6e, leçon par leçon : vocabulaire, grammaire, exercices corrigés et oral.'}
+ {id:'6e',nom:'6e',cycle:'Collège',titre:'Win in 6e',desc:'24 leçons qui suivent le programme de 6e : vocabulaire, grammaire, exercices corrigés et oral.'}
 ],
 units:{
  cp1:[{t:'At School',fr:'À l\'école',e:'🏫',lessons:['cp1_u1_l1','cp1_u1_l2','cp1_u1_l3']}],
