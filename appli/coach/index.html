@@ -89,7 +89,7 @@ function login(msg){
   APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé aux coachs de Winners\' English Center. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
-function load(first){CLUB=null;
+function load(first){CLUB=null;PARS=null;
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
   if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
   api('action=coach',function(d){
@@ -126,14 +126,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   else{e.preventDefault();try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}var dl=document.createElement('a');dl.href=PH;dl.download='winners.jpg';document.body.appendChild(dl);dl.click();dl.remove();
     alert('Cet appareil ne peut pas joindre la photo automatiquement (faites-le depuis votre téléphone).\nLa photo vient d\'être téléchargée et le texte copié : la discussion WhatsApp va s\'ouvrir, ajoutez-y la photo puis collez le texte.');window.open(a.href,'_blank')}},true);
 function render(){setTimeout(photoWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
   if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'});if(TAB!=='etu'&&TAB!=='exa')TAB='etu'}
   var h=photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,par:paneParents,adj:paneAdj})[TAB](P);
 }
 
 
@@ -475,6 +475,60 @@ function paneExa(P){
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
 function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+/* ---------- 👨‍👩‍👧 Parents (English for Preschoolers) ---------- */
+var PARS=null,PF={st:'actif',age:'',q:''},PDRAFT=null;
+var PAR_S='🦜 English for Preschoolers : la semaine découverte vous attend';
+var PAR_T="Merci de vous être intéressé(e) à English for Preschoolers pour {enfant}.\n\nVotre enfant peut découvrir gratuitement la première semaine : une petite vidéo animée, une vraie comptine en anglais et des jeux, à faire ensemble sur votre téléphone, quelques minutes par jour.\n\nVous suivez ses progrès dans l'application, et un petit examen valide chaque section (petite, moyenne et grande section). C'est une façon simple de remplacer un peu de dessin animé par de l'anglais.\n\nDécouvrez le programme et inscrivez votre enfant ici :";
+var PAR_L='https://winnersenglishcenter.com/preschoolers/';
+function parKid(e){e=String(e||'').trim();return(!e||/@/.test(e))?'votre enfant':e}
+function parPre(n){return String(n||'').replace(/^[^A-Za-zÀ-ÿ]+/,'').trim().split(/\s+/)[0]||''}
+function parAge(a){a=String(a||'').toLowerCase();return /petite|^3/.test(a)?'Petite section (3 ans)':/moyenne|^4/.test(a)?'Moyenne section (4 ans)':/grande|^5/.test(a)?'Grande section (5 ans)':'Autre âge'}
+function parSrc(s){s=String(s||'').toLowerCase();return s==='fb'?'📣 Pub Facebook':s==='decouverte'?'🎁 Essai découverte':s==='preschoolers'?'🌐 Page du programme':(s||'—')}
+function parGroups(){var G=[],by={};(PARS&&PARS.parents||[]).forEach(function(x){var k=dg(x.tel)||String(x.email||'').trim().toLowerCase()||('r'+x.r);var g=by[k];
+  if(!g){g=by[k]={rows:[],srcs:{},nom:'',enfant:'',age:'',email:'',tel:'',commune:'',date:'',statut:'actif',relance:''};G.push(g)}
+  g.rows.push(x.r);g.srcs[parSrc(x.source)]=1;['nom','enfant','email','tel','commune'].forEach(function(f){if(x[f]&&!(f==='enfant'&&/@/.test(x[f])))g[f]=x[f]});
+  if(!g.age||/autre/i.test(g.age))g.age=x.age;g.date=x.date;if(x.statut&&x.statut!=='actif')g.statut=x.statut;if(x.relance)g.relance=x.relance});
+  return G.reverse()}
+function parRows(){return parGroups().filter(function(g){var t=(g.nom+' '+g.enfant+' '+g.email+' '+g.tel+' '+g.commune).toLowerCase();return (!PF.st||g.statut===PF.st)&&(!PF.age||parAge(g.age)===PF.age)&&(!PF.q||t.indexOf(PF.q.toLowerCase())>=0)})}
+function parMsg(g,t,L){return 'Bonjour '+parPre(g.nom)+',\n\n'+t.replace(/\{enfant\}/g,parKid(g.enfant))+(L?'\n\n👉 '+L:'')+'\n\nCoach Winner · Winners\' English Center'}
+function paneParents(P){
+  if(!PARS){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement des parents…</p></div>';api('action=clubparents',function(d){if(d&&d.ok){PARS=d;render()}else P.innerHTML='<div class="card">Impossible de charger les parents. Touchez « Actualiser ».</div>'});return}
+  var A=parGroups(),R=parRows(),cnt=function(f){return A.filter(f).length};
+  var h='<div class="card"><h2>👨‍👩‍👧 Parents · English for Preschoolers</h2><p class="muted">Les parents qui ont laissé leurs coordonnées sur la page du programme, la pub Facebook ou l\'essai découverte. Les inscriptions en double sont regroupées.</p>'+
+    '<p style="margin:6px 0">👥 <b>'+A.length+'</b> parents · 🟢 <b>'+cnt(function(g){return g.statut==='actif'})+'</b> à convaincre · 🎓 <b>'+cnt(function(g){return g.statut==='inscrit'})+'</b> inscrits · 💬 <b>'+cnt(function(g){return g.relance})+'</b> déjà relancés'+(PARS.attente?' · ⏳ '+PARS.attente+' email(s) en attente':'')+'</p></div>';
+  var AG=['Petite section (3 ans)','Moyenne section (4 ans)','Grande section (5 ans)','Autre âge'];
+  h+='<div class="card"><h3>🔎 Trier</h3><select id="pst">'+[['actif','🟢 À convaincre'],['inscrit','🎓 Inscrits'],['désinscrit','🚫 Ne plus contacter'],['','Tous']].map(function(o){return '<option value="'+o[0]+'"'+(PF.st===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'+
+    '<select id="page" style="margin-top:8px"><option value="">Tous les âges</option>'+AG.map(function(a){return '<option'+(PF.age===a?' selected':'')+'>'+a+'</option>'}).join('')+'</select><input id="pq" placeholder="Rechercher un nom, une ville…" style="margin-top:8px" value="'+esc(PF.q)+'"></div>';
+  h+='<div class="card"><h3>📣 Message à ces '+R.length+' parent'+(R.length>1?'s':'')+'</h3><p class="muted">Le message commence par « Bonjour + prénom ». <b>{enfant}</b> est remplacé par le prénom de l\'enfant (ou « votre enfant »). L\'email se termine par votre signature.</p>'+
+    '<input id="psuj" placeholder="Objet de l\'email"><textarea id="ptxt" rows="9" style="margin-top:8px"></textarea><input id="plien" style="margin-top:8px" placeholder="Lien">'+
+    '<button class="btn b-wa" id="pwa1" style="background:#25D366;color:#fff">💬 WhatsApp un par un</button><button class="btn b-d" id="psend">📧 Envoyer par email</button><button class="btn b-g" id="pvcf">⬇️ Contacts de ces parents (fichier pour WhatsApp)</button><button class="btn b-g" id="preset">↺ Remettre le message proposé</button><div id="pres"></div></div>';
+  h+='<div class="card"><h3>👥 Liste ('+R.length+')</h3>'+(R.length?R.map(function(g){return '<div style="border-bottom:1px dashed var(--line);padding:9px 0"><b>'+esc(g.nom)+'</b> <span class="muted" style="font-size:12.5px">· '+esc(g.date.slice(0,10))+(g.rows.length>1?' · inscrit '+g.rows.length+' fois':'')+'</span><br>'+
+    '<span style="font-size:13.5px">👶 '+esc(parKid(g.enfant))+' · '+esc(parAge(g.age))+(g.commune?' · 📍 '+esc(g.commune):'')+'</span><br><span class="muted" style="font-size:12.5px">'+Object.keys(g.srcs).map(esc).join(' · ')+(g.email?' · '+esc(g.email):' · pas d\'email')+(g.relance?' · ✅ relancé le '+esc(g.relance):'')+'</span>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+(wa(g.tel)?'<a class="mini wa pwa" data-rs="'+g.rows.join(',')+'" target="_blank" rel="noopener" href="'+waLink(g.tel,parMsg(g,PAR_T,PAR_L))+'">💬 '+esc(g.tel)+'</a>':'')+
+    (g.statut!=='inscrit'?'<button class="mini pst2" data-rs="'+g.rows.join(',')+'" data-s="inscrit">🎓 A inscrit son enfant</button>':'')+(g.statut!=='désinscrit'?'<button class="mini pst2" data-rs="'+g.rows.join(',')+'" data-s="désinscrit">🚫 Ne plus contacter</button>':'<button class="mini pst2" data-rs="'+g.rows.join(',')+'" data-s="actif">↩️ Réactiver</button>')+'</div></div>'}).join(''):'<p class="muted">Personne dans ce groupe.</p>')+'</div>';
+  P.innerHTML=h;
+  var $=function(i){return document.getElementById(i)};
+  var D=PDRAFT||{s:PAR_S,t:PAR_T,l:PAR_L};$('psuj').value=D.s;$('ptxt').value=D.t;$('plien').value=D.l;
+  ['psuj','ptxt','plien'].forEach(function(id){$(id).addEventListener('input',function(){PDRAFT={s:$('psuj').value,t:$('ptxt').value,l:$('plien').value}})});
+  $('preset').onclick=function(){PDRAFT=null;render()};
+  $('pst').onchange=function(){PF.st=this.value;render()};$('page').onchange=function(){PF.age=this.value;render()};$('pq').onchange=function(){PF.q=this.value.trim();render()};
+  function mark(rs){api('action=clubparstatut&relance=1&rs='+rs,function(d){if(d&&d.ok)PARS.parents.forEach(function(x){if((','+rs+',').indexOf(','+x.r+',')>=0)x.relance=d.relance})})}
+  P.querySelectorAll('.pwa').forEach(function(a){var g=R.filter(function(x){return x.rows.join(',')===a.dataset.rs})[0];a.href=waLink(g.tel,parMsg(g,$('ptxt').value,$('plien').value.trim()));a.addEventListener('click',function(){a.href=waLink(g.tel,parMsg(g,$('ptxt').value,$('plien').value.trim()));mark(a.dataset.rs)})});
+  $('pwa1').onclick=function(){var t=$('ptxt').value.trim(),L=$('plien').value.trim(),rows=R.filter(function(g){return g.statut!=='désinscrit'&&wa(g.tel)});
+    if(!t){alert('Écrivez d\'abord le message.');return}if(!rows.length){alert('Aucun numéro dans ce groupe.');return}
+    $('pres').innerHTML='<p class="muted">Touchez chaque bouton : WhatsApp s\'ouvre avec le message déjà écrit, appuyez sur Envoyer, puis revenez ici pour le suivant. ✅ = déjà ouvert.</p>'+rows.map(function(g,i){return '<a class="mini wa pw1" data-rs="'+g.rows.join(',')+'" style="display:block;margin:6px 0;padding:10px" target="_blank" rel="noopener" href="'+waLink(g.tel,parMsg(g,t,L))+'">'+(i+1)+'. 💬 '+esc(g.nom)+' · '+esc(g.tel)+(g.relance?' (déjà relancé)':'')+'</a>'}).join('');
+    P.querySelectorAll('.pw1').forEach(function(a){a.addEventListener('click',function(){a.style.opacity=.5;a.textContent='✅ '+a.textContent;mark(a.dataset.rs)})})};
+  $('psend').onclick=function(){var s=$('psuj').value.trim(),t=$('ptxt').value.trim(),gs=R.filter(function(g){return g.statut!=='désinscrit'&&/@/.test(g.email)});
+    if(!s||!t){alert('Écrivez l\'objet et le message.');return}if(!gs.length){alert('Aucun parent avec un email dans ce groupe.');return}
+    var rows=gs.map(function(g){var last=g.rows[g.rows.length-1];(PARS.parents||[]).forEach(function(x){if(g.rows.indexOf(x.r)>=0&&/@/.test(x.email))last=x.r});return last});
+    if(!confirm('Envoyer cet email à '+rows.length+' parent(s) ?'+(R.length>gs.length?'\n('+(R.length-gs.length)+' sans email : utilisez WhatsApp pour eux.)':'')))return;var b=this;b.disabled=true;b.textContent='⏳ Envoi…';
+    api('action=clubparannonce&sujet='+encodeURIComponent(s)+'&texte='+encodeURIComponent(t)+'&lien='+encodeURIComponent($('plien').value.trim())+'&rows='+rows.join(','),function(d){b.disabled=false;b.textContent='📧 Envoyer par email';
+      $('pres').innerHTML=d&&d.ok?'<p style="color:var(--ok);font-weight:700">✅ '+d.envoyes+' email(s) envoyé(s)'+(d.attente?', '+d.attente+' en attente : ils partent automatiquement les jours suivants (limite Gmail).':'.')+'</p>':'<p style="color:#c00">Échec de l\'envoi. Réessayez.</p>';
+      if(d&&d.ok)api('action=clubparstatut&relance=1&rs='+gs.map(function(g){return g.rows.join(',')}).join(','),function(){PARS=null})})};
+  $('pvcf').onclick=function(){var t=vcf(R.map(function(g){return {nom:g.nom,tel:g.tel,email:g.email,cours:'Parent Preschoolers'}}));if(!t){alert('Aucun numéro dans cette liste.');return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard'}));a.download='parents-preschoolers.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)};
+  P.querySelectorAll('.pst2').forEach(function(b){b.onclick=function(){b.disabled=true;api('action=clubparstatut&s='+encodeURIComponent(b.dataset.s)+'&rs='+b.dataset.rs,function(d){if(d&&d.ok){PARS.parents.forEach(function(x){if((','+b.dataset.rs+',').indexOf(','+x.r+',')>=0)x.statut=b.dataset.s});render()}else{b.disabled=false;alert('Échec.')}})}});
+}
 /* ---------- 🎁 Winners' English Club ---------- */
 var CLUB=null,CF={niv:'',obj:'',com:'',st:'actif',q:'',grp:'',src:''};
 function dg(t){return String(t||'').replace(/\D/g,'').slice(-8)}
