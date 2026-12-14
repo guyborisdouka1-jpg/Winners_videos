@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avis de nos apprenants · Winners' English Center</title>
+<meta name="description" content="Ce que nos apprenants disent de Winners' English Center, et votre avis en 1 minute.">
+<meta property="og:title" content="⭐ Donnez votre avis sur Winners' English Center">
+<meta property="og:description" content="Vous avez suivi nos cours ? Votre avis en 1 minute aide d'autres personnes à se lancer en anglais.">
+<meta property="og:image" content="https://winnersenglishcenter.com/img/icon-512.png">
+<link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--a:#F2B33D;--ink:#1d1d2b;--muted:#6b6b80;--line:#e6e6ef;--ok:#1f9d55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f5f6fb;color:var(--ink);line-height:1.5}
+.top{background:var(--d);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}.top img{width:42px;height:42px;border-radius:50%;background:#fff}.top a{color:#fff;text-decoration:none}.top b{display:block}.top span{font-size:13px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 6px;color:var(--d)}h2{font-size:18px;margin:0 0 10px;color:var(--d)}
+.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.stars{display:flex;gap:6px;font-size:34px;cursor:pointer;user-select:none}.stars span{filter:grayscale(1);opacity:.35}.stars span.on{filter:none;opacity:1}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;background:var(--d);color:#fff;text-align:center;text-decoration:none}
+.btn.g{background:#eef0fa;color:var(--d)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}.chk input{width:auto;margin-top:4px}
+.av{border-top:1px solid var(--line);padding:12px 0}.av:first-of-type{border-top:0}.av b{color:var(--d)}.av .st{color:#E8A500;letter-spacing:1px}.av p{margin:6px 0 0}
+.err{color:#c0392b;font-weight:700;margin-top:10px}.ok{color:var(--ok);font-weight:700}
+.big{font-size:40px;font-weight:800;color:var(--d)}
+</style>
+</head>
+<body>
+<div class="top"><a href="/"><img src="/img/icon-192.png" alt=""></a><div><b>WINNERS' ENGLISH CENTER</b><span>I speak English, and you? 🇬🇧</span></div></div>
+<main>
+  <div class="card"><h1>⭐ Avis de nos apprenants</h1><p class="muted" style="margin:0">Ce que disent les personnes qui ont suivi nos cours d'anglais à Cocody Riviera Palmeraie, en ligne ou dans l'application.</p><div id="moy"></div></div>
+  <div class="card" id="formCard">
+    <h2>✍️ Donnez votre avis</h2>
+    <p class="muted" style="margin:0">1 minute suffit. Votre avis aide d'autres personnes à se lancer en anglais.</p>
+    <label>Votre note</label>
+    <div class="stars" id="stars"><span data-n="1">⭐</span><span data-n="2">⭐</span><span data-n="3">⭐</span><span data-n="4">⭐</span><span data-n="5">⭐</span></div>
+    <label for="nom">Votre prénom et votre nom</label><input id="nom" autocomplete="name" placeholder="Ex : Sarah K.">
+    <label for="prog">Le programme suivi</label>
+    <select id="prog"><option value="">Choisissez…</option><option>English From Zero</option><option>Anglais A1-A2</option><option>Anglais B1-B2</option><option>Anglais C1-C2</option><option>Professional English</option><option>English for Job Interviews</option><option>English for Visa Interviews</option><option>Anglais Concours ENA</option><option>Oral d'anglais BEPC & BAC</option><option>Anglais du primaire</option><option>Anglais collège et lycée</option><option>English for Preschoolers</option><option>Anglais Noël</option><option>Speaking Weekend</option><option>Cours à domicile</option><option>Traduction</option><option>Autre</option></select>
+    <label for="txt">Votre avis</label><textarea id="txt" rows="5" placeholder="Ce que vous avez aimé, ce que vous avez appris, ce que l'anglais vous a apporté…"></textarea>
+    <label for="ct">Votre WhatsApp ou email <span class="muted" style="font-weight:400">(facultatif, il ne sera pas publié)</span></label><input id="ct" placeholder="Pour que Coach Winner puisse vous remercier">
+    <label class="chk"><input type="checkbox" id="acc" checked> <span>J'accepte que mon avis soit publié sur le site et l'application de Winners' English Center, avec mon prénom et l'initiale de mon nom.</span></label>
+    <div class="err" id="err" hidden></div>
+    <button class="btn" id="go">Envoyer mon avis</button>
+  </div>
+  <div class="card"><h2>💬 Ce qu'ils disent de nous</h2><div id="list"><p class="muted">Chargement des avis…</p></div></div>
+  <a class="btn g" href="/#programmes">Découvrir nos programmes</a>
+  <a class="btn g" href="/appli/">Ouvrir l'application gratuite</a>
+</main>
+<script src="/programmes.js"></script>
+<script>
+(function(){
+var C=window.CENTRE||{},N=5,$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function paint(){[].forEach.call($('stars').children,function(s){s.classList.toggle('on',+s.dataset.n<=N)})}
+[].forEach.call($('stars').children,function(s){s.onclick=function(){N=+s.dataset.n;paint()}});paint();
+var pr=(location.search.match(/[?&]p=([^&]+)/)||[])[1];if(pr){pr=decodeURIComponent(pr);[].forEach.call($('prog').options,function(o){if(o.text.toLowerCase()===pr.toLowerCase())o.selected=true})}
+function load(){if(!C.suiviURL){$('list').innerHTML='<p class="muted">Les avis arrivent bientôt.</p>';return}
+  var n='av'+Date.now(),sc=document.createElement('script'),fin=false;
+  window[n]=function(d){fin=true;delete window[n];sc.remove();var A=(d&&d.avis)||[];
+    if(!A.length){$('list').innerHTML='<p class="muted">Soyez le premier à donner votre avis !</p>';return}
+    var m=A.reduce(function(s,a){return s+a.note},0)/A.length;$('moy').innerHTML='<p style="margin:10px 0 0"><span class="big">'+String(Math.round(m*10)/10).replace('.',',')+'</span> / 5 · '+A.length+' avis</p>';
+    $('list').innerHTML=A.map(function(a){return '<div class="av"><span class="st">'+'★'.repeat(a.note)+'☆'.repeat(5-a.note)+'</span><br><b>'+esc(a.nom)+'</b>'+(a.prog?' <span class="muted">· '+esc(a.prog)+'</span>':'')+'<p>« '+esc(a.texte)+' »</p></div>'}).join('')};
+  sc.onerror=function(){if(!fin)$('list').innerHTML='<p class="muted">Impossible de charger les avis pour le moment.</p>'};
+  sc.src=C.suiviURL+'?action=avispublics&callback='+n;document.body.appendChild(sc)}
+load();
+$('go').onclick=function(){var nom=$('nom').value.trim(),t=$('txt').value.trim(),e=$('err');
+  if(nom.length<2){e.textContent='Écrivez votre prénom et votre nom.';e.hidden=false;return}
+  if(t.length<10){e.textContent='Écrivez votre avis (au moins une phrase).';e.hidden=false;return}
+  e.hidden=true;var b=this;b.disabled=true;b.textContent='Envoi…';
+  fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'avis',nom:nom,programme:$('prog').value,note:N,texte:t,contact:$('ct').value.trim(),accord:$('acc').checked})})
+  .then(function(r){return r.json()}).then(function(d){if(d&&d.ok){$('formCard').innerHTML='<h2>🙏 Merci '+esc(nom.split(' ')[0])+' !</h2><p class="ok">Votre avis a bien été envoyé à Coach Winner.</p><p class="muted">'+($('acc').checked?'Il apparaîtra sur le site après sa relecture.':'Il restera privé, comme vous l\'avez choisi.')+'</p>'}else{b.disabled=false;b.textContent='Envoyer mon avis';e.textContent='L\'envoi n\'a pas marché. Réessayez.';e.hidden=false}})
+  .catch(function(){b.disabled=false;b.textContent='Envoyer mon avis';e.textContent='Pas de connexion. Réessayez dans un instant.';e.hidden=false})};
+})();
+</script>
+</body>
+</html>

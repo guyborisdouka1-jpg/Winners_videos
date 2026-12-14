@@ -436,15 +436,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <section class="view" id="v-avis">
   <button class="back" onclick="go('plus')">‹ Retour</button>
   <div class="card"><h2>⭐ Avis des apprenants</h2><div id="avisList"></div></div>
-  <div class="card">
-    <h3>✍️ Vous avez suivi nos cours ? Donnez votre avis</h3>
-    <label for="aNom">Votre prénom</label><input id="aNom" autocomplete="given-name">
-    <label for="aProg">Programme suivi</label><input id="aProg" placeholder="Ex : English Sprint">
-    <label for="aTxt">Votre avis</label><textarea id="aTxt" rows="4" placeholder="Ce que vous avez aimé, ce que vous avez appris…"></textarea>
-    <div id="err4" class="err hidden">Merci d'écrire votre prénom et votre avis.</div>
-    <button class="btn b-wa" id="aSend">Envoyer mon avis à Coach Winner</button>
-    <p class="muted" style="text-align:center">Votre avis sera publié ici avec votre accord.</p>
-  </div>
+  <a class="card" href="/avis/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border:2px solid var(--a)"><span style="font-size:30px">✍️</span><span style="flex:1"><b style="display:block">Vous avez suivi nos cours ? Donnez votre avis</b><span class="muted">1 minute · il sera publié sur notre site après relecture</span></span><span style="font-size:22px">›</span></a>
 </section>
 
 <!-- Agenda -->
@@ -1093,15 +1085,10 @@ $('gFb').href=C.facebook;$('gTt').href=C.tiktok;
 function lb(k){$('lbImg').src=G[k][0];$('lbCap').textContent=G[k][1];$('lb').classList.add('on')}
 
 /* ---------- Avis ---------- */
-const AV=window.AVIS||[];
-$('avisList').innerHTML=AV.length?AV.map(a=>'<div class="ex"><b>⭐⭐⭐⭐⭐ '+esc(a[0])+'</b><span class="pill">'+esc(a[1])+'</span><p>« '+esc(a[2])+' »</p></div>').join('')
-  :'<p class="muted">Les avis écrits de nos apprenants arrivent bientôt. En attendant, regarde-les parler anglais dans les vidéos 👇</p><button class="btn b-ghost" onclick="go(\'videos\')">🎬 Voir les vidéos</button>';
-$('aSend').onclick=()=>{
-  const n=$('aNom').value.trim(),t=$('aTxt').value.trim();
-  if(n.length<2||t.length<5){$('err4').classList.remove('hidden');return}
-  $('err4').classList.add('hidden');
-  window.open(wa("Bonjour Coach Winner 👋\nVoici mon avis sur Winners' English Center ⭐\n\n👤 "+n+"\n🎓 Programme : "+($('aProg').value.trim()||'-')+"\n💬 « "+t+" »\n\nJ'accepte qu'il soit publié dans l'application."),'_blank');
-};
+function avisRender(AV){$('avisList').innerHTML=AV.length?AV.map(a=>'<div class="ex"><b>'+'⭐'.repeat(a.note||5)+' '+esc(a.nom)+'</b>'+(a.prog?'<span class="pill">'+esc(a.prog)+'</span>':'')+'<p>« '+esc(a.texte)+' »</p></div>').join('')
+  :'<p class="muted">Les avis écrits de nos apprenants arrivent bientôt. En attendant, regardez-les parler anglais dans les vidéos 👇</p><button class="btn b-ghost" onclick="go(\'videos\')">🎬 Voir les vidéos</button>'}
+avisRender((window.AVIS||[]).map(a=>({nom:a[0],prog:a[1],texte:a[2],note:5})));
+(function(){if(!C.suiviURL)return;const n='avq'+Date.now(),sc=document.createElement('script');window[n]=d=>{delete window[n];sc.remove();if(d&&d.avis&&d.avis.length)avisRender(d.avis)};sc.src=C.suiviURL+'?action=avispublics&callback='+n;document.body.appendChild(sc)})();
 
 /* ---------- Agenda ---------- */
 (function(){

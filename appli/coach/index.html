@@ -89,7 +89,7 @@ function login(msg){
   APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé aux coachs de Winners\' English Center. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
-function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;
+function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;AVIS=null;
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
   if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
   api('action=coach',function(d){
@@ -128,14 +128,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   else{e.preventDefault();try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}var dl=document.createElement('a');dl.href=PH;dl.download='winners.jpg';document.body.appendChild(dl);dl.click();dl.remove();
     alert('Cet appareil ne peut pas joindre la photo automatiquement (faites-le depuis votre téléphone).\nLa photo vient d\'être téléchargée et le texte copié : la discussion WhatsApp va s\'ouvrir, ajoutez-y la photo puis collez le texte.');window.open(a.href,'_blank')}},true);
 function render(){setTimeout(photoWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['avi','⭐ Avis',AVIS?AVIS.filter(function(x){return x.statut==='en attente'}).length||'':''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
   if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'||t[0]==='eco'||t[0]==='cod'});if(['etu','exa','eco','cod'].indexOf(TAB)<0)TAB='etu'}
   var h=photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,eco:paneEcole,cod:paneCodes,par:paneParents,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,eco:paneEcole,cod:paneCodes,avi:paneAvis,par:paneParents,adj:paneAdj})[TAB](P);
 }
 
 
@@ -479,6 +479,23 @@ function paneExa(P){
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
 function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+/* ---------- ⭐ Avis des apprenants (publiés sur le site après validation) ---------- */
+var AVIS=null;
+function paneAvis(P){
+  if(!AVIS){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement des avis…</p></div>';api('action=avisliste',function(d){if(d&&d.ok){AVIS=d.avis;render()}else P.innerHTML='<div class="card">Impossible de charger les avis. Touchez « Actualiser ».</div>'});return}
+  var msg='Bonjour, c\'est Coach Winner 👋\n\nJe voudrais juste avoir votre avis sur nos cours d\'anglais 🙏 Qu\'avez-vous aimé ? Qu\'est-ce qu\'on pourrait améliorer ?\n\nVotre avis en 1 minute ici 👇\nhttps://winnersenglishcenter.com/avis/\n\nMerci beaucoup !';
+  var att=AVIS.filter(function(x){return x.statut==='en attente'}),pub=AVIS.filter(function(x){return x.statut==='publié'});
+  var h='<div class="card"><h2>⭐ Avis des apprenants</h2><p class="muted">Les avis arrivent de la page <b>winnersenglishcenter.com/avis</b> (et de l\'appli). Touchez « Publier » : l\'avis apparaît aussitôt sur la page Avis et dans « Ils témoignent » sur l\'accueil du site. Seuls le prénom et l\'initiale du nom sont affichés.</p>'+
+    '<p>🕐 <b>'+att.length+'</b> en attente · ✅ <b>'+pub.length+'</b> publié(s)</p>'+
+    '<label class="lb">Message pour demander un avis</label><textarea id="avm" rows="7">'+esc(msg)+'</textarea><button class="btn b-d" id="avc">📋 Copier le message</button><a class="btn tel" href="/avis/" target="_blank" rel="noopener">👁️ Voir la page Avis</a></div>';
+  var card=function(x){var st=+x.note||5;return '<div class="card"><b>'+'⭐'.repeat(st)+' '+esc(x.nom)+'</b> <span class="muted">· '+esc(x.prog||'')+' · '+esc(String(x.date).slice(0,10))+'</span><p>« '+esc(x.texte)+' »</p>'+(x.contact?'<p class="muted">Contact : '+esc(x.contact)+'</p>':'')+(x.accord!=='oui'?'<p class="muted">🔒 La personne n\'a pas accepté la publication.</p>':'')+
+    '<div class="row" style="flex-wrap:wrap">'+(x.statut!=='publié'&&x.accord==='oui'?'<button class="btn b-d avs" data-r="'+x.r+'" data-s="publié">✅ Publier</button>':'')+(x.statut==='publié'?'<button class="btn tel avs" data-r="'+x.r+'" data-s="en attente">🙈 Retirer du site</button>':'')+(x.statut==='en attente'?'<button class="btn tel avs" data-r="'+x.r+'" data-s="refusé" style="color:var(--p)">✖ Ne pas publier</button>':'')+'</div></div>'};
+  h+='<h3 style="margin:16px 4px 8px">🕐 En attente</h3>'+(att.length?att.map(card).join(''):'<div class="card empty">Aucun avis en attente.</div>');
+  h+='<h3 style="margin:16px 4px 8px">✅ Publiés</h3>'+(pub.length?pub.map(card).join(''):'<div class="card empty">Aucun avis publié pour l\'instant.</div>');
+  P.innerHTML=h;
+  document.getElementById('avc').onclick=function(){var t=document.getElementById('avm');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}this.textContent='✅ Copié'};
+  P.querySelectorAll('.avs').forEach(function(b){b.onclick=function(){b.disabled=true;api('action=avisstatut&r='+b.dataset.r+'&s='+encodeURIComponent(b.dataset.s),function(d){if(d&&d.ok){AVIS.forEach(function(x){if(String(x.r)===b.dataset.r)x.statut=b.dataset.s});render()}else{b.disabled=false;alert('Échec. Réessayez.')}})}});
+}
 /* ---------- 🔑 Tous les codes d'examen ---------- */
 var CODES=null;
 function paneCodes(P){
