@@ -126,17 +126,59 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   else{e.preventDefault();try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}var dl=document.createElement('a');dl.href=PH;dl.download='winners.jpg';document.body.appendChild(dl);dl.click();dl.remove();
     alert('Cet appareil ne peut pas joindre la photo automatiquement (faites-le depuis votre téléphone).\nLa photo vient d\'être téléchargée et le texte copié : la discussion WhatsApp va s\'ouvrir, ajoutez-y la photo puis collez le texte.');window.open(a.href,'_blank')}},true);
 function render(){setTimeout(photoWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['all','📣 Message à tous',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
   if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'});if(TAB!=='etu'&&TAB!=='exa')TAB='etu'}
   var h=photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,club:paneClub,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,adj:paneAdj})[TAB](P);
 }
 
 
+
+/* ---------- 📒 Mes contacts : répertoire du téléphone classé par programme (reste sur l'appareil, jamais en ligne) ---------- */
+var REP_TAGS={vacances:'Vacances',bacances:'Vacances',ebook:'Ebook','e-book':'Ebook',promo:'Promo',prospect:'Prospect',casque:'Casque',drive:'Drive',banco:'Banco',part:'Part',com:'Com',cyber:'Cyber',
+ janvier:'Janvier',jamvier:'Janvier','2janvier':'2 Janvier',fevrier:'Février',février:'Février',mars:'Mars',avril:'Avril',mai:'Mai',juin:'Juin',juillet:'Juillet',aout:'Août',août:'Août',sept:'Septembre',septembre:'Septembre',oct:'Octobre',octobre:'Octobre',nov:'Novembre',novembre:'Novembre',dec:'Décembre',déc:'Décembre',decembre:'Décembre',décembre:'Décembre'};
+function repLoad(){try{return JSON.parse(localStorage.getItem('wec_rep')||'null')}catch(e){return null}}
+function repSave(R){try{localStorage.setItem('wec_rep',JSON.stringify(R));return true}catch(e){alert('Mémoire du téléphone pleine : impossible de garder les contacts.');return false}}
+function repTel(t){t=String(t||'').replace(/[^\d+]/g,'');if(/^00/.test(t))t='+'+t.slice(2);if(/^\+/.test(t))return t.slice(1);if(t.length===10)return '225'+t;if(t.length===8)return '225'+t;return t}
+function repParse(txt){txt=txt.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'');var cards=txt.split(/BEGIN:VCARD/i).slice(1),out=[],seen={};
+  cards.forEach(function(c){var fn=(c.match(/^FN[^:\n]*:(.*)$/mi)||[])[1];if(!fn){var n=(c.match(/^N[^:\n]*:(.*)$/mi)||[])[1]||'';fn=n.split(';').reverse().join(' ')}
+    fn=String(fn||'').replace(/\\,/g,',').replace(/\;/g,';').trim();if(!fn)return;
+    var tels=[];(c.match(/^(?:item\d+\.)?TEL[^:\n]*:(.*)$/gmi)||[]).forEach(function(l){var t=repTel(l.split(':').slice(1).join(':'));if(t.length>=8&&tels.indexOf(t)<0)tels.push(t)});if(!tels.length)return;
+    var em=((c.match(/^(?:item\d+\.)?EMAIL[^:\n]*:(.*)$/mi)||[])[1]||'').trim();
+    var m=fn.match(/^\s*(2\s*janvier|[^\s\-_:./]+)[\s\-_:./]*(.*)$/i),k=m?m[1].toLowerCase().replace(/\s+/g,''):'',tag=REP_TAGS[k];
+    if(!tag)return;var rest=(m[2]||'').trim();if(tag!=='2 Janvier'&&/^2\b/.test(rest)){rest=rest.replace(/^2\b\s*/,'')}
+    if(seen[tels[0]])return;seen[tels[0]]=1;
+    var ws=rest.split(/\s+/).filter(Boolean),pr=ws[0]||'';if(/^(mr|mdm|mme|m\.|mlle|miss|dr|mad|madame|monsieur)$/i.test(pr))pr=ws[1]||'';
+    if(/^[A-ZÀ-Ý][a-zà-ÿ]+[A-ZÀ-Ý]/.test(pr))pr=pr.match(/^[A-ZÀ-Ý][a-zà-ÿ]+/)[0];
+    if(!/^[A-Za-zÀ-ÿ'-]{3,12}$/.test(pr)||(ws.length===1&&pr.length>10&&pr===pr.toLowerCase())||/^(the|les|la|le|ma|mon|pros|mm|business)$/i.test(pr)||REP_TAGS[pr.toLowerCase()])pr='';
+    pr=pr?pr.charAt(0).toUpperCase()+pr.slice(1).toLowerCase():'';
+    out.push({g:tag,n:rest||fn,p:pr,t:tels[0],e:em})});
+  return out}
+var REP_DEF='Bonjour {prenom} 👋\n\nC\'est Coach Winner, de *Winners\' English Center* (Cocody Riviera Palmeraie). Vous m\'aviez écrit il y a quelque temps au sujet de nos cours d\'anglais : merci encore pour votre confiance !\n\nJ\'ai le plaisir de vous présenter nos programmes du moment, en présentiel, en ligne et dans notre application :\n👉 https://winnersenglishcenter.com/\n\n🎯 Vous pouvez aussi tester *gratuitement* votre niveau en 5 minutes :\n👉 https://winnersenglishcenter.com/appli/#testrapide\n\nJe reste à votre disposition pour toute question. Belle journée !';
+function paneRep(P){var R=repLoad();
+  if(!R||!R.list||!R.list.length){P.innerHTML='<div class="card"><h2>📒 Mes contacts par programme</h2><p>Importez le fichier de contacts de votre téléphone (« .vcf »). L\'application garde <b>seulement les contacts dont le nom commence par un programme</b> (Vacances, Ebook, Promo, Casque, Juillet…) et les classe par groupe, avec un bouton WhatsApp pour chacun.</p><p class="muted">🔒 Ces contacts restent uniquement sur cet appareil : ils ne sont envoyés nulle part.</p><input type="file" id="repF" accept=".vcf,text/vcard,text/x-vcard" style="display:none"><button class="btn b-d" id="repB">📥 Importer mes contacts (.vcf)</button><p class="muted" id="repM"></p></div>';
+    document.getElementById('repB').onclick=function(){document.getElementById('repF').click()};
+    document.getElementById('repF').onchange=function(){var f=this.files[0];if(!f)return;document.getElementById('repM').textContent='⏳ Lecture…';var r=new FileReader();r.onload=function(){var L=repParse(r.result);if(!L.length){document.getElementById('repM').textContent='Aucun contact avec un programme devant le nom n\'a été trouvé.';return}
+      var old=repLoad()||{};if(repSave({list:L,sent:old.sent||{},msg:old.msg||{},date:new Date().toISOString()})){REP_G=null;render()}};r.readAsText(f)};return}
+  var G={};R.list.forEach(function(x){(G[x.g]=G[x.g]||[]).push(x)});var keys=Object.keys(G).sort(function(a,b){return G[b].length-G[a].length});
+  if(!REP_G||!G[REP_G]){P.innerHTML='<div class="card"><h2>📒 Mes contacts par programme</h2><p class="muted">'+R.list.length+' contacts classés en '+keys.length+' groupes. Choisissez un groupe pour écrire à ses contacts.</p>'+keys.map(function(k){var n=G[k].filter(function(x){return R.sent[x.t]}).length;return '<button class="btn b-g repG" data-g="'+esc(k)+'" style="text-align:left">'+esc(k)+' <b>· '+G[k].length+'</b>'+(n?' <span class="muted">('+n+' déjà écrits)</span>':'')+'</button>'}).join('')+
+    '<p class="muted" style="margin-top:14px">🔒 Ces contacts restent sur cet appareil.</p><button class="btn b-g" id="repRe">🔄 Réimporter un nouveau fichier</button></div>';
+    P.querySelectorAll('.repG').forEach(function(b){b.onclick=function(){REP_G=b.dataset.g;render();window.scrollTo(0,0)}});
+    document.getElementById('repRe').onclick=function(){if(confirm('Remplacer la liste par un nouveau fichier ? (les « déjà écrits » sont gardés)')){var o=repLoad()||{};o.list=[];repSave(o);render()}};return}
+  var L=G[REP_G],msg=R.msg[REP_G]||REP_DEF,done=L.filter(function(x){return R.sent[x.t]}).length;
+  function perso(x){return msg.replace(/ ?\{prenom\}/g,x.p?' '+x.p:'')}
+  P.innerHTML='<button class="btn b-g" id="repBack">← Tous les groupes</button><div class="card"><h2>📒 '+esc(REP_G)+' · '+L.length+' contacts</h2><p class="muted">'+done+' déjà écrits. Le message ci-dessous part avec le bouton WhatsApp de chaque contact ({prenom} est remplacé par son prénom). Modifiez-le si besoin : il est gardé pour ce groupe.</p><textarea id="repT" rows="10" style="width:100%;font:inherit;padding:10px;border:1.5px solid #e3e5ef;border-radius:12px">'+esc(msg)+'</textarea><button class="btn b-g" id="repS">💾 Garder ce message</button><label style="display:block;margin-top:8px"><input type="checkbox" id="repH"> Masquer les contacts déjà écrits</label></div><div class="card" id="repL"></div>';
+  function list(){var hide=document.getElementById('repH').checked;document.getElementById('repL').innerHTML=L.map(function(x,i){if(hide&&R.sent[x.t])return '';return '<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><a class="btn wa repW" style="margin:0;flex:1;text-align:left'+(R.sent[x.t]?';opacity:.55':'')+'" target="_blank" rel="noopener" data-t="'+x.t+'" href="'+waLink(x.t,perso(x))+'">'+(R.sent[x.t]?'✅ ':'')+(i+1)+'. 💬 '+esc(x.n)+'</a></div>'}).join('');
+    document.querySelectorAll('.repW').forEach(function(a){a.addEventListener('click',function(){R.sent[a.dataset.t]=Date.now();repSave(R);setTimeout(function(){a.style.opacity='.55';if(a.textContent.indexOf('✅')<0)a.textContent='✅ '+a.textContent},300)})})}
+  list();document.getElementById('repH').onchange=list;
+  document.getElementById('repBack').onclick=function(){REP_G=null;render();window.scrollTo(0,0)};
+  document.getElementById('repS').onclick=function(){msg=document.getElementById('repT').value;R.msg[REP_G]=msg;repSave(R);list();this.textContent='✅ Message gardé';var b=this;setTimeout(function(){b.textContent='💾 Garder ce message'},1500)};
+}
+var REP_G=null;
 /* ---------- 👤 Coach adjoint (réservé à Coach Winner) ---------- */
 function paneAdj(P){
   P.innerHTML='<div class="card empty">⏳…</div>';
