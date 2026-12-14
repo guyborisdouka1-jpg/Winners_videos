@@ -100,7 +100,7 @@ function cy0(){return true}
 
 /* ---------- Une classe : unités et leçons ---------- */
 function classe(id){var c=cls(id),U=E.units[id]||[];
-  var h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p></div>';
+  var h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p><a class="btn b-d" href="/cours/ecole/livre-'+id+'.pdf">📕 Le livre de cours (PDF à lire ou imprimer)</a></div>';
   U.forEach(function(u,i){h+='<div class="card"><h2>'+u.e+' Unit '+(i+1)+' : '+esc(u.t)+' <span class="muted">('+esc(u.fr)+')</span></h2>';
     u.lessons.forEach(function(lid,j){var L=E.lessons[lid];h+='<div class="it" data-l="'+lid+'"><span class="num">'+(PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span>'+(PR['q_'+lid]!=null?'<span class="stars">'+(PR['q_'+lid]>=4?starsOf(PR['q_'+lid]):'🔁 À revoir')+'</span>':'')+'<span>›</span></div>'});
     h+='<p class="muted" style="margin:10px 0 0">⏳ Les unités suivantes arrivent bientôt.</p></div>'});
