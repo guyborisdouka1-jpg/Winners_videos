@@ -36,7 +36,7 @@ select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--li
 </style></head><body>
 <div class="top"><span>🎒 ANGLAIS SCOLAIRE</span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
-<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/audio.js?v=3"></script>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/cp1.js?v=1"></script><script src="/cours/ecole/audio.js?v=3"></script>
 <script>
 (function(){
 var E=window.ECOLE,app=document.getElementById('app'),C=window.CENTRE||{},WA='2250767037284';
@@ -108,7 +108,9 @@ function classe(id){var c=cls(id),U=E.units[id]||[];
   app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){go('l/'+id+'/'+x.dataset.l)}})}
 
 /* ---------- Leçon primaire (CP1…) ---------- */
-function kid(cid,lid,L){var c=cls(cid);
+function prep(L){if(!L.jeu){L.jeu=L.mots.map(function(m,i){var o=shuf(L.mots.filter(function(x,j){return j!==i})).slice(0,2).map(function(x){return x.e});return {q:m.en,o:[m.e].concat(o),a:m.e}})}
+  if(!L.retiens){L.retiens=[];for(var i=0;i<L.mots.length;i+=2)L.retiens.push(L.mots.slice(i,i+2).map(function(m){return m.e+' '+m.en+' = '+m.fr}).join(' · '))}}
+function kid(cid,lid,L){prep(L);var c=cls(cid);
   var P=pos(cid,lid);var h=lvl(c,P[0],P[1])+'<div class="card"><h1>'+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
    '<div class="card ctx"><b>👨‍👩‍👧 Pour les parents</b><br>'+esc(L.parent)+'</div>'+
    '<div class="card"><span class="step">1 · Let\'s explore</span><h2>👀 Les mots du jour</h2><p class="muted" style="margin-top:0">Touchez l\'image pour écouter le mot, puis répétez 3 fois.</p>'+spdBar()+'<div class="cards">'+

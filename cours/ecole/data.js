@@ -1,7 +1,7 @@
 /* Anglais scolaire : primaire (CP1 à CM2) et collège (6e…). Leçons modèles. */
 window.ECOLE={
 classes:[
- {id:'cp1',nom:'CP1',cycle:'Primaire',titre:'My First English',desc:'Les premiers mots d\'anglais, avec des images, des jeux et une chanson.'},
+ {id:'cp1',nom:'CP1',cycle:'Primaire',titre:'My First English',desc:'24 leçons : les premiers mots d\'anglais, avec des images, des jeux et des chansons.'},
  {id:'cp2',nom:'CP2',cycle:'Primaire',titre:'I Can Say It',desc:'Bientôt disponible'},
  {id:'ce1',nom:'CE1',cycle:'Primaire',titre:'Read & Speak',desc:'Bientôt disponible'},
  {id:'ce2',nom:'CE2',cycle:'Primaire',titre:'My World',desc:'Bientôt disponible'},
