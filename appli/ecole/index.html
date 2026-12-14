@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anglais scolaire · Winners' English Center</title>
+<meta name="description" content="L'anglais de l'école, du CP1 à la 6e : leçons, jeux, exercices corrigés et oral.">
+<link rel="manifest" href="/appli/manifest.webmanifest"><meta name="theme-color" content="#2F3480"><link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--soft:#f3f4fa;--line:#e3e5ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5fb;color:#1d1d2b;line-height:1.5}
+.top{background:var(--d);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.top a{color:#fff;font-weight:400;font-size:14px;text-decoration:none}
+.w{max-width:680px;margin:0 auto;padding:0 12px 60px}.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h1{color:var(--d);font-size:23px;margin:0 0 6px}h2{color:var(--d);font-size:19px;margin:0 0 8px}h3{color:var(--p);font-size:15px;margin:14px 0 6px}
+.muted{color:#666a80;font-size:14px}.pron{color:#8a5a00;font-style:italic;font-size:14px}
+.it{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;background:#fff}.it b{color:var(--d)}.it.lock{opacity:.5;cursor:default}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}.b-d{background:var(--d);color:#fff}.b-g{background:var(--soft);color:var(--d)}.b-a{background:var(--a);color:var(--d)}.b-r{background:var(--p);color:#fff}.b-ok{background:var(--ok);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{background:var(--soft);color:var(--d);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wc{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;background:#fff}.wc .e{font-size:52px;line-height:1.1}.wc b{display:block;font-size:22px;color:var(--d)}
+.big{font-size:44px}.opts{display:flex;gap:10px;justify-content:center;margin-top:10px}.opts button{font-size:46px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:8px 14px;cursor:pointer}
+.opts button.ok{border-color:var(--ok);background:#e7f7ee}.opts button.no{border-color:var(--p);background:#fde2e1}
+.line{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}.line .e{font-size:30px}
+.song{background:#fffaf0;border-left:4px solid var(--a);padding:12px;border-radius:8px;font-size:18px;line-height:1.8}
+.dlg div{padding:4px 0}.dlg b{color:var(--p)}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}.ch{display:inline-block;margin:4px 4px 0 0;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:15px;font-family:inherit}
+.ch.ok{border-color:var(--ok);background:#e7f7ee}.ch.no{border-color:var(--p);background:#fde2e1}
+select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;font-family:inherit;max-width:100%}select.ok,input.ok{border-color:var(--ok);background:#e7f7ee}select.no,input.no{border-color:var(--p);background:#fde2e1}
+.ctx{background:#fffbe6;border:2px solid #f5dc7a;border-radius:14px;padding:12px}.keep{border:2px solid var(--p);border-radius:14px;padding:12px;background:#fff7f6}.keep li{margin:4px 0}
+.tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}.tab{flex:1;min-width:90px;padding:10px 6px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;color:var(--d);cursor:pointer;font-size:14px;font-family:inherit}.tab.on{background:var(--d);color:#fff;border-color:var(--d)}
+.res{margin-top:8px;font-weight:700}.say{margin-top:8px;padding:10px;background:var(--soft);border-radius:10px}.mgo.rec{background:#7a1f1b}
+.step{font-size:12px;font-weight:800;color:#fff;background:var(--p);border-radius:20px;padding:3px 10px;display:inline-block;margin-bottom:6px}
+.trou{white-space:pre-line;line-height:2.1}
+</style></head><body>
+<div class="top"><span>🎒 ANGLAIS SCOLAIRE</span><a href="/appli/">← Appli</a></div>
+<div class="w" id="app"></div>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js"></script>
+<script>
+(function(){
+var E=window.ECOLE,app=document.getElementById('app'),C=window.CENTRE||{},WA='2250767037284';
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var PR={};try{PR=JSON.parse(localStorage.getItem('wec_ecole')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('wec_ecole',JSON.stringify(PR))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function words(t){return String(t||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function cls(id){return E.classes.filter(function(c){return c.id===id})[0]}
+function go(h){location.hash=h}
+
+/* ---------- Micro : l'élève dit la phrase, l'appli vérifie ---------- */
+function mic(box,target,libre){
+  box.innerHTML='<button class="btn b-r mgo">🎤 Je le dis</button><div class="say" style="display:none"></div>';
+  var b=box.querySelector('.mgo'),say=box.querySelector('.say');
+  if(!SR){b.onclick=function(){say.style.display='';say.innerHTML='Dites la phrase 3 fois à voix haute, en lisant la prononciation. <span class="muted">(Pour que l\'appli vous écoute et vous corrige, ouvrez cette page dans Chrome.)</span>'};return}
+  b.onclick=function(){var r=new SR();r.lang='en-GB';r.interimResults=false;r.maxAlternatives=3;say.style.display='';say.textContent='… je vous écoute';b.disabled=true;
+    r.onresult=function(e){var best=0,txt='';for(var i=0;i<e.results[0].length;i++){var t=e.results[0][i].transcript,T=words(target).filter(function(w){return w!=='…'}),S=words(t),hit=T.filter(function(w){return S.indexOf(w)>=0}).length,sc=T.length?hit/T.length:0;if(sc>best||!txt){best=sc;txt=t}}
+      var ok=libre?words(txt).length>=5:best>=.6;say.innerHTML='🗣️ « '+esc(txt)+' »<br><b style="color:'+(ok?'var(--ok)':'var(--p)')+'">'+(ok?'⭐ Bravo, c\'est très bien !':'Presque ! Écoutez la prononciation et réessayez.')+'</b>'};
+    r.onerror=function(e){say.textContent=e.error==='not-allowed'?'Autorisez le micro pour cette page, puis réessayez.':'Je n\'ai rien entendu. Parlez plus fort, près du téléphone.'};
+    r.onend=function(){b.disabled=false;b.textContent='🎤 Recommencer'};try{r.start()}catch(x){b.disabled=false}}}
+
+/* ---------- Accueil : les classes ---------- */
+function home(){
+  var h='<div class="card"><h1>🎒 L\'anglais de l\'école</h1><p style="margin:0">Du <b>CP1 à la 6e</b>, votre enfant apprend l\'anglais pas à pas, avec des images, des jeux, des exercices corrigés et le micro qui l\'écoute parler.</p></div>';
+  ['Primaire','Collège'].forEach(function(cy){h+='<div class="card"><h2>'+(cy==='Primaire'?'🧒 Primaire':'🏫 Collège')+'</h2>';
+    E.classes.filter(function(c){return c.cycle===cy}).forEach(function(c){var ok=!!E.units[c.id];
+      h+='<div class="it'+(ok?'':' lock')+'" data-c="'+c.id+'"><span class="num">'+esc(c.nom)+'</span><span style="flex:1"><b>'+esc(c.titre)+'</b><br><span class="muted">'+esc(c.desc)+'</span></span><span>'+(ok?'›':'⏳')+'</span></div>'});
+    h+='</div>'});
+  if(cy0())h+='<p class="muted" style="text-align:center">Leçons modèles en cours de validation par Coach Winner.</p>';
+  app.innerHTML=h;scrollTo(0,0);
+  app.querySelectorAll('[data-c]').forEach(function(x){if(E.units[x.dataset.c])x.onclick=function(){go('c/'+x.dataset.c)}})}
+function cy0(){return true}
+
+/* ---------- Une classe : unités et leçons ---------- */
+function classe(id){var c=cls(id),U=E.units[id]||[];
+  var h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p></div>';
+  U.forEach(function(u,i){h+='<div class="card"><h2>'+u.e+' Unit '+(i+1)+' : '+esc(u.t)+' <span class="muted">('+esc(u.fr)+')</span></h2>';
+    u.lessons.forEach(function(lid,j){var L=E.lessons[lid];h+='<div class="it" data-l="'+lid+'"><span class="num">'+(PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span><span>›</span></div>'});
+    h+='<p class="muted" style="margin:10px 0 0">⏳ Les leçons suivantes arrivent bientôt.</p></div>'});
+  h+='<button class="btn b-g" id="bk">← Toutes les classes</button>';
+  app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){go('')};
+  app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){go('l/'+id+'/'+x.dataset.l)}})}
+
+/* ---------- Leçon primaire (CP1…) ---------- */
+function kid(cid,lid,L){var c=cls(cid);
+  var h='<div class="card"><span class="step">'+esc(c.nom)+' · Unit 1</span><h1>'+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
+   '<div class="card ctx"><b>👨‍👩‍👧 Pour les parents</b><br>'+esc(L.parent)+'</div>'+
+   '<div class="card"><span class="step">1 · Let\'s explore</span><h2>👀 Les mots du jour</h2><p class="muted" style="margin-top:0">Regardez l\'image, lisez le mot, et répétez 3 fois.</p><div class="cards">'+
+   L.mots.map(function(m){return '<div class="wc"><div class="e">'+m.e+'</div><b>'+esc(m.en)+'</b><span class="pron">('+esc(m.p)+')</span><br><span class="muted">'+esc(m.fr)+'</span></div>'}).join('')+'</div></div>'+
+   '<div class="card"><span class="step">2 · Let\'s read</span><h2>📖 '+esc(L.histoire.titre)+'</h2><p class="muted" style="margin-top:0">'+esc(L.histoire.fr)+'</p>'+
+   L.histoire.lignes.map(function(l){return '<div class="line"><span class="e">'+l[0]+'</span><span><b>'+esc(l[1])+'</b><br><span class="muted">'+esc(l[2])+'</span></span></div>'}).join('')+'</div>'+
+   '<div class="card"><span class="step">3 · Let\'s play</span><h2>🎯 Le jeu : touchez la bonne image</h2><div id="jeu"></div></div>'+
+   '<div class="card"><span class="step">4 · Let\'s say it</span><h2>🎤 À vous de parler !</h2><p class="muted" style="margin-top:0">Appuyez sur le micro et dites la phrase.</p>'+
+   L.dire.map(function(d,i){return '<div style="margin-top:12px"><span class="big" style="font-size:26px;font-weight:800;color:var(--d)">'+esc(d.en)+'</span> <span class="pron">('+esc(d.p)+')</span><div id="mk'+i+'"></div></div>'}).join('')+'</div>'+
+   '<div class="card"><span class="step">5 · Let\'s have fun</span><h2>🎵 '+esc(L.chanson.titre)+'</h2><p class="muted" style="margin-top:0">'+esc(L.chanson.air)+'</p><div class="song">'+L.chanson.lignes.map(esc).join('<br>')+'</div></div>'+
+   '<div class="card keep"><h2 style="color:var(--p)">👌 Let\'s keep in mind · Je retiens</h2><ul>'+L.retiens.map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul><p style="margin-bottom:0"><b>🏠 '+esc(L.maison)+'</b></p></div>';
+  return h}
+function kidWire(L){var box=document.getElementById('jeu'),i=0,score=0,Q=shuf(L.jeu);
+  function show(){if(i>=Q.length){box.innerHTML='<p class="big" style="text-align:center;margin:6px 0">'+(score>=Q.length-1?'🏆':'⭐')+'</p><p style="text-align:center;font-weight:800;font-size:18px">'+score+' / '+Q.length+' : '+(score>=Q.length-1?'Super, bravo !':'Bien ! Rejouez pour faire encore mieux.')+'</p><button class="btn b-g" id="rj">🔁 Rejouer</button>';document.getElementById('rj').onclick=function(){i=0;score=0;Q=shuf(L.jeu);show()};return}
+    var q=Q[i];box.innerHTML='<p style="text-align:center;font-size:28px;font-weight:800;color:var(--d);margin:6px 0">'+esc(q.q)+'</p><div class="opts">'+shuf(q.o).map(function(o){return '<button data-o="'+o+'">'+o+'</button>'}).join('')+'</div><p class="muted" style="text-align:center">'+(i+1)+' / '+Q.length+'</p>';
+    box.querySelectorAll('button[data-o]').forEach(function(b){b.onclick=function(){var ok=b.dataset.o===q.a;b.classList.add(ok?'ok':'no');if(ok)score++;else box.querySelector('button[data-o="'+q.a+'"]').classList.add('ok');box.querySelectorAll('button[data-o]').forEach(function(x){x.disabled=true});setTimeout(function(){i++;show()},ok?700:1400)}})}
+  show();L.dire.forEach(function(d,k){mic(document.getElementById('mk'+k),d.en,d.libre)})}
+
+/* ---------- Leçon collège (6e…) ---------- */
+var SES=0;
+function college(cid,lid,L){var c=cls(cid);
+  var h='<div class="card"><span class="step">'+esc(c.nom)+' · Unit 1 · '+esc(L.skill)+'</span><h1>Lesson 1 : '+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
+   '<div class="card"><h2>📍 Learning context <span class="muted">· Situation d\'apprentissage</span></h2><div class="ctx">'+esc(L.contexte)+'</div>'+
+   '<h3>GOOD TO KNOW · Bon à savoir</h3><p style="margin:0"><b>Vocabulaire :</b> '+esc(L.bon.vocab)+'</p><p style="margin:6px 0 0"><b>Ce que vous allez apprendre :</b></p><ul style="margin:4px 0">'+L.bon.fonctions.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>'+
+   '<h3>📘 My dictionary · Mon dictionnaire</h3><table>'+L.dico.map(function(d){return '<tr><td><b>'+esc(d[0])+'</b> <span class="pron">('+esc(d[2])+')</span></td><td>'+esc(d[1])+'</td></tr>'}).join('')+'</table></div>'+
+   '<div class="tabs">'+L.sessions.map(function(s,i){return '<button class="tab'+(i===SES?' on':'')+'" data-s="'+i+'">Session '+(i+1)+'</button>'}).join('')+'</div><div id="ses"></div>';
+  return h}
+function sesHtml(s,si){var h='<div class="card"><h2>'+esc(s.titre)+'</h2>';
+  if(s.focus)h+='<table><tr><th>Vocabulaire</th><th>Structures</th></tr><tr><td>'+esc(s.focus.vocab)+'</td><td>'+s.focus.struct.map(esc).join('<br>')+'</td></tr></table>';
+  if(s.situation)h+='<div class="ctx"><b>📝 Situation d\'évaluation</b><br>'+esc(s.situation)+'</div>';
+  h+='</div>';
+  if(s.explore){h+='<div class="card"><span class="step">A · Let\'s explore</span>';s.explore.forEach(function(b){h+='<h3>'+esc(b.titre)+'</h3>';
+    if(b.k==='table')h+='<table><tr>'+b.tete.map(function(t){return '<th>'+esc(t)+'</th>'}).join('')+'</tr>'+b.lignes.map(function(l){return '<tr>'+l.map(function(x){return '<td>'+esc(x)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'+(b.note?'<p class="muted">'+b.note+'</p>':'');
+    if(b.k==='dialogue')h+='<div class="dlg">'+b.lignes.map(function(l){return '<div><b>'+esc(l[0])+' :</b> '+esc(l[1])+'</div>'}).join('')+'</div>';
+    if(b.k==='mots')h+='<div class="cards">'+b.items.map(function(m){return '<div class="wc"><div class="e" style="font-size:40px">'+m[0]+'</div><b style="font-size:17px">'+esc(m[1])+'</b><span class="pron">('+esc(m[3])+')</span><br><span class="muted">'+esc(m[2])+'</span></div>'}).join('')+'</div>'});h+='</div>'}
+  if(s.pratique)h+='<div class="card"><span class="step">'+(s.eval?'Communication activity':'B · Let\'s practise')+'</span>'+s.pratique.map(function(x,k){return exo(x,si+'p'+k)}).join('')+'</div>';
+  if(s.dire)h+='<div class="card"><span class="step">🎤 À l\'oral</span><h3>Présentez-vous à voix haute</h3>'+s.dire.map(function(d,k){return '<p style="margin:0;font-size:18px"><b>'+esc(d.en)+'</b><br><span class="pron">('+esc(d.p)+')</span></p><div id="md'+si+'_'+k+'"></div>'}).join('')+'</div>';
+  if(s.maison)h+='<div class="card"><span class="step">C · Let\'s take home</span>'+s.maison.map(function(x,k){return exo(x,si+'m'+k)}).join('')+'</div>';
+  h+='<div class="card keep"><h2 style="color:var(--p)">👌 Let\'s keep in mind</h2><p style="margin:0"><b>Now, I know · Maintenant, je sais :</b></p><ul>'+s.retiens.map(function(r){return '<li>'+r+'</li>'}).join('')+'</ul></div>';
+  return h}
+function exo(x,id){var h='<div class="ex" data-id="'+id+'"><h3>'+esc(x.c)+'</h3>';
+  if(x.k==='qcm')h+=x.items.map(function(it,i){return '<div class="q" data-i="'+i+'"><div>'+(i+1)+'. '+it.q+'</div>'+shuf(it.o).map(function(o){return '<button class="ch" data-o="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div>'}).join('');
+  if(x.k==='trou'){var t=esc(x.texte).replace(/\[(\d+)\]/g,function(m,n){var tr=x.trous[n-1];return '<select data-n="'+(n-1)+'"><option value="">('+n+') …</option>'+shuf(tr.o).map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>'});
+    h+='<div class="trou">'+t+'</div><button class="btn b-d chk">✅ Vérifier</button><div class="res"></div>'}
+  if(x.k==='mot')h+=x.items.map(function(it,i){return '<div class="q">'+(i+1)+'. <b>'+esc(it.q)+'</b> → <input type="text" data-i="'+i+'" autocomplete="off" autocapitalize="characters"></div>'}).join('')+'<button class="btn b-d chk">✅ Vérifier</button><div class="res"></div>';
+  return h+'</div>'}
+function exoWire(root,s,si){
+  root.querySelectorAll('.ex').forEach(function(ex){var id=ex.dataset.id,src=id.indexOf('m')>0?s.maison:s.pratique,x=src[+id.split(/[pm]/)[1]];
+    if(x.k==='qcm')ex.querySelectorAll('.q').forEach(function(q){var it=x.items[+q.dataset.i];q.querySelectorAll('.ch').forEach(function(b){b.onclick=function(){if(q.dataset.done)return;q.dataset.done=1;var ok=b.dataset.o===it.a;b.classList.add(ok?'ok':'no');if(!ok)q.querySelectorAll('.ch').forEach(function(z){if(z.dataset.o===it.a)z.classList.add('ok')})}})});
+    if(x.k==='trou')ex.querySelector('.chk').onclick=function(){var n=0;ex.querySelectorAll('select').forEach(function(sel){var ok=sel.value===x.trous[+sel.dataset.n].a;sel.className=ok?'ok':'no';if(ok)n++});var r=ex.querySelector('.res');r.innerHTML=n===x.trous.length?'<span style="color:var(--ok)">⭐ Parfait : '+n+' / '+n+' !</span>':'<span style="color:var(--p)">'+n+' / '+x.trous.length+' : corrigez les cases en rouge.</span>'};
+    if(x.k==='mot')ex.querySelector('.chk').onclick=function(){var n=0;ex.querySelectorAll('input').forEach(function(inp){var ok=inp.value.trim().toUpperCase().replace(/\s+/g,' ')===x.items[+inp.dataset.i].a;inp.className=ok?'ok':'no';if(ok)n++});ex.querySelector('.res').innerHTML=n===x.items.length?'<span style="color:var(--ok)">⭐ Bravo, tout est juste !</span>':'<span style="color:var(--p)">'+n+' / '+x.items.length+' : corrigez les mots en rouge.</span>'}});
+  (s.dire||[]).forEach(function(d,k){mic(document.getElementById('md'+si+'_'+k),d.en,d.libre)})}
+
+/* ---------- Fin de leçon : niveau suivant + nos services ---------- */
+function fin(lid,kidType){var msg=encodeURIComponent('Bonjour Coach Winner, je voudrais inscrire mon enfant au programme d\'anglais scolaire de Winners\' English Center.');
+  return '<button class="btn b-ok" id="done">'+(PR[lid]?'✅ Leçon terminée':'✅ J\'ai fini cette leçon')+'</button>'+
+   '<div class="card" style="background:linear-gradient(135deg,var(--d),#4a50a8);color:#fff"><h2 style="color:#fff">🚀 Et maintenant ?</h2><p style="margin:0">'+(kidType?'Chaque semaine, votre enfant découvre de nouveaux mots, toujours en jouant. Pas à pas, il arrivera en 6e <b>en avance</b>, sans peur de l\'anglais.':'Chaque leçon du programme de 6e est prête dans l\'appli : vocabulaire, grammaire expliquée en français, exercices corrigés et oral. Votre enfant révise exactement ce qu\'il voit en classe.')+'</p>'+
+   '<p style="margin:10px 0 0">Avec <b>Winners\' English Center</b> : l\'application, le suivi par Coach Winner et des cours au centre à Cocody Riviera Palmeraie.</p>'+
+   '<a class="btn b-a" href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">💬 Inscrire mon enfant</a><a class="btn b-g" href="https://winnersenglishcenter.com/" style="margin-top:8px">🌐 Découvrir Winners\' English Center</a>'+
+   '<p class="muted" style="color:#dfe1f5;margin:10px 0 0">📞 '+esc(C.telAffiche||'07 67 03 72 84')+' · Facebook : Winners\' English Center</p></div>'}
+
+function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
+  var h=L.type==='kid'?kid(cid,lid,L):college(cid,lid,L);
+  h+='<div id="end"></div>';app.innerHTML=h;scrollTo(0,0);
+  var end=document.getElementById('end');
+  function endW(){end.innerHTML=fin(lid,L.type==='kid')+'<button class="btn b-g" id="bk">← Retour aux leçons</button>';document.getElementById('bk').onclick=function(){go('c/'+cid)};document.getElementById('done').onclick=function(){PR[lid]=Date.now();save();endW()}}
+  if(L.type==='kid'){kidWire(L);endW()}
+  else{var sb=document.getElementById('ses');
+    function showS(i){SES=i;app.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.s===i)});sb.innerHTML=sesHtml(L.sessions[i],i)+(i<L.sessions.length-1?'<button class="btn b-d" id="nx">Session '+(i+2)+' →</button>':'');exoWire(sb,L.sessions[i],i);var nx=document.getElementById('nx');if(nx)nx.onclick=function(){showS(i+1);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};end.style.display=i===L.sessions.length-1?'':'none'}
+    app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showS(+t.dataset.s)}});SES=0;showS(0);endW()}}
+
+function route(){var h=location.hash.slice(1).split('/');if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else home()}
+window.onhashchange=route;route();
+})();
+</script>
+<script src="/pdfdl.js"></script></body></html>
