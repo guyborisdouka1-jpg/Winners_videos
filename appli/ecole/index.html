@@ -36,7 +36,7 @@ select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--li
 </style></head><body>
 <div class="top"><span>🎒 ANGLAIS SCOLAIRE</span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
-<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js"></script>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/audio.js?v=2"></script>
 <script>
 (function(){
 var E=window.ECOLE,app=document.getElementById('app'),C=window.CENTRE||{},WA='2250767037284';
@@ -51,11 +51,15 @@ var RATE=.85;try{RATE=+localStorage.getItem('wec_ecole_rate')||.85}catch(e){}
 var VO=[];function loadV(){if(!window.speechSynthesis)return;var v=speechSynthesis.getVoices();VO=v.filter(function(x){return /^en[-_]GB/i.test(x.lang)});if(VO.length<2)VO=VO.concat(v.filter(function(x){return /^en[-_](US|AU|IE)/i.test(x.lang)}));if(!VO.length)VO=v.filter(function(x){return /^en/i.test(x.lang)})}
 if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
 var PLAY=0;
-function speak(t,o){o=o||{};if(!window.speechSynthesis){alert('Le son n\'est pas disponible sur ce téléphone. Ouvrez la page dans Chrome.');return}
+var AU=window.ECOLE_AUDIO||{},CUR=null;
+function speak(t,o){o=o||{};var key=String(t).trim();
+  if(AU[key]){if(!o.keep){PLAY++;if(window.speechSynthesis)speechSynthesis.cancel()}if(CUR){CUR.onended=null;CUR.pause()}var a=new Audio('/cours/ecole/audio/'+AU[key]+'.mp3');CUR=a;a.playbackRate=(o.slow?Math.min(RATE,.75):RATE)/.85;
+    var done=function(){if(o.el)o.el.classList.remove('speaking');if(o.end)o.end()};if(o.el)o.el.classList.add('speaking');a.onended=done;a.onerror=function(){if(o.el)o.el.classList.remove('speaking');AU[key]=0;speak(t,o)};a.play().catch(function(){});return}
+  if(!window.speechSynthesis){alert('Le son n\'est pas disponible sur ce téléphone. Ouvrez la page dans Chrome.');return}
   if(!o.keep){PLAY++;speechSynthesis.cancel()}var u=new SpeechSynthesisUtterance(String(t).replace(/…/g,'').replace(/\(.*?\)/g,''));u.lang='en-GB';
   var v=VO[(o.v||0)%(VO.length||1)];if(v)u.voice=v;u.rate=(o.slow?Math.min(RATE,.75):RATE);u.pitch=o.pitch||1;if(o.end)u.onend=o.end;if(o.el){o.el.classList.add('speaking');u.onend=function(){o.el.classList.remove('speaking');if(o.end)o.end()}}speechSynthesis.speak(u)}
 /* Lecture d'un dialogue ou d'une chanson, ligne par ligne */
-function playAll(box){var els=[].slice.call(box.querySelectorAll('[data-say]')),who={},n=0,id=++PLAY;speechSynthesis.cancel();PLAY=id;
+function playAll(box){var els=[].slice.call(box.querySelectorAll('[data-say]')),who={},n=0,id=++PLAY;if(window.speechSynthesis)speechSynthesis.cancel();PLAY=id;
   (function next(i){if(i>=els.length||PLAY!==id)return;var e=els[i],w=e.dataset.who||'',k=who[w]!=null?who[w]:(who[w]=n++);
     speak(e.dataset.say,{keep:true,v:k,pitch:VO.length>1?1:(k%2?1.25:.95),el:e,end:function(){setTimeout(function(){next(i+1)},350)}})})(0)}
 function spdBar(){return '<div class="spd"><span class="muted">Vitesse :</span>'+[[.6,'🐢 Lente'],[.85,'Normale'],[1.05,'🐇 Rapide']].map(function(r){return '<button data-r="'+r[0]+'" class="'+(Math.abs(RATE-r[0])<.01?'on':'')+'">'+r[1]+'</button>'}).join('')+'</div>'}
@@ -63,6 +67,7 @@ document.addEventListener('click',function(e){var r=e.target.closest('.spd butto
   var p=e.target.closest('[data-play]');if(p){playAll(document.getElementById(p.dataset.play));return}
   var s=e.target.closest('[data-say]');if(s&&!e.target.closest('button.ch,select,input')){speak(s.dataset.say,{el:s})}});
 function sa(t){return ' data-say="'+esc(t)+'"'}
+function pos(cid,lid){var U=E.units[cid]||[];for(var i=0;i<U.length;i++){var j=U[i].lessons.indexOf(lid);if(j>=0)return [i+1,j+1]}return [1,1]}
 function lvl(c,u,j){return '<div class="lvl"><span class="n">'+esc(c.nom)+'</span><span><b>Niveau '+esc(c.nom)+' · '+esc(c.cycle)+'</b>Unit '+u+' · Lesson '+j+'</span></div>'}
 function cls(id){return E.classes.filter(function(c){return c.id===id})[0]}
 function go(h){location.hash=h}
@@ -97,14 +102,14 @@ function classe(id){var c=cls(id),U=E.units[id]||[];
   var h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p></div>';
   U.forEach(function(u,i){h+='<div class="card"><h2>'+u.e+' Unit '+(i+1)+' : '+esc(u.t)+' <span class="muted">('+esc(u.fr)+')</span></h2>';
     u.lessons.forEach(function(lid,j){var L=E.lessons[lid];h+='<div class="it" data-l="'+lid+'"><span class="num">'+(PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span><span>›</span></div>'});
-    h+='<p class="muted" style="margin:10px 0 0">⏳ Les leçons suivantes arrivent bientôt.</p></div>'});
+    h+='<p class="muted" style="margin:10px 0 0">⏳ Les unités suivantes arrivent bientôt.</p></div>'});
   h+='<button class="btn b-g" id="bk">← Toutes les classes</button>';
   app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){go('')};
   app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){go('l/'+id+'/'+x.dataset.l)}})}
 
 /* ---------- Leçon primaire (CP1…) ---------- */
 function kid(cid,lid,L){var c=cls(cid);
-  var h=lvl(c,1,1)+'<div class="card"><h1>'+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
+  var P=pos(cid,lid);var h=lvl(c,P[0],P[1])+'<div class="card"><h1>'+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
    '<div class="card ctx"><b>👨‍👩‍👧 Pour les parents</b><br>'+esc(L.parent)+'</div>'+
    '<div class="card"><span class="step">1 · Let\'s explore</span><h2>👀 Les mots du jour</h2><p class="muted" style="margin-top:0">Touchez l\'image pour écouter le mot, puis répétez 3 fois.</p>'+spdBar()+'<div class="cards">'+
    L.mots.map(function(m){return '<div class="wc"'+sa(m.en)+'><div class="e">'+m.e+'</div><b>'+esc(m.en)+'</b><span class="pron">('+esc(m.p)+')</span><br><span class="muted">'+esc(m.fr)+'</span></div>'}).join('')+'</div></div>'+
@@ -125,7 +130,7 @@ function kidWire(L){var box=document.getElementById('jeu'),i=0,score=0,Q=shuf(L.
 /* ---------- Leçon collège (6e…) ---------- */
 var SES=0;
 function college(cid,lid,L){var c=cls(cid);
-  var h=lvl(c,1,1)+'<div class="card"><span class="step">'+esc(L.skill)+'</span><h1>Lesson 1 : '+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
+  var P=pos(cid,lid);var h=lvl(c,P[0],P[1])+'<div class="card"><span class="step">'+esc(L.skill)+'</span><h1>Lesson '+P[1]+' : '+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
    '<div class="card"><h2>📍 Learning context <span class="muted">· Situation d\'apprentissage</span></h2><div class="ctx">'+esc(L.contexte)+'</div>'+
    '<h3>GOOD TO KNOW · Bon à savoir</h3><p style="margin:0"><b>Vocabulaire :</b> '+esc(L.bon.vocab)+'</p><p style="margin:6px 0 0"><b>Ce que vous allez apprendre :</b></p><ul style="margin:4px 0">'+L.bon.fonctions.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>'+
    '<h3>📘 My dictionary · Mon dictionnaire</h3><table>'+L.dico.map(function(d){return '<tr><td><b>'+esc(d[0])+'</b> <span class="pron">('+esc(d[2])+')</span></td><td>'+esc(d[1])+'</td></tr>'}).join('')+'</table></div>'+
@@ -170,7 +175,7 @@ function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
   var h=L.type==='kid'?kid(cid,lid,L):college(cid,lid,L);
   h+='<div id="end"></div>';app.innerHTML=h;scrollTo(0,0);
   var end=document.getElementById('end');
-  function endW(){end.innerHTML=fin(lid,L.type==='kid')+'<button class="btn b-g" id="bk">← Retour aux leçons</button>';document.getElementById('bk').onclick=function(){go('c/'+cid)};document.getElementById('done').onclick=function(){PR[lid]=Date.now();save();endW()}}
+  function endW(){var U=[].concat.apply([],(E.units[cid]||[]).map(function(u){return u.lessons})),nx=U[U.indexOf(lid)+1];end.innerHTML=(nx?'<button class="btn b-a" id="nxl">Leçon suivante : '+esc(E.lessons[nx].titre)+' →</button>':'')+fin(lid,L.type==='kid')+'<button class="btn b-g" id="bk">← Retour aux leçons</button>';if(nx)document.getElementById('nxl').onclick=function(){go('l/'+cid+'/'+nx)};document.getElementById('bk').onclick=function(){go('c/'+cid)};document.getElementById('done').onclick=function(){PR[lid]=Date.now();save();endW()}}
   if(L.type==='kid'){kidWire(L);endW()}
   else{var sb=document.getElementById('ses');
     function showS(i){SES=i;app.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.s===i)});sb.innerHTML=sesHtml(L.sessions[i],i)+(i<L.sessions.length-1?'<button class="btn b-d" id="nx">Session '+(i+2)+' →</button>':'');exoWire(sb,L.sessions[i],i);var nx=document.getElementById('nx');if(nx)nx.onclick=function(){showS(i+1);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};end.style.display=i===L.sessions.length-1?'':'none'}
