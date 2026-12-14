@@ -171,7 +171,7 @@ function enter(me){
   var pid=/^(a1a2|b1b2|c1c2|fr1|fr2|zero|pro|jobs|noel|ena|visa)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de votre cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=7';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   if(window.__g!==me.code){window.__g=me.code;return gate(me,function(){enter(me)})}
-  ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
+  ME=me; if(!me.coach&&!me.liens)me.liens=ls('wec_liens_'+norm(me.code))||[]; if(!me.coach)mesProgs(); COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
   ls('wec_eleve',me); P=ls(pkey())||{l:{},first:Date.now()};
   if(me.coach&&!P.profil){P.profil={nom:'Coach Winner'};P.ps=1;P.welcomed=1;save()}
   if(!P.profil&&me.inscrit){P.profil={nom:me.nom,email:me.email,tel:me.tel||''};P.ps=1;P.welcomed=1;save()}
@@ -664,15 +664,18 @@ function home(){
   APP.innerHTML=h; window.scrollTo(0,0);
   document.getElementById('mi').onclick=function(e){e.preventDefault();profil(false)};
   var vb=document.getElementById('vcf');if(vb)vb.onclick=function(){coachVcf();toast(isFR()?'📇 Open the file to add the contact':'📇 Ouvrez le fichier pour ajouter le contact');setTimeout(home,1500)};
-  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){var pp=PROGS_ALL.filter(function(x){return x[0]===el.dataset.p})[0];if(el.dataset.p!==window.PID&&pp&&pp[5]){location.href=pp[5];return}if(ME.visite){if(el.dataset.p!==window.PID)location.href='/appli/student/?voir='+el.dataset.p;return}if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(el.dataset.p==='kids'&&ME.coach){location.href='/appli/kids/'}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
+  wireProgs();
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
   document.getElementById('cj').onclick=coursDuJour;
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
-  examsCard();myVideosCard();
+  examsCard();myVideosCard();loadLiens();
   if(window.wecOfflineWire){var OF=[];COURSE.lessons.forEach(function(L){if(L.audio)OF.push(L.audio)});OF.push('cours/'+window.PID+'/livre.pdf');if(GRAM[window.PID])OF.push('cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1');wecOfflineWire('wof',OF)}
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
-  if(!ME.visite)document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
+  if(!ME.visite)document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs');login()}};
   else if(!APP.__vl){APP.__vl=1;APP.addEventListener('click',function(e){if(!ME||!ME.visite)return;var t=e.target.closest('a,button,.les,.rem,input');if(!t||t.closest('.vok')||t.closest('.prog'))return;e.preventDefault();e.stopPropagation();visiteLock()},true)}
+}
+function wireProgs(){
+  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.lien){var l=lienOf(el.dataset.p),pp0=PROGS_ALL.filter(function(x){return x[0]===el.dataset.p})[0];if(pp0&&pp0[5]){location.href=pp0[5];return}enter({code:l.code,nom:l.nom||ME.nom,prog:progId(l.prog),email:ME.email||'',tel:ME.tel||'',inscrit:ME.inscrit,liens:null});window.scrollTo(0,0);return}var pp=PROGS_ALL.filter(function(x){return x[0]===el.dataset.p})[0];if(el.dataset.p!==window.PID&&pp&&pp[5]){location.href=pp[5];return}if(ME.visite){if(el.dataset.p!==window.PID)location.href='/appli/student/?voir='+el.dataset.p;return}if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(el.dataset.p==='kids'&&ME.coach){location.href='/appli/kids/'}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
 }
 var GRAM={noel:'debutant',zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',c1c2:'intermediaire',pro:'intermediaire',jobs:'intermediaire',visa:'debutant',ena:'intermediaire'};
 var PROGS_ALL=[
@@ -693,9 +696,13 @@ var PROGS_ALL=[
   ['noel','🎄','Anglais Noël','6 cours gratuits, spécial débutants','Christmas English (free)'],
   ['challenge','🎧','90 Listening Challenge','Un audio par jour pendant 90 jours','90-day listening challenge','/appli/challenge/']];
 var VOIR_OK=/^(zero|a1a2|b1b2|c1c2|pro|jobs|visa|ena|fr1|fr2|noel)$/;
+function lienOf(id){return (ME.liens||[]).filter(function(l){return progId(l.prog)===id})[0]}
+function mesProgs(){var a=[ME.prog].concat((ME.liens||[]).map(function(l){return progId(l.prog)}));try{localStorage.setItem('wec_mesprogs',JSON.stringify(a))}catch(e){}return a}
+function loadLiens(){if(!C.suiviURL||ME.coach||ME.visite||!ME.code)return;var c=ME.code,n='li'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(!d||!d.ok||!ME||ME.code!==c)return;var old=JSON.stringify(ME.liens||[]);ME.liens=d.liens||[];ls('wec_liens_'+norm(c),ME.liens);mesProgs();if(old!==JSON.stringify(ME.liens)){var pc=document.getElementById('pcard');if(pc){pc.outerHTML=progCard();wireProgs()}}};sc.onerror=function(){sc.remove()};sc.src=C.suiviURL+'?action=liens&code='+encodeURIComponent(c)+'&callback='+n;document.body.appendChild(sc)}
 function progCard(){
-  var E=isFR(), h='<div class="card"'+(ME.coach?' style="border:2px solid var(--a)"':'')+'><h3>'+(ME.coach?'🧑‍🏫 Mode Coach : tous les programmes':ME.visite?'🎓 Tous les programmes Winners':E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(ME.coach?'Touchez un programme pour l\'ouvrir et le vérifier.':ME.visite?'Du plus petit au plus grand. Touchez un programme pour le découvrir.':E?'Your programme is open. To join another one, contact Coach Winner.':'Votre programme est ouvert. Pour suivre un autre programme, contactez Coach Winner.')+'</p>';
-  PROGS_ALL.forEach(function(p){var mine=p[0]===window.PID;
+  var E=isFR(), h='<div class="card" id="pcard"'+(ME.coach?' style="border:2px solid var(--a)"':'')+'><h3>'+(ME.coach?'🧑‍🏫 Mode Coach : tous les programmes':ME.visite?'🎓 Tous les programmes Winners':E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(ME.coach?'Touchez un programme pour l\'ouvrir et le vérifier.':ME.visite?'Du plus petit au plus grand. Touchez un programme pour le découvrir.':(ME.liens&&ME.liens.length?(E?'Your programmes are marked ✅: tap one to switch.':'Vos programmes sont marqués ✅ : touchez-en un pour passer de l\'un à l\'autre. Chacun garde sa progression.'):(E?'Your programme is open. To join another one, contact Coach Winner.':'Votre programme est ouvert. Pour suivre un autre programme, contactez Coach Winner.')))+'</p>';
+  PROGS_ALL.forEach(function(p){var mine=p[0]===window.PID,li=!ME.coach&&!ME.visite&&lienOf(p[0]);
+    if(li){h+='<div class="prog mine" data-p="'+p[0]+'" data-lien="'+esc(li.code)+'"><span class="pi">'+p[1]+'</span><span style="flex:1"><b>'+esc(p[2])+'</b><small>'+esc(E?p[4]:p[3])+'</small></span><span class="pt">'+(E?'✅ Open →':'✅ Ouvrir →')+'</span></div>';return}
     h+='<div class="prog'+(mine?' mine':'')+'" data-p="'+p[0]+'"><span class="pi">'+p[1]+'</span><span style="flex:1"><b>'+esc(p[2])+'</b><small>'+esc(E?p[4]:p[3])+'</small></span><span class="pt">'+(mine?(ME.coach||ME.visite?'👁️ Ouvert':E?'✅ My programme':'✅ Mon programme'):(ME.coach?'Ouvrir →':ME.visite?'Voir →':(p[5]?'Voir →':'🔒')))+'</span></div>';});
   return h+'</div>';
 }

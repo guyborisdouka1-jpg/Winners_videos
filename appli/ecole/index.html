@@ -141,7 +141,7 @@ function kidWire(L){var box=document.getElementById('jeu'),i=0,score=0,Q=shuf(L.
 /* ---------- Leçon collège (6e…) ---------- */
 var SES=0;
 /* ---------- Accès : élèves inscrits (code) ou coach ; sinon l'unité 1 de chaque classe est gratuite ---------- */
-function acces(){try{if(localStorage.getItem('wec_coach'))return true;var me=JSON.parse(localStorage.getItem('wec_eleve')||'null');return !!(me&&/^(primaire|college|ecole)$/.test(me.prog||''))}catch(e){return false}}
+function acces(){try{if(localStorage.getItem('wec_coach'))return true;var me=JSON.parse(localStorage.getItem('wec_eleve')||'null'),mp=JSON.parse(localStorage.getItem('wec_mesprogs')||'[]');return !!((me&&/^(primaire|college|ecole)$/.test(me.prog||''))||mp.some(function(x){return /^(primaire|college|ecole)$/.test(x)}))}catch(e){return false}}
 function libre(cid,lid){if(acces())return true;var U=E.units[cid]||[];return !!(U[0]&&U[0].lessons.indexOf(lid)>=0)}
 function decouverte(){return acces()?'':'<div class="card" style="background:#FFF6E0;border:2px solid #F2B33D"><b>👀 Version découverte</b><p style="margin:4px 0 8px">L\'<b>unité 1</b> de chaque classe est gratuite : essayez-la avec votre enfant. Le reste du programme est réservé aux élèves inscrits.</p><a class="btn b-d" href="/appli/student/" style="text-decoration:none">🔑 J\'ai un code élève</a><a class="btn b-g" href="/" style="text-decoration:none">Voir nos programmes et s\'inscrire</a></div>'}
 function verrou(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(20,22,50,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99';
