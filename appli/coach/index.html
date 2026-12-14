@@ -111,8 +111,8 @@ function demOpen(){return (DEMS||[]).filter(function(d){return !/^(Inscrit|Suppr
 /* ---------- Photo jointe aux messages WhatsApp (partage du téléphone : photo + texte) ---------- */
 var PH=null;try{PH=localStorage.getItem('wec_coach_photo')}catch(e){}
 function photoBar(){return '<div class="card" style="margin:0 0 10px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'+
-  (PH?'<img src="'+PH+'" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:8px"><div style="flex:1;min-width:150px"><b>📷 Photo jointe aux messages WhatsApp</b><br><span class="muted">Chaque bouton WhatsApp ouvre le partage avec cette photo et le texte. Choisissez la personne, puis Envoyer.</span></div><button class="btn" id="phChg" style="width:auto;margin:0">Changer</button><button class="btn" id="phDel" style="width:auto;margin:0">Retirer</button>'
-  :'<div style="flex:1;min-width:150px"><b>📷 Ajouter une photo aux messages WhatsApp</b><br><span class="muted">Optionnel : affiche, promo… Elle partira avec le texte.</span></div><button class="btn" id="phChg" style="width:auto;margin:0">Choisir une photo</button>')+
+  (PH?'<img src="'+PH+'" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:8px"><div style="flex:1;min-width:150px"><b>📷 Photo jointe aux messages</b><br><span class="muted">WhatsApp : chaque bouton ouvre le partage avec cette photo et le texte. Emails « Message à tous » : la photo s\'affiche en bas.</span></div><button class="btn" id="phChg" style="width:auto;margin:0">Changer</button><button class="btn" id="phDel" style="width:auto;margin:0">Retirer</button>'
+  :'<div style="flex:1;min-width:150px"><b>📷 Ajouter une photo aux messages</b><br><span class="muted">Optionnel : affiche, promo… Elle partira avec le texte (WhatsApp et emails).</span></div><button class="btn" id="phChg" style="width:auto;margin:0">Choisir une photo</button>')+
   '<input type="file" id="phIn" accept="image/*" style="display:none"></div>'}
 function photoWire(){var i=document.getElementById('phIn');if(!i)return;
   document.getElementById('phChg').onclick=function(){i.click()};
@@ -386,7 +386,7 @@ function paneAll(P){
   var c=F.cib||'actifs', L=cible(c), mails=L.filter(function(s){return /@/.test(s.email)}).length, tels=L.filter(function(s){return wa(s.tel)});
   var h='<div class="card"><h2>📣 Message à tous</h2><label class="lb">À qui ?</label><select id="cib"><option value="actifs"'+(c==='actifs'?' selected':'')+'>Mes étudiants actuels ('+actifs().length+')</option><option value="anciens"'+(c==='anciens'?' selected':'')+'>Mes anciens étudiants ('+anciens().length+')</option><option value="tous"'+(c==='tous'?' selected':'')+'>Tout le monde ('+all().length+')</option></select>'+
     '<label class="lb">Objet (pour l\'email)</label><input id="msu" value="'+esc(F.msu||'Des nouvelles de Winners\' English Center')+'"><label class="lb">Votre message</label><textarea id="mtx" rows="7" placeholder="Écrivez votre message. « Bonjour + prénom » est ajouté tout seul au début, et votre signature à la fin.">'+esc(F.mtx||'')+'</textarea><p class="muted">Pensez à vouvoyer 😉</p>'+
-    '<button class="btn b-d" id="mem">📧 Envoyer par email à '+mails+' personne(s)</button></div>'+
+    '<button class="btn b-d" id="mem">📧 Envoyer par email à '+mails+' personne(s)'+(PH?' (avec la photo en bas)':'')+'</button></div>'+
     '<div class="card"><h2>💬 Par WhatsApp ('+tels.length+')</h2><p class="muted">WhatsApp ne permet pas d\'envoyer à tout le monde d\'un coup depuis un site : touchez chaque bouton, le message personnalisé s\'ouvre, vous n\'avez plus qu\'à envoyer. Pour aller plus vite, utilisez une liste de diffusion (onglet « Contacts »).</p><div id="wl">'+
     tels.map(function(s,i){return '<div class="it"><span style="flex:1">'+esc(s.nom)+'</span><a class="mini wa ws" data-i="'+i+'" target="_blank" rel="noopener" href="#">💬 Envoyer</a></div>'}).join('')+'</div></div>';
   P.innerHTML=h;
@@ -395,7 +395,9 @@ function paneAll(P){
   document.getElementById('cib').onchange=function(){F.cib=this.value;render()};
   document.getElementById('mem').onclick=function(){var b=this,t=tx.value.trim();if(!t){alert('Écrivez d\'abord votre message.');return}if(t.length>1500){alert('Message trop long pour l\'email (1 500 caractères maximum).');return}
     if(!confirm('Envoyer ce message par email à '+mails+' personne(s) ?'))return;b.disabled=true;b.textContent='⏳ Envoi…';
-    api('action=emailtous&cible='+c+'&sujet='+enc(su.value)+'&texte='+enc(t),function(d){b.disabled=false;b.textContent=d&&d.ok?'✅ Envoyé à '+d.n+' personne(s)':'⚠️ Envoi impossible, réessayez'})};
+    var fin=function(d){b.disabled=false;b.textContent=d&&d.ok?'✅ Envoyé à '+d.n+' personne(s)':'⚠️ Envoi impossible, réessayez'};
+    if(PH)fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'emailtous',key:KEY,cible:c,sujet:su.value,texte:t,photo:PH})}).then(function(r){return r.json()}).then(fin).catch(function(){fin(null)});
+    else api('action=emailtous&cible='+c+'&sujet='+enc(su.value)+'&texte='+enc(t),fin)};
   P.querySelectorAll('.ws').forEach(function(a){a.onclick=function(e){var t=tx.value.trim();if(!t){e.preventDefault();alert('Écrivez d\'abord votre message.');return}var s=tels[+a.dataset.i];
     a.href=waLink(s.tel,(isEn(s)?'Hello ':'Bonjour ')+pren(s.nom)+',\n\n'+t+'\n\nCoach Winner');a.textContent='✅ Ouvert';a.closest('.it').classList.add('ok')}});
 }
