@@ -28,6 +28,7 @@ select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--li
 .res{margin-top:8px;font-weight:700}.say{margin-top:8px;padding:10px;background:var(--soft);border-radius:10px}.mgo.rec{background:#7a1f1b}
 .step{font-size:12px;font-weight:800;color:#fff;background:var(--p);border-radius:20px;padding:3px 10px;display:inline-block;margin-bottom:6px}
 .trou{white-space:pre-line;line-height:2.1}
+.xq{padding:8px 0;border-bottom:1px solid var(--line)}.xq .ch.sel{border-color:var(--d);background:#e8e9f7}.xq .em{font-size:30px}.xin{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px;margin-top:6px;font-family:inherit}
 .qz{border:3px solid var(--a)}.qz .opts button{font-size:20px;padding:12px 14px;min-width:30%}.qz .opts.em button{font-size:44px}.qz .opts{flex-wrap:wrap}.stars{font-size:15px;color:#c98a00;white-space:nowrap}
 [data-say]{cursor:pointer}[data-say]:active{transform:scale(.97)}.wc[data-say]:after{content:'🔊';display:block;font-size:14px;margin-top:4px}
 .lvl{background:linear-gradient(135deg,var(--p),#d8564f);color:#fff;border-radius:16px;padding:12px 14px;margin-top:12px;display:flex;gap:12px;align-items:center}.lvl .n{background:#fff;color:var(--p);font-weight:900;font-size:22px;border-radius:12px;padding:6px 10px;min-width:58px;text-align:center}.lvl b{display:block;font-size:17px}
@@ -37,7 +38,7 @@ select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--li
 </style></head><body>
 <div class="top"><span>🎒 ANGLAIS SCOLAIRE</span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
-<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/cp1.js?v=2"></script><script src="/cours/ecole/6e.js?v=2"></script><script src="/cours/ecole/cp2.js?v=1"></script><script src="/cours/ecole/ce1.js?v=1"></script><script src="/cours/ecole/ce2.js?v=1"></script><script src="/cours/ecole/cm1.js?v=1"></script><script src="/cours/ecole/cm2.js?v=1"></script><script src="/cours/ecole/audio.js?v=3"></script>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/cp1.js?v=2"></script><script src="/cours/ecole/6e.js?v=2"></script><script src="/cours/ecole/cp2.js?v=1"></script><script src="/cours/ecole/ce1.js?v=1"></script><script src="/cours/ecole/ce2.js?v=1"></script><script src="/cours/ecole/cm1.js?v=1"></script><script src="/cours/ecole/cm2.js?v=1"></script><script src="/cours/ecole/audio.js?v=3"></script><script src="/cours/ecole/exams.js?v=1"></script>
 <script>
 (function(){
 var E=window.ECOLE,app=document.getElementById('app'),C=window.CENTRE||{},WA='2250767037284';
@@ -104,9 +105,13 @@ function classe(id){var c=cls(id),U=E.units[id]||[];
   U.forEach(function(u,i){h+='<div class="card"><h2>'+u.e+' Unit '+(i+1)+' : '+esc(u.t)+' <span class="muted">('+esc(u.fr)+')</span></h2>';
     u.lessons.forEach(function(lid,j){var L=E.lessons[lid];h+='<div class="it" data-l="'+lid+'"><span class="num">'+(PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span>'+(PR['q_'+lid]!=null?'<span class="stars">'+(PR['q_'+lid]>=4?starsOf(PR['q_'+lid]):'🔁 À revoir')+'</span>':'')+'<span>›</span></div>'});
     h+='<p class="muted" style="margin:10px 0 0">⏳ Les unités suivantes arrivent bientôt.</p></div>'});
+  var XS=Object.keys(window.ECOLE_EXAMS||{}).map(function(k){return ECOLE_EXAMS[k]}).filter(function(x){return x.cls===id});
+  if(XS.length){h+='<div class="card"><h2>📝 Examens</h2><p class="muted" style="margin-top:0">3 examens dans l\'année. Le code d\'accès est donné par Coach Winner. Avec 10/20 ou plus à l\'examen final : attestation de fin d\'année.</p>'+
+    XS.map(function(x){var r=PR['x_'+x.id];return '<div class="it" data-x="'+x.pid+'"><span class="num">'+(r?(r.n>=10?'✅':'📝'):'📝')+'</span><span style="flex:1"><b>'+esc(x.titre)+'</b><br><span class="muted">'+esc(x.unites)+' · en '+esc(x.mois)+(r?' · Note : <b>'+r.n+'/20</b>':'')+'</span></span><span>›</span></div>'}).join('')+'</div>'}
   h+='<button class="btn b-g" id="bk">← Toutes les classes</button>';
   app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){go('')};
-  app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){go('l/'+id+'/'+x.dataset.l)}})}
+  app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){go('l/'+id+'/'+x.dataset.l)}});
+  app.querySelectorAll('[data-x]').forEach(function(x){x.onclick=function(){go('x/'+id+'/'+x.dataset.x)}})}
 
 /* ---------- Leçon primaire (CP1…) ---------- */
 function prep(L){if(!L.jeu){L.jeu=L.mots.map(function(m,i){var o=shuf(L.mots.filter(function(x,j){return j!==i})).slice(0,2).map(function(x){return x.e});return {q:m.en,o:[m.e].concat(o),a:m.e}})}
@@ -196,6 +201,53 @@ function quizWire(box,L,lid,cb){var Q=buildQuiz(L),i=0,sc=0;window._qz=Q;
     box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){var x=o[+b.dataset.k],ok=x===q.a;b.classList.add(ok?'ok':'no');if(ok)sc++;else box.querySelectorAll('button[data-k]').forEach(function(z){if(o[+z.dataset.k]===q.a)z.classList.add('ok')});box.querySelectorAll('button[data-k]').forEach(function(z){z.disabled=true});setTimeout(function(){i++;show()},ok?700:1500)}})}
   show()}
 
+/* ---------- Examens (trimestre 1, trimestre 2, final) ---------- */
+function mention(n){return n>=16?'Très bien':n>=14?'Bien':n>=12?'Assez bien':n>=10?'Passable':'Non validé'}
+async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function micCap(box,cb){if(!SR){box.innerHTML='<p class="muted">Le micro automatique n\'est pas disponible ici (ouvrez la page dans Chrome). Un adulte écoute et coche :</p>';cb(null);return}
+  box.innerHTML='<button class="btn b-r mgo" style="margin-top:6px">🎤 Parler</button><div class="say" style="display:none"></div>';var b=box.querySelector('.mgo'),say=box.querySelector('.say');
+  b.onclick=function(){var r=new SR();r.lang='en-GB';r.continuous=false;r.interimResults=false;r.maxAlternatives=3;say.style.display='';say.textContent='… je vous écoute';b.disabled=true;
+    r.onresult=function(e){var t=e.results[0][0].transcript;say.textContent='🗣️ « '+t+' »';cb(t,[].map.call(e.results[0],function(a){return a.transcript}))};
+    r.onerror=function(){say.textContent='Je n\'ai rien entendu. Réessayez.'};r.onend=function(){b.disabled=false;b.textContent='🎤 Recommencer'};try{r.start()}catch(x){b.disabled=false}}}
+function exam(cid,pid){var x=(window.ECOLE_EXAMS||{})[cid+'_'+pid],c=cls(cid);if(!x){go('c/'+cid);return}
+  var done=PR['x_'+x.id];
+  app.innerHTML=lvl(c,'—','—').replace('Unit — · Lesson —',esc(x.unites))+'<div class="card"><h1>📝 '+esc(x.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.nom)+' · '+esc(x.unites)+' · noté sur 20 · environ 20 minutes</p>'+(done?'<p>Dernière note : <b>'+done.n+'/20</b> ('+esc(mention(done.n))+')</p>':'')+
+    '<input class="xin" id="xnom" placeholder="Nom et prénom de l\'élève" value="'+esc((done&&done.nom)||PR.nom||'')+'"><input class="xin" id="xcode" inputmode="numeric" placeholder="Code d\'examen (donné par Coach Winner)"><div id="xerr" class="muted" style="color:var(--p)"></div><button class="btn b-d" id="xgo">Commencer l\'examen</button>'+
+    '<a class="btn b-g" href="/cours/ecole/examens/'+x.id+'.pdf">🖨️ Version papier (PDF)</a></div><button class="btn b-g" id="bk">← Retour</button>';
+  scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+cid)};
+  document.getElementById('xgo').onclick=async function(){var nom=document.getElementById('xnom').value.trim(),code=document.getElementById('xcode').value.replace(/\D/g,''),er=document.getElementById('xerr');
+    if(nom.length<3){er.textContent='Écrivez le nom et le prénom de l\'élève.';return}
+    if((await sha(code+'|'+x.id+'|WEC-ECOLE'))!==x.h){er.textContent='Code incorrect. Demandez le code à Coach Winner.';return}
+    PR.nom=nom;save();examRun(c,x,nom)}}
+function examRun(c,x,nom){var A={},h='<div class="card"><h1>📝 '+esc(x.titre)+' · '+esc(c.nom)+'</h1><p class="muted" style="margin:0">Élève : <b>'+esc(nom)+'</b> · Répondez à toutes les questions, puis touchez « Terminer ».</p></div>';
+  x.parts.forEach(function(p,pi){var tot=p.pts*((p.k==='trou'||p.k==='oral6')?4:p.items.length);h+='<div class="card"><h2>'+esc(p.t)+' <span class="muted">/ '+tot+'</span></h2><p class="muted" style="margin-top:0">'+esc(p.c)+'</p>';
+    if(p.k==='qcm')p.items.forEach(function(q,qi){h+='<div class="xq" data-q="'+pi+'_'+qi+'"><div'+(c.id!=='6e'?sa(q.q):'')+'><b>'+(qi+1)+'.</b> '+(c.id==='6e'?q.q:'🔊 '+esc(q.q))+'</div>'+q.o.map(function(o,oi){return '<button class="ch'+(q.em?' em':'')+'" data-o="'+oi+'">'+esc(qtxt(o))+'</button>'}).join('')+'</div>'});
+    if(p.k==='trou'){var t=p.items[0];h+='<div class="trou">'+esc(t.texte).replace(/\[(\d+)\]/g,function(m,n){var tr=t.trous[n-1];return '<select data-t="'+pi+'_'+(n-1)+'"><option value="">('+n+') …</option>'+tr.o.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>'})+'</div>'}
+    if(p.k==='oral')p.items.forEach(function(q,qi){h+='<div class="xq"><b style="font-size:18px"'+sa(q.en)+'>🔊 '+esc(q.en)+'</b> <span class="pron">('+esc(q.p)+')</span><div id="xo'+pi+'_'+qi+'"></div><label style="display:none" id="xl'+pi+'_'+qi+'"><input type="checkbox" data-ok="'+pi+'_'+qi+'"> L\'élève a bien dit la phrase</label></div>'});
+    if(p.k==='oral6'){var q=p.items[0];h+='<div class="xq"><b>Modèle :</b> '+esc(q.en)+'<br><span class="pron">('+esc(q.p)+')</span><div id="xo'+pi+'_0"></div><div id="xl'+pi+'_0" style="display:none">'+q.cles.map(function(k,ki){return '<label style="display:block"><input type="checkbox" data-k6="'+pi+'_'+ki+'"> '+esc(k[0])+'</label>'}).join('')+'</div></div>'}
+    h+='</div>'});
+  h+='<button class="btn b-ok" id="xfin">✅ Terminer l\'examen</button>';app.innerHTML=h;scrollTo(0,0);
+  app.querySelectorAll('.xq[data-q]').forEach(function(d){d.querySelectorAll('.ch').forEach(function(b){b.onclick=function(){d.querySelectorAll('.ch').forEach(function(z){z.classList.remove('sel')});b.classList.add('sel');A[d.dataset.q]=+b.dataset.o}})});
+  var OR={};x.parts.forEach(function(p,pi){if(p.k==='oral')p.items.forEach(function(q,qi){var id=pi+'_'+qi;micCap(document.getElementById('xo'+id),function(t,alts){if(t===null){document.getElementById('xl'+id).style.display='block';return}
+      var T=words(q.en),best=0;(alts||[t]).forEach(function(a){var S=words(a),hit=T.filter(function(w){return S.indexOf(w)>=0}).length;best=Math.max(best,hit/T.length)});OR[id]=best>=.6})});
+    if(p.k==='oral6'){var q=p.items[0],id=pi+'_0';micCap(document.getElementById('xo'+id),function(t){if(t===null){document.getElementById('xl'+id).style.display='block';return}
+      var S2=' '+words(t).join(' ')+' ';OR[id]=q.cles.filter(function(k){return k[1].split('|').some(function(w){return S2.indexOf(' '+words(w).join(' ')+' ')>=0})}).length})}});
+  document.getElementById('xfin').onclick=function(){var miss=0,n=0;
+    x.parts.forEach(function(p,pi){if(p.k==='qcm')p.items.forEach(function(q,qi){var a=A[pi+'_'+qi];if(a==null)miss++;else if(q.o[a]===q.a)n+=p.pts});
+      if(p.k==='trou')app.querySelectorAll('select[data-t^="'+pi+'_"]').forEach(function(sel){var t=p.items[0].trous[+sel.dataset.t.split('_')[1]];if(!sel.value)miss++;else if(sel.value===t.a)n+=p.pts});
+      if(p.k==='oral')p.items.forEach(function(q,qi){var id=pi+'_'+qi,cb=app.querySelector('input[data-ok="'+id+'"]');if(OR[id]||(cb&&cb.checked))n+=2});
+      if(p.k==='oral6'){var id=pi+'_0',k6=app.querySelectorAll('input[data-k6^="'+pi+'_"]:checked').length;n+=Math.max(OR[id]||0,k6)}});
+    if(miss&&!confirm(miss+' question(s) sans réponse. Terminer quand même ?'))return;
+    var r={n:n,nom:nom,d:new Date().toLocaleDateString('fr-FR')};PR['x_'+x.id]=r;save();examEnd(c,x,r)}}
+function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour Coach Winner, résultat d\'examen : '+r.nom+' · '+c.nom+' · '+x.titre+' : '+r.n+'/20 ('+mention(r.n)+').');
+  app.innerHTML='<div class="card" style="text-align:center"><p style="font-size:54px;margin:4px 0">'+(r.n>=16?'🏆':ok?'🎉':'💪')+'</p><h1>'+r.n+' / 20</h1><p style="font-size:18px;margin:0"><b>'+esc(mention(r.n))+'</b></p><p class="muted">'+esc(r.nom)+' · '+esc(c.nom)+' · '+esc(x.titre)+' · '+esc(r.d)+'</p>'+
+   (ok?'<p>Bravo ! '+(x.pid==='final'?'Vous avez réussi l\'examen final de '+esc(c.nom)+' !':'Continuez comme ça.')+'</p>':'<p>Révisez les leçons ('+esc(x.unites)+') et refaites les mini-quiz, puis demandez un nouveau passage à Coach Winner.</p>')+'</div>'+
+   (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button>':'')+
+   '<a class="btn b-ok" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Envoyer le résultat à Coach Winner</a><button class="btn b-g" id="bk">← Retour à la classe</button>';
+  scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)}}
+function attest(c,x,r){var w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pour imprimer l\'attestation.');return}
+  w.document.write('<html><head><meta charset="utf-8"><title>Attestation</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Georgia,serif;text-align:center;color:#1d1d2b}.f{border:10px double #2F3480;padding:16mm 14mm;height:150mm}h1{color:#2F3480;font-size:38px;margin:8px 0}.n{font-size:34px;color:#B83A35;margin:14px 0;font-weight:bold}.g{color:#B89020;font-weight:bold;letter-spacing:2px}</style></head><body><div class="f"><img src="/img/icon-192.png" style="width:80px"><div class="g">WINNERS\' ENGLISH CENTER</div><h1>Attestation de fin d\'année</h1><p style="font-size:18px">Nous certifions que</p><div class="n">'+esc(r.nom)+'</div><p style="font-size:18px">a suivi le programme d\'anglais <b>'+esc(c.nom)+' · '+esc(c.titre)+'</b><br>et réussi l\'examen final avec la note de <b>'+r.n+'/20</b> (mention <b>'+esc(mention(r.n))+'</b>).</p><p style="margin-top:22px">Fait à Abidjan, le '+esc(r.d)+'</p><p style="margin-top:20px"><b>Coach Winner</b><br>Guy Boris Douka · CEO, Winners\' English Center</p></div><script>setTimeout(function(){print()},600)<\/script></body></html>');w.document.close()}
+
 function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
   var h=L.type==='kid'?kid(cid,lid,L):college(cid,lid,L);
   h+='<div id="end"></div>';app.innerHTML=h;scrollTo(0,0);
@@ -206,7 +258,7 @@ function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
     function showS(i){SES=i;app.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.s===i)});sb.innerHTML=sesHtml(L.sessions[i],i)+(i<L.sessions.length-1?'<button class="btn b-d" id="nx">Session '+(i+2)+' →</button>':'');exoWire(sb,L.sessions[i],i);var nx=document.getElementById('nx');if(nx)nx.onclick=function(){showS(i+1);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};end.style.display=i===L.sessions.length-1?'':'none'}
     app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showS(+t.dataset.s)}});SES=0;showS(0);endW()}}
 
-function route(){var h=location.hash.slice(1).split('/');if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else home()}
+function route(){var h=location.hash.slice(1).split('/');if(h[0]==='x'&&h[2])exam(h[1],h[2]);else if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else home()}
 window.onhashchange=route;route();
 })();
 </script>
