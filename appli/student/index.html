@@ -166,7 +166,7 @@ function check(code,fresh){
 }
 function enter(me){
   if(me.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/kids/';return}
-  var pid=/^(a1a2|b1b2|fr1|fr2|zero|pro|jobs|noel)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
+  var pid=/^(a1a2|b1b2|c1c2|fr1|fr2|zero|pro|jobs|noel)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de votre cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=7';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   if(window.__g!==me.code){window.__g=me.code;return gate(me,function(){enter(me)})}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
@@ -501,7 +501,7 @@ function examResult(x,preview){
     if(!x.attestation&&x.ex==='final'&&x.note>=10)x.attestation='WEC-A-'+String(ME.code).replace(/[^A-Z0-9]/gi,'').slice(-6);
     if(x.attestation)h+='<div class="card" style="text-align:center;border:2px solid #F2B33D"><h3>🎓 '+(E?'Step 2: your certificate':'Étape 2 : votre attestation')+'</h3><p class="muted">'+(E?'Your certificate of achievement, presented like a diploma, to download or print.':'Votre attestation de réussite, présentée comme un diplôme, à télécharger ou imprimer.')+'</p><button class="btn b-a" id="att">🎓 '+(E?'Generate my certificate':'Générer mon attestation')+'</button></div>';
     else if(x.ex==='final'&&x.note<10)h+='<div class="card"><p>'+(E?'Keep going! Review your lessons and talk to Coach Winner about taking the exam again.':'Courage ! Revoyez vos leçons et parlez avec Coach Winner pour repasser l\'examen.')+'</p></div>';
-    if(x.ex==='final'&&x.note>=10)h+='<div class="card"><h3>🚀 '+(E?'And now, the next level!':'Et maintenant, le niveau suivant !')+'</h3><p class="muted">'+(E?'Coach Winner takes you to the next level, in class at Cocody Riviera Palmeraie or online.':'Coach Winner vous accompagne vers le niveau suivant, au cabinet à Cocody Riviera Palmeraie ou en ligne.')+'</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent(E?'Hello Coach Winner, I passed my final exam! I would like to continue with the next level.':'Bonjour Coach Winner, j\'ai réussi mon examen final ! Je voudrais continuer au niveau suivant.')+'">💬 '+(E?'I want to continue':'Je veux continuer')+'</a></div>';
+    var CERT=COURSE.suivant==='Certification';if(x.ex==='final'&&x.note>=10)h+='<div class="card"><h3>🚀 '+(CERT?(E?'And now, an international certificate!':'Et maintenant, la certification internationale !'):(E?'And now, the next level!':'Et maintenant, le niveau suivant !'))+'</h3><p class="muted">'+(CERT?(E?'Coach Winner prepares you for IELTS or TOEFL, in class at Cocody Riviera Palmeraie or online.':'Coach Winner vous prépare à l\'IELTS ou au TOEFL, au cabinet à Cocody Riviera Palmeraie ou en ligne.'):(E?'Coach Winner takes you to the next level, in class at Cocody Riviera Palmeraie or online.':'Coach Winner vous accompagne vers le niveau suivant, au cabinet à Cocody Riviera Palmeraie ou en ligne.'))+'</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent(CERT?(E?'Hello Coach Winner, I passed my C1-C2 final exam! I would like to prepare for IELTS or TOEFL.':'Bonjour Coach Winner, j\'ai réussi mon examen final C1-C2 ! Je voudrais préparer l\'IELTS ou le TOEFL.'):E?'Hello Coach Winner, I passed my final exam! I would like to continue with the next level.':'Bonjour Coach Winner, j\'ai réussi mon examen final ! Je voudrais continuer au niveau suivant.')+'">💬 '+(E?'I want to continue':'Je veux continuer')+'</a></div>';
     var SC=[];X.sections.forEach(function(S){if(S.audio&&S.script)SC.push([S.nom,S.script]);(S.audios||[]).forEach(function(A){if(A.script)SC.push([A.titre,A.script])})});
     if(SC.length)h+='<div class="card"><h3>📜 '+(E?'Listening scripts':'Les scripts du Listening')+'</h3><p class="muted">'+(E?'Read what you heard, to understand your mistakes.':'Relisez ce que vous avez entendu, pour comprendre vos erreurs.')+'</p>'+SC.map(function(x){return '<details class="fr-content" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer">'+esc(x[0])+'</summary><div class="model">'+esc(x[1])+'</div></details>'}).join('')+'</div>';
     APP.innerHTML=h;window.scrollTo(0,0);
@@ -669,11 +669,12 @@ function home(){
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
 }
-var GRAM={noel:'debutant',zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',pro:'intermediaire',jobs:'intermediaire'};
+var GRAM={noel:'debutant',zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',c1c2:'intermediaire',pro:'intermediaire',jobs:'intermediaire'};
 var PROGS_ALL=[
   ['zero','🌱','English From Zero','Grand débutant : partir de zéro, avec la prononciation écrite en français','Complete beginner English'],
   ['a1a2','🇬🇧','Anglais A1-A2','Débutant : se présenter, parler du quotidien, voyager','Beginner English (A1-A2)'],
   ['b1b2','🚀','Anglais B1-B2','Intermédiaire : parler avec aisance, travail et études','Intermediate English (B1-B2)'],
+  ['c1c2','🏆','Anglais C1-C2','Avancé : négocier, convaincre, rédiger et s\'exprimer comme un natif','Advanced English (C1-C2)'],
   ['pro','💼','Professional English','Anglais professionnel : réunions, emails, entretiens','Business English'],
   ['kids','🦜','English for Preschoolers','Enfants de 3 à 5 ans : vidéos animées, chants et jeux','English for preschoolers (3-5)'],
   ['jobs','🤝','English for Job Interviews','Réussir son entretien d\'embauche en anglais (6 leçons)','English for job interviews'],
@@ -696,7 +697,7 @@ function lockedProg(id){
 function endCard(){
   var site=location.origin+'/';
   return '<div class="card" style="border:2px solid var(--a)"><h3>🏆 Bravo, vous avez terminé le niveau '+esc(COURSE.nom)+' !</h3>'+
-  '<p>Tu as fait toutes les leçons et tous les exercices. C\'est le moment de passer au <b>niveau '+esc(COURSE.suivant)+'</b> pour parler avec plus d\'aisance : conversations plus longues, travail, voyages, entretiens.</p>'+
+  (COURSE.suivant==='Certification'?'<p>Vous avez fait toutes les leçons et tous les exercices. Prochaine étape : <b>une certification internationale</b> (IELTS ou TOEFL) pour faire reconnaître votre niveau, pour vos études ou votre carrière à l\'étranger.</p>':'<p>Vous avez fait toutes les leçons et tous les exercices. C\'est le moment de passer au <b>niveau '+esc(COURSE.suivant)+'</b> pour parler avec plus d\'aisance : conversations plus longues, travail, voyages, entretiens.</p>')+
   '<p>Coach Winner vous accompagne en présentiel à Cocody Riviera Palmeraie ou en ligne, avec une attestation de fin de formation.</p>'+
   '<a class="btn b-p" href="./">Voir les programmes du niveau suivant</a>'+
   '<div class="row"><a class="btn b-g" href="tel:'+esc((C.telAffiche||'').replace(/\s/g,''))+'">📞 Appeler Coach Winner</a><a class="btn b-g" href="'+esc(C.facebook||site)+'" target="_blank" rel="noopener">👍 Notre page Facebook</a></div>'+
@@ -924,7 +925,7 @@ function sRead(L,b){
 }
 function sListen(L,b){
   b.innerHTML='<div class="card"><h3>🎧 Listening : '+esc(L.listening.title)+'</h3><p class="muted">Écoutez l\'audio une ou deux fois sans lire, puis répondez aux questions. Vous pouvez réécouter autant que vous voulez.</p>'+
-  '<audio controls preload="none" src="'+esc(L.audio)+'"></audio>'+
+  '<audio controls preload="none" src="'+esc(L.audio)+'" onerror="var d=document.getElementById(\'script\');if(d){d.classList.remove(\'hidden\');this.style.display=\'none\'}"></audio>'+
   '<button class="btn b-g" id="scr">📜 Voir le texte de l\'audio</button><div id="script" class="model hidden">'+esc(L.listening.script)+'</div></div>'+
   '<div class="card"><h3>Comprehension questions</h3><div id="oq"></div><div id="nx"></div></div>';
   document.getElementById('scr').onclick=function(){document.getElementById('script').classList.toggle('hidden')};
