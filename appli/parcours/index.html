@@ -111,7 +111,7 @@ function render(){
 /* la partie « quiz » est validée par un score d'au moins 6/8 */
 pct=function(n){var w=wk(n),d=PARTS.filter(function(p){return p[0]==='quiz'?w.quizPart:w[p[0]]}).length;return Math.round(100*d/PARTS.length)};
 var ok=null;try{ok=localStorage.getItem('wec_coach')}catch(e){}
-if(!ok)document.getElementById('app').innerHTML='<div class="card lock"><h2>🔒 Espace réservé au coach</h2><p class="muted">Ouvrez d\'abord l\'Espace Coach avec votre code, puis revenez ici.</p><a class="btn" style="text-decoration:none;display:block" href="/appli/student/">Entrer mon code coach</a></div>';
+if(!ok)document.getElementById('app').innerHTML='<div class="card lock"><h2>🔒 Espace réservé au coach</h2><p class="muted">Ouvrez d\'abord l\'Espace Coach avec votre code, puis revenez ici.</p><a class="btn" style="text-decoration:none;display:block" href="/appli/coach/">Entrer mon code coach</a></div>';
 else render();
 </script>
 <script src="/appli/back.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>

@@ -61,7 +61,7 @@ body.adj .own{display:none!important}
 <div class="top">
   <img src="logo.png" alt="">
   <div><b>ESPACE COACH</b><span>Suivi des étudiants · Winners' English Center</span></div>
-  <a href="/appli/parcours/" class="own" style="color:#fff;font-size:13px;margin-right:10px;white-space:nowrap">📚 Mon parcours</a>
+  <a href="/appli/parcours/" id="parc" class="own" style="display:none;color:#fff;font-size:13px;margin-right:10px;white-space:nowrap">📚 Mon parcours</a>
   <a href="#" id="out" style="display:none">Se déconnecter</a>
 </div>
 <main id="app"></main>
@@ -95,7 +95,7 @@ function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;
   api('action=coach',function(d){
     if(!d){if(DATA){render();return}login('Impossible de joindre le suivi. Vérifiez votre connexion internet.');return}
     if(!d.ok){ls('wec_coach',null);login(first?'Code incorrect.':'');return}
-    ls('wec_coach',KEY);DATA=d;ROLE=d.role||'owner';CNOM=d.coachNom||'';document.body.classList.toggle('adj',ROLE==='adjoint');document.getElementById('out').style.display='';render();
+    ls('wec_coach',KEY);DATA=d;ROLE=d.role||'owner';CNOM=d.coachNom||'';document.body.classList.toggle('adj',ROLE==='adjoint');document.getElementById('out').style.display='';document.getElementById('parc').style.display='';render();
     api('action=videos',function(v){VIDS=(v&&v.videos)||[];if(TAB==='etu')render()});
     api('action=demandes',function(v){if(v&&v.ok){DEMS=v.demandes;render()}});
     loadEx(render);
@@ -263,10 +263,10 @@ function retirerModal(s){
 }
 
 /* ---------- 📥 Demandes d'inscription ---------- */
-var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['jobs','English for Job Interviews'],['kids','English for Preschoolers (3-5 ans)'],['b1b2','Anglais B1-B2 (Intermediate)'],['c1c2','Anglais C1-C2 (Advanced)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)'],['noel','Anglais Noël (cours gratuits)'],['oral','Oral d\'anglais BEPC & BAC']];
+var PROGS=[['a1a2','Anglais A1-A2 (Beginner)'],['pro','Professional English (anglais pro)'],['jobs','English for Job Interviews'],['kids','English for Preschoolers (3-5 ans)'],['b1b2','Anglais B1-B2 (Intermediate)'],['c1c2','Anglais C1-C2 (Advanced)'],['zero','English From Zero (grand débutant)'],['fr1','Français 1 (pour anglophones)'],['fr2','Français 2 (pour anglophones)'],['noel','Anglais Noël (cours gratuits)'],['oral','Oral d\'anglais BEPC & BAC'],['primaire','Anglais du primaire (CP1-CM2)'],['college','Anglais collège et lycée (6e-Tle)'],['visa','English for Visa Interviews'],['ena','Anglais Concours ENA']];
 function payMonths(){var d=new Date(),o=[];for(var k=0;k<2;k++){var x=new Date(d.getFullYear(),d.getMonth()+k,1);o.push([x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2),x.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})])}return o}
 function payBox(s){var paid=String(s.paye||'').split(',').filter(String),day=new Date().getDate();return '<div class="own"><p style="margin-top:12px"><b>💳 Mensualité (à régler avant le 5)</b></p><p class="muted" style="margin:0 0 6px">Après le 5, si le mois n\'est pas coché « payé », l\'espace de l\'enfant se met en pause tout seul (sauf le mois de son inscription).</p><div class="row" style="flex-wrap:wrap">'+payMonths().map(function(m){var ok=paid.indexOf(m[0])>=0;return '<button class="btn tel payb" data-c="'+esc(s.code)+'" data-m="'+m[0]+'" data-v="'+(ok?'0':'1')+'" style="color:'+(ok?'var(--ok)':'var(--p)')+'">'+(ok?'✅ '+m[1]+' payé':'⬜ Marquer '+m[1]+' payé')+'</button>'}).join('')+'</div>'+(day>5&&paid.indexOf(payMonths()[0][0])<0?'<p style="color:var(--p);margin:6px 0 0"><b>⚠️ Mois en cours non payé : accès en pause (sauf si inscrit ce mois-ci).</b></p>':'')+'</div>'}
-function guessProg(t){t=String(t||'');return /No[eë]l/i.test(t)?'noel':/Zero/i.test(t)?'zero':/A1/i.test(t)?'a1a2':/B1/i.test(t)?'b1b2':/C1|C2|advanced|avanc/i.test(t)?'c1c2':/little|preschool|maternelle|3-5/i.test(t)?'kids':/interview|entretien/i.test(t)?'jobs':/pro/i.test(t)?'pro':/Français/i.test(t)?'fr1':''}
+function guessProg(t){t=String(t||'');return /No[eë]l/i.test(t)?'noel':/Zero/i.test(t)?'zero':/A1/i.test(t)?'a1a2':/B1/i.test(t)?'b1b2':/C1|C2|advanced|avanc/i.test(t)?'c1c2':/little|preschool|maternelle|3-5/i.test(t)?'kids':/visa|ambassade/i.test(t)?'visa':/ENA|concours/.test(t)?'ena':/primaire|CP1|CM2/i.test(t)?'primaire':/coll[eè]ge|lyc[eé]e/i.test(t)?'college':/interview|entretien/i.test(t)?'jobs':/pro/i.test(t)?'pro':/Français/i.test(t)?'fr1':''}
 function paneDem(P){
   if(!DEMS){P.innerHTML='<div class="card empty">⏳ Chargement des demandes…</div>';return}
   var L=F.dall?DEMS.filter(function(d){return !/^Supprim/i.test(d.statut)}):demOpen();
@@ -404,7 +404,7 @@ function paneAll(P){
 
 
 /* ---------- 📝 Examens ---------- */
-var EXPROGS={a1a2:'Anglais A1-A2',b1b2:'Anglais B1-B2',c1c2:'Anglais C1-C2',pro:'Professional English',zero:'English From Zero',fr1:'Français 1',fr2:'Français 2'}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
+var EXPROGS={a1a2:'Anglais A1-A2',b1b2:'Anglais B1-B2',c1c2:'Anglais C1-C2',pro:'Professional English',zero:'English From Zero',fr1:'Français 1',fr2:'Français 2',ena:'Anglais Concours ENA'}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
 function exOf(s){return (EXS||[]).filter(function(x){return String(x.code).toUpperCase()===String(s.code).toUpperCase()})}
 function exBox(s){
   if(!EXPROGS[s.prog])return '<p style="margin-top:12px"><b>📝 Examens</b></p><p class="muted">Les examens de ce programme arrivent bientôt.</p>';
@@ -652,7 +652,7 @@ function paneVcf(P){
   P.querySelectorAll('.dl').forEach(function(b){b.onclick=function(){var L=cible(b.dataset.c),t=vcf(L);if(!t){alert('Aucun numéro dans cette liste.');return}
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard'}));a.download='etudiants-winners-'+b.dataset.c+'.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}});
 }
-document.getElementById('out').onclick=function(e){e.preventDefault();ls('wec_coach',null);KEY='';DATA=null;this.style.display='none';login()};
+document.getElementById('out').onclick=function(e){e.preventDefault();ls('wec_coach',null);KEY='';DATA=null;this.style.display='none';document.getElementById('parc').style.display='none';login()};
 KEY=ls('wec_coach')||''; if(typeof KEY!=='string'||KEY.length<4)KEY=''; if(KEY)load(); else login();
 </script>
 <script src="/appli/back.js"></script><script src="/pdfdl.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>

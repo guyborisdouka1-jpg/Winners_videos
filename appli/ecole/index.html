@@ -88,29 +88,32 @@ function mic(box,target,libre,cles){
     r.onend=function(){b.disabled=false;b.textContent='🎤 Recommencer'};try{r.start()}catch(x){b.disabled=false}}}
 
 /* ---------- Accueil : les classes ---------- */
-function home(){
-  var h='<div class="card"><h1>🎒 L\'anglais de l\'école</h1><p style="margin:0">Du <b>CP1 à la 6e</b>, votre enfant apprend l\'anglais pas à pas, avec des images, des jeux, des exercices corrigés et le micro qui l\'écoute parler.</p></div>';
-  ['Primaire','Collège'].forEach(function(cy){h+='<div class="card"><h2>'+(cy==='Primaire'?'🧒 Primaire':'🏫 Collège')+'</h2>';
-    E.classes.filter(function(c){return c.cycle===cy}).forEach(function(c){var ok=!!E.units[c.id];
+function home(g){
+  var G={p:['Primaire','🧒 Anglais du primaire','CP1 à CM2'],c:['Collège','🏫 Anglais collège et lycée','6e à Terminale']},keys=g&&G[g]?[g]:['p','c'];
+  var h='<div class="card"><h1>'+(g==='p'?'🧒 Anglais du primaire':g==='c'?'🏫 Anglais collège et lycée':'🎒 L\'anglais de l\'école')+'</h1><p style="margin:0">'+(g==='p'?'Du <b>CP1 au CM2</b>, votre enfant apprend l\'anglais pas à pas : images, jeux, exercices corrigés et le micro qui l\'écoute parler.':g==='c'?'De la <b>6e à la Terminale</b>, l\'élève révise exactement le programme de sa classe : vocabulaire, grammaire expliquée en français, exercices corrigés et oral.':'Du <b>CP1 à la Terminale</b>, votre enfant apprend l\'anglais pas à pas, avec des images, des jeux, des exercices corrigés et le micro qui l\'écoute parler.')+'</p></div>'+decouverte();
+  keys.forEach(function(k){var cy=G[k];h+='<div class="card"><h2>'+cy[1]+' <span class="muted" style="font-size:14px">('+cy[2]+')</span></h2>';
+    E.classes.filter(function(c){return c.cycle===cy[0]}).forEach(function(c){var ok=!!E.units[c.id];
       h+='<div class="it'+(ok?'':' lock')+'" data-c="'+c.id+'"><span class="num">'+esc(c.nom)+'</span><span style="flex:1"><b>'+esc(c.titre)+'</b><br><span class="muted">'+esc(c.desc)+'</span></span><span>'+(ok?'›':'⏳')+'</span></div>'});
+    if(k==='c')['5e','4e','3e','2nde','1re','Tle'].forEach(function(n){h+='<div class="it lock"><span class="num">'+n+'</span><span style="flex:1"><b>Bientôt disponible</b><br><span class="muted">Le programme de '+n+' est en préparation.</span></span><span>⏳</span></div>'});
     h+='</div>'});
-  if(cy0())h+='<p class="muted" style="text-align:center">Leçons modèles en cours de validation par Coach Winner.</p>';
+  if(g)h+='<a class="btn b-g" href="#" style="text-decoration:none">← Toutes les classes</a>';
   app.innerHTML=h;scrollTo(0,0);
   app.querySelectorAll('[data-c]').forEach(function(x){if(E.units[x.dataset.c])x.onclick=function(){go('c/'+x.dataset.c)}})}
 function cy0(){return true}
 
 /* ---------- Une classe : unités et leçons ---------- */
 function classe(id){var c=cls(id),U=E.units[id]||[];
-  var h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p><a class="btn b-d" href="/cours/ecole/livre-'+id+'.pdf">📕 Le livre de cours (PDF à lire ou imprimer)</a></div>';
+  var A=acces(),h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p><a class="btn b-d"'+(A?' href="/cours/ecole/livre-'+id+'.pdf"':' href="#" id="lvk"')+'>📕 Le livre de cours (PDF à lire ou imprimer)'+(A?'':' 🔒')+'</a></div>'+decouverte();
   U.forEach(function(u,i){h+='<div class="card"><h2>'+u.e+' Unit '+(i+1)+' : '+esc(u.t)+' <span class="muted">('+esc(u.fr)+')</span></h2>';
-    u.lessons.forEach(function(lid,j){var L=E.lessons[lid];h+='<div class="it" data-l="'+lid+'"><span class="num">'+(PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span>'+(PR['q_'+lid]!=null?'<span class="stars">'+(PR['q_'+lid]>=4?starsOf(PR['q_'+lid]):'🔁 À revoir')+'</span>':'')+'<span>›</span></div>'});
+    u.lessons.forEach(function(lid,j){var L=E.lessons[lid];var lk=!A&&i>0;h+='<div class="it'+(lk?' lk':'')+'" data-l="'+lid+'"'+(lk?' style="opacity:.6"':'')+'><span class="num">'+(lk?'🔒':PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span>'+(PR['q_'+lid]!=null?'<span class="stars">'+(PR['q_'+lid]>=4?starsOf(PR['q_'+lid]):'🔁 À revoir')+'</span>':'')+'<span>›</span></div>'});
     h+='<p class="muted" style="margin:10px 0 0">⏳ Les unités suivantes arrivent bientôt.</p></div>'});
   var XS=Object.keys(window.ECOLE_EXAMS||{}).map(function(k){return ECOLE_EXAMS[k]}).filter(function(x){return x.cls===id});
   if(XS.length){h+='<div class="card"><h2>📝 Examens</h2><p class="muted" style="margin-top:0">3 examens dans l\'année. Le code d\'accès est donné par Coach Winner. Avec 10/20 ou plus à l\'examen final : attestation de fin d\'année.</p>'+
     XS.map(function(x){var r=PR['x_'+x.id];return '<div class="it" data-x="'+x.pid+'"><span class="num">'+(r?(r.n>=10?'✅':'📝'):'📝')+'</span><span style="flex:1"><b>'+esc(x.titre)+'</b><br><span class="muted">'+esc(x.unites)+' · en '+esc(x.mois)+(r?' · Note : <b>'+r.n+'/20</b>':'')+'</span></span><span>›</span></div>'}).join('')+'</div>'}
   h+='<button class="btn b-g" id="bk">← Toutes les classes</button>';
   app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){go('')};
-  app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){go('l/'+id+'/'+x.dataset.l)}});
+  app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){if(x.classList.contains('lk'))verrou();else go('l/'+id+'/'+x.dataset.l)}});
+  var lvk=document.getElementById('lvk');if(lvk)lvk.onclick=function(e){e.preventDefault();verrou()};
   app.querySelectorAll('[data-x]').forEach(function(x){x.onclick=function(){go('x/'+id+'/'+x.dataset.x)}})}
 
 /* ---------- Leçon primaire (CP1…) ---------- */
@@ -137,6 +140,13 @@ function kidWire(L){var box=document.getElementById('jeu'),i=0,score=0,Q=shuf(L.
 
 /* ---------- Leçon collège (6e…) ---------- */
 var SES=0;
+/* ---------- Accès : élèves inscrits (code) ou coach ; sinon l'unité 1 de chaque classe est gratuite ---------- */
+function acces(){try{if(localStorage.getItem('wec_coach'))return true;var me=JSON.parse(localStorage.getItem('wec_eleve')||'null');return !!(me&&/^(primaire|college|ecole)$/.test(me.prog||''))}catch(e){return false}}
+function libre(cid,lid){if(acces())return true;var U=E.units[cid]||[];return !!(U[0]&&U[0].lessons.indexOf(lid)>=0)}
+function decouverte(){return acces()?'':'<div class="card" style="background:#FFF6E0;border:2px solid #F2B33D"><b>👀 Version découverte</b><p style="margin:4px 0 8px">L\'<b>unité 1</b> de chaque classe est gratuite : essayez-la avec votre enfant. Le reste du programme est réservé aux élèves inscrits.</p><a class="btn b-d" href="/appli/student/" style="text-decoration:none">🔑 J\'ai un code élève</a><a class="btn b-g" href="/" style="text-decoration:none">Voir nos programmes et s\'inscrire</a></div>'}
+function verrou(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(20,22,50,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99';
+  o.innerHTML='<div class="card" style="max-width:420px;width:100%"><h2>🔒 Réservé aux élèves inscrits</h2><p>Cette partie du programme s\'ouvre avec le <b>code élève</b> que Coach Winner donne à l\'inscription. L\'unité 1 de chaque classe reste gratuite.</p><a class="btn b-d" href="/appli/student/" style="text-decoration:none">🔑 Entrer mon code élève</a><a class="btn b-g" href="/" style="text-decoration:none">Voir nos programmes et s\'inscrire</a><button class="btn b-g" type="button">Fermer</button></div>';
+  o.querySelector('button').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
 function college(cid,lid,L){var c=cls(cid);
   var P=pos(cid,lid);var h=lvl(c,P[0],P[1])+'<div class="card"><span class="step">'+esc(L.skill)+'</span><h1>Lesson '+P[1]+' : '+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
    '<div class="card"><h2>📍 Learning context <span class="muted">· Situation d\'apprentissage</span></h2><div class="ctx">'+esc(L.contexte)+'</div>'+
@@ -261,6 +271,7 @@ function attest(c,x,r){var w=window.open('','_blank');if(!w){alert('Autorisez le
   w.document.write('<html><head><meta charset="utf-8"><title>Attestation</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Georgia,serif;text-align:center;color:#1d1d2b}.f{border:10px double #2F3480;padding:16mm 14mm;height:150mm}h1{color:#2F3480;font-size:38px;margin:8px 0}.n{font-size:34px;color:#B83A35;margin:14px 0;font-weight:bold}.g{color:#B89020;font-weight:bold;letter-spacing:2px}</style></head><body><div class="f"><img src="/img/icon-192.png" style="width:80px"><div class="g">WINNERS\' ENGLISH CENTER</div><h1>Attestation de fin d\'année</h1><p style="font-size:18px">Nous certifions que</p><div class="n">'+esc(r.nom)+'</div><p style="font-size:18px">a suivi le programme d\'anglais <b>'+esc(c.nom)+' · '+esc(c.titre)+'</b><br>et réussi l\'examen final avec la note de <b>'+r.n+'/20</b> (mention <b>'+esc(mention(r.n))+'</b>).</p><p style="margin-top:22px">Fait à Abidjan, le '+esc(r.d)+'</p><p style="margin-top:20px"><b>Coach Winner</b><br>Guy Boris Douka · CEO, Winners\' English Center</p></div><script>setTimeout(function(){print()},600)<\/script></body></html>');w.document.close()}
 
 function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
+  if(!libre(cid,lid)){go('c/'+cid);setTimeout(verrou,50);return}
   var h=L.type==='kid'?kid(cid,lid,L):college(cid,lid,L);
   h+='<div id="end"></div>';app.innerHTML=h;scrollTo(0,0);
   var end=document.getElementById('end');
@@ -270,7 +281,7 @@ function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
     function showS(i){SES=i;app.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.s===i)});sb.innerHTML=sesHtml(L.sessions[i],i)+(i<L.sessions.length-1?'<button class="btn b-d" id="nx">Session '+(i+2)+' →</button>':'');exoWire(sb,L.sessions[i],i);var nx=document.getElementById('nx');if(nx)nx.onclick=function(){showS(i+1);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};end.style.display=i===L.sessions.length-1?'':'none'}
     app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showS(+t.dataset.s)}});SES=0;showS(0);endW()}}
 
-function route(){var h=location.hash.slice(1).split('/');if(h[0]==='x'&&h[2])exam(h[1],h[2]);else if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else home()}
+function route(){var h=location.hash.slice(1).split('/');if(h[0]==='x'&&h[2])exam(h[1],h[2]);else if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else if(h[0]==='g')home(h[1]);else home()}
 window.onhashchange=route;route();setTimeout(xSend,1500);
 })();
 </script>

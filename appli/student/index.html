@@ -111,7 +111,7 @@ function lname(L){if(COURSE&&COURSE.id==='noel')return 'Cours '+L.lesson;if(isZ(
 
 /* ---------- Progression ---------- */
 function pkey(){return 'wec_prog_'+norm(ME.code)+(ME.coach?'_'+window.PID:'')}
-function save(){P.last=Date.now();ls(pkey(),P)}
+function save(){if(ME&&ME.visite)return;P.last=Date.now();ls(pkey(),P)}
 function lp(id){P.l[id]=P.l[id]||{s:{},sc:{}};return P.l[id]}
 function stepsDone(id){var x=P.l[id];return x?ST(byId(id)).filter(function(s){return x.s[s[0]]}).length:0}
 function markStep(L,step,score){
@@ -120,7 +120,7 @@ function markStep(L,step,score){
   if(first){toast('✅ Étape terminée : '+SL[step].replace(/^\S+ /,''));send({etape:step,lecon:lname(L),score:score?score[0]+' sur '+score[1]:''})}
 }
 function send(o){
-  var url=C.suiviURL; if(!url||ME.coach)return;
+  var url=C.suiviURL; if(!url||ME.coach||ME.visite)return;
   o.type=o.type||'suivi';o.code=ME.code;o.nom=(P.profil&&P.profil.nom)||ME.nom;o.programme=COURSE.nom;o.email=(P.profil&&P.profil.email)||ME.email||'';o.date=new Date().toISOString();
   o.avancement=Math.round(100*totalDone()/nSteps())+'%';
   try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}
@@ -166,7 +166,9 @@ function check(code,fresh){
 }
 function enter(me){
   if(me.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/kids/';return}
-  var pid=/^(a1a2|b1b2|c1c2|fr1|fr2|zero|pro|jobs|noel)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
+  if(me.prog==='oral'&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/oral/';return}
+  if(/^(primaire|college|ecole)$/.test(me.prog)&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/ecole/#g/'+(me.prog==='primaire'?'p':me.prog==='college'?'c':'');return}
+  var pid=/^(a1a2|b1b2|c1c2|fr1|fr2|zero|pro|jobs|noel|ena|visa)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de votre cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=7';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   if(window.__g!==me.code){window.__g=me.code;return gate(me,function(){enter(me)})}
   ME=me; COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
@@ -237,7 +239,7 @@ function upVideo(L,file){
   rd.readAsDataURL(file);
 }
 var VIDS=null;
-function getVideos(cb){if(!C.suiviURL||ME.coach)return cb([]);var n='vl'+Date.now(),s=document.createElement('script');window[n]=function(d){delete window[n];s.remove();VIDS=(d&&d.videos)||[];cb(VIDS)};s.onerror=function(){cb(VIDS||[])};s.src=C.suiviURL+'?action=videos&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s)}
+function getVideos(cb){if(!C.suiviURL||ME.coach||ME.visite)return cb([]);var n='vl'+Date.now(),s=document.createElement('script');window[n]=function(d){delete window[n];s.remove();VIDS=(d&&d.videos)||[];cb(VIDS)};s.onerror=function(){cb(VIDS||[])};s.src=C.suiviURL+'?action=videos&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s)}
 function vidHTML(v){return '<div class="vid"><p><b>🎬 '+esc(v.lecon)+'</b><br><small class="muted">'+esc(v.date)+'</small></p><button class="btn b-g vp" data-id="'+esc(v.id)+'">▶ '+(isFR()?'Watch':'Regarder')+'</button><div class="vf"></div></div>'}
 function wireVids(root){root.querySelectorAll('.vp').forEach(function(b){b.onclick=function(){b.nextElementSibling.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.dataset.id+'/preview" allow="autoplay" allowfullscreen></iframe>';b.remove()}})}
 function listVideos(L){var el=document.getElementById('vlist');if(!el)return;getVideos(function(v){var mine=v.filter(function(x){return x.lecon.indexOf(lname(L)+' –')===0});if(mine.length&&!(P.vid&&P.vid[L.id])){P.vid=P.vid||{};P.vid[L.id]=1;save()}el.innerHTML=mine.map(vidHTML).join('');wireVids(el)})}
@@ -349,11 +351,12 @@ function micTeaser(L){var E=isFR(),d=P.mic&&P.mic[L.id];return '<div class="card
 /* ---------- 📝 Examens (mois 1, mois 2, final) et attestation ---------- */
 var EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXL=null;
 function exData(cb){if((window.EXAMS||{})[window.PID])return cb(window.EXAMS[window.PID]);var sc=document.createElement('script');sc.src='cours/'+window.PID+'/exams.js?v=3';sc.onload=function(){cb((window.EXAMS||{})[window.PID]||null)};sc.onerror=function(){cb(null)};document.head.appendChild(sc)}
-function exList(cb){if(!C.suiviURL||ME.coach)return cb([]);var n='ex'+Date.now(),s=document.createElement('script'),fin=false;window[n]=function(d){fin=true;delete window[n];s.remove();EXL=(d&&d.exams)||[];cb(EXL)};s.onerror=function(){if(!fin){fin=true;cb(EXL||[])}};s.src=C.suiviURL+'?action=exams&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!fin){fin=true;cb(EXL||[])}},15000)}
+function exList(cb){if(!C.suiviURL||ME.coach||ME.visite)return cb([]);var n='ex'+Date.now(),s=document.createElement('script'),fin=false;window[n]=function(d){fin=true;delete window[n];s.remove();EXL=(d&&d.exams)||[];cb(EXL)};s.onerror=function(){if(!fin){fin=true;cb(EXL||[])}};s.src=C.suiviURL+'?action=exams&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!fin){fin=true;cb(EXL||[])}},15000)}
 function fmtN(n){return String(Math.round(n*10)/10).replace('.',',')}
 function examsCard(){
   var el=document.getElementById('exc');if(!el)return;
   exData(function(D){if(!D){el.style.display='none';return}
+    if(ME.visite){el.style.display='';el.innerHTML='<h3>📝 Les examens du programme</h3><p class="muted">'+(['m1','m2','final'].filter(function(k){return D[k]}).length)+' examens chronométrés, corrigés automatiquement, avec une note sur 20. À l\'examen final, avec 10/20 ou plus : attestation Winners\' English Center.</p>'+['m1','m2','final'].filter(function(k){return D[k]}).map(function(k){return '<div class="rem"><b>🔒 '+esc(D[k].titre)+'</b>'+esc(D[k].sous)+' · '+D[k].duree+' min</div>'}).join('');return}
     if(ME.coach){el.style.display='';el.innerHTML='<h3>📝 Examens (aperçu coach)</h3><p class="muted">Faites l\'examen comme un étudiant : rien n\'est enregistré.</p>'+['m1','m2','final'].filter(function(k){return D[k]}).map(function(k){return '<button class="btn b-g exgo" data-k="'+k+'">'+EXN[k]+' →</button>'}).join('');
       el.querySelectorAll('.exgo').forEach(function(b){b.onclick=function(){examIntro(b.dataset.k)}});return}
     exList(function(L){el.style.display='';var E=isFR(),by={};L.forEach(function(x){by[x.ex]=x});
@@ -635,15 +638,16 @@ function home(){
   window.__dw=null;
   var tot=nSteps(), dn=totalDone(), pc=Math.round(100*dn/tot), nx=nextStep();
   var lessonsDone=COURSE.lessons.filter(function(L){return stepsDone(L.id)===ST(L).length}).length;
-  var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+esc((P.profil&&P.profil.nom)||ME.nom)+' 👋</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
+  var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+(ME.visite?'Bienvenue 👋':esc((P.profil&&P.profil.nom)||ME.nom)+' 👋')+'</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
     '<button class="btn b-a" id="cj" style="background:#fff;color:var(--d)">📚 '+(isFR()?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</button>'+(nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur votre téléphone, à télécharger ou à imprimer quand vous voulez.':'À lire sur votre téléphone ou à télécharger quand vous voulez.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
+  if(ME.visite)h+=visiteCard();
   h+='<div class="card" id="exc" style="display:none;border:2px solid var(--a)"></div>';
   var CJ=P.cj&&COURSE.lessons.filter(function(L){return L.id===P.cj.id})[0];
   if(CJ){var dd=dwDone(CJ).filter(Boolean).length;if(dd<4)h+='<div class="card" style="border:2px solid var(--a)"><h3>📌 '+(isFR()?'My work for today':'Mon travail du jour')+'</h3><p>'+esc(lname(CJ))+' — '+esc(CJ.title)+'</p><div class="bar2"><i style="width:'+(25*dd)+'%"></i></div><p class="muted">'+dd+' / 4</p><button class="btn b-d" id="cjo">'+(isFR()?'Continue →':'Continuer →')+'</button></div>'}
-  var r=ME.coach?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
-  if(!ME.coach&&!P.vcf)h+='<div class="card"><h3>📲 '+(isFR()?'Save Coach Winner\'s number':'Enregistrez le numéro de Coach Winner')+'</h3><p class="muted" style="margin:0">'+(isFR()?'To receive his messages and the group news on WhatsApp.':'Pour recevoir ses messages et les nouvelles des étudiants sur WhatsApp.')+'</p><button class="btn b-g" id="vcf">📇 '+(isFR()?'Save the number':'Enregistrer le numéro')+'</button></div>';
-  if(ME.coach||!/^(noel|kids)$/.test(ME.prog||''))h+='<a class="card" href="appli/challenge/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border:2px solid var(--a)"><span style="font-size:30px">🎧</span><span style="flex:1"><b style="display:block">90 Listening Challenge</b><span class="muted">'+(ME.coach?'Aperçu coach : Day 1 à 18 prêts':'Inclus dans votre formation · 1 audio par jour')+'</span></span><b>→</b></a>';
+  var r=ME.coach||ME.visite?'':reminders(); if(r)h+='<div class="card"><h3>🔔 Mes rappels</h3>'+r+'</div>';
+  if(!ME.coach&&!ME.visite&&!P.vcf)h+='<div class="card"><h3>📲 '+(isFR()?'Save Coach Winner\'s number':'Enregistrez le numéro de Coach Winner')+'</h3><p class="muted" style="margin:0">'+(isFR()?'To receive his messages and the group news on WhatsApp.':'Pour recevoir ses messages et les nouvelles des étudiants sur WhatsApp.')+'</p><button class="btn b-g" id="vcf">📇 '+(isFR()?'Save the number':'Enregistrer le numéro')+'</button></div>';
+  if(!ME.visite&&(ME.coach||!/^(noel|kids)$/.test(ME.prog||'')))h+='<a class="card" href="appli/challenge/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border:2px solid var(--a)"><span style="font-size:30px">🎧</span><span style="flex:1"><b style="display:block">90 Listening Challenge</b><span class="muted">'+(ME.coach?'Aperçu coach : Day 1 à 18 prêts':'Inclus dans votre formation · 1 audio par jour')+'</span></span><b>→</b></a>';
   if(window.PID==='noel'&&window.NOEL){var NC=window.NOEL.cours[0];h+='<a class="card" href="appli/noel/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border:2px solid var(--a)"><span style="font-size:30px">🎯</span><span style="flex:1"><b style="display:block">Testez vos lacunes</b><span class="muted">Le mini-test du cours : 6 questions pièges</span></span><b>→</b></a><div class="card hero"><h3>🚀 Cohorte de janvier · '+esc(window.NOEL.cohorte)+'</h3><p style="opacity:.9">Dans notre local de Cocody Riviera Palmeraie, vous allez :</p><ul style="margin:6px 0 0;padding-left:20px">'+window.NOEL.cohorteList.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="btn b-a" href="site/cours-anglais-adultes/">Découvrir le programme</a></div>'}
   if(window.wecOfflineCard)h+=wecOfflineCard('wof');
   h+=progCard();
@@ -656,37 +660,52 @@ function home(){
     var NS=ST(L).length,n=stepsDone(L.id),ic=n===NS?'✅':n?'🟡':'⚪';
     h+='<button class="les" data-i="'+i+'"><span class="ic">'+ic+'</span><span style="flex:1">'+(isZ()?lname(L):'Lesson '+L.lesson)+' — '+esc(L.title)+'<small>'+n+'/'+NS+' étapes</small><span class="bar2"><i style="width:'+Math.round(100*n/NS)+'%"></i></span></span></button>';
   });
-  h+='</div></div><button class="btn b-g" id="out">Se déconnecter</button>';
+  h+='</div></div>'+(ME.visite?'<a class="btn b-g vok" id="out" href="/appli/" style="display:block;text-align:center;text-decoration:none">← Tous les programmes</a>':'<button class="btn b-g" id="out">Se déconnecter</button>');
   APP.innerHTML=h; window.scrollTo(0,0);
   document.getElementById('mi').onclick=function(e){e.preventDefault();profil(false)};
   var vb=document.getElementById('vcf');if(vb)vb.onclick=function(){coachVcf();toast(isFR()?'📇 Open the file to add the contact':'📇 Ouvrez le fichier pour ajouter le contact');setTimeout(home,1500)};
-  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(el.dataset.p==='kids'&&ME.coach){location.href='/appli/kids/'}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
+  APP.querySelectorAll('.prog').forEach(function(el){el.onclick=function(){var pp=PROGS_ALL.filter(function(x){return x[0]===el.dataset.p})[0];if(el.dataset.p!==window.PID&&pp&&pp[5]){location.href=pp[5];return}if(ME.visite){if(el.dataset.p!==window.PID)location.href='/appli/student/?voir='+el.dataset.p;return}if(el.dataset.p===window.PID){var c=document.getElementById('cont');(c||APP.querySelector('.les')).scrollIntoView({behavior:'smooth',block:'center'})}else if(el.dataset.p==='kids'&&ME.coach){location.href='/appli/kids/'}else if(ME.coach){var m={};for(var k in ME)m[k]=ME[k];m.prog=el.dataset.p;enter(m);window.scrollTo(0,0)}else lockedProg(el.dataset.p)}});
   if(nx)document.getElementById('cont').onclick=function(){lesson(nx.L,nx.s)};
   document.getElementById('cj').onclick=coursDuJour;
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
   examsCard();myVideosCard();
   if(window.wecOfflineWire){var OF=[];COURSE.lessons.forEach(function(L){if(L.audio)OF.push(L.audio)});OF.push('cours/'+window.PID+'/livre.pdf');if(GRAM[window.PID])OF.push('cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1');wecOfflineWire('wof',OF)}
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
-  document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
+  if(!ME.visite)document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');login()}};
+  else if(!APP.__vl){APP.__vl=1;APP.addEventListener('click',function(e){if(!ME||!ME.visite)return;var t=e.target.closest('a,button,.les,.rem,input');if(!t||t.closest('.vok')||t.closest('.prog'))return;e.preventDefault();e.stopPropagation();visiteLock()},true)}
 }
-var GRAM={noel:'debutant',zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',c1c2:'intermediaire',pro:'intermediaire',jobs:'intermediaire'};
+var GRAM={noel:'debutant',zero:'debutant',a1a2:'debutant',b1b2:'intermediaire',c1c2:'intermediaire',pro:'intermediaire',jobs:'intermediaire',visa:'debutant',ena:'intermediaire'};
 var PROGS_ALL=[
+  ['kids','🦜','English for Preschoolers','Enfants de 3 à 5 ans : vidéos animées, chants et jeux','English for preschoolers (3-5)','/appli/kids/?decouverte'],
+  ['primaire','🧒','Anglais du primaire','CP1 à CM2 : leçons en images, jeux, exercices et oral','Primary school English (CP1-CM2)','/appli/ecole/#g/p'],
+  ['college','🏫','Anglais collège et lycée','6e à Terminale : le programme de la classe, expliqué en français','Secondary school English','/appli/ecole/#g/c'],
+  ['oral','🎤','Oral d\'anglais BEPC & BAC','Préparer l\'oral d\'anglais de 3e et de Terminale','English oral exam (BEPC & BAC)','/appli/oral/'],
   ['zero','🌱','English From Zero','Grand débutant : partir de zéro, avec la prononciation écrite en français','Complete beginner English'],
   ['a1a2','🇬🇧','Anglais A1-A2','Débutant : se présenter, parler du quotidien, voyager','Beginner English (A1-A2)'],
   ['b1b2','🚀','Anglais B1-B2','Intermédiaire : parler avec aisance, travail et études','Intermediate English (B1-B2)'],
   ['c1c2','🏆','Anglais C1-C2','Avancé : négocier, convaincre, rédiger et s\'exprimer comme un natif','Advanced English (C1-C2)'],
   ['pro','💼','Professional English','Anglais professionnel : réunions, emails, entretiens','Business English'],
-  ['kids','🦜','English for Preschoolers','Enfants de 3 à 5 ans : vidéos animées, chants et jeux','English for preschoolers (3-5)'],
   ['jobs','🤝','English for Job Interviews','Réussir son entretien d\'embauche en anglais (6 leçons)','English for job interviews'],
+  ['visa','🛂','English for Visa Interviews','Réussir son entretien de visa à l\'ambassade (6 leçons)','English for visa interviews'],
+  ['ena','🏛️','Anglais Concours ENA','Préparer le QCM d\'anglais de la présélection (8 leçons + concours blanc)','English for the ENA entrance exam'],
   ['fr1','🇫🇷','French 1','Français pour anglophones, niveau 1','French for English speakers, level 1'],
   ['fr2','🇫🇷','French 2','Français pour anglophones, niveau 2','French for English speakers, level 2'],
-  ['noel','🎄','Anglais Noël','6 cours gratuits, spécial débutants','Christmas English (free)']];
+  ['noel','🎄','Anglais Noël','6 cours gratuits, spécial débutants','Christmas English (free)'],
+  ['challenge','🎧','90 Listening Challenge','Un audio par jour pendant 90 jours','90-day listening challenge','/appli/challenge/']];
+var VOIR_OK=/^(zero|a1a2|b1b2|c1c2|pro|jobs|visa|ena|fr1|fr2|noel)$/;
 function progCard(){
-  var E=isFR(), h='<div class="card"'+(ME.coach?' style="border:2px solid var(--a)"':'')+'><h3>'+(ME.coach?'🧑‍🏫 Mode Coach : tous les programmes':E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(ME.coach?'Touchez un programme pour l\'ouvrir et le vérifier.':E?'Your programme is open. To join another one, contact Coach Winner.':'Votre programme est ouvert. Pour suivre un autre programme, contactez Coach Winner.')+'</p>';
+  var E=isFR(), h='<div class="card"'+(ME.coach?' style="border:2px solid var(--a)"':'')+'><h3>'+(ME.coach?'🧑‍🏫 Mode Coach : tous les programmes':ME.visite?'🎓 Tous les programmes Winners':E?'🎓 Our programmes':'🎓 Les programmes Winners')+'</h3><p class="muted">'+(ME.coach?'Touchez un programme pour l\'ouvrir et le vérifier.':ME.visite?'Du plus petit au plus grand. Touchez un programme pour le découvrir.':E?'Your programme is open. To join another one, contact Coach Winner.':'Votre programme est ouvert. Pour suivre un autre programme, contactez Coach Winner.')+'</p>';
   PROGS_ALL.forEach(function(p){var mine=p[0]===window.PID;
-    h+='<div class="prog'+(mine?' mine':'')+'" data-p="'+p[0]+'"><span class="pi">'+p[1]+'</span><span style="flex:1"><b>'+esc(p[2])+'</b><small>'+esc(E?p[4]:p[3])+'</small></span><span class="pt">'+(mine?(ME.coach?'👁️ Ouvert':E?'✅ My programme':'✅ Mon programme'):(ME.coach?'Ouvrir →':'🔒'))+'</span></div>';});
+    h+='<div class="prog'+(mine?' mine':'')+'" data-p="'+p[0]+'"><span class="pi">'+p[1]+'</span><span style="flex:1"><b>'+esc(p[2])+'</b><small>'+esc(E?p[4]:p[3])+'</small></span><span class="pt">'+(mine?(ME.coach||ME.visite?'👁️ Ouvert':E?'✅ My programme':'✅ Mon programme'):(ME.coach?'Ouvrir →':ME.visite?'Voir →':(p[5]?'Voir →':'🔒')))+'</span></div>';});
   return h+'</div>';
 }
+function visiteCard(){return '<div class="card vok" style="background:#FFF6E0;border:2px solid #F2B33D"><b>👀 Mode découverte</b><p style="margin:4px 0 8px">Vous voyez le programme <b>'+esc(COURSE.nom)+'</b> : ses leçons et ses examens. Les leçons, les audios, les exercices et les examens sont <b>réservés aux étudiants inscrits</b>.</p><a class="btn b-d" href="/appli/student/" style="display:block;text-align:center;text-decoration:none">🔑 J\'ai un code élève</a><a class="btn b-g" href="/#programmes" style="display:block;text-align:center;text-decoration:none">Voir nos programmes et s\'inscrire</a></div>'}
+function visiteLock(){var o=document.createElement('div');o.className='zmod';
+  o.innerHTML='<div class="card" style="max-width:420px;width:100%"><h3>🔒 Réservé aux étudiants inscrits</h3><p>Pour entrer dans les leçons, les audios, les exercices et les examens de <b>'+esc(COURSE.nom)+'</b>, il faut le <b>code élève</b> que Coach Winner donne à l\'inscription.</p><a class="btn b-d" href="/appli/student/" style="display:block;text-align:center;text-decoration:none">🔑 Entrer mon code élève</a><a class="btn b-g" href="/#programmes" style="display:block;text-align:center;text-decoration:none">Voir nos programmes et s\'inscrire</a><button class="btn b-g" type="button">Fermer</button></div>';
+  o.querySelector('button').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
+function visite(id){
+  if(!(window.COURS||{})[id]){APP.innerHTML='<div class="card"><p>Chargement du programme…</p></div>';var sc=document.createElement('script');sc.src='cours/'+id+'/data.js?v=7';sc.onload=function(){visite(id)};sc.onerror=function(){login()};document.head.appendChild(sc);return}
+  window.PID=id;ME={code:'VISITE',nom:'',prog:id,visite:true};COURSE=window.COURS[id];STEPS=isFR()?STEPS_FR:STEPS_EN;XS=isFR()?XS_FR:XS_EN;P={l:{},first:Date.now(),profil:{nom:''},welcomed:1,ps:1};home()}
 function lockedProg(id){
   var p=PROGS_ALL.filter(function(x){return x[0]===id})[0], E=isFR(), tel=(C.telAffiche||'').replace(/\s/g,'');
   var o=document.createElement('div');o.className='zmod';
@@ -1215,8 +1234,10 @@ var _trBusy=false;
 new MutationObserver(function(){if(_trBusy||!isFR())return;_trBusy=true;try{translateDom(document.body);document.documentElement.lang='en'}finally{_trBusy=false}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* ---------- Démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
-var me=ls('wec_eleve'), qc=(location.search.match(/[?&]code=([^&]+)/)||[])[1];
-if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',location.pathname)}catch(e){}
+var me=ls('wec_eleve'), qc=(location.search.match(/[?&]code=([^&]+)/)||[])[1], vo=(location.search.match(/[?&]voir=([a-z0-9]+)/)||[])[1];
+if(vo&&VOIR_OK.test(vo))visite(vo);
+else if(vo&&PROGS_ALL.some(function(x){return x[0]===vo&&x[5]}))location.replace(PROGS_ALL.filter(function(x){return x[0]===vo})[0][5]);
+else if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',location.pathname)}catch(e){}
   if(!me||norm(me.code)!==qc){login();document.getElementById('code').value=qc;check(qc)} else enter(me);}
 else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}if(ck){login();document.getElementById('code').value='WEC-COACH';check('WEC-COACH')}else login();}
 })();
