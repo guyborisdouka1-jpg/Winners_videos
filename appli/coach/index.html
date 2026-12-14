@@ -224,7 +224,7 @@ function paneEtu(P){
       '<p style="margin-top:10px"><b>🎬 Vidéos de speaking ('+mv.length+')</b></p>'+(mv.length?mv.map(function(v){return '<div class="act"><b>'+esc(v.lecon)+'</b> · '+esc(v.date)+'<div class="row"><a href="#" class="btn tel vp" data-id="'+esc(v.id)+'">▶ Regarder</a><a href="#" class="btn tel vdel own" data-id="'+esc(v.id)+'" style="color:var(--p)">🗑️ Supprimer</a></div><div class="vf"></div></div>'}).join(''):'<p class="muted">Aucune vidéo déposée.</p>')+
       '<div class="shw own" data-i="'+i+'"></div>'+
       exBox(s)+
-      (s.prog==='kids'?payBox(s):'')+
+      (/^(kids|primaire|college)$/.test(s.prog)?payBox(s):'')+
       '<div class="own"><p style="margin-top:12px"><b>⚙️ Accès</b></p><div class="row" style="flex-wrap:wrap"><button class="btn tel acc" data-c="'+esc(s.code)+'" data-v="'+(s.acces==='non'?'oui':'non')+'" style="color:'+(s.acces==='non'?'var(--ok)':'var(--p)')+'">'+(s.acces==='non'?'✅ Rouvrir son accès':'🚫 Bloquer (ex. : n\'a pas payé)')+'</button><button class="btn tel webb" data-c="'+esc(s.code)+'" data-v="'+(/^oui/i.test(s.web)?'non':'oui')+'">'+(/^oui/i.test(s.web)?'📱 Exiger l\'appli':'🌐 Autoriser sans l\'appli')+'</button></div>'+
       '<button class="btn tel ret" data-i="'+i+'" style="color:var(--p);margin-top:8px">🚪 Retirer l\'étudiant (n\'est plus étudiant)</button></div>'+
       '<p style="margin-top:10px"><b>Dernières activités</b></p>'+(acts.length?acts.map(function(a){return'<div class="act">'+esc(a[0])+' · '+esc(a[4])+' · '+esc(ET[a[5]]||a[5])+(a[6]?' · <b>'+esc(a[6])+'</b>':'')+(a[8]?'<div class="t">'+esc(a[8])+'</div>':'')+'</div>'}).join(''):'<p class="muted">Aucune activité pour l\'instant.</p>')+'</div></div>';
