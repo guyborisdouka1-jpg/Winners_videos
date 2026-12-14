@@ -89,7 +89,7 @@ function login(msg){
   APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé aux coachs de Winners\' English Center. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
-function load(first){CLUB=null;PARS=null;
+function load(first){CLUB=null;PARS=null;ECO=null;
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
   if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
   api('action=coach',function(d){
@@ -126,14 +126,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   else{e.preventDefault();try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}var dl=document.createElement('a');dl.href=PH;dl.download='winners.jpg';document.body.appendChild(dl);dl.click();dl.remove();
     alert('Cet appareil ne peut pas joindre la photo automatiquement (faites-le depuis votre téléphone).\nLa photo vient d\'être téléchargée et le texte copié : la discussion WhatsApp va s\'ouvrir, ajoutez-y la photo puis collez le texte.');window.open(a.href,'_blank')}},true);
 function render(){setTimeout(photoWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
-  if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'});if(TAB!=='etu'&&TAB!=='exa')TAB='etu'}
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'||t[0]==='eco'});if(TAB!=='etu'&&TAB!=='exa'&&TAB!=='eco')TAB='etu'}
   var h=photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,par:paneParents,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,eco:paneEcole,par:paneParents,adj:paneAdj})[TAB](P);
 }
 
 
@@ -475,6 +475,37 @@ function paneExa(P){
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
 function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+/* ---------- 🎒 Examens de l'anglais de l'école (CP1 à 6e) ---------- */
+var ECO=null,EF={cl:'',ex:'',st:'',q:''};
+var ECO_CL=['CP1','CP2','CE1','CE2','CM1','CM2','6e'],ECO_EXS=['Examen du 1er trimestre','Examen du 2e trimestre','Examen final'];
+function ecoN(x){return parseFloat(String(x.note).replace(',','.'))||0}
+function ecoFr(n){return String(Math.round(n*10)/10).replace('.',',')}
+function ecoMsg(x){var n=ecoN(x),ok=n>=10,ex=String(x.exam).charAt(0).toLowerCase()+String(x.exam).slice(1);
+  return 'Bonjour, c\'est Coach Winner 👋\n\nJ\'ai bien reçu le résultat '+(/^[aeiouyhéèêâîôû]/i.test(x.nom)?'d\'':'de ')+x.nom+' à l\''+ex+' d\'anglais ('+x.classe+') : '+ecoFr(n)+'/20'+(ok?' · mention '+x.mention+'. Bravo à '+x.nom+' ! 🎉':'.')+'\n\n'+
+  (ok?'Pour garder ce bon niveau, continuez les leçons et les petits quiz chaque semaine dans l\'application.':'Pas d\'inquiétude : en reprenant les leçons et les petits quiz, '+x.nom+' pourra repasser l\'examen et le réussir. Je peux aussi l\'accompagner.')+
+  '\n\nSi vous voulez que votre enfant prenne vraiment de l\'avance en anglais, je propose des cours en petit groupe à Cocody Riviera Palmeraie, à domicile ou en ligne.\n👉 https://winnersenglishcenter.com/'}
+function ecoRows(){return (ECO&&ECO.res||[]).filter(function(x){var t=(x.nom+' '+x.tel+' '+x.email).toLowerCase();return (!EF.cl||x.classe===EF.cl)&&(!EF.ex||x.exam===EF.ex)&&(!EF.st||x.statut===EF.st)&&(!EF.q||t.indexOf(EF.q.toLowerCase())>=0)}).slice().reverse()}
+function paneEcole(P){
+  if(!ECO){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement des résultats…</p></div>';api('action=ecoleliste',function(d){if(d&&d.ok){ECO=d;render()}else P.innerHTML='<div class="card">Impossible de charger les résultats. Touchez « Actualiser ».</div>'});return}
+  var A=ECO.res,R=ecoRows(),avg=function(L){return L.length?ecoFr(L.reduce(function(a,x){return a+ecoN(x)},0)/L.length):'—'},pass=function(L){return L.length?Math.round(100*L.filter(function(x){return ecoN(x)>=10}).length/L.length)+' %':'—'};
+  var h='<div class="card"><h2>🎒 L\'anglais de l\'école · résultats d\'examens</h2><p class="muted">Les examens passés dans l\'appli <b>winnersenglishcenter.com/appli/ecole/</b> (CP1 à 6e) arrivent ici automatiquement. Le parent reçoit aussi le résultat par email s\'il l\'a donné.</p>'+
+    '<p style="margin:6px 0">📝 <b>'+A.length+'</b> examen(s) · 🆕 <b>'+A.filter(function(x){return x.statut==='nouveau'}).length+'</b> nouveau(x) · 📊 moyenne <b>'+avg(A)+'/20</b> · ✅ réussite <b>'+pass(A)+'</b></p>';
+  var cls=ECO_CL.filter(function(c){return A.some(function(x){return x.classe===c})});
+  if(cls.length)h+='<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px"><tr style="text-align:left"><th>Classe</th><th>Examens</th><th>Moyenne</th><th>Réussite</th></tr>'+cls.map(function(c){var L=A.filter(function(x){return x.classe===c});return '<tr style="border-top:1px solid var(--line)"><td><b>'+c+'</b></td><td>'+L.length+'</td><td>'+avg(L)+'</td><td>'+pass(L)+'</td></tr>'}).join('')+'</table>';
+  h+='</div><div class="card"><h3>🔎 Trier</h3><select id="ecl"><option value="">Toutes les classes</option>'+ECO_CL.map(function(c){return '<option'+(EF.cl===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+
+    '<select id="eex" style="margin-top:8px"><option value="">Tous les examens</option>'+ECO_EXS.map(function(c){return '<option'+(EF.ex===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select>'+
+    '<select id="est" style="margin-top:8px">'+[['','Tous'],['nouveau','🆕 Nouveaux'],['vu','👀 Déjà vus']].map(function(o){return '<option value="'+o[0]+'"'+(EF.st===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select><input id="eq" placeholder="Rechercher un élève, un numéro…" style="margin-top:8px" value="'+esc(EF.q)+'"></div>';
+  h+='<div class="card"><h3>👥 Résultats ('+R.length+')</h3>'+(R.length?R.map(function(x){var n=ecoN(x),col=n>=14?'#1f9d55':n>=10?'#2F3480':'#c0392b';
+    return '<div style="border-bottom:1px dashed var(--line);padding:9px 0">'+(x.statut==='nouveau'?'<span style="background:#F2B33D;color:#1d1d2b;border-radius:8px;padding:1px 7px;font-size:11.5px;font-weight:700">NOUVEAU</span> ':'')+'<b>'+esc(x.nom)+'</b> <span class="muted" style="font-size:12.5px">· '+esc(x.classe)+' · '+esc(x.exam)+' · '+esc(String(x.date).slice(0,16))+'</span><br>'+
+      '<span style="font-size:17px;font-weight:800;color:'+col+'">'+esc(ecoFr(n))+' / 20</span> <span style="color:'+col+';font-weight:700">'+esc(x.mention)+'</span>'+(x.detail?'<br><span class="muted" style="font-size:12.5px">'+esc(x.detail)+'</span>':'')+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'+(wa(x.tel)?'<a class="mini wa" target="_blank" rel="noopener" href="'+waLink(x.tel,ecoMsg(x))+'">💬 '+esc(x.tel)+'</a>':'')+
+      (x.email?'<a class="mini" href="mailto:'+esc(x.email)+'?subject='+encodeURIComponent('Résultat d\'anglais de '+x.nom)+'&body='+encodeURIComponent(ecoMsg(x))+'">📧 '+esc(x.email)+'</a>':'')+
+      (x.statut==='nouveau'?'<button class="mini est2" data-r="'+x.r+'" data-s="vu">👀 Marquer comme vu</button>':'')+(ROLE!=='adjoint'?'<button class="mini est2" data-r="'+x.r+'" data-s="supprimé">🗑️ Retirer</button>':'')+'</div></div>'}).join(''):'<p class="muted">Aucun résultat pour l\'instant. Donnez le code d\'examen aux élèves au bon moment : leurs résultats arriveront ici.</p>')+'</div>';
+  P.innerHTML=h;var $=function(i){return document.getElementById(i)};
+  $('ecl').onchange=function(){EF.cl=this.value;render()};$('eex').onchange=function(){EF.ex=this.value;render()};$('est').onchange=function(){EF.st=this.value;render()};$('eq').onchange=function(){EF.q=this.value.trim();render()};
+  P.querySelectorAll('.est2').forEach(function(b){b.onclick=function(){if(b.dataset.s==='supprimé'&&!confirm('Retirer ce résultat de la liste ? (à utiliser pour un essai ou un doublon)'))return;b.disabled=true;
+    api('action=ecolestatut&r='+b.dataset.r+'&s='+encodeURIComponent(b.dataset.s),function(d){if(d&&d.ok){ECO.res=ECO.res.filter(function(x){return !(String(x.r)===b.dataset.r&&b.dataset.s==='supprimé')});ECO.res.forEach(function(x){if(String(x.r)===b.dataset.r)x.statut=b.dataset.s});render()}else{b.disabled=false;alert('Échec.')}})}});
+}
 /* ---------- 👨‍👩‍👧 Parents (English for Preschoolers) ---------- */
 var PARS=null,PF={st:'actif',age:'',q:''},PDRAFT=null;
 var PAR_S='🦜 English for Preschoolers : la semaine découverte vous attend';

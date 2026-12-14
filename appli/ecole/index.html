@@ -212,13 +212,16 @@ function micCap(box,cb){if(!SR){box.innerHTML='<p class="muted">Le micro automat
 function exam(cid,pid){var x=(window.ECOLE_EXAMS||{})[cid+'_'+pid],c=cls(cid);if(!x){go('c/'+cid);return}
   var done=PR['x_'+x.id];
   app.innerHTML=lvl(c,'—','—').replace('Unit — · Lesson —',esc(x.unites))+'<div class="card"><h1>📝 '+esc(x.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.nom)+' · '+esc(x.unites)+' · noté sur 20 · environ 20 minutes</p>'+(done?'<p>Dernière note : <b>'+done.n+'/20</b> ('+esc(mention(done.n))+')</p>':'')+
-    '<input class="xin" id="xnom" placeholder="Nom et prénom de l\'élève" value="'+esc((done&&done.nom)||PR.nom||'')+'"><input class="xin" id="xcode" inputmode="numeric" placeholder="Code d\'examen (donné par Coach Winner)"><div id="xerr" class="muted" style="color:var(--p)"></div><button class="btn b-d" id="xgo">Commencer l\'examen</button>'+
+    '<input class="xin" id="xnom" placeholder="Nom et prénom de l\'élève" value="'+esc((done&&done.nom)||PR.nom||'')+'"><input class="xin" id="xtel" type="tel" inputmode="tel" placeholder="WhatsApp d\'un parent (ex : 07 00 00 00 00)" value="'+esc(PR.tel||'')+'"><input class="xin" id="xmail" type="email" placeholder="Email d\'un parent (facultatif : le résultat y est envoyé)" value="'+esc(PR.mail||'')+'"><input class="xin" id="xcode" inputmode="numeric" placeholder="Code d\'examen (donné par Coach Winner)"><div id="xerr" class="muted" style="color:var(--p)"></div><button class="btn b-d" id="xgo">Commencer l\'examen</button>'+
     '<a class="btn b-g" href="/cours/ecole/examens/'+x.id+'.pdf">🖨️ Version papier (PDF)</a></div><button class="btn b-g" id="bk">← Retour</button>';
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+cid)};
   document.getElementById('xgo').onclick=async function(){var nom=document.getElementById('xnom').value.trim(),code=document.getElementById('xcode').value.replace(/\D/g,''),er=document.getElementById('xerr');
+    var tel=document.getElementById('xtel').value.trim(),mail=document.getElementById('xmail').value.trim();
     if(nom.length<3){er.textContent='Écrivez le nom et le prénom de l\'élève.';return}
+    if(tel.replace(/\D/g,'').length<8){er.textContent='Écrivez le numéro WhatsApp d\'un parent : Coach Winner y suit les résultats.';return}
+    if(mail&&!/^\S+@\S+\.\S+$/.test(mail)){er.textContent='L\'email ne semble pas correct (vous pouvez aussi le laisser vide).';return}
     if((await sha(code+'|'+x.id+'|WEC-ECOLE'))!==x.h){er.textContent='Code incorrect. Demandez le code à Coach Winner.';return}
-    PR.nom=nom;save();examRun(c,x,nom)}}
+    PR.nom=nom;PR.tel=tel;PR.mail=mail;save();examRun(c,x,nom)}}
 function examRun(c,x,nom){var A={},h='<div class="card"><h1>📝 '+esc(x.titre)+' · '+esc(c.nom)+'</h1><p class="muted" style="margin:0">Élève : <b>'+esc(nom)+'</b> · Répondez à toutes les questions, puis touchez « Terminer ».</p></div>';
   x.parts.forEach(function(p,pi){var tot=p.pts*((p.k==='trou'||p.k==='oral6')?4:p.items.length);h+='<div class="card"><h2>'+esc(p.t)+' <span class="muted">/ '+tot+'</span></h2><p class="muted" style="margin-top:0">'+esc(p.c)+'</p>';
     if(p.k==='qcm')p.items.forEach(function(q,qi){h+='<div class="xq" data-q="'+pi+'_'+qi+'"><div'+(c.id!=='6e'?sa(q.q):'')+'><b>'+(qi+1)+'.</b> '+(c.id==='6e'?q.q:'🔊 '+esc(q.q))+'</div>'+q.o.map(function(o,oi){return '<button class="ch'+(q.em?' em':'')+'" data-o="'+oi+'">'+esc(qtxt(o))+'</button>'}).join('')+'</div>'});
@@ -232,18 +235,27 @@ function examRun(c,x,nom){var A={},h='<div class="card"><h1>📝 '+esc(x.titre)+
       var T=words(q.en),best=0;(alts||[t]).forEach(function(a){var S=words(a),hit=T.filter(function(w){return S.indexOf(w)>=0}).length;best=Math.max(best,hit/T.length)});OR[id]=best>=.6})});
     if(p.k==='oral6'){var q=p.items[0],id=pi+'_0';micCap(document.getElementById('xo'+id),function(t){if(t===null){document.getElementById('xl'+id).style.display='block';return}
       var S2=' '+words(t).join(' ')+' ';OR[id]=q.cles.filter(function(k){return k[1].split('|').some(function(w){return S2.indexOf(' '+words(w).join(' ')+' ')>=0})}).length})}});
-  document.getElementById('xfin').onclick=function(){var miss=0,n=0;
-    x.parts.forEach(function(p,pi){if(p.k==='qcm')p.items.forEach(function(q,qi){var a=A[pi+'_'+qi];if(a==null)miss++;else if(q.o[a]===q.a)n+=p.pts});
+  document.getElementById('xfin').onclick=function(){var miss=0,n=0,det=[];
+    x.parts.forEach(function(p,pi){var n0=n,tot=p.pts*((p.k==='trou'||p.k==='oral6')?4:p.items.length);
+      if(p.k==='qcm')p.items.forEach(function(q,qi){var a=A[pi+'_'+qi];if(a==null)miss++;else if(q.o[a]===q.a)n+=p.pts});
       if(p.k==='trou')app.querySelectorAll('select[data-t^="'+pi+'_"]').forEach(function(sel){var t=p.items[0].trous[+sel.dataset.t.split('_')[1]];if(!sel.value)miss++;else if(sel.value===t.a)n+=p.pts});
       if(p.k==='oral')p.items.forEach(function(q,qi){var id=pi+'_'+qi,cb=app.querySelector('input[data-ok="'+id+'"]');if(OR[id]||(cb&&cb.checked))n+=2});
-      if(p.k==='oral6'){var id=pi+'_0',k6=app.querySelectorAll('input[data-k6^="'+pi+'_"]:checked').length;n+=Math.max(OR[id]||0,k6)}});
+      if(p.k==='oral6'){var id=pi+'_0',k6=app.querySelectorAll('input[data-k6^="'+pi+'_"]:checked').length;n+=Math.min(4,Math.max(OR[id]||0,k6))}
+      det.push({t:String(p.t).replace(/^Partie [A-Z]\s*·\s*/,''),n:n-n0,s:tot})});
     if(miss&&!confirm(miss+' question(s) sans réponse. Terminer quand même ?'))return;
-    var r={n:n,nom:nom,d:new Date().toLocaleDateString('fr-FR')};PR['x_'+x.id]=r;save();examEnd(c,x,r)}}
+    var r={n:n,nom:nom,d:new Date().toLocaleDateString('fr-FR'),det:det,id:x.id+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)};PR['x_'+x.id]=r;
+    PR.xq=(PR.xq||[]).concat([{type:'ecole',exam:x.id,nom:nom,tel:PR.tel||'',email:PR.mail||'',note:n,detail:det.map(function(z){return z.t+' '+z.n+'/'+z.s}).join(' · '),id:r.id}]);save();examEnd(c,x,r);xSend()}}
+function xSend(){var q=PR.xq||[];if(!q.length||!C.suiviURL||xSend.busy)return;xSend.busy=1;var d=q[0];
+  fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){xSend.busy=0;
+    if(r&&(r.ok||r.err)){PR.xq=(PR.xq||[]).filter(function(z){return z.id!==d.id});if(r.ok)PR['s_'+d.id]=1;save();var el=document.getElementById('xst');if(el&&r.ok)el.innerHTML='✅ Résultat envoyé à Coach Winner'+(d.email?' et par email au parent':'')+'.';xSend()}})
+  .catch(function(){xSend.busy=0;var el=document.getElementById('xst');if(el)el.innerHTML='📶 Pas de connexion : le résultat sera envoyé automatiquement à la prochaine ouverture de l\'application.'})}
 function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour Coach Winner, résultat d\'examen : '+r.nom+' · '+c.nom+' · '+x.titre+' : '+r.n+'/20 ('+mention(r.n)+').');
   app.innerHTML='<div class="card" style="text-align:center"><p style="font-size:54px;margin:4px 0">'+(r.n>=16?'🏆':ok?'🎉':'💪')+'</p><h1>'+r.n+' / 20</h1><p style="font-size:18px;margin:0"><b>'+esc(mention(r.n))+'</b></p><p class="muted">'+esc(r.nom)+' · '+esc(c.nom)+' · '+esc(x.titre)+' · '+esc(r.d)+'</p>'+
+   (r.det?'<div style="text-align:left;margin:10px auto;max-width:340px">'+r.det.map(function(z){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:4px 0"><span>'+esc(z.t)+'</span><b>'+z.n+' / '+z.s+'</b></div>'}).join('')+'</div>':'')+
+   '<p class="muted" id="xst">'+(PR['s_'+r.id]?'✅ Résultat envoyé à Coach Winner.':'⏳ Envoi du résultat à Coach Winner…')+'</p>'+
    (ok?'<p>Bravo ! '+(x.pid==='final'?'Vous avez réussi l\'examen final de '+esc(c.nom)+' !':'Continuez comme ça.')+'</p>':'<p>Révisez les leçons ('+esc(x.unites)+') et refaites les mini-quiz, puis demandez un nouveau passage à Coach Winner.</p>')+'</div>'+
    (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button>':'')+
-   '<a class="btn b-ok" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Envoyer le résultat à Coach Winner</a><button class="btn b-g" id="bk">← Retour à la classe</button>';
+   '<a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Écrire à Coach Winner sur WhatsApp</a><button class="btn b-g" id="bk">← Retour à la classe</button>';
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)}}
 function attest(c,x,r){var w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pour imprimer l\'attestation.');return}
   w.document.write('<html><head><meta charset="utf-8"><title>Attestation</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Georgia,serif;text-align:center;color:#1d1d2b}.f{border:10px double #2F3480;padding:16mm 14mm;height:150mm}h1{color:#2F3480;font-size:38px;margin:8px 0}.n{font-size:34px;color:#B83A35;margin:14px 0;font-weight:bold}.g{color:#B89020;font-weight:bold;letter-spacing:2px}</style></head><body><div class="f"><img src="/img/icon-192.png" style="width:80px"><div class="g">WINNERS\' ENGLISH CENTER</div><h1>Attestation de fin d\'année</h1><p style="font-size:18px">Nous certifions que</p><div class="n">'+esc(r.nom)+'</div><p style="font-size:18px">a suivi le programme d\'anglais <b>'+esc(c.nom)+' · '+esc(c.titre)+'</b><br>et réussi l\'examen final avec la note de <b>'+r.n+'/20</b> (mention <b>'+esc(mention(r.n))+'</b>).</p><p style="margin-top:22px">Fait à Abidjan, le '+esc(r.d)+'</p><p style="margin-top:20px"><b>Coach Winner</b><br>Guy Boris Douka · CEO, Winners\' English Center</p></div><script>setTimeout(function(){print()},600)<\/script></body></html>');w.document.close()}
@@ -259,7 +271,7 @@ function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
     app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showS(+t.dataset.s)}});SES=0;showS(0);endW()}}
 
 function route(){var h=location.hash.slice(1).split('/');if(h[0]==='x'&&h[2])exam(h[1],h[2]);else if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else home()}
-window.onhashchange=route;route();
+window.onhashchange=route;route();setTimeout(xSend,1500);
 })();
 </script>
 <script src="/pdfdl.js"></script></body></html>
