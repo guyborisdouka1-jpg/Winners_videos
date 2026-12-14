@@ -86,7 +86,7 @@ K('cp1_u5_l1','Red, Blue, Yellow','Rouge, bleu, jaune','Aujourd\'hui, votre enfa
  ['The Colour Song','À chanter en montrant chaque couleur.','Red and blue and yellow too,','Green like grass, I love you,','Colours, colours, look and see,','Colours for you and me!'],
  'À la maison cette semaine : jouez à « Find something red! ». Votre enfant cherche un objet de la bonne couleur dans la maison.');
 K('cp1_u5_l2','Black, White, Pink','Noir, blanc, rose','Aujourd\'hui, votre enfant apprend d\'autres couleurs. Montrez-lui des vêtements de la maison et demandez « What colour? ».',
- ['black|noir|⚫|blak','white|blanc|⚪|waït','pink|rose|🩷|pignk','orange|orange|🟠|o-rinndj','brown|marron|🟤|braoun','purple|violet|🟣|peur-peul'],
+ ['black|noir|⚫|blak','white|blanc|⚪|waït','pink|rose|🌸|pignk','orange|orange|🟠|o-rinndj','brown|marron|🟤|braoun','purple|violet|🟣|peur-peul'],
  ['The rainbow','L\'arc-en-ciel','🐈‍⬛|Tom: A black cat.|Tom : Un chat noir.','☁️|Lily: A white cloud.|Lily : Un nuage blanc.','🐷|Tom: A pink pig.|Tom : Un cochon rose.','🍊|Lily: An orange orange!|Lily : Une orange orange !','🍫|Tom: Brown chocolate! Yummy!|Tom : Du chocolat marron ! Miam !'],
  ['Black and white!|blak ènd waït','A pink pig!|eu pignk pig','Orange!|o-rinndj'],
  ['What Colour Is It?','À chanter en levant un crayon de couleur.','What colour is it? Black and white!','What colour is it? Pink and bright!','Orange, brown and purple too,','I know my colours, yes I do!'],
