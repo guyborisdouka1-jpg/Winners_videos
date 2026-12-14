@@ -901,7 +901,7 @@ function finish(){
   if(parrain())m+="\n👫 Parrainé(e) par : "+parrain();
   m+=(P&&OUVERT)?"\n\nJe veux m'inscrire à la "+P.nom+" "+(P.emoji||""):"\n\nJe veux être prévenu(e) de la prochaine session.";
   $('waTest').href=wa(m);
-  clubJoin({nom:$('nom').value.trim(),tel:$('tel').value.trim(),email:$('temail').value.trim(),niveau:lvl,objectif:'',commune:'',source:'test rapide ('+s+'/20)'},function(r){const b=$('clubTest');if(b&&r&&r.ok){b.innerHTML='🎉 <b>Vous faites maintenant partie du Winners\' English Club.</b> Vérifiez votre boîte mail : votre première leçon gratuite vous attend'+(r.cadeau?', avec votre cadeau de bienvenue':'')+'.'+(r.wa?'<a class="btn b-wa" href="'+esc(r.wa)+'" target="_blank" rel="noopener">💬 Rejoindre le groupe WhatsApp du club</a>':'');b.classList.remove('hidden')}});
+  clubJoin({nom:$('nom').value.trim(),tel:$('tel').value.trim(),email:$('temail').value.trim(),niveau:lvl,objectif:'',commune:'',source:'test rapide ('+s+'/20)'+(((location.search.match(/[?&]src=([a-z0-9_-]+)/)||[])[1])?' | '+(location.search.match(/[?&]src=([a-z0-9_-]+)/)||[])[1]:'')},function(r){const b=$('clubTest');if(b&&r&&r.ok){b.innerHTML='🎉 <b>Vous faites maintenant partie du Winners\' English Club.</b> Vérifiez votre boîte mail : votre première leçon gratuite vous attend'+(r.cadeau?', avec votre cadeau de bienvenue':'')+'.'+(r.wa?'<a class="btn b-wa" href="'+esc(r.wa)+'" target="_blank" rel="noopener">💬 Rejoindre le groupe WhatsApp du club</a>':'');b.classList.remove('hidden')}});
   window.scrollTo({top:0});
 }
 function resetTest(){qi=0;ans=[];$('t3').classList.add('hidden');$('t1').classList.remove('hidden')}
