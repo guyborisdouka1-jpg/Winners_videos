@@ -89,7 +89,7 @@ function login(msg){
   APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé aux coachs de Winners\' English Center. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
-function load(first){CLUB=null;PARS=null;ECO=null;
+function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
   if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
   api('action=coach',function(d){
@@ -126,14 +126,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   else{e.preventDefault();try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}var dl=document.createElement('a');dl.href=PH;dl.download='winners.jpg';document.body.appendChild(dl);dl.click();dl.remove();
     alert('Cet appareil ne peut pas joindre la photo automatiquement (faites-le depuis votre téléphone).\nLa photo vient d\'être téléchargée et le texte copié : la discussion WhatsApp va s\'ouvrir, ajoutez-y la photo puis collez le texte.');window.open(a.href,'_blank')}},true);
 function render(){setTimeout(photoWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
-  if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'||t[0]==='eco'});if(TAB!=='etu'&&TAB!=='exa'&&TAB!=='eco')TAB='etu'}
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'||t[0]==='eco'||t[0]==='cod'});if(['etu','exa','eco','cod'].indexOf(TAB)<0)TAB='etu'}
   var h=photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,eco:paneEcole,par:paneParents,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,eco:paneEcole,cod:paneCodes,par:paneParents,adj:paneAdj})[TAB](P);
 }
 
 
@@ -475,6 +475,20 @@ function paneExa(P){
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
 function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+/* ---------- 🔑 Tous les codes d'examen ---------- */
+var CODES=null;
+function paneCodes(P){
+  if(!CODES){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement des codes…</p></div>';api('action=ecolecodes',function(d){if(d&&d.ok){CODES=d;render()}else P.innerHTML='<div class="card">Impossible de charger les codes. Touchez « Actualiser ».</div>'});return}
+  var E=CODES.ecole||{},G=CODES.globaux||{},cls=[['cp1','CP1'],['cp2','CP2'],['ce1','CE1'],['ce2','CE2'],['cm1','CM1'],['cm2','CM2'],['6e','6e']],ex=[['t1','1er trimestre','décembre'],['t2','2e trimestre','mars'],['final','Examen final','juin']];
+  var cell=function(c){return c?'<b style="font-size:17px;letter-spacing:2px">'+esc(c)+'</b> <button class="mini cpy" data-c="'+esc(c)+'">📋</button>':'—'};
+  var h='<div class="card"><h2>🔑 Mes codes d\'examen</h2><p class="muted">Tous vos codes au même endroit. Donnez le bon code à l\'élève seulement le jour de l\'examen. Ces codes ne sont visibles que dans votre Espace Coach (ils ne sont pas sur le site).</p></div>';
+  h+='<div class="card"><h3>🎒 L\'anglais de l\'école (CP1 à 6e)</h3><p class="muted">Un code par classe et par examen. L\'élève le tape dans l\'appli : winnersenglishcenter.com/appli/ecole/</p><table style="width:100%;border-collapse:collapse;font-size:14px"><tr style="text-align:left"><th>Classe</th>'+ex.map(function(e){return '<th>'+e[1]+'<br><span class="muted" style="font-weight:400;font-size:12px">'+e[2]+'</span></th>'}).join('')+'</tr>'+
+    cls.map(function(c){return '<tr style="border-top:1px solid var(--line)"><td><b>'+c[1]+'</b></td>'+ex.map(function(e){return '<td style="padding:6px 2px">'+cell(E[c[0]+'_'+e[0]])+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+  h+='<div class="card"><h3>🎓 Programmes adultes (A1-A2, B1-B2, C1-C2, Professional English, English From Zero, Français…)</h3><p class="muted">Codes valables pour tous les étudiants de ces programmes, dans leur espace étudiant. Chaque étudiant a aussi son code personnel dans l\'onglet 📝 Examens.</p>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:14px">'+[['m1','Examen du mois 1'],['m2','Examen du mois 2'],['final','Examen final']].map(function(e){return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 2px"><b>'+e[1]+'</b></td><td>'+cell(G[e[0]])+'</td></tr>'}).join('')+'</table></div>';
+  P.innerHTML=h;
+  P.querySelectorAll('.cpy').forEach(function(b){b.onclick=function(){try{navigator.clipboard.writeText(b.dataset.c);b.textContent='✅'}catch(e){}}});
+}
 /* ---------- 🎒 Examens de l'anglais de l'école (CP1 à 6e) ---------- */
 var ECO=null,EF={cl:'',ex:'',st:'',q:''};
 var ECO_CL=['CP1','CP2','CE1','CE2','CM1','CM2','6e'],ECO_EXS=['Examen du 1er trimestre','Examen du 2e trimestre','Examen final'];
