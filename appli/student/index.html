@@ -107,7 +107,7 @@ function progId(p){p=String(p||'').toLowerCase().replace(/[^a-z0-9]/g,'');return
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 function days(ts){return ts?Math.floor((Date.now()-ts)/864e5):999}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function lname(L){if(COURSE&&COURSE.id==='noel')return 'Cours '+L.lesson;if(isZ())return (L.kind==='bilan'?'Bilan ':'Leçon ')+L.n;return isFR()?'Lesson '+L.lesson+' (Month '+L.unit+')':'Unit '+L.unit+' – Lesson '+L.lesson}
+function lname(L){if(COURSE&&COURSE.id==='noel')return 'Cours '+L.lesson;if(COURSE&&COURSE.id==='speaking')return 'Session '+L.lesson;if(isZ())return (L.kind==='bilan'?'Bilan ':'Leçon ')+L.n;return isFR()?'Lesson '+L.lesson+' (Month '+L.unit+')':'Unit '+L.unit+' – Lesson '+L.lesson}
 
 /* ---------- Progression ---------- */
 function pkey(){return 'wec_prog_'+norm(ME.code)+(ME.coach?'_'+window.PID:'')}
@@ -168,7 +168,7 @@ function enter(me){
   if(me.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/kids/';return}
   if(me.prog==='oral'&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/oral/';return}
   if(/^(primaire|college|ecole)$/.test(me.prog)&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/ecole/#g/'+(me.prog==='primaire'?'p':me.prog==='college'?'c':'');return}
-  var pid=/^(a1a2|b1b2|c1c2|fr1|fr2|zero|pro|jobs|noel|ena|visa)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
+  var pid=/^(a1a2|b1b2|c1c2|fr1|fr2|zero|pro|jobs|noel|ena|visa|speaking)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
   if(!(window.COURS||{})[pid]){APP.innerHTML='<div class="card"><p>Chargement de votre cours…</p></div>';var sc=document.createElement('script');sc.src='cours/'+pid+'/data.js?v=7';sc.onload=function(){enter(me)};sc.onerror=function(){APP.innerHTML='<div class="card"><p>Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.</p><button class="btn b-d" onclick="location.reload()">Réessayer</button></div>'};document.head.appendChild(sc);return}
   if(window.__g!==me.code){window.__g=me.code;return gate(me,function(){enter(me)})}
   ME=me; if(!me.coach&&!me.liens)me.liens=ls('wec_liens_'+norm(me.code))||[]; if(!me.coach)mesProgs(); COURSE=window.COURS[pid]; STEPS=isFR()?STEPS_FR:STEPS_EN; XS=isFR()?XS_FR:XS_EN;
@@ -191,7 +191,7 @@ function dwSteps(){return isZ()?{w:'zl',x:'zx'}:isFR()?{w:'devoir',x:'extra'}:{w
 function dwDone(L){var x=lp(L.id),S=dwSteps(),v=P.vid&&P.vid[L.id],pr=P.prt&&P.prt[L.id];return [!!x.s[S.w],!!v,!!x.s[S.x],!!pr]}
 function coursDuJour(){
   var E=isFR(), o=document.createElement('div');o.className='zmod';
-  var opts=COURSE.lessons.map(function(L,i){if(L.kind==='bilan')return '';return '<option value="'+i+'"'+(P.cj&&P.cj.id===L.id?' selected':'')+'>'+esc((isZ()?lname(L):isFR()?lname(L):'Unit '+L.unit+' – Lesson '+L.lesson)+' : '+L.title)+'</option>'}).join('');
+  var opts=COURSE.lessons.map(function(L,i){if(L.kind==='bilan')return '';return '<option value="'+i+'"'+(P.cj&&P.cj.id===L.id?' selected':'')+'>'+esc((isZ()||COURSE.id==='speaking'?lname(L):isFR()?lname(L):'Unit '+L.unit+' – Lesson '+L.lesson)+' : '+L.title)+'</option>'}).join('');
   o.innerHTML='<div class="card" style="max-width:440px;width:100%"><h3>📚 '+(E?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</h3><p class="muted">'+(E?'Which lesson did you study with Coach Winner?':'Quelle leçon avez-vous vue avec Coach Winner ?')+'</p><select class="zi" id="cjs">'+opts+'</select><button class="btn b-a" id="cjg">'+(E?'See my work for today →':'Voir mon travail du jour →')+'</button><button class="btn b-g" id="cjx">'+(E?'Cancel':'Annuler')+'</button></div>';
   document.body.appendChild(o);
   o.querySelector('#cjx').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
@@ -656,7 +656,7 @@ function home(){
   h+='<div class="card"><h3>📚 Mon cours</h3>';
   var u=null;
   COURSE.lessons.forEach(function(L,i){
-    if(L.unit!==u){if(u!==null)h+='</div>';u=L.unit;h+='<div class="unit"><h4>'+(isFR()||isZ()?esc(L.theme):'Unit '+L.unit+' · '+esc(L.theme)+(L.cefr?' · '+L.cefr:''))+'</h4>'}
+    if(L.unit!==u){if(u!==null)h+='</div>';u=L.unit;h+='<div class="unit"><h4>'+(isFR()||isZ()||COURSE.id==='speaking'?esc(L.theme):'Unit '+L.unit+' · '+esc(L.theme)+(L.cefr?' · '+L.cefr:''))+'</h4>'}
     var NS=ST(L).length,n=stepsDone(L.id),ic=n===NS?'✅':n?'🟡':'⚪';
     h+='<button class="les" data-i="'+i+'"><span class="ic">'+ic+'</span><span style="flex:1">'+(isZ()?lname(L):'Lesson '+L.lesson)+' — '+esc(L.title)+'<small>'+n+'/'+NS+' étapes</small><span class="bar2"><i style="width:'+Math.round(100*n/NS)+'%"></i></span></span></button>';
   });
@@ -687,6 +687,7 @@ var PROGS_ALL=[
   ['a1a2','🇬🇧','Anglais A1-A2','Débutant : se présenter, parler du quotidien, voyager','Beginner English (A1-A2)'],
   ['b1b2','🚀','Anglais B1-B2','Intermédiaire : parler avec aisance, travail et études','Intermediate English (B1-B2)'],
   ['c1c2','🏆','Anglais C1-C2','Avancé : négocier, convaincre, rédiger et s\'exprimer comme un natif','Advanced English (C1-C2)'],
+  ['speaking','🗣️','Winners\' Speaking Lab','Parler comme un natif : prononciation, fluidité et conversation (24 séances)','Speaking & pronunciation (American English)'],
   ['pro','💼','Professional English','Anglais professionnel : réunions, emails, entretiens','Business English'],
   ['jobs','🤝','English for Job Interviews','Réussir son entretien d\'embauche en anglais (6 leçons)','English for job interviews'],
   ['visa','🛂','English for Visa Interviews','Réussir son entretien de visa à l\'ambassade (6 leçons)','English for visa interviews'],
@@ -695,7 +696,7 @@ var PROGS_ALL=[
   ['fr2','🇫🇷','French 2','Français pour anglophones, niveau 2','French for English speakers, level 2'],
   ['noel','🎄','Anglais Noël','6 cours gratuits, spécial débutants','Christmas English (free)'],
   ['challenge','🎧','90 Listening Challenge','Un audio par jour pendant 90 jours','90-day listening challenge','/appli/challenge/']];
-var VOIR_OK=/^(zero|a1a2|b1b2|c1c2|pro|jobs|visa|ena|fr1|fr2|noel)$/;
+var VOIR_OK=/^(zero|a1a2|b1b2|c1c2|speaking|pro|jobs|visa|ena|fr1|fr2|noel)$/;
 function lienOf(id){return (ME.liens||[]).filter(function(l){return progId(l.prog)===id})[0]}
 function mesProgs(){var a=[ME.prog].concat((ME.liens||[]).map(function(l){return progId(l.prog)}));try{localStorage.setItem('wec_mesprogs',JSON.stringify(a))}catch(e){}return a}
 function loadLiens(){if(!C.suiviURL||ME.coach||ME.visite||!ME.code)return;var c=ME.code,n='li'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(!d||!d.ok||!ME||ME.code!==c)return;var old=JSON.stringify(ME.liens||[]);ME.liens=d.liens||[];ls('wec_liens_'+norm(c),ME.liens);mesProgs();if(old!==JSON.stringify(ME.liens)){var pc=document.getElementById('pcard');if(pc){pc.outerHTML=progCard();wireProgs()}}};sc.onerror=function(){sc.remove()};sc.src=C.suiviURL+'?action=liens&code='+encodeURIComponent(c)+'&callback='+n;document.body.appendChild(sc)}
