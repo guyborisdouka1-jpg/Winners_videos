@@ -24,7 +24,40 @@
     o.onclick=function(e){if(e.target.id==='pdfSh')return;if(e.target===o||e.target.tagName==='BUTTON'||e.target.tagName==='A')setTimeout(function(){o.remove()},50)};document.body.appendChild(o)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('data-nopdf')||a.closest('#pdfSheet'))return;
     var u;try{u=new URL(a.href)}catch(x){return}
-    if(!/\.pdf$/i.test(u.pathname)||u.origin!==location.origin)return;e.preventDefault();sheet(a,u)},true);
+    if(!/\.pdf$/i.test(u.pathname)||u.origin!==location.origin)return;e.preventDefault();var K=gkeys(u.pathname);if(K&&!pdfOk(K)){e.stopPropagation();ask(K,a,u);return}sheet(a,u)},true);
+  /* 🔒 PDF des programmes : ouverts d'office pour les étudiants inscrits (et le coach), code d'accès pour les autres */
+  var PH={"zero": "72907877fb0786ebfd4907b9019f99cefed6efbeab04cbf9ad36e86fb2a4ce8a", "a1a2": "3e3af1e7906cb17fe8f3a5960e9d210a56bdad2a1138c2e764ec7aadbde7ca79", "b1b2": "09fe4db44569e9f0a37b41bcae7d4c3720137290e01b8fd2afcf6fc0bdc0d3bc", "c1c2": "1a4a9000b3a98456cf5ee7e0789341d05c5241b7bcbeddd6e192f2b05e37c749", "speaking": "3bc3dd6800fcbb5f50a2da36a1ce83d738301d277735ae794cb7515585bfd4a7", "pro": "bb3ad449758a52f7914cc6c6752e934fde1bf47e60333a8f83006399a2fe6230", "jobs": "54f5e29fa60e54abc796aaa3bc29ddef317f66ae6c919436e5ff468b502d324e", "visa": "4f8a932a8284df990ea5d7d7cfe541d335455b4770e1db1adcf81416da00e3c8", "ena": "c8b3266a49c124181ebcdc78651c38cec3f02b9bbfbcfc444cf5cc8016038f03", "fr1": "9088b1572e15f347f1eae9b3253366e14292dba2592592360ffa875dc6648e67", "fr2": "a873135cffbf7b6df0663588ec6640ec8a8c40a0379338aece44ee5e38f9c04b", "ecole": "1184e37aa4f128bac11c6d373af955520f60d4c676b29945edadda82c6e4b035", "kids": "9dbd96309d06ce96b2c34e03d97fb12d7259b1b3f13c7f309462aa5452004ae4"};
+  var GRAMG={debutant:['zero','a1a2','visa'],intermediaire:['b1b2','c1c2','pro','jobs','ena']};
+  function gkeys(path){var m=path.match(/\/cours\/([a-z0-9]+)\/([^\/]+)$/i);if(!m)return null;var d=m[1].toLowerCase(),f=m[2].toLowerCase();
+    if(/corrige/.test(f))return ['__coach'];
+    if(d==='grammaire'){var lv=(f.match(/grammaire-([a-z]+)/)||[])[1];return GRAMG[lv]||null}
+    return PH[d]?[d]:null}
+  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function pdfOk(K){var me=null,mp=[];try{me=JSON.parse(ls('wec_eleve')||'null');mp=JSON.parse(ls('wec_mesprogs')||'[]')||[]}catch(e){}
+    if(ls('wec_coach')||(me&&me.coach))return true;if(K[0]==='__coach')return false;
+    var mine=[me&&me.prog].concat(mp).filter(Boolean).map(function(x){return /^(primaire|college|ecole)$/.test(x)?'ecole':x});
+    return K.some(function(k){return mine.indexOf(k)>=0||ls('wec_pdf_'+k)})}
+  function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+  function ask(K,a,u){var o=document.createElement('div');o.id='pdfLock';
+    o.setAttribute('style','position:fixed;inset:0;z-index:10001;background:rgba(20,22,50,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif');
+    var bs='display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer';
+    var co=K[0]==='__coach';
+    o.innerHTML='<div style="background:#fff;max-width:420px;width:100%;border-radius:18px;padding:20px 18px"><p style="margin:0 0 6px;font-weight:800;color:#2F3480;font-size:18px">🔒 Document réservé</p>'+
+      (co?'<p style="margin:0 0 6px;color:#333">Ce corrigé est réservé à Coach Winner.</p>':
+      '<p style="margin:0 0 10px;color:#333">Ce document est réservé aux <b>étudiants inscrits</b> : il s\'ouvre tout seul dans leur espace étudiant. Si Coach Winner vous a donné un <b>code d\'accès</b>, tapez-le ici.</p>'+
+      '<input id="pdfC" autocomplete="off" autocapitalize="characters" placeholder="Code d\'accès (ex. PDF-XXXXXX)" style="width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #d6d9ea;border-radius:12px;font-size:17px;text-transform:uppercase"><p id="pdfE" style="color:#B83A35;margin:6px 0 0;font-size:14px"></p>'+
+      '<button type="button" id="pdfV" style="'+bs+';background:#2F3480;color:#fff">🔓 Ouvrir le document</button>'+
+      '<a href="/appli/student/" data-nopdf style="'+bs+';background:#eef0fb;color:#2F3480">🔑 Je suis étudiant : entrer mon code élève</a>'+
+      '<a href="/appli/#nosProgs" data-nopdf style="'+bs+';background:#FFF6E0;color:#8a5a00">📚 Découvrir nos programmes</a>')+
+      '<button type="button" id="pdfX" style="'+bs+';background:none;color:#666">Fermer</button></div>';
+    document.body.appendChild(o);o.querySelector('#pdfX').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
+    if(co)return;var inp=o.querySelector('#pdfC');
+    function go(){var c=inp.value.trim().toUpperCase().replace(/\s+/g,'');if(!c)return;if(!/^PDF-/.test(c))c='PDF-'+c.replace(/^PDF/,'');
+      if(!(window.crypto&&crypto.subtle)){o.querySelector('#pdfE').textContent='Votre navigateur ne peut pas vérifier le code. Ouvrez l\'application avec Chrome.';return}
+      var i=0;(function nx(){if(i>=K.length){o.querySelector('#pdfE').textContent='Code incorrect. Vérifiez auprès de Coach Winner.';return}var k=K[i++];
+        crypto.subtle.digest('SHA-256',new TextEncoder().encode('wecpdf:'+k+':'+c)).then(function(b){if(hx(b)===PH[k]){try{localStorage.setItem('wec_pdf_'+k,'1')}catch(e){}o.remove();sheet(a,u)}else nx()})})()}
+    o.querySelector('#pdfV').onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go()};setTimeout(function(){inp.focus()},50)}
+
 
   /* Lecteur intégré : le PDF s'ouvre DANS l'appli, avec « ← Retour » (plus de blocage dans l'appli installée) */
   var PJ=null;function lib(cb){if(window.pdfjsLib)return cb(window.pdfjsLib);if(PJ){PJ.push(cb);return}PJ=[cb];var s=document.createElement('script');s.src='/lib/pdfjs/pdf.min.js';

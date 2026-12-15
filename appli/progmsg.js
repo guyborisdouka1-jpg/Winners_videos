@@ -1,0 +1,28 @@
+/* Winners' English Center — message de présentation de chaque programme (Espace Coach + espace étudiant).
+   img : affiche du programme (si elle existe) · url : page du programme · pitch : présentation courte */
+(function(){
+var S='https://winnersenglishcenter.com',V=S+'/appli/student/?voir=',COH='/pub/cohorte_2027_visuel.jpg';
+var P={
+ pro:{img:COH,url:V+'pro',pitch:"Réunions, emails, présentations, appels : l'anglais dont vous avez besoin au travail, pour faire avancer votre carrière.",pts:['Situations réelles du monde du travail','Leçons, audios et exercices dans l\'application','Examens et attestation de fin de formation']},
+ jobs:{url:S+'/entretien/',pitch:"Un entretien d'embauche en anglais bientôt ? En 6 leçons, préparez vos réponses, entraînez-vous et présentez-vous avec assurance.",pts:['Les questions les plus posées et comment y répondre','Entraînement à l\'oral, au micro dans l\'application','Conseils de Coach Winner pour faire bonne impression']},
+ speaking:{url:V+'speaking',pitch:"24 séances 100 % oral pour parler comme un natif : prononciation, accent, intonation, fluidité et conversation.",pts:['Shadowing, répétition, imitation','Correction de votre prononciation au micro dans l\'application','Au cabinet et parfois en ligne']},
+ zero:{img:COH,url:V+'zero',pitch:"Vous n'avez jamais vraiment appris l'anglais ? On part de zéro, avec la prononciation écrite en français pour lire chaque mot sans peur.",pts:['Leçons simples, pas à pas','Exercices et audios dans l\'application','Un coach qui vous suit']},
+ a1a2:{img:COH,url:V+'a1a2',pitch:"Se présenter, parler de son quotidien, voyager : les bases solides de l'anglais pour enfin oser parler.",pts:['Leçons, audios et exercices dans l\'application','Pratique de l\'oral au micro','Examens chaque mois et attestation']},
+ b1b2:{img:COH,url:V+'b1b2',pitch:"Vous comprenez un peu mais vous bloquez pour parler ? Passez au niveau intermédiaire et parlez avec aisance, au travail comme dans vos études.",pts:['Conversation, écoute et vocabulaire utile','Exercices d\'approfondissement dans l\'application','Examens chaque mois et attestation']},
+ c1c2:{img:COH,url:V+'c1c2',pitch:"Négocier, convaincre, rédiger et vous exprimer comme un natif : le niveau avancé pour ceux qui visent l'excellence.",pts:['Expressions et nuances de l\'anglais avancé','Écrits professionnels et prise de parole','Examens et attestation']},
+ visa:{url:V+'visa',pitch:"Votre entretien de visa approche ? En 6 leçons, préparez les questions de l'ambassade et répondez clairement en anglais.",pts:['Les vraies questions des agents consulaires','Entraînement à l\'oral au micro','Conseils pour rester calme et convaincant']},
+ ena:{url:V+'ena',pitch:"Préparez le QCM d'anglais de la présélection : 8 leçons ciblées et un concours blanc pour arriver prêt(e) le jour J.",pts:['Grammaire et vocabulaire qui tombent au concours','QCM corrigés dans l\'application','Un concours blanc chronométré']},
+ fr1:{en:1,url:V+'fr1',pitch:"Learn French with Winners' English Center: speak about yourself, your day and your city, step by step.",pts:['Lessons, audio and exercises in the app','Speaking practice with the microphone','A coach who follows your progress']},
+ fr2:{en:1,url:V+'fr2',pitch:"Go further in French: hold real conversations at work, in shops and with friends.",pts:['Lessons, audio and exercises in the app','Speaking practice with the microphone','Monthly tests and a certificate']},
+ kids:{img:'/cours/kids/persos.jpg',url:S+'/preschoolers/',pitch:"Votre enfant de 3 à 5 ans peut déjà apprendre l'anglais en s'amusant : vidéos animées, chansons et jeux.",pts:['Des leçons courtes, adaptées aux petits','Un livre d\'anglais à colorier','Vous suivez ses progrès dans l\'application']},
+ primaire:{img:'/site/img/fb/kids_cours.jpg',url:S+'/anglais-ecole/',pitch:"Du CP1 au CM2, votre enfant suit le programme d'anglais de sa classe : leçons en images, jeux, exercices et oral.",pts:['Le programme officiel de la classe','Exercices, jeux et examens dans l\'application','Un livre de cours à imprimer']},
+ college:{img:'/site/img/fb/kids_cours.jpg',url:S+'/anglais-ecole/',pitch:"De la 6e à la Terminale, le programme d'anglais de la classe, expliqué en français, avec exercices et examens.",pts:['Leçons claires, expliquées en français','Exercices et examens dans l\'application','Préparation des devoirs et des examens']},
+ oral:{url:S+'/oral-bepc-bac/',pitch:"Préparez l'oral d'anglais du BEPC et du BAC : présentation, questions de l'examinateur et entraînement au micro.",pts:['Les sujets et questions qui tombent','Entraînement au micro dans l\'application','Conseils pour gagner des points le jour J']},
+ challenge:{url:S+'/appli/challenge/',pitch:"Un audio par jour pendant 90 jours pour enfin comprendre l'anglais quand on vous parle.",pts:['Un audio et ses exercices chaque jour','Du niveau débutant au niveau avancé','Un rappel chaque matin']}
+};
+window.PMSG=P;
+/* Message prêt à envoyer (WhatsApp : *gras* ; email : texte simple) */
+window.pmsgText=function(id,nom,emo,email){var p=P[id];if(!p)return '';var b=email?'':'*';
+  if(p.en)return 'Hello 👋 This is Coach Winner, from '+b+'Winners\' English Center'+b+'.\n\n'+emo+' '+b+nom+b+'\n'+p.pitch+'\n\n'+p.pts.map(function(x){return '✅ '+x}).join('\n')+'\n\n📍 At our centre in Cocody Riviera Palmeraie (Abidjan) or online.\n👉 Discover the programme: '+p.url;
+  return 'Bonjour 👋 C\'est Coach Winner, de '+b+'Winners\' English Center'+b+'.\n\n'+emo+' '+b+nom+b+'\n'+p.pitch+'\n\n'+p.pts.map(function(x){return '✅ '+x}).join('\n')+'\n\n📍 Au cabinet à Cocody Riviera Palmeraie ou en ligne.\n👉 Découvrez le programme : '+p.url};
+})();
