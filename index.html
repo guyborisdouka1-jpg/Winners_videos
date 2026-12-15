@@ -561,6 +561,7 @@ function secCohorte(){
 }
 document.addEventListener('submit',function(e){if(!e.target||e.target.id!=='coh-f')return;e.preventDefault();var f=e.target,C=window.CENTRE||{};
   var body={_subject:'🚀 Cohorte 2027 : '+f.nom.value+' ('+f.choix.value+')',_template:'table',_captcha:'false','Nom':f.nom.value,'Téléphone':f.tel.value,'Programme souhaité':f.choix.value,'Source':'Site, rubrique Cohorte 2027'};
+  if(C.suiviURL)try{fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'prevenir',nom:f.nom.value,tel:f.tel.value,email:'',formule:'',niveau:'',objectif:f.choix.value==='Anglais business'?'Pour le travail / business':f.choix.value,source:'site · Cohorte 2027'})}).catch(function(){})}catch(x){}
   if(C.resultatsURL)fetch(C.resultatsURL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).catch(function(){});
   if(window.wecTrack)wecTrack('Lead',{content_name:'cohorte_2027'});
   f.querySelectorAll('input,select,button').forEach(function(x){x.disabled=true});document.getElementById('coh-ok').hidden=false;});

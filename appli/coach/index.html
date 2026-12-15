@@ -89,7 +89,8 @@ function login(msg){
   APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé aux coachs de Winners\' English Center. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
-function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;AVIS=null;
+function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;AVIS=null;PREV=null;
+  if(C.suiviURL&&KEY&&ROLE!=='adjoint')setTimeout(function(){if(!PREV)api('action=prevliste',function(d){if(d&&d.ok&&!PREV){PREV=d.liste||[];if(DATA)render()}})},1500);
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
   if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
   api('action=coach',function(d){
@@ -128,14 +129,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   else{e.preventDefault();try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}var dl=document.createElement('a');dl.href=PH;dl.download='winners.jpg';document.body.appendChild(dl);dl.click();dl.remove();
     alert('Cet appareil ne peut pas joindre la photo automatiquement (faites-le depuis votre téléphone).\nLa photo vient d\'être téléchargée et le texte copié : la discussion WhatsApp va s\'ouvrir, ajoutez-y la photo puis collez le texte.');window.open(a.href,'_blank')}},true);
 function render(){setTimeout(photoWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['avi','⭐ Avis',AVIS?AVIS.filter(function(x){return x.statut==='en attente'}).length||'':''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['pre','🔔 À prévenir',PREV?(pvNew()||''):''],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['avi','⭐ Avis',AVIS?AVIS.filter(function(x){return x.statut==='en attente'}).length||'':''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['rep','📒 Mes contacts',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
   if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'||t[0]==='eco'||t[0]==='cod'});if(['etu','exa','eco','cod'].indexOf(TAB)<0)TAB='etu'}
   var h=photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,eco:paneEcole,cod:paneCodes,avi:paneAvis,par:paneParents,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,club:paneClub,eco:paneEcole,cod:paneCodes,avi:paneAvis,pre:paneVenir,par:paneParents,adj:paneAdj})[TAB](P);
 }
 
 
@@ -479,6 +480,55 @@ function paneExa(P){
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
 function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+/* ---------- 🔔 À prévenir (demandes « Je veux être prévenu(e) ») ---------- */
+var PREV=null,PVSUB='new';
+var COHORTES={gen:'lundi 11 janvier 2027',pro:'lundi 11 janvier 2027'};
+var PVG={pro:['💼','Anglais pro / Entretiens','Prospect Pro'],visa:['✈️','Voyage / Visa','Prospect Visa'],exam:['🎓','Examens / Études','Prospect Exam'],gen:['🗣️','Anglais général / Speaking','Prospect Général']};
+function pvGuess(o){o=String(o||'').toLowerCase();if(/travail|entretien|business|pro|emploi|job/.test(o))return 'pro';if(/voyag|visa|ambassade/.test(o))return 'visa';if(/étude|etude|bourse|examen|ielts|toefl|toeic|concours/.test(o))return 'exam';return 'gen'}
+function pvGrp(x){return PVG[x.groupe]?x.groupe:pvGuess(x.objectif)}
+function pvFirst(x){return String(x.nom||'').trim().replace(/\s+/g,' ')}
+function pvForm(x){return /ligne/i.test(x.formule||'')?'en ligne':'au cabinet (Cocody Riviera Palmeraie)'}
+function pvNiv(x){return String(x.niveau||'').replace(/\s*\(test fait sur l'appli\)/i,'').trim()}
+function pvReply(x,g){var n=pvFirst(x),nv=pvNiv(x),F=pvForm(x),S='https://winnersenglishcenter.com',h='Bonjour '+n+' 😊\n\nMerci pour votre message, c\'est bien noté ! 🙏\n\n';
+  var niv=nv&&!/sais pas/i.test(nv)?'Avec votre niveau '+nv+' et ':'Avec ';
+  if(g==='pro')return h+niv+'votre objectif (le travail et les entretiens), deux programmes vous correspondent :\n\n*💼 Anglais professionnel* : réunions, emails, présentations, échanges au travail.\n📅 Prochaine cohorte : *'+COHORTES.pro+'*, '+F+'\n\n*🎯 English for Job Interviews* : pour réussir un entretien d\'embauche en anglais.\n👉 '+S+'/entretien/\n\nAvez-vous un entretien prévu bientôt ? Si oui, dites-moi quand : on peut commencer par la préparation à l\'entretien sans attendre la cohorte.\n\nÀ très vite ! 😊\nCoach Winner';
+  if(g==='visa')return h+niv+'votre projet de voyage, deux programmes vous correspondent :\n\n*✈️ English for Visa Interviews* : pour réussir votre entretien à l\'ambassade.\n👉 '+S+'/appli/student/?voir=visa\n\n*🗣️ Anglais général* : pour parler avec aisance sur place.\n📅 Prochaine cohorte : *'+COHORTES.gen+'*, '+F+'\n\nAvez-vous déjà une date de voyage ou d\'entretien de visa ? Dites-moi : on s\'organise en fonction.\n\nÀ très vite ! 😊\nCoach Winner';
+  if(g==='exam')return h+niv+'votre objectif (études / examen), voici ce que je vous propose :\n\n*🎓 Préparation IELTS / TOEFL / TOEIC* : méthode, entraînements et examens blancs.\n👉 '+S+'/ielts/\n\n*🗣️ Anglais général* pour consolider vos bases.\n📅 Prochaine cohorte : *'+COHORTES.gen+'*, '+F+'\n\nQuel examen visez-vous, et pour quelle date ?\n\nÀ très vite ! 😊\nCoach Winner';
+  return h+niv+'votre envie de progresser, voici nos prochaines sessions :\n\n*🗣️ Anglais général* : parler avec assurance au quotidien.\n📅 Prochaine cohorte : *'+COHORTES.gen+'*, '+F+'\n\n*🎙️ Winners\' Speaking Lab* : prononciation, fluidité et conversation, pour parler comme un natif.\n\nDécouvrez les programmes ici 👇\n'+S+'\n\nQu\'aimeriez-vous être capable de faire en anglais dans 3 mois ?\n\nÀ très vite ! 😊\nCoach Winner'}
+function pvAnn(x,g){var n=pvFirst(x),S='https://winnersenglishcenter.com',P={pro:['💼 ANGLAIS PROFESSIONNEL',COHORTES.pro],visa:['🗣️ ANGLAIS GÉNÉRAL',COHORTES.gen],exam:['🗣️ ANGLAIS GÉNÉRAL',COHORTES.gen],gen:['🗣️ ANGLAIS GÉNÉRAL',COHORTES.gen]}[g];
+  return 'Bonjour '+n+' 👋\n\nC\'est Coach Winner. Comme promis, je vous préviens en premier : les inscriptions sont ouvertes ! 🎉\n\n*'+P[0]+'*\n📅 Début : *'+P[1]+'*\n📍 '+pvForm(x)+'\n\n⚠️ Les places sont limitées. Découvrez le programme ici 👇\n'+S+'\n\nÀ très vite en cours ! 🙏\nCoach Winner'}
+function pvCard(x){var g=pvGrp(x);return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+PVG[g][2]+' '+String(x.nom).replace(/[\r\n;]/g,' ')+'\r\nN:'+PVG[g][2]+' '+String(x.nom).replace(/[\r\n;]/g,' ')+';;;;\r\nTEL;TYPE=CELL:+'+wa(x.tel)+'\r\n'+(x.email?'EMAIL:'+x.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(x.objectif||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}
+function pvDl(L,f){var t=L.filter(function(x){return wa(x.tel)}).map(pvCard).join('\r\n');if(!t){alert('Aucun numéro.');return}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard'}));a.download=f;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function pvAge(x){var d=new Date(String(x.repondu||x.date||'').replace(' ','T'));return isNaN(d)?0:(Date.now()-d)/864e5}
+function pvState(x){if(x.statut==='inscrit')return 'inscrit';if(x.statut==='archive')return 'arch';if(x.statut!=='repondu')return 'new';return pvAge(x)>60?'arch':'ok'}
+function pvNew(){return PREV?PREV.filter(function(x){return pvState(x)==='new'}).length:''}
+function pvSet(x,s,g,cb){api('action=prevstatut&r='+x.r+'&s='+encodeURIComponent(s)+'&g='+encodeURIComponent(g||pvGrp(x)),function(d){if(d&&d.ok){x.statut=s;x.groupe=g||pvGrp(x);if(s==='repondu')x.repondu=new Date().toISOString().slice(0,10);cb&&cb(true)}else{alert('Échec de l\'enregistrement. Réessayez.');cb&&cb(false)}})}
+function paneVenir(P){
+  if(!PREV){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement…</p></div>';api('action=prevliste',function(d){if(d&&d.ok){PREV=d.liste||[];render()}else P.innerHTML='<div class="card"><h2>🔔 À prévenir</h2><p class="muted">Cet onglet sera actif dès la mise à jour du serveur (à faire avec votre PC). Les demandes « Je veux être prévenu(e) » y arriveront automatiquement.</p></div>'});return}
+  var by={new:[],ok:{pro:[],visa:[],exam:[],gen:[]},arch:[],inscrit:[]};
+  PREV.forEach(function(x){var s=pvState(x);if(s==='ok')by.ok[pvGrp(x)].push(x);else by[s].push(x)});
+  var subs=[['new','📩 À répondre',by.new.length]].concat(Object.keys(PVG).map(function(g){return [g,PVG[g][0]+' '+PVG[g][1].split(' /')[0],by.ok[g].length]})).concat([['arch','🗄️ Archivés',by.arch.length],['inscrit','🎓 Inscrits',by.inscrit.length]]);
+  var h='<div class="card"><h2>🔔 À prévenir</h2><p class="muted">Les personnes qui ont demandé à être prévenues de la prochaine session. Répondez en un appui : le bon message est déjà écrit. La personne est ensuite rangée dans le groupe de son besoin (et elle est déjà membre du Club).</p>'+
+    '<p>📩 <b>'+by.new.length+'</b> à répondre · 📅 Cohortes : général <b>'+COHORTES.gen+'</b> · pro <b>'+COHORTES.pro+'</b></p></div>'+
+    '<div class="row" style="flex-wrap:wrap;gap:6px;margin:0 2px 10px">'+subs.map(function(s){return '<button class="btn '+(PVSUB===s[0]?'b-d':'tel')+' pvt" data-s="'+s[0]+'" style="width:auto;padding:8px 12px">'+s[1]+' ('+s[2]+')</button>'}).join('')+'</div>';
+  var L=PVSUB==='new'?by.new:PVSUB==='arch'?by.arch:PVSUB==='inscrit'?by.inscrit:by.ok[PVSUB];
+  var sel=function(x){var g=pvGrp(x);return '<select class="pvg" data-r="'+x.r+'">'+Object.keys(PVG).map(function(k){return '<option value="'+k+'"'+(k===g?' selected':'')+'>'+PVG[k][0]+' '+PVG[k][1]+'</option>'}).join('')+'</select>'};
+  if(PVG[PVSUB]&&L.length)h+='<div class="card"><b>'+PVG[PVSUB][0]+' '+PVG[PVSUB][1]+'</b> · '+L.length+' personne(s)<p class="muted">Quand la cohorte ouvre : touchez « 📣 Annoncer » pour chaque personne, le message est prêt.</p><button class="btn tel" id="pvall">📇 Enregistrer tous les contacts du groupe</button></div>';
+  h+=L.length?L.map(function(x){var g=pvGrp(x);return '<div class="card" data-r="'+x.r+'"><b>'+esc(x.nom)+'</b> <span class="muted">· '+esc(String(x.date||'').slice(0,10))+'</span><p class="muted" style="margin:4px 0">📱 '+esc(x.tel||'')+(x.email?' · ✉️ '+esc(x.email):'')+'<br>📍 '+esc(x.formule||'')+' · 📊 '+esc(pvNiv(x)||'?')+'<br>🎯 '+esc(x.objectif||'')+(x.source?' · <i>'+esc(x.source)+'</i>':'')+'</p>'+
+      '<label class="lb">Groupe</label>'+sel(x)+'<p class="muted" style="margin:6px 0">Nom à enregistrer : <b>'+esc(PVG[g][2]+' '+x.nom)+'</b></p><div class="row" style="flex-wrap:wrap">'+
+      (PVSUB==='new'?'<a class="btn wa pvr" data-r="'+x.r+'" target="_blank" rel="noopener" href="'+waLink(x.tel,pvReply(x,g))+'">📲 Répondre sur WhatsApp</a><button class="btn tel pvd" data-r="'+x.r+'">✔ Déjà répondu</button>':
+       PVSUB==='inscrit'?'':'<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(x.tel,pvAnn(x,g))+'">📣 Annoncer la cohorte</a><a class="btn tel" target="_blank" rel="noopener" href="'+waLink(x.tel,'Bonjour '+pvFirst(x)+' 👋 C\'est Coach Winner. ')+'">💬 Écrire</a><button class="btn tel pvs" data-r="'+x.r+'" data-s="inscrit">🎓 Inscrit(e)</button>'+(PVSUB!=='arch'?'<button class="btn tel pvs" data-r="'+x.r+'" data-s="archive">🗄️ Archiver</button>':'<button class="btn tel pvs" data-r="'+x.r+'" data-s="repondu">↩️ Réactiver</button>'))+
+      '<button class="btn tel pvc" data-r="'+x.r+'">📇 Enregistrer le contact</button></div></div>'}).join(''):'<div class="card empty">'+(PVSUB==='new'?'🎉 Personne à répondre pour le moment.':'Personne dans cette liste.')+'</div>';
+  P.innerHTML=h;
+  var get=function(r){return PREV.filter(function(x){return String(x.r)===String(r)})[0]};
+  P.querySelectorAll('.pvt').forEach(function(b){b.onclick=function(){PVSUB=b.dataset.s;render()}});
+  P.querySelectorAll('.pvg').forEach(function(s){s.onchange=function(){var x=get(s.dataset.r);x.groupe=s.value;if(x.statut==='repondu'||x.statut==='archive'||x.statut==='inscrit')pvSet(x,x.statut,s.value,function(){render()});else render()}});
+  P.querySelectorAll('.pvr').forEach(function(a){a.addEventListener('click',function(){var x=get(a.dataset.r);setTimeout(function(){pvSet(x,'repondu',pvGrp(x),function(ok){if(ok)render()})},800)})});
+  P.querySelectorAll('.pvd').forEach(function(b){b.onclick=function(){b.disabled=true;var x=get(b.dataset.r);pvSet(x,'repondu',pvGrp(x),function(){render()})}});
+  P.querySelectorAll('.pvs').forEach(function(b){b.onclick=function(){b.disabled=true;var x=get(b.dataset.r);pvSet(x,b.dataset.s,pvGrp(x),function(){render()})}});
+  P.querySelectorAll('.pvc').forEach(function(b){b.onclick=function(){var x=get(b.dataset.r);pvDl([x],'contact-'+String(x.nom).replace(/\W+/g,'-')+'.vcf')}});
+  var pa=document.getElementById('pvall');if(pa)pa.onclick=function(){pvDl(L,'prospects-'+PVSUB+'.vcf')};
+}
 /* ---------- ⭐ Avis des apprenants (publiés sur le site après validation) ---------- */
 var AVIS=null;
 function paneAvis(P){

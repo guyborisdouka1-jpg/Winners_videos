@@ -361,6 +361,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
     <input id="iNom" autocomplete="name">
     <label for="iTel">Numéro WhatsApp</label>
     <input id="iTel" type="tel" inputmode="tel" autocomplete="tel">
+    <label for="iMail">Email (facultatif : pour recevoir une leçon gratuite)</label>
+    <input id="iMail" type="email" inputmode="email" autocomplete="email">
     <label for="iMode">Formule</label>
     <select id="iMode"><option>En présentiel (Cocody Riviera Palmeraie)</option><option>En ligne</option></select>
     <label for="iNiv">Mon niveau actuel</label>
@@ -910,6 +912,9 @@ $('inscrire').onclick=()=>{
     "\n\n👤 Nom : "+n+"\n📱 WhatsApp : "+t+"\n📍 Formule : "+$('iMode').value+"\n📊 Niveau : "+(lv?lv+" (test fait sur l'appli)":$('iNiv').value)+"\n🎯 Objectif : "+$('iBut').value;
   if($('iAmi').value.trim())m+="\n👫 Je viens avec : "+$('iAmi').value.trim();
   if(parrain())m+="\n🤝 Parrainé(e) par : "+parrain();
+  const U=(window.CENTRE||{}).suiviURL,em=$('iMail').value.trim();
+  if(U&&!(P&&OUVERT))try{fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'prevenir',nom:n,tel:t,email:em,formule:$('iMode').value,niveau:(lv?lv+" (test fait sur l'appli)":$('iNiv').value),objectif:$('iBut').value,source:'appli · être prévenu'+(parrain()?' · parrain : '+parrain():'')})}).catch(()=>{})}catch(e){}
+  if(em&&okMail(em))clubJoin({nom:n,tel:t,email:em,niveau:lv||$('iNiv').value,objectif:$('iBut').value,commune:'',source:'appli · être prévenu'});
   window.open(wa(m),'_blank');
 };
 $('payer').onclick=()=>{
