@@ -66,7 +66,7 @@ body.adj .own{display:none!important}
 </div>
 <main id="app"></main>
 <script src="programmes.js"></script>
-<script src="/appli/progmsg.js?v=2"></script>
+<script src="/appli/progmsg.js?v=3"></script>
 <script>
 var C=window.CENTRE||{}, APP=document.getElementById('app'), KEY='', ROLE='', CNOM='', DATA=null, DEMS=null, F={c:'',q:'',s:'retard'}, TAB='etu', VIDS=[];
 var SITE='https://winnersenglishcenter.com/', STU=SITE+'appli/student/';
@@ -190,7 +190,7 @@ function paneRep(P){var R=repLoad();
   list();document.getElementById('repH').onchange=list;
   document.getElementById('repBack').onclick=function(){REP_G=null;REP_PRG=null;REP_PID=null;render();window.scrollTo(0,0)};
   document.getElementById('repP').onchange=function(){if(this.value==='_grp'){REP_PID='_grp';REP_PRG=null;msg=R.msg[REP_G]||REP_MSG[REP_G]||REP_DEF;document.getElementById('repT').value=msg;vis();list();return}var x=prgList().filter(function(y){return y[0]===this.value},this)[0];if(!x)return;REP_PRG=null;REP_PID=x[0];msg=repApp(pmsgText(x[0],x[2],x[1]).replace(/^(Bonjour|Hello) 👋/,'$1 {prenom} 👋'));document.getElementById('repT').value=msg;vis();list()};
-  function vis(){var im=(!REP_PRG&&REP_PID&&window.PMSG&&PMSG[REP_PID]&&PMSG[REP_PID].img)||(REP_PRG&&REP_PID&&PMSG[REP_PID]&&PMSG[REP_PID].img)||'/img/appli_gratuite.jpg';document.getElementById('repV').innerHTML='<img src="'+im+'" alt="" style="width:100%;max-width:300px;border-radius:12px;display:block;margin:6px 0"><a class="btn b-g" href="'+im+'" download data-nopdf>⬇️ Télécharger le visuel (à joindre sur WhatsApp)</a>'}
+  function vis(){var im=(!REP_PRG&&REP_PID&&window.PMSG&&PMSG[REP_PID]&&PMSG[REP_PID].img)||(REP_PRG&&REP_PID&&PMSG[REP_PID]&&PMSG[REP_PID].img)||'/img/appli_gratuite.jpg';document.getElementById('repV').innerHTML=im==='/img/appli_gratuite.jpg'&&REP_PID==='_grp'?'':'<p style="background:#E8F7EE;padding:10px;border-radius:10px;margin:6px 0">✅ Rien à télécharger : l\'affiche apparaît toute seule dans WhatsApp, sous le message, grâce au lien. Touchez simplement le nom de la personne, puis « Envoyer » dans WhatsApp.</p>'}
   vis();
   document.getElementById('repT').oninput=function(){msg=this.value;list()};
   document.getElementById('repS').onclick=function(){msg=document.getElementById('repT').value;R.msg[REP_G]=msg;repSave(R);list();this.textContent='✅ Message gardé';var b=this;setTimeout(function(){b.textContent='💾 Garder ce message'},1500)};
