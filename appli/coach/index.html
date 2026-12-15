@@ -770,5 +770,10 @@ function paneVcf(P){
 document.getElementById('out').onclick=function(e){e.preventDefault();ls('wec_coach',null);KEY='';DATA=null;this.style.display='none';document.getElementById('parc').style.display='none';login()};
 KEY=ls('wec_coach')||''; if(typeof KEY!=='string'||KEY.length<4)KEY=''; if(KEY)load(); else login();
 </script>
-<script src="/appli/back.js"></script><script src="/pdfdl.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
+<script>/* Sur téléphone : ouvrir directement l'appli WhatsApp avec le message (et non la page web de WhatsApp) */
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="https://api.whatsapp.com/"]');if(!a||e.defaultPrevented&&!a.classList.contains('repW'))return;
+  if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform)))return;
+  try{var u=new URL(a.href),ph=(u.pathname.match(/\d{6,}/)||[''])[0]||u.searchParams.get('phone')||'',tx=u.searchParams.get('text')||'';
+    e.preventDefault();location.href='whatsapp://send?'+(ph?'phone='+ph+'&':'')+'text='+encodeURIComponent(tx)}catch(x){}},false);
+</script><script src="/appli/back.js"></script><script src="/pdfdl.js"></script><script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
 </html>
