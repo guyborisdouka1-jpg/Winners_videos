@@ -171,7 +171,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 <meta property="og:type" content="website">
 <meta property="og:title" content="L'appli gratuite Winners English">
 <meta property="og:description" content="Cohorte 2027 : anglais général et anglais business, début le 11 janvier 2027, en présentiel à Cocody ou en ligne. Test de niveau et application gratuits.">
-<meta property="og:image" content="https://winnersenglishcenter.com/pub/cohorte_2027.jpg">
+<meta property="og:image" content="https://winnersenglishcenter.com/pub/cohorte_2027_partage.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script src="programmes.js"></script>
@@ -812,7 +812,7 @@ function carteProg(compteur){
     (compteur?'<button class="btn b-a" onclick="go(\'promo\')">Voir le programme et m\'inscrire →</button>':'')+'</div>';
 }
 function rendreProgramme(){
-  $('homeProg').innerHTML=(P&&OUVERT)?((P.visuel?'<img class="visuel" src="'+P.visuel+'" alt="'+esc(P.nom)+'" onclick="go(\'promo\')" style="cursor:pointer">':'')+carteProg(true)):'<button class="card" onclick="go(\'promo\')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2F3480,#1B1C33);border:0;padding:10px"><img src="g/groupe.jpg" alt="Cohorte 2027" style="width:84px;height:84px;object-fit:cover;object-position:50% 30%;border-radius:12px;flex:none"><span style="flex:1"><b style="display:block;color:#F2B33D;font-size:16px">🚀 Cohorte 2027 : début le 11 janvier</b><span style="font-size:13.5px;opacity:.92">Anglais général et anglais business. Places limitées.</span><span style="display:inline-block;margin-top:6px;font-size:13px;font-weight:700;background:#F2B33D;color:#1B1C33;border-radius:999px;padding:5px 10px">Me prévenir →</span></span></button>';
+  $('homeProg').innerHTML=(P&&OUVERT)?((P.visuel?'<img class="visuel" src="'+P.visuel+'" alt="'+esc(P.nom)+'" onclick="go(\'promo\')" style="cursor:pointer">':'')+carteProg(true)):'<button class="card" onclick="go(\'promo\')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2F3480,#1B1C33);border:0;padding:10px"><img src="pub/cohorte_2027_visuel.jpg" alt="Cohorte 2027" style="width:92px;height:92px;object-fit:cover;object-position:50% 70%;border-radius:12px;flex:none"><span style="flex:1"><b style="display:block;color:#F2B33D;font-size:16px">🚀 Cohorte 2027 : début le 11 janvier</b><span style="font-size:13.5px;opacity:.92">Anglais général et anglais business. Places limitées.</span><span style="display:inline-block;margin-top:6px;font-size:13px;font-weight:700;background:#F2B33D;color:#1B1C33;border-radius:999px;padding:5px 10px">Me prévenir →</span></span></button>';
   $('testProg').innerHTML=carteProg(false);
   let h='';
   if(P&&OUVERT){
@@ -825,6 +825,7 @@ function rendreProgramme(){
     const opts=[];if(P.acompte)opts.push('Acompte : '+fmt(P.acompte));if(P.prix&&P.acompte)opts.push('Solde : '+fmt(P.prix-P.acompte));if(P.prix)opts.push('Totalité : '+fmt(P.prix));opts.push('Autre montant');
     $('pMontant').innerHTML=opts.map(o=>'<option>'+o+'</option>').join('');
   }else{
+    if(!P)h+='<img class="visuel" src="pub/cohorte_2027_visuel.jpg" alt="Cohorte 2027 : anglais général et anglais business">';
     h+=carteProg(false).replace(/<button[\s\S]*?<\/button>/,'');
     $('formTitre').textContent='🔔 Préviens-moi de la prochaine session';
     $('inscrire').textContent='📲 M\'inscrire sur la liste d\'attente';
