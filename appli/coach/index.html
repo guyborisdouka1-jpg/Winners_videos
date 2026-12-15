@@ -408,7 +408,7 @@ function paneAll(P){
 
 
 /* ---------- 📝 Examens ---------- */
-var EXPROGS={a1a2:'Anglais A1-A2',b1b2:'Anglais B1-B2',c1c2:'Anglais C1-C2',pro:'Professional English',zero:'English From Zero',fr1:'Français 1',fr2:'Français 2',ena:'Anglais Concours ENA'}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
+var EXPROGS={a1a2:'Anglais A1-A2',b1b2:'Anglais B1-B2',c1c2:'Anglais C1-C2',pro:'Professional English',zero:'English From Zero',fr1:'Français 1',fr2:'Français 2',ena:'Anglais Concours ENA',speaking:'Winners\' Speaking Lab'}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
 function exOf(s){return (EXS||[]).filter(function(x){return String(x.code).toUpperCase()===String(s.code).toUpperCase()})}
 function exBox(s){
   if(!EXPROGS[s.prog])return '<p style="margin-top:12px"><b>📝 Examens</b></p><p class="muted">Les examens de ce programme arrivent bientôt.</p>';
