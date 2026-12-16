@@ -370,7 +370,7 @@ function examsCard(){
       el.querySelectorAll('.exgo').forEach(function(b){b.onclick=function(){examIntro(b.dataset.k)}});
       el.querySelectorAll('.exre').forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(!confirm(E?'Retake this exam? Your best mark will be kept.':'Refaire cet examen ? Votre meilleure note sera gardée.'))return;
         b.disabled=true;b.textContent='⏳';var n='xr'+Date.now(),sc=document.createElement('script'),fin=false;
-        window[n]=function(d){fin=true;delete window[n];sc.remove();if(d&&d.ok){EXL=null;examIntro(k)}else{b.disabled=false;b.textContent='🔄';toast(d&&d.err==='max'?(E?'You have used your 3 attempts.':'Vous avez utilisé vos 3 tentatives.'):(E?'Not possible right now.':'Impossible pour le moment.'))}};
+        window[n]=function(d){fin=true;delete window[n];sc.remove();if(d&&d.ok){EXL=null;try{localStorage.removeItem(exKey(k))}catch(e){}examIntro(k)}else{b.disabled=false;b.textContent='🔄';toast(d&&d.err==='max'?(E?'You have used your 3 attempts.':'Vous avez utilisé vos 3 tentatives.'):(E?'Not possible right now.':'Impossible pour le moment.'))}};
         sc.onerror=function(){if(!fin){fin=true;b.disabled=false;b.textContent='🔄';toast(E?'No connection. Try again.':'Pas de connexion. Réessayez.')}};
         sc.src=C.suiviURL+'?action=exretry&code='+encodeURIComponent(ME.code)+'&ex='+k+'&callback='+n;document.body.appendChild(sc)}});
       el.querySelectorAll('.exres').forEach(function(b){b.onclick=function(){examResult(by[b.dataset.k])}});
