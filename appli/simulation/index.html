@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulations et entraînement · Winners' English Center</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/appli/manifest.webmanifest"><meta name="theme-color" content="#2F3480"><link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--soft:#f3f4fa;--line:#e3e5ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5fb;color:#1d1d2b;line-height:1.5}
+.top{background:var(--d);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:10px}.top a{color:#fff;font-weight:400;font-size:14px;text-decoration:none;white-space:nowrap}
+.w{max-width:680px;margin:0 auto;padding:0 12px 70px}.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.hero{background:linear-gradient(135deg,#2F3480,#1d2160);color:#fff}.hero h1{color:#fff}.hero .muted{color:#d9dbf2}
+h1{color:var(--d);font-size:23px;margin:0 0 6px}h2{color:var(--d);font-size:19px;margin:0 0 8px}h3{color:var(--p);font-size:15px;margin:14px 0 6px}
+.muted{color:#666a80;font-size:14px}
+.it{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;background:#fff;text-decoration:none;color:inherit}.it b{color:var(--d)}.it small{display:block;color:#666a80}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--a);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}.b-d{background:var(--d);color:#fff}.b-g{background:var(--soft);color:var(--d)}.b-a{background:var(--a);color:var(--d)}.b-r{background:var(--p);color:#fff}
+.ask{font-size:21px;font-weight:800;color:var(--d);line-height:1.35;margin:4px 0}.role{display:inline-block;background:#fff3d6;color:#7a5200;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.bub{border-radius:14px;padding:9px 12px;margin-top:8px;max-width:92%}.bub.R{background:#eef2fb}.bub.C{background:#fff3d6;margin-left:auto}.bub small{display:block;color:#666;font-size:13.5px;margin-top:4px}.bub b{font-size:12.5px;color:#555;display:block}
+.tip{background:#fffaf0;border-left:4px solid var(--a);padding:8px 10px;border-radius:8px;margin-top:10px;font-size:15px}
+.say{background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px;min-height:20px}
+.ok{color:var(--ok);font-weight:800}.ko{color:var(--p);font-weight:800}.model{background:#f2fbf5;border-left:4px solid var(--ok);padding:8px 10px;border-radius:8px;margin-top:8px;font-size:15px}
+.flag{background:#fdecec;border-left:4px solid var(--p);padding:8px 10px;border-radius:8px;margin-top:8px;font-size:15px}
+.chk{list-style:none;padding:0;margin:8px 0 0}.chk li{padding:4px 0;font-size:15px}
+.mic{display:flex;gap:8px}.mic .btn{margin-top:8px}.rec{animation:pu 1s infinite}@keyframes pu{50%{opacity:.6}}
+textarea,input[type=text]{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;margin-top:6px}
+.score{font-size:42px;font-weight:900;color:var(--d);text-align:center;line-height:1.1}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--a)}
+.timer{font-weight:800;color:var(--d);font-variant-numeric:tabular-nums}.timer.low{color:var(--p)}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px;margin-top:8px;cursor:pointer;font-family:inherit;color:#1d1d2b}.opt.sel{border-color:var(--d);background:#eef0ff;font-weight:700}
+.opt.good{border-color:var(--ok);background:#effaf3}.opt.bad{border-color:var(--p);background:#fdecec}
+.txtbox{background:#fffaf0;border-left:4px solid var(--a);padding:10px 12px;border-radius:8px;font-size:16px;line-height:1.65;max-height:260px;overflow:auto}
+details{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--d)}
+table{width:100%;border-collapse:collapse;font-size:15px}td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}.pron{color:#666a80;font-style:italic}
+.row{display:flex;gap:8px}.row .btn{flex:1}.lock{opacity:.6}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scen .btn{margin:0}
+</style></head><body>
+<div class="top"><span id="tt">🎭 SIMULATIONS</span><a href="/appli/student/">← Mon cours</a></div>
+<main class="w" id="app"><div class="card"><p>Chargement…</p></div></main>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script>
+<script>
+var app=document.getElementById('app'),$=function(i){return document.getElementById(i)};
+var P=(location.search.match(/[?&]p=(jobs|visa|ena)\b/)||[])[1]||'',S=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var me=ls('wec_simu_me',null)||ls('wec_eleve',null),coach=false;try{coach=!!localStorage.getItem('wec_coach')||!!(me&&me.coach)}catch(e){}
+var FULL=coach||(ls('wec_mesprogs',[])||[]).indexOf(P)>=0||(ls('wec_simu_ok',[])||[]).indexOf(P)>=0||!!(me&&me.prog===P);
+var VOIR='/appli/student/?voir='+P;
+var PR=ls('wec_simu_'+P,{})||{};PR.done=PR.done||{};PR.best=PR.best||{};function save(){lsSet('wec_simu_'+P,PR)}
+function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||coach)return;o.type='suivi';o.code=me.code;o.nom=me.nom||'';o.programme=S?S.nom:P;o.email=me.email||'';o.date=new Date().toISOString();
+  try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function lockCard(txt){return '<div class="card lock"><p style="margin:0">🔒 '+txt+'</p><a class="btn b-a" href="'+VOIR+'">Découvrir le programme complet</a></div>'}
+
+/* ---------- Micro : reconnaissance vocale (anglais) ou, à défaut, enregistrement ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function words(t){return String(t||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' -]+/g,' ').replace(/ - /g,' ').split(/\s+/).filter(Boolean)}
+function mic(box,onDone,keepEmpty){
+  box.innerHTML='<div class="mic"><button class="btn b-r mgo">🎤 Répondre au micro</button></div><div class="say" style="display:none"></div>';
+  var b=box.querySelector('.mgo'),say=box.querySelector('.say'),on=false,r=null,txt='',t0=0,mr=null,chunks=[];
+  b.onclick=function(){
+    if(on){on=false;b.classList.remove('rec');b.textContent='🎤 Recommencer';if(r)try{r.stop()}catch(e){}if(mr&&mr.state!=='inactive')mr.stop();return}
+    on=true;txt='';t0=Date.now();b.classList.add('rec');b.textContent='⏹️ J\'ai fini';say.style.display='';say.textContent='… je vous écoute';
+    if(SR){r=new SR();r.lang='en-GB';r.continuous=true;r.interimResults=true;var fin='',err='';
+      r.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else it+=e.results[i][0].transcript}txt=fin;say.textContent=(fin+it)||'…'};
+      r.onerror=function(e){var m={'not-allowed':'Autorisez le micro pour cette page, puis réessayez. Vous pouvez aussi écrire votre réponse.','service-not-allowed':'Autorisez le micro pour cette page, puis réessayez. Vous pouvez aussi écrire votre réponse.','audio-capture':'Aucun micro trouvé sur cet appareil. Vous pouvez écrire votre réponse.','network':'La correction vocale a besoin d\'Internet. Vérifiez votre connexion, ou écrivez votre réponse.'}[e.error];if(m){err=m;on=false}};
+      r.onend=function(){if(on){try{r.start()}catch(e){}return}b.classList.remove('rec');var s=(Date.now()-t0)/1000,tt=txt.trim();if(err||!tt){say.textContent=err||'Je n\'ai rien entendu. Touchez le bouton et parlez plus fort, près du téléphone.';b.textContent='🎤 Répondre au micro';if(keepEmpty)onDone('',Math.max(s,1));return}say.textContent='🗣️ « '+tt+' »';onDone(tt,Math.max(s,1))};
+      try{r.start()}catch(e){}}
+    else if(navigator.mediaDevices&&window.MediaRecorder){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=function(e){chunks.push(e.data)};
+        mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});var u=URL.createObjectURL(new Blob(chunks));say.innerHTML='🔁 Réécoutez-vous :<br><audio controls src="'+u+'" style="width:100%;margin-top:6px"></audio><br><span class="muted">Ce téléphone ne permet pas la correction automatique : comparez avec la réponse modèle, ou écrivez votre réponse pour être corrigé(e). Dans Chrome, la correction vocale fonctionne.</span>';onDone(null,(Date.now()-t0)/1000)};mr.start()})
+      .catch(function(){say.textContent='Autorisez le micro pour cette page, puis réessayez. Vous pouvez aussi écrire votre réponse.';on=false;b.classList.remove('rec');b.textContent='🎤 Répondre au micro'})}
+    else{say.textContent='Le micro n\'est pas disponible sur cet appareil : écrivez votre réponse.';on=false;b.classList.remove('rec');b.textContent='🎤 Répondre au micro'}
+  }}
+/* Micro + réponse écrite : cb(texte ou null, secondes, 'voix'|'ecrit') */
+function answerBox(box,cb,keepEmpty){
+  box.innerHTML='<div class="m"></div><details class="wr"><summary>✍️ Écrire ma réponse plutôt</summary><textarea rows="4" placeholder="Écrivez votre réponse en anglais"></textarea><button class="btn b-g">Valider ma réponse écrite</button></details>';
+  var t0=Date.now();mic(box.querySelector('.m'),function(t,s){cb(t,s,'voix')},keepEmpty);
+  box.querySelector('.wr .btn').onclick=function(){var v=box.querySelector('textarea').value.trim();if(!v){box.querySelector('textarea').focus();return}cb(v,(Date.now()-t0)/1000,'ecrit')};
+}
+function has(W,k){var kk=words(k).join(' ');return W.indexOf(' '+kk+' ')>=0}
+function evalA(q,t){var W=' '+words(t).join(' ')+' ',n=words(t).length,met=q.k.map(function(k){return k.w.some(function(w){return has(W,w)})}),
+  fl=(q.rf||[]).filter(function(r){return r.w.some(function(w){return has(W,w)})}),m=met.filter(Boolean).length;
+  var sc=Math.round(100*(0.7*m/q.k.length+0.3*Math.min(1,n/q.n)))-15*fl.length;return {met:met,fl:fl,n:n,sc:Math.max(0,Math.min(100,sc))}}
+function feedback(q,t,src){if(t==null)return '<p class="muted" style="margin-top:10px">Vérifiez vous-même que votre réponse contient :</p><ul class="chk">'+q.k.map(function(k){return '<li>☐ '+esc(k.t)+'</li>'}).join('')+'</ul>';
+  var e=evalA(q,t),h='';if(src==='ecrit')h+='<div class="say">✍️ « '+esc(t)+' »</div>';
+  h+='<p style="margin:10px 0 0"><span class="'+(e.sc>=70?'ok':'ko')+'">'+(e.sc>=85?'✔️ Excellente réponse':e.sc>=70?'✔️ Bonne réponse':e.sc>=45?'➖ Réponse à compléter':'✘ Réponse insuffisante')+' · '+e.sc+' %</span></p>';
+  h+='<ul class="chk">'+q.k.map(function(k,i){return '<li>'+(e.met[i]?'✅ ':'❌ ')+esc(k.t)+'</li>'}).join('')+'<li>'+(e.n>=q.n?'✅ Longueur suffisante ('+e.n+' mots)':'❌ Trop court ('+e.n+' mots) : développez, visez au moins '+q.n+' mots')+'</li></ul>';
+  e.fl.forEach(function(f){h+='<div class="flag">⚠️ '+esc(f.m)+'</div>'});return h}
+
+/* ---------- Chargement ---------- */
+function boot(){if(!P){app.innerHTML='<div class="card"><h1>Simulations et entraînement</h1><p>Choisissez votre programme :</p><a class="it" href="?p=jobs"><span class="num">💼</span><span><b>English for Job Interviews</b><small>Simulateur d\'entretien d\'embauche</small></span></a><a class="it" href="?p=visa"><span class="num">🛂</span><span><b>English for Visa Interviews</b><small>Simulateur d\'entretien de visa</small></span></a><a class="it" href="?p=ena"><span class="num">🏛️</span><span><b>Anglais Concours ENA</b><small>Salle d\'entraînement au concours</small></span></a></div>';return}
+  var sc=document.createElement('script');sc.src='/cours/simulation/'+P+'.js?v=1';sc.onload=function(){S=(window.SIMU||{})[P];if(!S){app.innerHTML='<div class="card"><p>Contenu introuvable.</p></div>';return}document.title=S.titre+' · Winners\' English Center';$('tt').textContent=S.icone+' '+S.titre.toUpperCase();window.onhashchange=route;route()};
+  sc.onerror=function(){app.innerHTML='<div class="card"><p>Chargement impossible. Vérifiez votre connexion Internet, puis rechargez la page.</p><button class="btn b-d" onclick="location.reload()">Recharger</button></div>'};document.head.appendChild(sc)}
+function route(){var h=location.hash.slice(1);if(window.__ti){clearInterval(window.__ti);window.__ti=null}
+  if(S.type==='qcm'){if(/^e-/.test(h))quiz(h.slice(2));else enaHome();return}
+  if(/^q-/.test(h))one(h.slice(2));else if(/^sim/.test(h))simu(h.split('-')[1]||'');else if(h==='pitch')pitch();else if(/^d-/.test(h))dial(+h.slice(2));else home();scrollTo(0,0)}
+
+/* ---------- Entretiens : accueil ---------- */
+function qById(id){return S.q.filter(function(q){return q.id===id})[0]}
+function freeQ(q){return FULL||S.q.indexOf(q)<2}
+function home(){var h='<div class="card hero"><h1>'+S.icone+' '+esc(S.titre)+'</h1><p class="muted" style="margin:0">'+esc(S.intro)+'</p>'+(PR.best.sim!=null?'<p style="margin:10px 0 0">🏆 Meilleure simulation : <b>'+PR.best.sim+' / 20</b></p>':'')+'</div>';
+  h+='<div class="card"><h2>🎭 Simulation complète</h2><p class="muted" style="margin-top:0">'+(P==='visa'?'Choisissez votre type de visa : l\'agent consulaire vous pose 8 à 10 questions, comme au guichet. Note sur 20 et bilan à la fin.':'Le recruteur vous pose 8 questions, de « Tell me about yourself » à « Do you have any questions? ». Note sur 20 et bilan à la fin.')+'</p>';
+  if(!FULL)h+='<p style="margin:0">🔒 Réservée aux inscrits.</p><a class="btn b-a" href="'+VOIR+'">Découvrir le programme complet</a>';
+  else if(P==='visa')h+='<div class="scen">'+S.scen.map(function(s){return '<a class="btn b-d" href="#sim-'+s[0]+'">'+s[1]+'</a>'}).join('')+'</div>';
+  else h+='<a class="btn b-d" href="#sim">▶ Commencer l\'entretien</a>';
+  h+='</div>';
+  if(S.deroule)h+='<div class="card"><h2>📋 Comment se passe un entretien</h2><p class="muted" style="margin-top:0">Ce qu\'il faut faire avant, pendant et après, étape par étape.</p>'+S.deroule.map(function(r,i){return '<details><summary>'+(i+1)+'. '+esc(r[0])+'</summary><p style="margin:6px 0 0">'+r[1]+'</p></details>'}).join('')+'</div>';
+  if(S.dialogues)h+='<div class="card"><h2>🎬 Exemples d\'entretiens</h2><p class="muted" style="margin-top:0">De vrais échanges entre un recruteur et un candidat, avec la traduction. Lisez-les, puis jouez le rôle du candidat au micro.</p>'+S.dialogues.map(function(d,i){var ok=FULL||i===0,b=PR.done['d'+i];return '<a class="it'+(ok?'':' lock')+'" href="'+(ok?'#d-'+i:VOIR)+'"><span class="num">'+(ok?(b?'✅':(i+1)):'🔒')+'</span><span style="flex:1"><b>'+esc(d.titre)+'</b><small>'+esc(d.cand)+' face à '+esc(d.recr)+' · '+d.l.length+' répliques</small></span><span>›</span></a>'}).join('')+'</div>';
+  if(S.phrases)h+='<div class="card"><h2>💬 Que dire en entretien</h2>'+S.phrases.map(function(r){return '<details><summary>'+esc(r[0])+'</summary><ul style="margin:6px 0 0">'+r[1].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></details>'}).join('')+'</div>';
+  if(S.pitch)h+='<div class="card"><h2>🪪 '+esc(S.pitch.titre)+'</h2><p class="muted" style="margin-top:0">'+esc(S.pitch.intro)+'</p><a class="btn b-g" href="#pitch">Préparer ma présentation</a></div>';
+  h+='<div class="card"><h2>⭐ Les règles d\'or</h2>'+S.regles.map(function(r){return '<details><summary>'+esc(r[0])+'</summary><p style="margin:6px 0 0">'+r[1]+'</p></details>'}).join('')+'</div>';
+  if(S.vocab)h+='<div class="card"><h2>📝 Vocabulaire administratif et consulaire</h2><table>'+S.vocab.map(function(v){return '<tr><td><b>'+esc(v[0])+'</b><br><span class="pron">'+esc(v[1])+'</span></td><td>'+esc(v[2])+'</td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card"><h2>❓ S\'entraîner question par question</h2><p class="muted" style="margin-top:0">'+S.q.length+' questions fréquentes de '+esc(S.role)+', avec la correction et une réponse modèle.</p>';
+  S.cats.forEach(function(c,ci){var L=S.q.filter(function(q){return q.c===ci});if(!L.length)return;h+='<h3>'+esc(c)+'</h3>'+L.map(function(q){var d=PR.done[q.id],ok=freeQ(q);return '<a class="it'+(ok?'':' lock')+'" href="'+(ok?'#q-'+q.id:VOIR)+'"><span class="num">'+(!ok?'🔒':d!=null?(d>=70?'✅':'↻'):(S.q.indexOf(q)+1))+'</span><span style="flex:1"><b>'+esc(q.q)+'</b><small>'+esc(q.fr)+(d!=null?' · meilleur score '+d+' %':'')+'</small></span></a>'}).join('')});
+  h+='</div>';if(!FULL)h+=lockCard('Version découverte : les 2 premières questions sont ouvertes. Inscrivez-vous pour toutes les questions et les simulations notées.');
+  app.innerHTML=h}
+
+/* ---------- Dialogues ---------- */
+function dial(n){var D=S.dialogues&&S.dialogues[n];if(!D){location.hash='';return}if(!FULL&&n){location.href=VOIR;return}
+  function bub(x,fr){return '<div class="bub '+x[0]+'"><b>'+esc(x[0]==='R'?D.recr+' (recruteur)':D.cand+' (candidat)')+'</b>'+esc(x[1])+(fr?'<small>'+esc(x[2])+'</small>':'')+'</div>'}
+  function read(fr){app.innerHTML='<button class="btn b-g" style="margin-top:12px" onclick="location.hash=\'\'">← Retour</button><div class="card"><h2>🎬 '+esc(D.titre)+'</h2><p class="muted" style="margin-top:0">'+esc(D.lieu)+'</p><button class="btn b-g" id="tr">'+(fr?'Masquer':'Afficher')+' la traduction</button>'+D.l.map(function(x){return bub(x,fr)}).join('')+'</div><div class="card"><h2>🎭 À vous de jouer</h2><p class="muted" style="margin-top:0">Le recruteur vous pose ses questions : répondez au micro ou par écrit, puis comparez avec la réponse du candidat.</p><button class="btn b-d" id="pl">Jouer le rôle du candidat</button></div>';
+    $('tr').onclick=function(){read(!fr)};$('pl').onclick=play;scrollTo(0,0)}
+  function play(){var k=0;function step(){while(k<D.l.length&&D.l[k][0]!=='C')k++;if(k>=D.l.length){PR.done['d'+n]=1;save();send({etape:'Exemple d\'entretien joué',lecon:D.titre,score:'terminé'});app.innerHTML='<div class="card hero"><h1>✅ Entretien terminé</h1><p class="muted" style="margin:0">Bravo. Refaites-le en essayant de répondre sans regarder, puis passez à la simulation complète.</p></div><a class="btn b-d" href="#sim">🎭 Simulation complète</a><a class="btn b-g" href="#">Retour</a>';return}
+      var prev=D.l[k-1]&&D.l[k-1][0]==='R'?D.l[k-1]:null;
+      app.innerHTML='<div class="card"><p class="muted" style="margin:0">'+esc(D.titre)+'</p>'+(prev?bub(prev,0)+'<details><summary>🇫🇷 Traduction</summary><p style="margin:6px 0 0">'+esc(prev[2])+'</p></details>':'<p class="muted">Le recruteur vous accueille.</p>')+'<div id="ab" style="margin-top:10px"></div><div id="md"></div><button class="btn b-d" id="nx" style="display:none">Réplique suivante →</button><button class="btn b-g" id="sk">Voir la réponse du candidat</button></div>';
+      var L=D.l[k];function show(t){$('md').innerHTML=(t?'<div class="tip">🗣️ Vous : « '+esc(t)+' »</div>':'')+'<div class="model">💬 <b>Réponse de '+esc(D.cand)+'</b><br>'+esc(L[1])+'<br><small>'+esc(L[2])+'</small></div>';$('nx').style.display='';$('sk').style.display='none'}
+      answerBox($('ab'),function(t){show(t)},true);$('sk').onclick=function(){show('')};$('nx').onclick=function(){k++;step();scrollTo(0,0)};scrollTo(0,0)}
+    step()}
+  read(false)}
+
+/* ---------- Une question ---------- */
+function one(id){var q=qById(id);if(!q){location.hash='';return}if(!freeQ(q)){location.href=VOIR;return}var i=S.q.indexOf(q),nx=S.q[i+1];
+  var h='<button class="btn b-g" style="margin-top:12px" onclick="location.hash=\'\'">← Toutes les questions</button><div class="card"><span class="role">'+esc(S.role.charAt(0).toUpperCase()+S.role.slice(1))+' vous demande :</span><p class="ask">'+esc(q.q)+'</p><details><summary>🇫🇷 Traduction</summary><p style="margin:6px 0 0">'+esc(q.fr)+'</p></details><div class="tip">💡 '+esc(q.conseil)+'</div></div>';
+  h+='<div class="card"><h2>🗣️ Votre réponse</h2><p class="muted" style="margin-top:0">Répondez à voix haute en anglais, comme devant '+esc(S.role)+'.</p><div id="ab"></div><div id="fb"></div><button class="btn b-g" id="sm">👀 Voir la réponse modèle</button><div id="md"></div></div>';
+  if(nx&&freeQ(nx))h+='<a class="btn b-d" href="#q-'+nx.id+'">Question suivante →</a>';
+  app.innerHTML=h;
+  function showModel(){$('md').innerHTML='<div class="model">💬 <b>Réponse modèle</b><br>'+esc(q.model)+'</div>';$('sm').style.display='none'}
+  $('sm').onclick=showModel;
+  answerBox($('ab'),function(t,s,src){$('fb').innerHTML=feedback(q,t,src);showModel();if(t){var e=evalA(q,t);PR.done[q.id]=Math.max(PR.done[q.id]||0,e.sc);save()}})}
+
+/* ---------- Simulation complète ---------- */
+function pick(L,n){return shuffle(L).slice(0,n)}
+function simu(sc){if(!FULL){location.href=VOIR;return}var ids;
+  if(P==='visa'){if(!S.simu.par[sc]){location.hash='';return}ids=S.simu.debut.concat(pick(S.simu.commun,4),S.simu.par[sc],S.simu.fin)}
+  else ids=S.simu.debut.concat(pick(S.simu.milieu,S.simu.nb),S.simu.fin);
+  var L=ids.map(qById).filter(Boolean),R=[],step=-1;
+  function intro(){app.innerHTML='<div class="card hero"><h1>🎭 Simulation</h1><p class="muted" style="margin:0">'+L.length+' questions. Répondez à chacune comme si vous étiez devant '+esc(S.role)+'. Pas de correction pendant l\'entretien : le bilan complet arrive à la fin.</p></div><div class="card"><div class="tip">'+(P==='visa'?'💡 Au guichet : réponses courtes, claires et honnêtes. Regardez l\'agent, souriez, restez calme.':'💡 Visez environ une minute par réponse. Respirez, souriez, parlez clairement.')+'</div><button class="btn b-d" id="go">Je suis prêt(e) →</button><button class="btn b-g" onclick="location.hash=\'\'">Annuler</button></div>';$('go').onclick=next}
+  function next(){step++;if(window.__ti){clearInterval(window.__ti);window.__ti=null}if(step>=L.length)return bilan();var q=L[step],t0=Date.now(),done=false;
+    app.innerHTML='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">Question '+(step+1)+' / '+L.length+'</span><span class="timer" id="tm">0:00</span></div><div class="bar"><i style="width:'+Math.round(100*step/L.length)+'%"></i></div><span class="role">'+esc(S.role.charAt(0).toUpperCase()+S.role.slice(1))+' :</span><p class="ask">'+esc(q.q)+'</p><details><summary>🇫🇷 Je n\'ai pas compris</summary><p style="margin:6px 0 0">'+esc(q.fr)+'</p><p class="muted" style="margin:4px 0 0">Le jour J, dites : <i>Sorry, could you repeat the question, please?</i></p></details></div><div class="card"><div id="ab"></div><div id="st" class="muted"></div><button class="btn b-d" id="nx" style="display:none">'+(step+1<L.length?'Question suivante →':'Terminer et voir mon bilan')+'</button><button class="btn b-g" id="sk">Passer cette question</button></div>';
+    window.__ti=setInterval(function(){if(!$('tm')){clearInterval(window.__ti);return}var s=(Date.now()-t0)/1000;$('tm').textContent=mmss(s);$('tm').className='timer'+(s>(P==='visa'?60:120)?' low':'')},500);
+    function rec(t,src){R[step]={q:q,t:t,src:src};done=true;$('nx').style.display='';$('sk').style.display='none';$('st').textContent=t==null?'Réponse enregistrée (sans correction automatique sur ce téléphone).':t?'Réponse enregistrée. Vous pouvez recommencer, ou passer à la suite.':'Aucune réponse entendue.'}
+    answerBox($('ab'),function(t,s,src){rec(t,src)},true);
+    $('nx').onclick=next;$('sk').onclick=function(){R[step]={q:q,t:'',src:'skip'};next()}}
+  function bilan(){if(window.__ti){clearInterval(window.__ti);window.__ti=null}var auto=R.filter(function(r){return r&&r.t!=null}),nosr=auto.length<R.length,tot=0;
+    var rows=R.map(function(r){if(r.t==null)return '<details><summary>'+esc(r.q.q)+' · sans correction</summary>'+feedback(r.q,null)+'<div class="model">💬 '+esc(r.q.model)+'</div></details>';
+      var e=evalA(r.q,r.t||'');tot+=e.sc;if(r.t)PR.done[r.q.id]=Math.max(PR.done[r.q.id]||0,e.sc);
+      return '<details><summary>'+(e.sc>=70?'✅':e.sc>=45?'➖':'❌')+' '+esc(r.q.q)+' · '+e.sc+' %</summary>'+(r.t?'<div class="say">'+(r.src==='ecrit'?'✍️':'🗣️')+' « '+esc(r.t)+' »</div>':'<p class="ko">Pas de réponse.</p>')+feedback(r.q,r.t||'',null).replace(/<div class="say">.*?<\/div>/,'')+'<div class="tip">💡 '+esc(r.q.conseil)+'</div><div class="model">💬 <b>Réponse modèle</b><br>'+esc(r.q.model)+'</div></details>'}).join('');
+    var h='<div class="card hero"><h1>📋 Votre bilan</h1>';
+    if(auto.length){var note=Math.round(tot/auto.length*20/100*2)/2;h+='<p class="score" style="color:#fff">'+note+' / 20</p><p class="muted" style="margin:0;text-align:center">'+(note>=16?'Excellent : vous êtes prêt(e) pour le jour J.':note>=12?'Bon entretien : travaillez les réponses marquées ➖ ou ❌.':note>=8?'Entretien moyen : reprenez les questions une par une avant de recommencer.':'Il faut encore s\'entraîner : reprenez chaque question avec la réponse modèle.')+'</p>';
+      if(!nosr){PR.best.sim=Math.max(PR.best.sim||0,note);send({etape:'Simulation '+(P==='visa'?'de visa':'d\'entretien'),lecon:S.titre,score:note+' / 20'})}save()}
+    else h+='<p class="muted" style="margin:0">Ce téléphone ne permet pas la correction automatique : comparez vos réponses avec les modèles ci-dessous. Pour être noté(e), ouvrez cette page dans Chrome ou écrivez vos réponses.</p>';
+    h+='</div><div class="card"><h2>Question par question</h2><p class="muted" style="margin-top:0">Touchez une question pour voir la correction et la réponse modèle.</p>'+rows+'</div><a class="btn b-d" href="#">Retour au simulateur</a><button class="btn b-g" onclick="location.reload()">Refaire une simulation</button>';
+    app.innerHTML=h;scrollTo(0,0)}
+  intro()}
+
+/* ---------- Présentation personnelle ---------- */
+function pitch(){var K=S.pitch,val=ls('wec_pitch_'+P,{})||{};
+  var h='<button class="btn b-g" style="margin-top:12px" onclick="location.hash=\'\'">← Retour</button><div class="card"><h2>🪪 '+esc(K.titre)+'</h2><p class="muted" style="margin-top:0">'+esc(K.intro)+'</p>'+K.champs.map(function(c){return '<label style="display:block;margin-top:10px"><b>'+esc(c[1])+'</b><input type="text" data-k="'+c[0]+'" value="'+esc(val[c[0]]||'')+'" placeholder="ex. : '+esc(c[2])+'"></label>'}).join('')+'<button class="btn b-d" id="mk">Assembler ma présentation</button></div><div id="out"></div>';
+  app.innerHTML=h;
+  $('mk').onclick=function(){var miss=0;[].forEach.call(document.querySelectorAll('[data-k]'),function(i){val[i.getAttribute('data-k')]=i.value.trim();if(!i.value.trim())miss++});lsSet('wec_pitch_'+P,val);
+    var txt=K.modele.replace(/\{(\w+)\}/g,function(_,k){return val[k]||'…'});
+    $('out').innerHTML='<div class="card"><h2>Votre présentation</h2>'+(miss?'<p class="ko">Il manque '+miss+' case(s) : complétez-les pour un texte complet.</p>':'')+'<div class="txtbox" id="pt">'+esc(txt)+'</div><p class="muted">Lisez-la plusieurs fois au micro, puis essayez de la dire sans regarder l\'écran.</p><div id="pm"></div><div id="pr"></div><a class="btn b-g" href="#q-'+S.q[0].id+'">S\'entraîner sur « '+esc(S.q[0].q)+' »</a></div>';
+    mic($('pm'),function(t){if(!t){$('pr').innerHTML='';return}var T=words(txt),Wd=words(t),pool={},hit=0;Wd.forEach(function(w){pool[w]=(pool[w]||0)+1});T.forEach(function(w){if(pool[w]){pool[w]--;hit++}});var pc=Math.round(100*hit/T.length);
+      $('pr').innerHTML='<p class="'+(pc>=80?'ok':'ko')+'">'+(pc>=80?'✔️ Très bien : ':'➖ ')+pc+' % du texte reconnu</p>'+(pc<80?'<p class="muted">Articulez bien chaque mot et recommencez.</p>':'')});
+    $('out').scrollIntoView({behavior:'smooth'})}}
+
+/* ---------- ENA : salle d'entraînement ---------- */
+function enaHome(){var h='<div class="card hero"><h1>'+S.icone+' '+esc(S.titre)+'</h1><p class="muted" style="margin:0">'+esc(S.intro)+'</p></div>';
+  h+='<div class="card"><h2>📝 Épreuves chronométrées</h2>'+S.epreuves.map(function(e,i){var ok=FULL||e.id==='g',b=PR.best[e.id];return '<a class="it'+(ok?'':' lock')+'" href="'+(ok?'#e-'+e.id:VOIR)+'"><span class="num">'+(ok?e.icone:'🔒')+'</span><span style="flex:1"><b>'+esc(e.nom)+'</b><small>'+esc(e.desc)+(b!=null?' · meilleure note '+b+' / 20':'')+'</small></span><span>›</span></a>'}).join('')+'<p class="muted">Les questions changent à chaque essai : recommencez autant de fois que vous voulez.</p></div>';
+  if(!FULL)h+=lockCard('Version découverte : l\'épreuve de grammaire est ouverte. Inscrivez-vous pour toutes les épreuves et le concours blanc.');
+  h+='<div class="card"><h2>🎯 La méthode du concours</h2>'+S.methode.map(function(r,i){return '<details><summary>'+(i+1)+'. '+esc(r[0])+'</summary><p style="margin:6px 0 0">'+r[1]+'</p></details>'}).join('')+'</div>';
+  h+='<div class="card"><h2>📚 Les notions à connaître</h2><p class="muted" style="margin-top:0">Les règles qui reviennent le plus dans les QCM. Après chaque épreuve, l\'application vous dit lesquelles revoir.</p>'+S.notions.map(function(n){return '<details><summary>'+esc(n[0])+'</summary><p style="margin:6px 0 0">'+n[1]+'</p></details>'}).join('')+'</div>';
+  app.innerHTML=h}
+function mkItems(src,cat,keep){return src.map(function(x){var o=x[1].map(function(t,i){return {t:t,ok:i===x[2]}});return {q:keep?'Find the mistake: « '+x[0]+' »':x[0],o:keep?o:shuffle(o),cat:x[3]||cat,e:x[4]||''}})}
+function mkText(T){return T.q.map(function(x,i){var o=x[1].map(function(t,j){return {t:t,ok:j===x[2]}});return {q:x[0],o:shuffle(o),cat:'Compréhension écrite',e:'',texte:T,first:i===0}})}
+function quiz(id){var E=S.epreuves.filter(function(e){return e.id===id})[0];if(!E){location.hash='';return}if(!FULL&&id!=='g'){location.href=VOIR;return}
+  var I=[];if(id==='g')I=mkItems(pick(S.g,E.nb));else if(id==='v')I=mkItems(pick(S.v,E.nb));else if(id==='r')I=mkText(pick(S.r,1)[0]);else if(id==='e')I=mkItems(pick(S.e,E.nb),'',1);
+  else{I=mkItems(pick(S.g,20)).concat(mkItems(pick(S.v,20)),mkItems(pick(S.e,10),'',1));pick(S.r,2).forEach(function(T){I=I.concat(mkText(T))})}
+  var A=[],k=0,end=0,fini=false;
+  app.innerHTML='<div class="card hero"><h1>'+E.icone+' '+esc(E.nom)+'</h1><p class="muted" style="margin:0">'+I.length+' questions · '+E.min+' minutes. Le chrono démarre quand vous touchez « Commencer ». À la fin du temps, l\'épreuve s\'arrête toute seule.</p></div><div class="card"><div class="tip">💡 Lisez toute la phrase, repérez ce qui est testé, éliminez les mauvaises réponses. Vous pouvez revenir en arrière avant de terminer.</div><button class="btn b-d" id="go">Commencer →</button><button class="btn b-g" onclick="location.hash=\'\'">Annuler</button></div>';
+  $('go').onclick=function(){end=Date.now()+E.min*60000;window.__ti=setInterval(function(){var r=(end-Date.now())/1000;if(!$('tm')){clearInterval(window.__ti);return}$('tm').textContent=mmss(r);$('tm').className='timer'+(r<60?' low':'');if(r<=0){clearInterval(window.__ti);finish()}},500);show()};
+  function show(){var it=I[k],h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">Question '+(k+1)+' / '+I.length+' · '+esc(it.cat)+'</span><span class="timer" id="tm">'+mmss((end-Date.now())/1000)+'</span></div><div class="bar"><i style="width:'+Math.round(100*A.filter(function(a){return a!=null}).length/I.length)+'%"></i></div>';
+    if(it.texte)h+='<p style="margin:6px 0"><b>📰 '+esc(it.texte.titre)+'</b></p><div class="txtbox">'+esc(it.texte.texte)+'</div>';
+    h+='<p class="ask" style="font-size:19px;margin-top:12px">'+esc(it.q)+'</p>'+it.o.map(function(o,j){return '<button class="opt'+(A[k]===j?' sel':'')+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+esc(o.t)+'</button>'}).join('');
+    h+='<div class="row"><button class="btn b-g" id="pv"'+(k?'':' disabled style="opacity:.4"')+'>← Précédente</button><button class="btn b-d" id="nx">'+(k+1<I.length?'Suivante →':'Terminer')+'</button></div><button class="btn b-g" id="fn" style="font-size:14px;padding:10px">Terminer l\'épreuve maintenant</button></div>';
+    app.innerHTML=h;[].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(){A[k]=+b.getAttribute('data-j');[].forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.toggle('sel',x===b)})}});
+    $('pv').onclick=function(){if(k){k--;show()}};$('nx').onclick=function(){if(k+1<I.length){k++;show();scrollTo(0,0)}else finish()};
+    $('fn').onclick=function(){var vide=I.length-A.filter(function(a){return a!=null}).length;if(!vide||confirm('Il reste '+vide+' question(s) sans réponse. Terminer quand même ?'))finish()}}
+  function finish(){if(fini)return;fini=true;if(window.__ti){clearInterval(window.__ti);window.__ti=null}
+    var ok=0,cats={},rows='';I.forEach(function(it,i){var j=A[i],g=j!=null&&it.o[j].ok;if(g)ok++;else cats[it.cat]=(cats[it.cat]||0)+1;
+      if(!g)rows+='<details><summary>❌ '+esc(it.q)+'</summary>'+(it.texte&&it.first?'<p class="muted">Texte : '+esc(it.texte.titre)+'</p>':'')+it.o.map(function(o,x){return '<div class="opt'+(o.ok?' good':x===j?' bad':'')+'" style="cursor:default">'+(o.ok?'✔️ ':x===j?'✘ ':'')+esc(o.t)+'</div>'}).join('')+(j==null?'<p class="ko">Pas de réponse.</p>':'')+(it.e?'<div class="tip">💡 '+it.e+'</div>':'')+'</details>'});
+    var note=Math.round(ok/I.length*20*2)/2;PR.best[id]=Math.max(PR.best[id]||0,note);save();send({etape:'Concours ENA : '+E.nom,lecon:E.nom,score:note+' / 20'});
+    var cl=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}),N={};S.notions.forEach(function(n){N[n[0]]=n[1]});
+    var h='<div class="card hero"><h1>📋 Résultat : '+esc(E.nom)+'</h1><p class="score" style="color:#fff">'+note+' / 20</p><p class="muted" style="margin:0;text-align:center">'+ok+' bonne(s) réponse(s) sur '+I.length+' · '+(note>=16?'Excellent niveau pour le concours.':note>=12?'Bon résultat : corrigez les points ci-dessous pour gagner encore des points.':note>=10?'Juste la moyenne : revoyez les notions indiquées avant de recommencer.':'Il faut encore travailler : revoyez les notions et refaites l\'épreuve.')+'</p></div>';
+    if(cl.length)h+='<div class="card"><h2>🎯 Les notions à revoir</h2>'+cl.map(function(c){return '<details><summary>'+esc(c)+' · '+cats[c]+' erreur(s)</summary>'+(N[c]?'<p style="margin:6px 0 0">'+N[c]+'</p>':'<p class="muted" style="margin:6px 0 0">Relisez la correction de chaque erreur ci-dessous.</p>')+'</details>'}).join('')+'</div>';
+    h+='<div class="card"><h2>Correction de vos erreurs</h2>'+(rows||'<p class="ok">Aucune erreur, bravo !</p>')+'</div><button class="btn b-d" onclick="location.reload()">Refaire l\'épreuve (nouvelles questions)</button><a class="btn b-g" href="#">Retour à la salle d\'entraînement</a>';
+    app.innerHTML=h;scrollTo(0,0)}
+}
+boot();
+</script>
+</body></html>
