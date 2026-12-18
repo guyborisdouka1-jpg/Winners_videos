@@ -23,6 +23,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{border-bottom:1px so
 <main class="w" id="app"></main>
 <script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/oral/data.js"></script>
 <script>
+function WMH(){var u=navigator.userAgent;if(/iphone|ipad|ipod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'Sur iPhone : Réglages › Safari › Micro › « Autoriser », puis rouvrez la page.';if(/android/i.test(u))return 'Sur Android : touchez le cadenas 🔒 à côté de l\'adresse › Autorisations › Micro › Autoriser (appli installée : Paramètres › Applications › Chrome › Autorisations › Micro).';return 'Sur ordinateur : cadenas 🔒 à gauche de l\'adresse › Micro › Autoriser, puis rechargez la page.'}
+
 var app=document.getElementById('app'),$=function(i){return document.getElementById(i)},O=window.ORAL,INSC='/oral-bepc-bac/#inscription',WA='2250767037284';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var me=null,coach=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');coach=!!localStorage.getItem('wec_coach')||!!(me&&me.coach)}catch(e){}
@@ -48,7 +50,7 @@ function mic(box,onDone,keepEmpty){/* box: élément ; onDone(texte, secondes) *
     on=true;txt='';t0=Date.now();b.classList.add('rec');b.textContent='⏹️ J\'ai fini';say.style.display='';say.textContent='… je vous écoute';
     if(SR){r=new SR();r.lang='en-GB';r.continuous=true;r.interimResults=true;var fin='';
       r.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else it+=e.results[i][0].transcript}txt=fin;say.textContent=(fin+it)||'…'};
-      var err='';r.onerror=function(e){var m={'not-allowed':'Autorisez le micro pour cette page, puis réessayez.','service-not-allowed':'Autorisez le micro pour cette page, puis réessayez.','audio-capture':'Aucun micro trouvé sur cet appareil. Branchez ou activez un micro, puis réessayez.','network':'La correction vocale a besoin d\'Internet. Vérifiez votre connexion, puis réessayez.'}[e.error];if(m){err=m;on=false}};
+      var err='';r.onerror=function(e){var m={'not-allowed':'Le micro est bloqué. '+WMH(),'service-not-allowed':'La vérification de la voix n\'est pas disponible sur cet appareil (ouvrez la page avec Chrome sur Android, ou Safari sur iPhone).','audio-capture':'Aucun micro trouvé sur cet appareil. Branchez ou activez un micro, puis réessayez.','network':'La correction vocale a besoin d\'Internet. Vérifiez votre connexion, puis réessayez.'}[e.error];if(m){err=m;on=false}};
       r.onend=function(){if(on){try{r.start()}catch(e){}return}b.classList.remove('rec');var s=(Date.now()-t0)/1000,tt=txt.trim();if(err||!tt){say.textContent=err||'Je n\'ai rien entendu. Touchez « Parler » et parlez plus fort, près du téléphone.';b.textContent='🎤 Parler';if(keepEmpty)onDone('',Math.max(s,1));return}say.textContent='🗣️ « '+tt+' »';onDone(tt,Math.max(s,1))};
       try{r.start()}catch(e){}}
     else if(navigator.mediaDevices&&window.MediaRecorder){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=function(e){chunks.push(e.data)};

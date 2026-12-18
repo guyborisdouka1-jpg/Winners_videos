@@ -61,6 +61,8 @@ textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radiu
 <script src="cours/challenge/days.js?v=1"></script>
 <script src="cours/noel/data.js?v=2"></script>
 <script>
+function WMH(){var u=navigator.userAgent;if(/iphone|ipad|ipod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'Sur iPhone : Réglages › Safari › Micro › « Autoriser », puis rouvrez la page.';if(/android/i.test(u))return 'Sur Android : touchez le cadenas 🔒 à côté de l\'adresse › Autorisations › Micro › Autoriser (appli installée : Paramètres › Applications › Chrome › Autorisations › Micro).';return 'Sur ordinateur : cadenas 🔒 à gauche de l\'adresse › Micro › Autoriser, puis rechargez la page.'}
+
 (function(){
 var APP=document.getElementById('app'),N=window.NOEL,DAYS=window.CHALLENGE.days,P;
 var SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -114,7 +116,7 @@ function cours(n){
     r.onresult=function(ev){got=true;var t=ev.results[0][0].transcript,TT=wnorm(T),pool={};wnorm(t).forEach(function(w){pool[w]=(pool[w]||0)+1});var ok=0;
       var html=T.split(/(\s+)/).map(function(tok){var w=wnorm(tok)[0];if(!w)return esc(tok);if(pool[w]){pool[w]--;ok++;return '<span class="mw ok">'+esc(tok)+'</span>'}return '<span class="mw ko">'+esc(tok)+'</span>'}).join('');
       var pc=Math.round(100*ok/TT.length);box.innerHTML='<p>'+html+'</p><p class="muted">L\'appli a entendu : « '+esc(t)+' »</p><p style="font-weight:700;color:'+(pc>=80?'var(--ok)':'var(--p)')+'">'+(pc>=80?'✅ Très bien !':'🔁 Réessayez lentement.')+' ('+pc+' %)</p>'};
-    r.onerror=function(ev){got=true;box.innerHTML='<p class="muted">'+(ev.error==='not-allowed'?'Autorisez le micro (cadenas 🔒 à côté de l\'adresse).':'Je n\'ai rien entendu. Réessayez.')+'</p>'};
+    r.onerror=function(ev){got=true;box.innerHTML='<p class="muted">'+(ev.error==='not-allowed'?'Le micro est bloqué. '+WMH():ev.error==='service-not-allowed'?'La vérification de la voix n\'est pas disponible sur cet appareil (ouvrez la page avec Chrome sur Android, ou Safari sur iPhone).':'Je n\'ai rien entendu. Réessayez.')+'</p>'};
     r.onend=function(){m.disabled=false;m.textContent='🎙️ Recommencer';if(!got)box.innerHTML='<p class="muted">Je n\'ai rien entendu. Réessayez.</p>'};try{r.start()}catch(e){m.disabled=false}}});
   var nxb=document.getElementById('nx');if(nxb)nxb.onclick=function(){cours(n+1)};
   document.getElementById('fin').onclick=function(){P.done=P.done||{};if(!P.done[n]){P.done[n]=Date.now();save();toast('🎉 Cours '+n+' terminé !')}home()};

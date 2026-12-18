@@ -40,6 +40,8 @@ select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--li
 <div class="w" id="app"></div>
 <script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/cp1.js?v=2"></script><script src="/cours/ecole/6e.js?v=2"></script><script src="/cours/ecole/cp2.js?v=1"></script><script src="/cours/ecole/ce1.js?v=1"></script><script src="/cours/ecole/ce2.js?v=1"></script><script src="/cours/ecole/cm1.js?v=1"></script><script src="/cours/ecole/cm2.js?v=1"></script><script src="/cours/ecole/audio.js?v=3"></script><script src="/cours/ecole/exams.js?v=1"></script><script src="/appli/wec-docs.js?v=1"></script>
 <script>
+function WMH(){var u=navigator.userAgent;if(/iphone|ipad|ipod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'Sur iPhone : Réglages › Safari › Micro › « Autoriser », puis rouvrez la page.';if(/android/i.test(u))return 'Sur Android : touchez le cadenas 🔒 à côté de l\'adresse › Autorisations › Micro › Autoriser (appli installée : Paramètres › Applications › Chrome › Autorisations › Micro).';return 'Sur ordinateur : cadenas 🔒 à gauche de l\'adresse › Micro › Autoriser, puis rechargez la page.'}
+
 (function(){
 var E=window.ECOLE,app=document.getElementById('app'),C=window.CENTRE||{},WA='2250767037284';
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -84,7 +86,7 @@ function mic(box,target,libre,cles){
       if(cles){var S2=' '+words(txt).join(' ')+' ',got=cles.map(function(c){return c[1].split('|').some(function(k){return S2.indexOf(' '+words(k).join(' ')+' ')>=0})}),n=got.filter(Boolean).length,note=Math.round(20*n/cles.length);
         say.innerHTML='🗣️ « '+esc(txt)+' »<br><b style="color:'+(n===cles.length?'var(--ok)':'var(--p)')+'">Note : '+note+' / 20</b><br>'+cles.map(function(c,i){return (got[i]?'✅ ':'❌ ')+'Vous avez '+(got[i]?'':'oublié de ')+c[0]}).join('<br>')+(n<cles.length?'<br><span class="muted">Relisez le modèle et recommencez.</span>':'<br>⭐ Excellent, présentation complète !');return}
       var ok=libre?words(txt).length>=5:best>=.6;say.innerHTML='🗣️ « '+esc(txt)+' »<br><b style="color:'+(ok?'var(--ok)':'var(--p)')+'">'+(ok?'⭐ Bravo, c\'est très bien !':'Presque ! Écoutez la prononciation et réessayez.')+'</b>'};
-    r.onerror=function(e){say.textContent=e.error==='not-allowed'?'Autorisez le micro pour cette page, puis réessayez.':'Je n\'ai rien entendu. Parlez plus fort, près du téléphone.'};
+    r.onerror=function(e){say.textContent=e.error==='not-allowed'?'Le micro est bloqué. '+WMH():e.error==='service-not-allowed'?'La vérification de la voix n\'est pas disponible sur cet appareil (ouvrez la page avec Chrome sur Android, ou Safari sur iPhone).':'Je n\'ai rien entendu. Parlez plus fort, près du téléphone.'};
     r.onend=function(){b.disabled=false;b.textContent='🎤 Recommencer'};try{r.start()}catch(x){b.disabled=false}}}
 
 /* ---------- Accueil : les classes ---------- */
