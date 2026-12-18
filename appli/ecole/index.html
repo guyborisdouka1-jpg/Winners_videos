@@ -38,7 +38,7 @@ select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--li
 </style></head><body>
 <div class="top"><span>🎒 ANGLAIS SCOLAIRE</span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
-<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/cp1.js?v=2"></script><script src="/cours/ecole/6e.js?v=2"></script><script src="/cours/ecole/cp2.js?v=1"></script><script src="/cours/ecole/ce1.js?v=1"></script><script src="/cours/ecole/ce2.js?v=1"></script><script src="/cours/ecole/cm1.js?v=1"></script><script src="/cours/ecole/cm2.js?v=1"></script><script src="/cours/ecole/audio.js?v=3"></script><script src="/cours/ecole/exams.js?v=1"></script>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/cp1.js?v=2"></script><script src="/cours/ecole/6e.js?v=2"></script><script src="/cours/ecole/cp2.js?v=1"></script><script src="/cours/ecole/ce1.js?v=1"></script><script src="/cours/ecole/ce2.js?v=1"></script><script src="/cours/ecole/cm1.js?v=1"></script><script src="/cours/ecole/cm2.js?v=1"></script><script src="/cours/ecole/audio.js?v=3"></script><script src="/cours/ecole/exams.js?v=1"></script><script src="/appli/wec-docs.js?v=1"></script>
 <script>
 (function(){
 var E=window.ECOLE,app=document.getElementById('app'),C=window.CENTRE||{},WA='2250767037284';
@@ -109,9 +109,9 @@ function classe(id){var c=cls(id),U=E.units[id]||[];
     h+='<p class="muted" style="margin:10px 0 0">⏳ Les unités suivantes arrivent bientôt.</p></div>'});
   var XS=Object.keys(window.ECOLE_EXAMS||{}).map(function(k){return ECOLE_EXAMS[k]}).filter(function(x){return x.cls===id});
   if(XS.length){h+='<div class="card"><h2>📝 Examens</h2><p class="muted" style="margin-top:0">3 examens dans l\'année. Le code d\'accès est donné par Coach Winner. Avec 10/20 ou plus à l\'examen final : attestation de fin d\'année.</p>'+
-    XS.map(function(x){var r=PR['x_'+x.id];return '<div class="it" data-x="'+x.pid+'"><span class="num">'+(r?(r.n>=10?'✅':'📝'):'📝')+'</span><span style="flex:1"><b>'+esc(x.titre)+'</b><br><span class="muted">'+esc(x.unites)+' · en '+esc(x.mois)+(r?' · Note : <b>'+r.n+'/20</b>':'')+'</span></span><span>›</span></div>'}).join('')+'</div>'}
+    XS.map(function(x){var r=PR['x_'+x.id];return '<div class="it" data-x="'+x.pid+'"><span class="num">'+(r?(r.n>=10?'✅':'📝'):'📝')+'</span><span style="flex:1"><b>'+esc(x.titre)+'</b><br><span class="muted">'+esc(x.unites)+' · en '+esc(x.mois)+(r?' · Note : <b>'+r.n+'/20</b>':'')+'</span></span><span>›</span></div>'}).join('')+(XS.some(function(x){return PR['x_'+x.id]})?'<button class="btn b-d" id="relc">📄 Relevé de notes de l\'année</button>':'')+'</div>'}
   h+='<button class="btn b-g" id="bk">← Toutes les classes</button>';
-  app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){go('')};
+  app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){go('')};var rc=document.getElementById('relc');if(rc)rc.onclick=function(){releveE(c)};
   app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){if(x.classList.contains('lk'))verrou();else go('l/'+id+'/'+x.dataset.l)}});
   var lvk=document.getElementById('lvk');if(lvk)lvk.onclick=function(e){e.preventDefault();verrou()};
   app.querySelectorAll('[data-x]').forEach(function(x){x.onclick=function(){go('x/'+id+'/'+x.dataset.x)}})}
@@ -264,11 +264,32 @@ function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour Coach Win
    (r.det?'<div style="text-align:left;margin:10px auto;max-width:340px">'+r.det.map(function(z){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:4px 0"><span>'+esc(z.t)+'</span><b>'+z.n+' / '+z.s+'</b></div>'}).join('')+'</div>':'')+
    '<p class="muted" id="xst">'+(PR['s_'+r.id]?'✅ Résultat envoyé à Coach Winner.':'⏳ Envoi du résultat à Coach Winner…')+'</p>'+
    (ok?'<p>Bravo ! '+(x.pid==='final'?'Vous avez réussi l\'examen final de '+esc(c.nom)+' !':'Continuez comme ça.')+'</p>':'<p>Révisez les leçons ('+esc(x.unites)+') et refaites les mini-quiz, puis demandez un nouveau passage à Coach Winner.</p>')+'</div>'+
-   (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button>':'')+
+   (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button>':'')+'<button class="btn b-d" id="rel">📄 Relevé de notes</button>'+
    '<a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Écrire à Coach Winner sur WhatsApp</a><button class="btn b-g" id="bk">← Retour à la classe</button>';
-  scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)}}
-function attest(c,x,r){var w=window.open('','_blank');if(!w){alert('Autorisez les fenêtres pour imprimer l\'attestation.');return}
-  w.document.write('<html><head><meta charset="utf-8"><title>Attestation</title><style>@page{size:A4 landscape;margin:12mm}body{font-family:Georgia,serif;text-align:center;color:#1d1d2b}.f{border:10px double #2F3480;padding:16mm 14mm;height:150mm}h1{color:#2F3480;font-size:38px;margin:8px 0}.n{font-size:34px;color:#B83A35;margin:14px 0;font-weight:bold}.g{color:#B89020;font-weight:bold;letter-spacing:2px}</style></head><body><div class="f"><img src="/img/icon-192.png" style="width:80px"><div class="g">WINNERS\' ENGLISH CENTER</div><h1>Attestation de fin d\'année</h1><p style="font-size:18px">Nous certifions que</p><div class="n">'+esc(r.nom)+'</div><p style="font-size:18px">a suivi le programme d\'anglais <b>'+esc(c.nom)+' · '+esc(c.titre)+'</b><br>et réussi l\'examen final avec la note de <b>'+r.n+'/20</b> (mention <b>'+esc(mention(r.n))+'</b>).</p><p style="margin-top:22px">Fait à Abidjan, le '+esc(r.d)+'</p><p style="margin-top:20px"><b>Coach Winner</b><br>Guy Boris Douka · CEO, Winners\' English Center</p></div><script>setTimeout(function(){print()},600)<\/script></body></html>');w.document.close()}
+  scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)};document.getElementById('rel').onclick=function(){releveE(c,r.nom)}}
+function annee(){var d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y}
+function attest(c,x,r){var D=window.WECDOC;if(!D){alert('Réessayez dans un instant.');return}
+  var html=D.attestation({lang:'fr',titre:'ATTESTATION',sous:'de fin d\'année',intro:'Nous certifions que',nom:r.nom,num:'WEC-E-'+String(r.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(-8),date:r.d,annee:annee(),
+    corps:'a suivi le programme d\'anglais <b class="pr">'+esc(c.nom)+' · '+esc(c.titre)+'</b><br>et réussi l\'examen final de l\'année scolaire '+annee()+'.',
+    chips:[['Note',r.n+' / 20'],['Mention',mention(r.n)]]});
+  if(!D.open(html))alert('Autorisez les fenêtres pour imprimer l\'attestation.')}
+function releveE(c,nom){var D=window.WECDOC;if(!D){alert('Réessayez dans un instant.');return}
+  var XS=Object.keys(window.ECOLE_EXAMS||{}).map(function(k){return ECOLE_EXAMS[k]}).filter(function(x){return x.cls===c.id}),R=XS.map(function(x){return [x,PR['x_'+x.id]]});
+  var faits=R.filter(function(z){return z[1]}),fin=R.filter(function(z){return z[0].pid==='final'})[0],rf=fin&&fin[1];
+  nom=nom||(faits.length?faits[faits.length-1][1].nom:'')||PR.nom||'';
+  var moy=faits.length?Math.round(faits.reduce(function(t,z){return t+z[1].n},0)/faits.length*100)/100:null,fr=function(v){return String(v).replace('.',',')};
+  var tab=function(list){return '<table><tr><th>Évaluation</th><th>Période</th><th>Note</th><th>Mention</th></tr>'+list.map(function(z){var x=z[0],r=z[1];return '<tr><td><b>'+esc(x.titre)+'</b><br><span style="color:#575C85">'+esc(x.unites)+'</span></td><td>'+esc(x.mois)+'</td><td style="white-space:nowrap">'+(r?'<b>'+r.n+' / 20</b>'+D.bar(r.n,20):'<span style="color:#575C85">Non passée</span>')+'</td><td>'+(r?esc(mention(r.n)):'—')+'</td></tr>'}).join('')+'</table>'};
+  var prev=R.filter(function(z){return z[0].pid!=='final'}),blocs=[];
+  if(prev.length)blocs.push(['Évaluations de l\'année',tab(prev)]);
+  if(fin)blocs.push(['Examen final <span class="tag">FINAL</span>',tab([fin])]);
+  faits.forEach(function(z){var r=z[1];if(r.det&&r.det.length)blocs.push(['Détail · '+esc(z[0].titre),'<table><tr><th>Compétence</th><th>Points</th></tr>'+r.det.map(function(d){return '<tr><td>'+esc(d.t)+'</td><td style="white-space:nowrap">'+d.n+' / '+d.s+D.bar(d.n,d.s)+'</td></tr>'}).join('')+'<tr class="f"><td>Total</td><td>'+r.n+' / 20</td></tr></table>'])});
+  var dec=rf?(rf.n>=10?'Admis(e)':'Non admis(e)'):'En cours',app=rf?(rf.n>=16?'Excellent travail, félicitations !':rf.n>=14?'Très bon travail, continuez ainsi.':rf.n>=12?'Bon travail, des progrès à poursuivre.':rf.n>=10?'Résultat juste : révisez pour consolider vos bases.':'Des efforts sont nécessaires : révisez les leçons et refaites les mini-quiz.'):'L\'année continue : l\'examen final décidera de l\'attestation.';
+  var html=D.releve({lang:'fr',titre:'RELEVÉ DE NOTES',num:'WEC-RE-'+c.id.toUpperCase()+'-'+String(nom).toUpperCase().replace(/[^A-Z]/g,'').slice(0,6),
+    ident:[['Élève',nom||'—'],['Classe',c.nom+' · '+c.titre],['Programme','Anglais scolaire · Winners\' English Center'],['Année scolaire',annee()]],
+    note:rf?rf.n+' / 20':(moy!=null?fr(moy)+' / 20':'—'),mention:rf?mention(rf.n):(moy!=null?'Moyenne':'—'),decision:dec,admis:rf&&rf.n>=10,
+    blocs:blocs.concat([['Appréciation','<p style="font-size:13px;margin:0"><b>'+esc(app)+'</b>'+(moy!=null?'<br>Moyenne des évaluations passées : '+fr(moy)+' / 20 ('+faits.length+' sur '+R.length+').':'')+(rf&&rf.n>=10?'<br>Attestation de fin d\'année délivrée.':'')+'</p>']]),
+    message:'<b>Continuez !</b> Coach Winner accompagne votre enfant vers le niveau suivant : winnersenglishcenter.com · WhatsApp 07 67 03 72 84'});
+  if(!D.open(html))alert('Autorisez les fenêtres pour ouvrir le relevé.')}
 
 function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
   if(!libre(cid,lid)){go('c/'+cid);setTimeout(verrou,50);return}

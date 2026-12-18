@@ -86,6 +86,7 @@ audio{width:100%;margin:8px 0}
 <script src="wec.js"></script>
 <script src="eleves.js?v=7"></script>
 <script src="/appli/progmsg.js?v=3"></script>
+<script src="/appli/wec-docs.js?v=1"></script>
 <script>
 (function(){
 var C=window.CENTRE||{}, APP=document.getElementById('app');
@@ -520,28 +521,29 @@ function examResult(x,preview){
   });
 }
 function releve(x,X,preview){
-  var E=isFR(),N={v:'Vocabulary',r:'Reading',l:'Listening',g:'Grammar',s:'Speaking'},nom=(P.profil&&P.profil.nom)||ME.nom,cm=(x.commentaires&&x.commentaires.c)||x.commentaires||{};
-  var w=window.open('','_blank');if(!w){toast(E?'Allow pop-ups to download.':'Autorisez les fenêtres pour télécharger.');return}
-  var rows=X.sections.map(function(S){var s=(x.sections||{})[S.id];if(!s)return '';var att=s[2]==='attente';return '<tr><td><b>'+(S.nom||N[S.id])+'</b></td><td>'+(att?(E?'to be marked':'à noter'):S.id==='s'?fmtN(s[0])+' / 20':s[0]+' / '+s[1])+'</td><td>'+esc(cm[S.id]||'')+'</td></tr>'}).join('');
-  var err=(x.err||[]).map(function(e){return '<tr><td>'+N[e[0]]+'</td><td>'+esc(e[1])+'</td><td style="color:#B83A35">'+esc(e[2]||'—')+'</td><td style="color:#1f9d55"><b>'+esc(e[3])+'</b></td></tr>'}).join('');
-  var num=preview?'APERÇU':'WEC-R-'+String(ME.code).replace(/[^A-Z0-9]/gi,'').slice(-6)+'-'+x.ex.toUpperCase();
-  w.document.write('<!doctype html><html lang="'+(E?'en':'fr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+(E?'Results':'Relevé')+' '+esc(X.titre)+'</title><style>@page{size:A4;margin:14mm}body{font-family:Arial,sans-serif;color:#1B1C33;max-width:780px;margin:0 auto;padding:16px}h1{color:#2F3480;margin:0}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}th{background:#2F3480;color:#fff}.big{font-size:40px;font-weight:800;color:#2F3480}.hd{display:flex;align-items:center;gap:14px;border-bottom:4px solid #B83A35;padding-bottom:10px}.hd img{width:70px}.wm{color:#B83A35;font-weight:800}.no{display:inline-block;margin-top:14px}@media print{.no{display:none}}</style></head><body>'+
-    '<div class="hd"><img src="https://winnersenglishcenter.com/logo.png" alt=""><div><h1>'+(E?'Results sheet':'Relevé de résultats')+'</h1><div>Winners\' English Center · Cocody Riviera Palmeraie, Abidjan</div>'+(preview?'<div class="wm">APERÇU / TEST</div>':'')+'</div></div>'+
-    '<p><b>'+(E?'Name':'Nom')+' :</b> '+esc(nom)+'<br><b>'+(E?'Programme':'Programme')+' :</b> '+esc(COURSE.nom)+'<br><b>'+(E?'Exam':'Examen')+' :</b> '+esc(X.titre)+'<br><b>Date :</b> '+esc(x.fait||'')+'<br><b>N° :</b> '+num+'</p>'+
-    '<p><span class="big">'+fmtN(x.note)+' / 20</span> &nbsp; <b>'+esc(x.mention||'')+'</b></p>'+
-    '<h3>'+(E?'Results by part':'Résultats par partie')+'</h3><table><tr><th>'+(E?'Part':'Partie')+'</th><th>Score</th><th>'+(E?'Comment':'Commentaire')+'</th></tr>'+rows+'</table>'+
-    (x.coach?'<h3>'+(E?'Coach Winner\'s comment':'Commentaire de Coach Winner')+'</h3><p>'+esc(x.coach)+'</p>':'')+
-    (err?'<h3>'+(E?'My mistakes and the right answers':'Mes erreurs et les bonnes réponses')+'</h3><table><tr><th>'+(E?'Part':'Partie')+'</th><th>Question</th><th>'+(E?'My answer':'Ma réponse')+'</th><th>'+(E?'Right answer':'Bonne réponse')+'</th></tr>'+err+'</table>':'')+
-    '<p style="margin-top:18px;font-size:13px">'+(E?'Keep going! Coach Winner takes you to the next level: ':'Continuez ! Coach Winner vous accompagne vers le niveau suivant : ')+'winnersenglishcenter.com · WhatsApp 07 67 03 72 84</p>'+
-    '<button class="no" onclick="print()">🖨️ '+(E?'Print / save as PDF':'Imprimer / enregistrer en PDF')+'</button></body></html>');
-  w.document.close();
+  var E=isFR(),D=window.WECDOC,N={v:'Vocabulary',r:'Reading',l:'Listening',g:'Grammar',s:'Speaking'},nom=(P.profil&&P.profil.nom)||ME.nom,cm=(x.commentaires&&x.commentaires.c)||x.commentaires||{};
+  if(!D){toast(E?'Please try again in a moment.':'Réessayez dans un instant.');return}
+  var att=false,rows=X.sections.map(function(S){var s=(x.sections||{})[S.id];if(!s)return '';var w=s[2]==='attente';if(w)att=true;var n=S.id==='s'?+s[0]:+s[0],m=S.id==='s'?20:+s[1];return '<tr><td><b>'+esc(S.nom||N[S.id])+'</b></td><td style="white-space:nowrap">'+(w?(E?'to be marked':'à noter'):(S.id==='s'?fmtN(s[0])+' / 20':s[0]+' / '+s[1])+D.bar(n,m))+'</td><td>'+esc(cm[S.id]||'')+'</td></tr>'}).join('');
+  var err=(x.err||[]).map(function(e){return '<tr><td>'+N[e[0]]+'</td><td>'+esc(e[1])+'</td><td style="color:#E0283E">'+esc(e[2]||'—')+'</td><td style="color:#1F8A4C"><b>'+esc(e[3])+'</b></td></tr>'}).join('');
+  var num=preview?'APERÇU':'WEC-R-'+String(ME.code).replace(/[^A-Z0-9]/gi,'').slice(-6)+'-'+x.ex.toUpperCase(),fin=x.ex==='final',ok=x.note>=10;
+  var dec=att?(E?'Pending':'En attente'):fin?(ok?(E?'Passed':'Admis(e)'):(E?'Not passed':'Non admis(e)')):(ok?(E?'Validated':'Validé'):(E?'To review':'À revoir'));
+  var html=D.releve({lang:E?'en':'fr',titre:E?'RESULTS SHEET':'RELEVÉ DE NOTES',num:num,apercu:preview?(E?'PREVIEW / TEST':'APERÇU / TEST'):'',
+    ident:[[E?'Name':'Nom',nom],[E?'Programme':'Programme',COURSE.nom],[E?'Exam':'Examen',X.titre],[E?'Date':'Date',x.fait||'']],
+    note:fmtN(x.note)+' / 20',mention:x.mention,decision:dec,admis:ok&&!att,
+    blocs:[[E?'Results by part':'Résultats par partie','<table><tr><th>'+(E?'Part':'Partie')+'</th><th>Score</th><th>'+(E?'Comment':'Commentaire')+'</th></tr>'+rows+'</table>']]
+      .concat(x.coach?[[E?'Coach Winner\'s comment':'Commentaire de Coach Winner','<p style="font-size:13px;margin:0">'+esc(x.coach)+'</p>']]:[])
+      .concat(err?[[E?'My mistakes and the right answers':'Mes erreurs et les bonnes réponses','<table><tr><th>'+(E?'Part':'Partie')+'</th><th>Question</th><th>'+(E?'My answer':'Ma réponse')+'</th><th>'+(E?'Right answer':'Bonne réponse')+'</th></tr>'+err+'</table>']]:[]),
+    message:E?'<b>Keep going!</b> Coach Winner takes you to the next level: winnersenglishcenter.com · WhatsApp 07 67 03 72 84':'<b>Continuez !</b> Coach Winner vous accompagne vers le niveau suivant : winnersenglishcenter.com · WhatsApp 07 67 03 72 84'});
+  if(!D.open(html))toast(E?'Allow pop-ups to download.':'Autorisez les fenêtres pour télécharger.');
 }
 function attestation(x){
-  var E=isFR(),nom=(P.profil&&P.profil.nom)||ME.nom,url='https://winnersenglishcenter.com/appli/?verif='+encodeURIComponent(x.attestation);
-  var w=window.open('','_blank');if(!w){toast(E?'Allow pop-ups to download.':'Autorisez les fenêtres pour télécharger.');return}
-  w.document.write('<!doctype html><html lang="'+(E?'en':'fr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attestation '+esc(x.attestation)+'</title><style>@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Georgia,"Times New Roman",serif;background:#eee;color:#1B1C33}.p{width:297mm;height:210mm;margin:0 auto;background:#fff;padding:14mm;position:relative}.p{background:radial-gradient(circle at 50% 45%,#fffdf5 0,#fbf3dc 100%)}.b{border:6px double #2F3480;outline:2px solid #C9A227;outline-offset:-14px;height:100%;padding:12mm 20mm;text-align:center;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(201,162,39,.04) 14px 15px)}.b:before,.b:after{content:\'❦\';position:absolute;font-size:34px;color:#C9A227}.b:before{top:6mm;left:8mm}.b:after{bottom:6mm;right:8mm;transform:rotate(180deg)}.seal{position:absolute;left:30mm;top:42mm;width:34mm;height:34mm;border-radius:50%;background:radial-gradient(circle,#F2C94C 0,#C9A227 70%,#a8841a 100%);color:#5a4208;display:flex;align-items:center;justify-content:center;font:bold 11px Arial;text-align:center;box-shadow:0 0 0 3px #fff,0 0 0 5px #C9A227;transform:rotate(-12deg)}.sig{border-top:1px solid #1B1C33;width:60mm;margin:0 auto 2px;padding-top:2px}img{width:80px;height:80px;border-radius:50%}h1{font-size:40px;color:#2F3480;margin:6px 0 0;letter-spacing:3px}.s{font-family:Arial,sans-serif;color:#5E6080;font-size:14px;letter-spacing:2px;text-transform:uppercase}.n{font-size:34px;font-style:italic;color:#B83A35;margin:6px 0;border-bottom:1px solid #ccc;display:inline-block;padding:0 30px 4px}.t{font-size:17px;line-height:1.5}.g{display:flex;justify-content:space-between;align-items:flex-end;font-family:Arial,sans-serif;font-size:12.5px;color:#5E6080;text-align:left}.m{font-size:22px;color:#2F3480;font-weight:bold}.np{text-align:center;padding:12px;font-family:Arial,sans-serif}.np button{background:#2F3480;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:bold;cursor:pointer}@media print{.np{display:none}body{background:#fff}}@media (max-width:1100px){.p{transform-origin:top left;transform:scale(calc(100vw / 1123px));}}</style></head><body><div class="np"><button onclick="print()">⬇️ '+(E?'Download (PDF) / Print':'Télécharger (PDF) / Imprimer')+'</button></div><div class="p"><div class="b"><div><img src="https://winnersenglishcenter.com/logo.png" alt=""><div class="s">Winners\' English Center · Abidjan</div><h1>'+(E?'CERTIFICATE':'ATTESTATION')+'</h1><div class="s" style="font-size:16px;color:#C9A227;font-weight:bold">'+(E?'of achievement':'de réussite')+'</div></div><div><p class="t">'+(E?'This is to certify that':'Nous attestons que')+'</p><div class="n">'+esc(nom)+'</div><p class="t">'+(E?'has successfully passed the final exam of the programme':'a réussi l\'examen final du programme')+'<br><b>'+esc(COURSE.nom)+'</b></p><p class="m">'+fmtN(x.note)+' / 20 · '+(E?'Grade':'Mention')+' : '+esc(x.mention)+'</p></div><div class="g"><div>N° <b>'+esc(x.attestation)+'</b><br>'+(E?'Date':'Délivrée le')+' : '+esc(x.fait||'')+'<br>'+(E?'Check it at':'Vérifiable sur')+' winnersenglishcenter.com/appli/?verif='+esc(x.attestation)+'</div><div style="text-align:center"><b style="font-family:Brush Script MT,Segoe Script,cursive;font-size:30px;color:#2F3480">Coach Winner</b><div class="sig"></div><br>'+(E?'Trainer':'Formateur')+' · Winners\' English Center<br>Cocody Riviera Palmeraie · 07 67 03 72 84</div></div><div class="seal">★ WINNERS ★<br>ENGLISH<br>CENTER<br>★ '+(new Date().getFullYear())+' ★</div></div></div></body></html>');
-  w.document.close();
-  if(x.attestation==='APERÇU-COACH'){var d=w.document.createElement('div');d.textContent='APERÇU / TEST : attestation fictive (mode coach)';d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);background:#B83A35;color:#fff;padding:6px 14px;border-radius:8px;font:bold 14px Arial;z-index:9';w.document.body.appendChild(d)}
+  var E=isFR(),D=window.WECDOC,nom=(P.profil&&P.profil.nom)||ME.nom;
+  if(!D){toast(E?'Please try again in a moment.':'Réessayez dans un instant.');return}
+  var html=D.attestation({lang:E?'en':'fr',nom:nom,num:x.attestation,date:x.fait||'',verif:'winnersenglishcenter.com/appli/?verif='+x.attestation,
+    corps:(E?'has successfully passed the final exam of the programme':'a réussi l\'examen final du programme')+'<br><b class="pr">'+esc(COURSE.nom)+'</b>',
+    chips:[[E?'Mark':'Note',fmtN(x.note)+' / 20'],[E?'Grade':'Mention',x.mention||'']],
+    apercu:x.attestation==='APERÇU-COACH'?'APERÇU / TEST : attestation fictive (mode coach)':''});
+  if(!D.open(html))toast(E?'Allow pop-ups to download.':'Autorisez les fenêtres pour télécharger.');
 }
 
 /* ---------- Accès : espace en pause / appli obligatoire ---------- */
