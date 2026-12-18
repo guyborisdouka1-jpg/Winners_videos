@@ -264,7 +264,7 @@ function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour Coach Win
    (r.det?'<div style="text-align:left;margin:10px auto;max-width:340px">'+r.det.map(function(z){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:4px 0"><span>'+esc(z.t)+'</span><b>'+z.n+' / '+z.s+'</b></div>'}).join('')+'</div>':'')+
    '<p class="muted" id="xst">'+(PR['s_'+r.id]?'✅ Résultat envoyé à Coach Winner.':'⏳ Envoi du résultat à Coach Winner…')+'</p>'+
    (ok?'<p>Bravo ! '+(x.pid==='final'?'Vous avez réussi l\'examen final de '+esc(c.nom)+' !':'Continuez comme ça.')+'</p>':'<p>Révisez les leçons ('+esc(x.unites)+') et refaites les mini-quiz, puis demandez un nouveau passage à Coach Winner.</p>')+'</div>'+
-   (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button>':'')+'<button class="btn b-d" id="rel">📄 Relevé de notes</button>'+
+   (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button><a class="btn b-a" href="/appli/#programmes" style="display:block;text-align:center;text-decoration:none">▶ Continuer : choisir un nouveau programme</a>':'')+'<button class="btn b-d" id="rel">📄 Relevé de notes</button>'+
    '<a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Écrire à Coach Winner sur WhatsApp</a><button class="btn b-g" id="bk">← Retour à la classe</button>';
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)};document.getElementById('rel').onclick=function(){releveE(c,r.nom)}}
 function annee(){var d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y}
