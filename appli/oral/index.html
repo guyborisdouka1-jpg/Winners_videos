@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{border-bottom:1px so
 var app=document.getElementById('app'),$=function(i){return document.getElementById(i)},O=window.ORAL,INSC='/oral-bepc-bac/#inscription',WA='2250767037284';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var me=null,coach=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');coach=!!localStorage.getItem('wec_coach')||!!(me&&me.coach)}catch(e){}
-var FULL=coach||!!(me&&me.prog==='oral');try{if(JSON.parse(localStorage.getItem('wec_mesprogs')||'[]').indexOf('oral')>=0)FULL=true}catch(e){},FREE={b1:1,t1:1};
+var FULL=coach||!!(me&&me.prog==='oral');try{if(JSON.parse(localStorage.getItem('wec_mesprogs')||'[]').indexOf('oral')>=0)FULL=true}catch(e){}var FREE={b1:1,t1:1};
 var EX='bepc';try{EX=localStorage.getItem('wec_oral_ex')||'bepc'}catch(e){}
 var PR={};try{PR=JSON.parse(localStorage.getItem('wec_oral')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('wec_oral',JSON.stringify(PR))}catch(e){}}
