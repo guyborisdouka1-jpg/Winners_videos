@@ -1161,7 +1161,7 @@ const standalone=window.matchMedia('(display-mode: standalone)').matches||naviga
 if(standalone)$('instDone').classList.remove('hidden');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone){$('installBar').classList.remove('hidden');$('instBtn').classList.remove('hidden')}});
 (function(){let seen;try{seen=localStorage.getItem('wec_hello')}catch(e){}
-  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer|guide|club|videos|parrain|avis)/.test(location.hash)){h.classList.remove('hidden');}
+  const h=$('hello');if(!seen&&!standalone&&!/[#](test|learn|promo|installer|guide|club|videos|parrain|avis|programmes)/.test(location.hash)){h.classList.remove('hidden');}
   const close=()=>{h.classList.add('hidden');try{localStorage.setItem('wec_hello','1')}catch(e){}};
   $('helloGo').onclick=close;
   $('helloInst').onclick=()=>{close();installer();};
@@ -1230,7 +1230,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderGam(
 renderGam();
 
 /* ---------- ouverture directe d'un onglet : #test, #learn, #promo… ---------- */
-const h=location.hash.slice(1);if(h)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(h==='testrapide'){go('test');setTimeout(()=>{const t=$('t1');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},350)}else if(h&&$('v-'+h))go(h);
+const h=location.hash.slice(1);if(h)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(h==='programmes'){go('home');setTimeout(()=>{const a=$('progsAll'),bt=$('progsBtn'),n=$('nosProgs');if(a)a.classList.remove('hidden');if(bt)bt.textContent='Réduire la liste ▴';if(n)n.scrollIntoView({behavior:'smooth',block:'start'})},350)}else if(h==='testrapide'){go('test');setTimeout(()=>{const t=$('t1');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},350)}else if(h&&$('v-'+h))go(h);
 </script>
 <script src="/pdfdl.js"></script></body>
 </html>
