@@ -336,16 +336,32 @@ function micro(L){
       fs.textContent=(E?'Recording: ':'Enregistrement : ')+Math.round(sec)+' s. '+(E?'Listen to yourself:':'Réécoutez-vous :');fa.innerHTML='<audio controls src="'+url+'"></audio>';if(sec>=20)micDone(L)},E,120);
     if(st){st.onstart=function(){var t0=Date.now();fb.textContent='⏹️ '+(E?'Stop':'Arrêter');tk=setInterval(function(){fs.textContent='🔴 '+Math.round((Date.now()-t0)/1000)+' s'},500)}}
   };
-  var ft=document.getElementById('frt');if(ft)ft.onclick=function(){
-    var fx=document.getElementById('frx');
-    if(ft._r){ft._r.stop();return}
-    var r=new SRC(),txt='';r.lang=micLang();r.continuous=true;r.interimResults=true;ft._r=r;ft.textContent='⏹️ '+(E?'Stop':'Arrêter');
-    r.onresult=function(ev){var fin='',tmp='';for(var i=0;i<ev.results.length;i++){if(ev.results[i].isFinal)fin+=ev.results[i][0].transcript+' ';else tmp+=ev.results[i][0].transcript}txt=fin;fx.innerHTML='<div class="model" style="margin-top:8px">'+esc(fin)+'<span class="muted">'+esc(tmp)+'</span></div>'};
-    r.onerror=function(ev){if(ev.error!=='no-speech'&&ev.error!=='aborted')fx.innerHTML='<p class="mf">'+esc(micErr(ev,E))+'</p>'};
-    r.onend=function(){ft._r=null;ft.textContent='📝 '+(E?'Speak and see what the app understands':'Parler et voir ce que l\'appli comprend');var n=wnorm(txt).length;
-      if(n)fx.insertAdjacentHTML('beforeend','<p style="font-weight:700;margin:6px 0">'+n+(E?' words understood. ':' mots compris. ')+(n>=40?'🎉':'💪')+'</p>');if(n>=40)micDone(L)};
-    try{r.start()}catch(e){fx.innerHTML='<p class="mf">'+esc(micErr(e,E))+'</p>'}
-  };
+  var ft=document.getElementById('frt'),fx=document.getElementById('frx');if(ft&&fx){
+    var TK='wec_tr_'+(L.id||''),saved='';try{saved=localStorage.getItem(TK)||''}catch(e){}
+    var LBL='📝 '+(E?'Speak and see what the app understands':'Parler et voir ce que l\'appli comprend');
+    fx.innerHTML='<p class="muted" style="margin:8px 0 4px">'+(E?'Your transcript stays here: read it again quietly, delete words yourself, then start again.':'Votre transcription reste ici : relisez-la tranquillement, effacez vous-même les mots que vous voulez, puis recommencez.')+'</p><textarea id="frtx" rows="5" placeholder="'+(E?'What you say will be written here…':'Ce que vous dites s\'écrira ici…')+'">'+esc(saved)+'</textarea><p class="muted" id="frtmp" style="margin:2px 0;min-height:1em"></p><p id="frn" style="font-weight:700;margin:4px 0"></p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn b-g" id="frclr" style="flex:1;width:auto">🗑️ '+(E?'Delete everything':'Tout effacer')+'</button><button class="btn b-a" id="frre" style="flex:1;width:auto">🔁 '+(E?'Delete and start again':'Effacer et recommencer')+'</button></div><div id="frer"></div>';
+    var ta=document.getElementById('frtx'),tmpEl=document.getElementById('frtmp'),nEl=document.getElementById('frn'),erEl=document.getElementById('frer'),on=false,r=null,sess={},base='',fails=0;
+    function keep(){try{localStorage.setItem(TK,ta.value)}catch(e){}}
+    function count(){var n=wnorm(ta.value).length;nEl.textContent=n?(n+(E?' words understood. ':' mots compris. ')+(n>=40?'🎉':'💪')):'';if(n>=40)micDone(L)}
+    function sessText(){var k=Object.keys(sess).map(Number).sort(function(a,b){return a-b}),p=k.map(function(i){return sess[i].trim()}).filter(Boolean),o=[];
+      p.forEach(function(s,j){var nx=p[j+1];if(nx&&nx.toLowerCase().indexOf(s.toLowerCase())===0)return;o.push(s)});return o.join(' ')}
+    function show(){var s=sessText();ta.value=(base+(base&&s?' ':'')+s);ta.scrollTop=ta.scrollHeight}
+    function commit(){base=ta.value.trim();sess={};keep();count()}
+    function stopUI(){on=false;ft.textContent=LBL;tmpEl.textContent='';ta.readOnly=false;commit()}
+    function go(){
+      r=new SRC();r.lang=micLang();r.continuous=true;r.interimResults=true;sess={};
+      r.onresult=function(ev){fails=0;var tmp='';for(var i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)sess[i]=ev.results[i][0].transcript;else tmp+=ev.results[i][0].transcript}show();tmpEl.textContent=tmp?'… '+tmp:'';};
+      r.onerror=function(ev){if(ev.error==='no-speech'||ev.error==='aborted'){fails++;return}on=false;erEl.innerHTML='<p class="mf">'+esc(micErr(ev,E))+'</p>'};
+      r.onend=function(){commit();if(on&&fails<3){try{go()}catch(e){stopUI()}}else stopUI()};
+      try{r.start()}catch(e){erEl.innerHTML='<p class="mf">'+esc(micErr(e,E))+'</p>';stopUI()}
+    }
+    function start(){erEl.innerHTML='';base=ta.value.trim();on=true;fails=0;ta.readOnly=true;ft.textContent='⏹️ '+(E?'Stop':'Arrêter');go()}
+    ft.onclick=function(){if(on){on=false;if(r)try{r.stop()}catch(e){stopUI()}return}start()};
+    ta.oninput=function(){if(!on){keep();count()}};
+    document.getElementById('frclr').onclick=function(){if(on){on=false;if(r)try{r.abort()}catch(e){}}ta.value='';base='';sess={};keep();count();tmpEl.textContent='';ft.textContent=LBL;ta.readOnly=false};
+    document.getElementById('frre').onclick=function(){var w=on;if(on){on=false;if(r){r.onend=null;try{r.abort()}catch(e){}}}ta.value='';base='';sess={};keep();count();tmpEl.textContent='';ta.readOnly=false;ft.textContent=LBL;setTimeout(start,w?400:0)};
+    count();
+  }
 }
 function micTeaser(L){var E=isFR(),d=P.mic&&P.mic[L.id];return '<div class="card" style="border:2px dashed var(--a)"><h3>'+(d?'✅ ':'')+'🎙️ '+(E?'Speaking practice with the microphone':'Pratique orale au micro')+'</h3><p class="muted" style="margin:0">'+(E?'Repeat the key sentences and speak freely: the app checks what you say.':'Répétez les phrases de la leçon et parlez librement : l\'appli vérifie ce que vous dites.')+'</p><button class="btn b-a mtz">🎙️ '+(d?(E?'Practise again':'Recommencer'):(E?'Start speaking':'Je pratique l\'oral'))+'</button></div>'}
 
