@@ -39,7 +39,7 @@ function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||coach)re
 /* ---------- Micro : reconnaissance vocale (anglais) ou, à défaut, enregistrement ---------- */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function words(t){return String(t||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean)}
-function mic(box,onDone){/* box: élément ; onDone(texte, secondes) */
+function mic(box,onDone,keepEmpty){/* box: élément ; onDone(texte, secondes) */
   box.innerHTML='<div class="mic"><button class="btn b-r mgo">🎤 Parler</button></div><div class="say" style="display:none"></div>';
   var b=box.querySelector('.mgo'),say=box.querySelector('.say'),on=false,r=null,txt='',t0=0,mr=null,chunks=[];
   b.onclick=function(){
@@ -47,8 +47,8 @@ function mic(box,onDone){/* box: élément ; onDone(texte, secondes) */
     on=true;txt='';t0=Date.now();b.classList.add('rec');b.textContent='⏹️ J\'ai fini';say.style.display='';say.textContent='… je vous écoute';
     if(SR){r=new SR();r.lang='en-GB';r.continuous=true;r.interimResults=true;var fin='';
       r.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else it+=e.results[i][0].transcript}txt=fin;say.textContent=(fin+it)||'…'};
-      r.onerror=function(e){if(e.error==='not-allowed'){say.textContent='Autorisez le micro pour cette page, puis réessayez.';on=false;b.classList.remove('rec');b.textContent='🎤 Parler'}};
-      r.onend=function(){if(on){try{r.start()}catch(e){}return}var s=(Date.now()-t0)/1000;say.textContent=txt.trim()?'🗣️ « '+txt.trim()+' »':'Je n\'ai rien entendu. Parlez plus fort, près du téléphone.';onDone(txt.trim(),s)};
+      var err='';r.onerror=function(e){var m={'not-allowed':'Autorisez le micro pour cette page, puis réessayez.','service-not-allowed':'Autorisez le micro pour cette page, puis réessayez.','audio-capture':'Aucun micro trouvé sur cet appareil. Branchez ou activez un micro, puis réessayez.','network':'La correction vocale a besoin d\'Internet. Vérifiez votre connexion, puis réessayez.'}[e.error];if(m){err=m;on=false}};
+      r.onend=function(){if(on){try{r.start()}catch(e){}return}b.classList.remove('rec');var s=(Date.now()-t0)/1000,tt=txt.trim();if(err||!tt){say.textContent=err||'Je n\'ai rien entendu. Touchez « Parler » et parlez plus fort, près du téléphone.';b.textContent='🎤 Parler';if(keepEmpty)onDone('',Math.max(s,1));return}say.textContent='🗣️ « '+tt+' »';onDone(tt,Math.max(s,1))};
       try{r.start()}catch(e){}}
     else if(navigator.mediaDevices&&window.MediaRecorder){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){chunks=[];mr=new MediaRecorder(st);mr.ondataavailable=function(e){chunks.push(e.data)};
         mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});var u=URL.createObjectURL(new Blob(chunks));say.innerHTML='🔁 Réécoutez-vous :<br><audio controls src="'+u+'" style="width:100%;margin-top:6px"></audio><br><span class="muted">Ce téléphone ne permet pas la correction automatique : comparez avec le modèle. Pour la correction, ouvrez cette page dans Chrome.</span>';onDone(null,(Date.now()-t0)/1000)};mr.start()})
@@ -112,10 +112,10 @@ function blanc(ex){if(!FULL){location.href=INSC;return}var L=O[ex],s=L[Math.floo
     app.innerHTML=h;scrollTo(0,0);
     if(step===0){var end=Date.now()+PREP*60000,ti=setInterval(function(){var r=Math.max(0,end-Date.now());if(!$('cd')){clearInterval(ti);return}$('cd').textContent=Math.floor(r/60000)+':'+('0'+Math.floor(r%60000/1000)).slice(-2);if(r<=0){clearInterval(ti);step=1;show()}},500);$('nx').onclick=function(){clearInterval(ti);step=1;show()};return}
     mic($('mm'),function(t,sec){if(t==null){R.nosr=1}
-      if(step===1){R.lec=t==null?0:readScore(s.texte,t).acc;R.wpm=t==null?0:s.texte.split(/\s+/).length/(sec/60)}
+      if(step===1){R.lec=t==null?0:readScore(s.texte,t).acc;R.wpm=!t?0:s.texte.split(/\s+/).length/(sec/60)}
       else if(step<=1+s.q.length)R.q[step-2]=t!=null&&qHit(s.q[step-2],t);
       else R.p.push(t||'');
-      $('nx').style.display='';$('nx').onclick=function(){step++;show()}});
+      $('nx').style.display='';$('nx').onclick=function(){step++;show()}},true);
   }
   function result(){if(R.nosr){app.innerHTML='<div class="card"><h2>Oral blanc terminé</h2><p>Ce téléphone ne permet pas la correction automatique, donc pas de note. Ouvrez l\'application dans <b>Chrome</b> pour être noté(e), ou réservez un oral blanc au cabinet.</p><button class="btn b-d" onclick="location.hash=\'\'">← Retour</button></div>';return}
     function c4(x){return Math.max(1,Math.min(4,x))}
