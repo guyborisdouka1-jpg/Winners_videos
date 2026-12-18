@@ -5,12 +5,12 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 var FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">';
 var BASE='*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#E9EBF5;color:#16183A;font-family:"Plus Jakarta Sans",Arial,sans-serif}'+
  '.np{text-align:center;padding:12px;font-family:Arial,sans-serif}.np button{background:#2B3192;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:bold;cursor:pointer}'+
- '.ap{position:fixed;top:8px;left:50%;transform:translateX(-50%);background:#E0283E;color:#fff;padding:6px 14px;border-radius:8px;font:bold 14px Arial;z-index:9}'+
- '.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.065;pointer-events:none;z-index:0}.z{position:relative;z-index:1}'+
+ '.ap{display:inline-block;margin:8px auto 0;background:#E0283E;color:#fff;padding:6px 14px;border-radius:8px;font:bold 14px Arial}'+
+ '.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.055;pointer-events:none;z-index:0}.z{position:relative;z-index:1}'+
  '@media print{.np,.ap{display:none}body{background:#fff}}';
 function page(lang,title,css,body,apercu){
  return '<!doctype html><html lang="'+(lang==='en'?'en':'fr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title>'+FONTS+'<style>'+BASE+css+'</style></head><body>'+
-  '<div class="np"><button onclick="print()">⬇️ '+(lang==='en'?'Download (PDF) / Print':'Télécharger (PDF) / Imprimer')+'</button></div>'+(apercu?'<div class="ap">'+esc(apercu)+'</div>':'')+body+
+  '<div class="np"><button onclick="print()">⬇️ '+(lang==='en'?'Download (PDF) / Print':'Télécharger (PDF) / Imprimer')+'</button>'+(apercu?'<br><div class="ap">'+esc(apercu)+'</div>':'')+'</div>'+body+
   '<script>function fit(){var p=document.querySelectorAll(".pg");var W=document.documentElement.clientWidth;[].forEach.call(p,function(x){var w=x.offsetWidth;var s=Math.min(1,(W-8)/w);x.style.transform=s<1?"scale("+s+")":"";x.style.transformOrigin="top left";x.parentNode.style.height=s<1?(x.offsetHeight*s)+"px":"";x.parentNode.style.width=s<1?(w*s)+"px":""})}addEventListener("resize",fit);addEventListener("load",fit);fit();matchMedia("print").addListener&&matchMedia("print").addListener(function(m){if(m.matches)[].forEach.call(document.querySelectorAll(".pg"),function(x){x.style.transform="";x.parentNode.style.height="";x.parentNode.style.width=""});else fit()})<\/script></body></html>';
 }
 /* ---------- Attestation (A4 paysage) ---------- */
