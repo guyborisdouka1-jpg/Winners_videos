@@ -351,7 +351,8 @@ h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.01em}
 .nav{gap:4px;font-weight:600}
 .nav a{color:#2E3266;padding:.5em .8em;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
 .nav a:hover{background:#EEF0FF;color:#2B3192}
-@media (max-width:1380px){.hdr .btn span,.brand small{display:none}}
+@media (max-width:1380px){.hdr-row{gap:10px}.hdr .btn span,.brand small{display:none}.nav{gap:0}.nav a{padding:.5em .6em;font-size:.95rem}.brand b{font-size:1.02rem}.brand img{width:44px;height:44px}}
+@media (max-width:1300px){.nav a{padding:.45em .5em;font-size:.9rem}}
 @media (max-width:1200px){.nav a{padding:.5em .55em;font-size:.9rem}}
 @media (max-width:1060px){.nav a{font-size:.84rem;padding:.45em .45em}}
 .chips{padding-block:4px 12px;gap:8px}
@@ -431,6 +432,10 @@ section.sec.band{background:radial-gradient(60% 80% at 100% 0%,rgba(224,40,62,.3
 .clist .label{color:#E0283E}
 footer{background:#1A1E63;color:#C9CDF2;border-top:6px solid #FFB81C}
 footer a{color:#fff}
+
+#app-bar{background:linear-gradient(90deg,#1A1E63,#2B3192)!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;border-top:3px solid #FFB81C}
+#app-bar a{background:linear-gradient(180deg,#FFC93C,#FFAE00)!important;color:#1A1E63!important;font-weight:800}
+
 </style>
 <script src="programmes.js?v=20261110"></script>
 <script src="wec.js"></script>
