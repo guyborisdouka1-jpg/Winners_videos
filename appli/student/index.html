@@ -379,7 +379,7 @@ function micro(L){
 function lexLoad(cb){window.LEXIQUE=window.LEXIQUE||{};if(window.LEXIQUE[window.PID]||lexLoad.no)return cb&&cb();if(lexLoad.q){lexLoad.q.push(cb);return}lexLoad.q=[cb];
   var sc=document.createElement('script');sc.src='cours/'+window.PID+'/lexique.js?v=1';
   function done(){var q=lexLoad.q;lexLoad.q=null;q.forEach(function(f){f&&f()})}
-  sc.onload=done;sc.onerror=function(){lexLoad.no=1;done()};document.head.appendChild(sc)}
+  sc.onload=function(){var s2=document.createElement('script');s2.src='cours/'+window.PID+'/lexplus.js?v=1';s2.onload=s2.onerror=done;document.head.appendChild(s2)};sc.onerror=function(){lexLoad.no=1;done()};document.head.appendChild(sc)}
 function lexRich(L){var X=(window.LEXIQUE||{})[window.PID];return X&&X[L.id]||null}
 function lexOf(L){var R=lexRich(L);if(R)return R;
   var it=(L.vocab||[]).map(function(v){return isZ()?{t:v[0],p:v[1],m:v[2]}:{t:v[0],m:v[1]}});
@@ -396,12 +396,30 @@ function lexique(L,back){var E=isFR(),C=lexOf(L),R=lexRich(L);
     c.it.forEach(function(x,i){h+='<div class="lxi" data-c="'+ci+'" data-i="'+i+'" style="padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="color:var(--d)">🔊 '+esc(x.t)+'</b><span style="text-align:right">'+esc(x.m)+'</span></div>'+
       (x.p?'<div style="color:#B83A35;font-size:13.5px">'+esc(x.p)+'</div>':'')+(x.e?'<div style="font-size:14px;margin-top:3px"><i>'+esc(x.e)+'</i>'+(x.ef?'<br><span class="muted">'+esc(x.ef)+'</span>':'')+'</div>':'')+(x.n?'<div class="muted" style="font-size:13px;margin-top:2px">💡 '+esc(x.n)+'</div>':'')+'</div>'});
     h+='</div>'});
+  var XP=((window.LEXPLUS||{})[window.PID]||{})[L.id];
+  if(XP){var sp=function(t){return ' data-say="'+esc(t)+'" style="cursor:pointer"'};
+    h+='<div class="card"><h3>💬 Useful expressions – Expressions utiles</h3>'+XP.x.map(function(x){return '<div class="lxs"'+sp(x[0])+' style="padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer"><b style="color:var(--d)">🔊 '+esc(x[0])+'</b><br><span class="muted">'+esc(x[1])+'</span></div>'}).join('')+'</div>';
+    h+='<div class="card"><h3>📝 Example sentences – Phrases modèles</h3>'+XP.s.map(function(x){return '<div class="lxs"'+sp(x[0])+' style="padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer"><i>🔊 '+esc(x[0])+'</i><br><span class="muted">'+esc(x[1])+'</span></div>'}).join('')+'</div>';
+    h+='<div class="card"><h3>📐 Grammar structures – Structures à connaître</h3>'+XP.g.map(function(x){return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b style="color:var(--d)">'+esc(x[0])+'</b> <span class="muted">· '+esc(x[1])+'</span><div class="lxs"'+sp(x[2])+' style="font-size:14px;margin-top:3px;cursor:pointer"><i>🔊 '+esc(x[2])+'</i> — <span class="muted">'+esc(x[3])+'</span></div></div>'}).join('')+'</div>';
+    var PA=((P.lexP||{})[L.id])||{};
+    h+='<div class="card" style="border:2px solid var(--a,#F2B33D)"><h3>🎙️ Practice – Mise en pratique</h3><p class="muted">Répondez en anglais : écrivez, ou touchez 🎙️ et parlez (le micro écrit pour vous). Vos réponses restent dans votre espace et l\'équipe Winners\' les reçoit pour les corriger.</p>'+XP.p.map(function(q,i){return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+(i+1)+'. '+esc(q)+'</b><textarea class="lxpa" data-i="'+i+'" style="width:100%;min-height:60px;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:10px;font:inherit">'+esc(PA[i]||'')+'</textarea><button class="btn b-g lxmic" data-i="'+i+'" style="margin-top:4px">🎙️ Répondre au micro</button></div>'}).join('')+'<button class="btn b-d" id="lxps">📤 Enregistrer et envoyer mes réponses</button><p class="muted" id="lxpr">'+(PA._sent?'✅ Déjà envoyées le '+esc(PA._sent)+'. Vous pouvez les modifier et renvoyer.':'')+'</p></div>'}
   var ko=((P.lexKO||{})[L.id]||[]).length;
   h+='<div class="card"><h3>🧠 '+(E?'Practise':'Je m\'entraîne')+'</h3><p class="muted">'+(E?'10 questions: meaning, translation and sentences to complete. Your mistakes are kept so you can review them.':'10 questions : sens, traduction et phrases à compléter. Vos erreurs sont gardées pour les revoir.')+'</p><button class="btn b-d" id="lxq">▶ '+(E?'Start the exercises':'Commencer les exercices')+'</button>'+(ko?'<button class="btn b-g" id="lxk">🔁 '+(E?'Review my mistakes':'Revoir mes erreurs')+' ('+ko+')</button>':'')+'</div>';
   APP.innerHTML=h;window.scrollTo(0,0);
   document.getElementById('bk').onclick=function(){if(back)back();else lesson(L,'voc')};
   APP.querySelectorAll('.lxi').forEach(function(d){d.onclick=function(){var x=C[+d.dataset.c].it[+d.dataset.i];sayWord(x.t,lexLg())}});
   APP.querySelectorAll('.lxc').forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById('lx'+a.dataset.i);if(t)t.scrollIntoView({behavior:'smooth'})}});
+  APP.querySelectorAll('.lxs').forEach(function(d){d.onclick=function(){sayWord(d.dataset.say,'en')}});
+  var lps=document.getElementById('lxps');if(lps){var XP2=((window.LEXPLUS||{})[window.PID]||{})[L.id];
+    var keep=function(){P.lexP=P.lexP||{};var o=P.lexP[L.id]||{};APP.querySelectorAll('.lxpa').forEach(function(t){o[t.dataset.i]=t.value});P.lexP[L.id]=o;save();return o};
+    APP.querySelectorAll('.lxpa').forEach(function(t){t.oninput=keep});
+    APP.querySelectorAll('.lxmic').forEach(function(b){b.onclick=function(){var R=window.SpeechRecognition||window.webkitSpeechRecognition,t=APP.querySelector('.lxpa[data-i="'+b.dataset.i+'"]');
+      if(!R){b.textContent='Micro non disponible ici : écrivez votre réponse';return}var r=new R();r.lang='en-US';r.interimResults=false;b.textContent='🔴 Je vous écoute…';
+      r.onresult=function(e){t.value=(t.value?t.value+' ':'')+e.results[0][0].transcript;keep()};r.onerror=function(e){b.textContent=e.error==='not-allowed'?'Micro bloqué : autorisez-le puis réessayez':'Je n\'ai pas entendu, réessayez'};r.onend=function(){if(/écoute/.test(b.textContent))b.textContent='🎙️ Répondre au micro'};try{r.start()}catch(e){}}});
+    lps.onclick=function(){var o=keep(),it=XP2.p.map(function(q,i){return {q:q+' → '+(o[i]||'(pas de réponse)'),ok:null}});
+      if(!XP2.p.some(function(q,i){return (o[i]||'').trim()})){document.getElementById('lxpr').textContent='Écrivez au moins une réponse.';return}
+      var SU=(window.CENTRE||{}).suiviURL;if(SU&&!ME.coach&&!ME.visite)try{fetch(SU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:'Lexique – Practice (oral/écrit)',items:it})})}catch(e){}
+      o._sent=new Date().toLocaleDateString('fr-FR');P.lexP[L.id]=o;save();document.getElementById('lxpr').textContent='✅ Réponses enregistrées et envoyées à l\'équipe Winners\'. La correction apparaîtra sur votre page d\'accueil.'}}
   document.getElementById('lxq').onclick=function(){lexQuiz(L,back,false)};var kb=document.getElementById('lxk');if(kb)kb.onclick=function(){lexQuiz(L,back,true)};
 }
 function lexBlank(x){if(!x.e)return null;var t=String(x.t).split(' / ')[0].replace(/\(.*?\)/g,'').replace(/…|\.\.\./g,'').trim();if(t.length<2)return null;
