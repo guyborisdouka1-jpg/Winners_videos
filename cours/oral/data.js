@@ -2,223 +2,2165 @@
    Chaque sujet : un texte à lire à voix haute, du vocabulaire, des questions sur le texte (avec mots clés attendus)
    et des questions personnelles comme celles de l'examinateur. Pas de noms ni de lieux africains. */
 window.ORAL={
-grille:[
- ['Comprehension','Compréhension','Vous comprenez le texte et les questions, et vous répondez à ce qu\'on vous demande.'],
- ['Fluency','Aisance','Vous parlez sans trop d\'hésitations ni de longs silences.'],
- ['Pronunciation','Prononciation','Les mots sont bien prononcés et bien accentués : on vous comprend facilement.'],
- ['Vocabulary','Vocabulaire','Vous utilisez les bons mots, ceux du texte et d\'autres.'],
- ['Grammar','Grammaire','Vos phrases sont correctes : temps, accords, ordre des mots.']
+"grille": [
+[
+"Comprehension",
+"Compréhension",
+"Vous comprenez le texte et les questions, et vous répondez à ce qu'on vous demande."
 ],
-phrases:[
- ['Pardon, je n\'ai pas compris.','Sorry, could you repeat the question, please?','sori, koud you ripite ze kouèstchen, pliiz'],
- ['Je réfléchis.','Let me think for a second.','lèt mi sink for e sèkend'],
- ['D\'après le texte…','According to the text, …','eukordinng tou ze tèkst'],
- ['À mon avis…','In my opinion, …','inn maï eupinieun'],
- ['Je suis d\'accord / pas d\'accord.','I agree. / I don\'t agree.','aï egri / aï dônt egri'],
- ['Par exemple…','For example, …','for igzampeul'],
- ['Pour conclure…','To conclude, …','tou keunklioud']
+[
+"Fluency",
+"Aisance",
+"Vous parlez sans trop d'hésitations ni de longs silences."
 ],
-bepc:[
-{id:'b1',theme:'Family',titre:'My big family',ecoute:2,
- texte:'Linda is fourteen years old. She lives in a small house with her parents, her two brothers and her grandmother. Her father is a driver and her mother sells clothes at the market. Every evening, the family eats together and talks about the day. Linda helps her grandmother to cook, and her brothers wash the dishes. On Sundays, they visit their uncle and play games with their cousins. Linda says that her family is her treasure.',
- voc:[['a driver','un chauffeur','e draïveur'],['to sell','vendre','tou sèl'],['to wash the dishes','faire la vaisselle','tou wach ze dichiz'],['a cousin','un(e) cousin(e)','e keuzinn'],['a treasure','un trésor','e trèjeur']],
- q:[{q:'How old is Linda?',k:['fourteen','14'],a:'Linda is fourteen years old.'},
-    {q:'What does her mother do?',k:['sell','clothes','market'],a:'She sells clothes at the market.'},
-    {q:'Who washes the dishes?',k:['brother'],a:'Her brothers wash the dishes.'},
-    {q:'What do they do on Sundays?',k:['uncle','cousin','visit','games'],a:'They visit their uncle and play games with their cousins.'}],
- p:[{q:'How many people are there in your family?',a:'There are six people in my family: my parents, my two sisters, my brother and me.'},
-    {q:'How do you help at home?',a:'I help at home. I clean my room and I sometimes go to the market with my mother.'},
-    {q:'What do you like doing with your family?',a:'I like eating together and watching films with my family at the weekend.'}]},
-{id:'b2',theme:'School',titre:'A new school year',ecoute:11,
- texte:'Today is the first day of the school year. Peter is very happy because he is in Form Four now. He wakes up early, puts on his uniform and takes his schoolbag. At school, he meets his friends and his new English teacher, Mrs Brown. She is kind and patient. She tells the students to work hard, to listen in class and to do their homework every day. Peter wants to pass his exam at the end of the year.',
- voc:[['a school year','une année scolaire','e skoul yieur'],['a uniform','un uniforme','e youniform'],['a schoolbag','un cartable','e skoulbag'],['patient','patient','péïcheunt'],['homework','les devoirs','hômweurk']],
- q:[{q:'Why is Peter happy?',k:['form four','new','school year'],a:'He is happy because he is in Form Four now.'},
-    {q:'Who is Mrs Brown?',k:['english','teacher'],a:'She is his new English teacher.'},
-    {q:'What does she tell the students?',k:['work hard','listen','homework'],a:'She tells them to work hard, to listen in class and to do their homework.'},
-    {q:'What does Peter want?',k:['pass','exam'],a:'He wants to pass his exam at the end of the year.'}],
- p:[{q:'What is your favourite subject? Why?',a:'My favourite subject is English because I like speaking with people from other countries.'},
-    {q:'How do you go to school?',a:'I go to school on foot. It takes me fifteen minutes.'},
-    {q:'What do you do to succeed in your exam?',a:'I revise my lessons every evening and I do exercises with my friends.'}]},
-{id:'b3',theme:'Health',titre:'A visit to the doctor',
- texte:'Last Monday, Kevin did not go to school because he was sick. He had a headache and a high fever. His mother took him to the hospital. The doctor examined him and said that he had malaria. He gave Kevin some medicine and told him to rest for three days. He also advised the family to sleep under a mosquito net and to clean the area around the house. One week later, Kevin was well again.',
- voc:[['sick','malade','sik'],['a headache','un mal de tête','e hèdèïk'],['a fever','de la fièvre','e fiiveur'],['medicine','des médicaments','mèdsinn'],['a mosquito net','une moustiquaire','e meuskitô nèt']],
- q:[{q:'Why did Kevin stay at home?',k:['sick','ill'],a:'He stayed at home because he was sick.'},
-    {q:'What was his illness?',k:['malaria'],a:'He had malaria.'},
-    {q:'What did the doctor tell him?',k:['rest','three days','medicine'],a:'He told him to take his medicine and to rest for three days.'},
-    {q:'How can people avoid malaria?',k:['mosquito net','clean'],a:'They can sleep under a mosquito net and clean the area around the house.'}],
- p:[{q:'What do you do when you are sick?',a:'When I am sick, I tell my parents and I go to the hospital.'},
-    {q:'What do you do to stay healthy?',a:'I eat fruit and vegetables, I drink water and I do sport.'},
-    {q:'Why is it important to wash your hands?',a:'It is important because it protects us from diseases.'}]},
-{id:'b4',theme:'Environment',titre:'Let\'s keep our town clean',
- texte:'In many towns, people throw plastic bags and bottles in the streets. When it rains, this rubbish blocks the gutters and the water floods the houses. Last Saturday, the students of a secondary school decided to act. With their teachers, they picked up the rubbish in their neighbourhood and put it in big bins. They also planted twenty trees. The mayor thanked them and asked everybody to follow their example.',
- voc:[['to throw','jeter','tou srô'],['rubbish','les ordures','reubich'],['a gutter','un caniveau','e geuteur'],['to flood','inonder','tou fleud'],['a bin','une poubelle','e binn']],
- q:[{q:'What do people throw in the streets?',k:['plastic','bags','bottles'],a:'They throw plastic bags and bottles.'},
-    {q:'What happens when it rains?',k:['block','gutter','flood'],a:'The rubbish blocks the gutters and the water floods the houses.'},
-    {q:'What did the students do?',k:['picked up','rubbish','planted','trees'],a:'They picked up the rubbish and planted twenty trees.'},
-    {q:'What did the mayor ask?',k:['follow','example'],a:'He asked everybody to follow their example.'}],
- p:[{q:'Is your neighbourhood clean?',a:'My neighbourhood is not very clean because some people throw rubbish in the street.'},
-    {q:'What can you do to protect the environment?',a:'I can put my rubbish in a bin and I can plant trees.'},
-    {q:'Why are trees important?',a:'Trees are important because they give us shade, fresh air and fruit.'}]},
-{id:'b5',theme:'Sports & leisure',titre:'The football match',ecoute:6,
- texte:'Sam loves football. Every Wednesday afternoon, he trains with his school team. Last week, his team played the final of the school championship. The match was difficult and the score was one-all at half-time. In the second half, Sam scored a beautiful goal and his team won. All the students cheered. After the match, the headmaster gave them a cup and a new ball. Sam says that sport teaches us team spirit.',
- voc:[['to train','s\'entraîner','tou tréïn'],['a championship','un championnat','e tchampieunchip'],['to score a goal','marquer un but','tou skor e gôl'],['to cheer','acclamer','tou tchiir'],['team spirit','l\'esprit d\'équipe','tiim spirit']],
- q:[{q:'When does Sam train?',k:['wednesday'],a:'He trains every Wednesday afternoon.'},
-    {q:'What was the score at half-time?',k:['one','1'],a:'The score was one-all.'},
-    {q:'Who scored the winning goal?',k:['sam'],a:'Sam scored the winning goal.'},
-    {q:'What did the headmaster give them?',k:['cup','ball'],a:'He gave them a cup and a new ball.'}],
- p:[{q:'Do you like sport? Which one?',a:'Yes, I like sport. My favourite sport is basketball.'},
-    {q:'What do you do in your free time?',a:'In my free time, I read books, I listen to music and I play with my friends.'},
-    {q:'Why is sport good for young people?',a:'Sport is good because it keeps us healthy and it teaches us team spirit.'}]},
-{id:'b6',theme:'Technology',titre:'Mobile phones at school',
- texte:'Today, many students have a mobile phone. Phones are useful: we can call our parents, search for information on the Internet and learn new things. But some students use their phones in class. They send messages and play games instead of listening to the teacher. For this reason, the headmaster of Jessica\'s school decided that phones must stay in the schoolbag during lessons. Jessica thinks it is a good rule.',
- voc:[['useful','utile','yousfeul'],['to search for','chercher','tou seurtch for'],['to send a message','envoyer un message','tou sènd e mèssidj'],['instead of','au lieu de','instèd ov'],['a rule','une règle','e roul']],
- q:[{q:'Why are phones useful?',k:['call','parents','information','learn'],a:'We can call our parents, search for information and learn new things.'},
-    {q:'What do some students do in class?',k:['message','games','play'],a:'They send messages and play games.'},
-    {q:'What did the headmaster decide?',k:['schoolbag','stay','lessons'],a:'Phones must stay in the schoolbag during lessons.'},
-    {q:'What does Jessica think?',k:['good','rule'],a:'She thinks it is a good rule.'}],
- p:[{q:'Do you have a phone? What do you use it for?',a:'Yes, I have a phone. I use it to call my friends and to learn English.'},
-    {q:'Should students use phones at school?',a:'In my opinion, phones are useful, but students must not use them in class.'},
-    {q:'What are the dangers of the Internet?',a:'Some people spend too much time on the Internet and some information is false.'}]},
-{id:'b7',theme:'Food',titre:'A healthy meal',
- texte:'Mrs Taylor is a nurse. Every month, she visits a secondary school to talk about food. She explains that a good meal contains vegetables, fruit, rice or bread, and fish, meat or beans. She says that too much sugar and oil are bad for our health. She advises the students to have breakfast before going to school and to drink a lot of water. At the end, the students prepare a fruit salad together.',
- voc:[['a nurse','un(e) infirmier(e)','e neurs'],['vegetables','des légumes','vèdjteubeulz'],['beans','des haricots','biinz'],['sugar','le sucre','chougueur'],['breakfast','le petit-déjeuner','brèkfeust']],
- q:[{q:'What is Mrs Taylor\'s job?',k:['nurse'],a:'She is a nurse.'},
-    {q:'What does a good meal contain?',k:['vegetables','fruit','rice','fish','meat','beans'],a:'It contains vegetables, fruit, rice or bread, and fish, meat or beans.'},
-    {q:'What is bad for our health?',k:['sugar','oil'],a:'Too much sugar and oil are bad for our health.'},
-    {q:'What does she advise the students?',k:['breakfast','water'],a:'She advises them to have breakfast and to drink a lot of water.'}],
- p:[{q:'What is your favourite dish?',a:'My favourite dish is rice with fish and vegetables.'},
-    {q:'Do you have breakfast every day?',a:'Yes, I have breakfast every day. I usually eat bread and drink tea.'},
-    {q:'What do you eat to stay healthy?',a:'I eat fruit and vegetables and I do not eat too much sugar.'}]},
-{id:'b8',theme:'Jobs & future',titre:'What I want to be',ecoute:14,
- texte:'Rachel is in Form Four. She wants to become a doctor because she wants to help sick people. Her friend Daniel prefers computers; he wants to be an engineer and create useful applications. Their teacher says that every job is important and that the secret of success is hard work. She tells them to choose their job carefully, to talk with their parents and to visit people who do the job they like.',
- voc:[['to become','devenir','tou bikeum'],['an engineer','un ingénieur','eun ènndjiniir'],['to create','créer','tou kriéït'],['success','la réussite','seuksès'],['carefully','avec soin','kèrfeuli']],
- q:[{q:'What does Rachel want to become?',k:['doctor'],a:'She wants to become a doctor.'},
-    {q:'Why?',k:['help','sick'],a:'Because she wants to help sick people.'},
-    {q:'What does Daniel want to do?',k:['engineer','application','computer'],a:'He wants to be an engineer and create applications.'},
-    {q:'According to the teacher, what is the secret of success?',k:['hard work','work'],a:'The secret of success is hard work.'}],
- p:[{q:'What do you want to be in the future? Why?',a:'I want to be a pilot because I love travelling.'},
-    {q:'What do your parents do?',a:'My father is a mechanic and my mother is a teacher.'},
-    {q:'What will you do after the BEPC?',a:'After the BEPC, I will go to high school and continue my studies.'}]},
-{id:'b9',theme:'Travelling',titre:'A trip to the seaside',ecoute:13,
- texte:'During the holidays, Mark travelled to the seaside with his parents. They took the bus early in the morning and arrived at noon. They stayed in a small hotel near the beach. Every day, Mark swam in the sea, built sandcastles and ate fresh fish. One evening, they watched the sunset. It was wonderful. Mark took a lot of photos and he showed them to his classmates when he went back to school.',
- voc:[['the holidays','les vacances','ze holidéïz'],['the seaside','le bord de mer','ze siisaïd'],['to swim','nager','tou swim'],['a sandcastle','un château de sable','e sandkasseul'],['the sunset','le coucher du soleil','ze seunsèt']],
- q:[{q:'Where did Mark go?',k:['seaside','beach','sea'],a:'He went to the seaside.'},
-    {q:'How did they travel?',k:['bus'],a:'They travelled by bus.'},
-    {q:'What did Mark do every day?',k:['swam','sandcastle','fish'],a:'He swam in the sea, built sandcastles and ate fresh fish.'},
-    {q:'What did he do with his photos?',k:['showed','classmates'],a:'He showed them to his classmates.'}],
- p:[{q:'Where did you go during your last holidays?',a:'During my last holidays, I visited my grandparents in their village.'},
-    {q:'Do you prefer the seaside or the countryside? Why?',a:'I prefer the seaside because I like swimming.'},
-    {q:'Which country would you like to visit?',a:'I would like to visit Canada because I want to see the snow.'}]},
-{id:'b10',theme:'Friendship',titre:'A true friend',ecoute:1,
- texte:'Emma and Grace have been friends since primary school. They sit together in class and they revise their lessons together. Last month, Grace broke her leg and stayed at home for three weeks. Every day, Emma visited her, brought her the lessons and explained the exercises. Thanks to her friend, Grace did not fall behind. When she came back to school, she got a good mark in English. Grace says that Emma is a true friend.',
- voc:[['since','depuis','sinns'],['to revise','réviser','tou rivaïz'],['to break a leg','se casser la jambe','tou bréïk e lèg'],['to fall behind','prendre du retard','tou fol bihaïnd'],['a mark','une note','e mark']],
- q:[{q:'Since when have Emma and Grace been friends?',k:['primary'],a:'Since primary school.'},
-    {q:'What happened to Grace?',k:['broke','leg'],a:'She broke her leg.'},
-    {q:'How did Emma help her?',k:['visited','lessons','explained'],a:'She visited her every day, brought her the lessons and explained the exercises.'},
-    {q:'What mark did Grace get in English?',k:['good'],a:'She got a good mark.'}],
- p:[{q:'Who is your best friend? Describe him or her.',a:'My best friend is tall and funny. We are in the same class.'},
-    {q:'What is a good friend for you?',a:'For me, a good friend is someone who helps you when you have problems.'},
-    {q:'What do you do with your friends?',a:'With my friends, I play football and we revise our lessons together.'}]}
+[
+"Pronunciation",
+"Prononciation",
+"Les mots sont bien prononcés et bien accentués : on vous comprend facilement."
 ],
-bac:[
-{id:'t1',theme:'Environment',titre:'Plastic pollution',
- texte:'Every year, millions of tons of plastic end up in rivers and oceans. Plastic bags, bottles and packaging can take hundreds of years to break down. Meanwhile, they kill fish, birds and turtles, and tiny pieces of plastic even enter the food we eat. Some countries have already banned single-use plastic bags, and many young people now carry reusable bags and bottles. Experts believe that governments, companies and citizens must work together: governments should make strict laws, companies should produce less packaging, and each of us should reduce, reuse and recycle.',
- voc:[['to end up','finir par se retrouver','tou ènd eup'],['to break down','se décomposer','tou bréïk daoun'],['to ban','interdire','tou bann'],['single-use','à usage unique','singueul-yous'],['reusable','réutilisable','riyouzeubeul']],
- q:[{q:'How long can plastic take to break down?',k:['hundreds','years'],a:'It can take hundreds of years to break down.'},
-    {q:'What are the effects of plastic on animals?',k:['kill','fish','birds','turtles'],a:'Plastic kills fish, birds and turtles.'},
-    {q:'What have some countries done?',k:['banned','bags'],a:'They have banned single-use plastic bags.'},
-    {q:'What should each citizen do, according to experts?',k:['reduce','reuse','recycle'],a:'Each of us should reduce, reuse and recycle.'}],
- p:[{q:'Is plastic pollution a problem where you live? Explain.',a:'Yes, it is a big problem. Plastic bags block the gutters and cause floods during the rainy season.'},
-    {q:'Do you think banning plastic bags is a good solution?',a:'I think it is a good solution, but people also need cheap alternatives such as paper or cloth bags.'},
-    {q:'What can young people do to protect the environment?',a:'Young people can organise clean-up campaigns, plant trees and teach others to recycle.'}]},
-{id:'t2',theme:'Technology',titre:'Social media and teenagers',ecoute:12,
- texte:'Social media have changed the way young people communicate. In a few seconds, a teenager can share photos, chat with friends abroad or follow the news. Social networks can also help students to learn and young entrepreneurs to sell their products. However, many teenagers spend more than five hours a day on their screens. As a result, they sleep less, read less and sometimes feel lonely or depressed. Cyberbullying and fake news are other serious dangers. Psychologists advise parents to set rules and young people to use social media wisely.',
- voc:[['to share','partager','tou chèr'],['abroad','à l\'étranger','eubrod'],['an entrepreneur','un entrepreneur','eun ontreupreuneur'],['lonely','seul, isolé','lônli'],['wisely','avec sagesse','waïzli']],
- q:[{q:'How can social media help young people?',k:['learn','share','chat','sell','news'],a:'They help them to communicate, to learn and to sell their products.'},
-    {q:'How much time do many teenagers spend on screens?',k:['five','hours'],a:'More than five hours a day.'},
-    {q:'What are the consequences?',k:['sleep','read','lonely','depressed'],a:'They sleep less, read less and sometimes feel lonely or depressed.'},
-    {q:'What do psychologists advise?',k:['rules','wisely'],a:'They advise parents to set rules and young people to use social media wisely.'}],
- p:[{q:'How much time do you spend on social media?',a:'I spend about two hours a day on social media, mostly in the evening.'},
-    {q:'In your opinion, are social media more useful or more dangerous?',a:'In my opinion, they are useful if we use them wisely, but they can be dangerous if we spend too much time on them.'},
-    {q:'What is cyberbullying and how can we fight it?',a:'Cyberbullying is insulting or threatening someone online. We can fight it by reporting the bullies and talking to adults.'}]},
-{id:'t3',theme:'Education',titre:'Girls\' education',
- texte:'In many parts of the world, girls still leave school earlier than boys. Some families cannot pay school fees and prefer to send their sons to school. Other girls stop studying because of early marriage or pregnancy, or because they must help at home. Yet educating girls benefits the whole society. An educated woman earns more money, takes better care of her children\'s health and sends them to school. That is why many governments now offer free schooling and scholarships to girls, and organise campaigns to change people\'s minds.',
- voc:[['school fees','les frais de scolarité','skoul fiiz'],['early marriage','le mariage précoce','eurli marridj'],['pregnancy','la grossesse','prègneunsi'],['to earn','gagner (de l\'argent)','tou eurn'],['a scholarship','une bourse d\'études','e skoleurchip']],
- q:[{q:'Why do some families prefer to send their sons to school?',k:['fees','pay','cannot'],a:'Because they cannot pay school fees for all their children.'},
-    {q:'Give two reasons why girls stop studying.',k:['marriage','pregnancy','home'],a:'Early marriage, pregnancy, or helping at home.'},
-    {q:'What are the advantages of educating girls?',k:['earn','money','health','children'],a:'An educated woman earns more and takes better care of her children.'},
-    {q:'What do governments do now?',k:['free','scholarship','campaign'],a:'They offer free schooling, scholarships and organise campaigns.'}],
- p:[{q:'Do girls and boys have the same chances at school in your country?',a:'Today, more and more girls go to school, but in some villages girls still leave school early.'},
-    {q:'Why is it important to educate girls?',a:'It is important because educated women can work, help their families and develop the country.'},
-    {q:'What can we do to keep girls at school?',a:'We can give scholarships, build schools near villages and fight early marriage.'}]},
-{id:'t4',theme:'Health',titre:'The danger of drugs',
- texte:'Drug abuse is a growing problem among young people. Some teenagers try drugs out of curiosity, others to feel strong or to escape their problems. Many of them are influenced by their friends. Very quickly, they become addicted. Drugs damage the brain, the heart and the lungs. They also lead to violence, failure at school and crime, because addicts need money to buy more drugs. To fight this scourge, schools organise awareness campaigns, and specialised centres help addicts to recover. Parents also play a key role: they must listen to their children.',
- voc:[['drug abuse','la consommation de drogue','dreug eubyous'],['curiosity','la curiosité','kyouriossiti'],['addicted','dépendant, accro','eudiktid'],['the lungs','les poumons','ze leungz'],['a scourge','un fléau','e skeurdj']],
- q:[{q:'Why do some teenagers try drugs?',k:['curiosity','strong','escape','friends'],a:'Out of curiosity, to feel strong, to escape their problems or because of their friends.'},
-    {q:'Which organs do drugs damage?',k:['brain','heart','lungs'],a:'The brain, the heart and the lungs.'},
-    {q:'Why do addicts sometimes commit crimes?',k:['money','buy'],a:'Because they need money to buy more drugs.'},
-    {q:'What must parents do?',k:['listen'],a:'They must listen to their children.'}],
- p:[{q:'Why do you think young people take drugs?',a:'I think some young people take drugs because of bad friends or because they have problems at home.'},
-    {q:'What would you say to a friend who takes drugs?',a:'I would tell him that drugs destroy health and I would advise him to talk to an adult or a doctor.'},
-    {q:'How can schools fight drug abuse?',a:'Schools can organise campaigns, invite doctors and create clubs and sports activities.'}]},
-{id:'t5',theme:'Employment',titre:'Youth unemployment',ecoute:16,
- texte:'Every year, thousands of young graduates leave university, but many of them cannot find a job. Some employers say that young people lack experience or practical skills. As a result, some graduates accept jobs that have nothing to do with their studies, while others decide to emigrate. However, more and more young people choose to create their own businesses. With a small loan, they open a shop, start a farm or develop a mobile application. Experts think that schools should teach practical skills and entrepreneurship.',
- voc:[['a graduate','un diplômé','e gradjouèt'],['to lack','manquer de','tou lak'],['a skill','une compétence','e skil'],['to emigrate','émigrer','tou èmigréït'],['a loan','un prêt','e lôn']],
- q:[{q:'What problem do many young graduates face?',k:['job','find','unemployment'],a:'They cannot find a job.'},
-    {q:'What do employers say about young people?',k:['experience','skills'],a:'They say young people lack experience or practical skills.'},
-    {q:'What do some graduates decide to do?',k:['emigrate','business','accept'],a:'Some emigrate, others create their own businesses.'},
-    {q:'What should schools teach, according to experts?',k:['practical','skills','entrepreneurship'],a:'Practical skills and entrepreneurship.'}],
- p:[{q:'What job would you like to do after your studies?',a:'After my studies, I would like to be an accountant and later open my own company.'},
-    {q:'Would you prefer to work for a company or to create your own business? Why?',a:'I would prefer to create my own business because I want to be independent and create jobs for others.'},
-    {q:'What can the government do against unemployment?',a:'The government can give loans to young people and develop vocational training.'}]},
-{id:'t6',theme:'Gender equality',titre:'Women in politics',
- texte:'Women represent half of the world\'s population, but they are still a minority in parliaments and governments. Traditions, lack of money and domestic responsibilities often prevent them from taking part in politics. Some people even think that politics is "a man\'s job". Nevertheless, things are changing. Several countries have introduced quotas to guarantee a minimum number of women in parliament, and more women are becoming ministers or presidents. Studies show that when women participate in decision-making, education and health receive more attention.',
- voc:[['a minority','une minorité','e maïnoriti'],['to prevent from','empêcher de','tou privènt from'],['nevertheless','néanmoins','nèveurzelès'],['a quota','un quota','e kwôteu'],['decision-making','la prise de décision','dissijeun-méïking']],
- q:[{q:'What proportion of the world\'s population do women represent?',k:['half'],a:'Women represent half of the world\'s population.'},
-    {q:'What prevents women from taking part in politics?',k:['tradition','money','domestic'],a:'Traditions, lack of money and domestic responsibilities.'},
-    {q:'What have several countries introduced?',k:['quota'],a:'They have introduced quotas.'},
-    {q:'What happens when women participate in decision-making?',k:['education','health'],a:'Education and health receive more attention.'}],
- p:[{q:'Do you think women should be more present in politics? Why?',a:'Yes, I do, because women understand the problems of families and they are half of the population.'},
-    {q:'Are men and women equal in your society?',a:'Things are improving, but women still do most of the housework and earn less than men.'},
-    {q:'What can young people do to promote gender equality?',a:'They can share housework, respect each other and encourage girls to study.'}]},
-{id:'t7',theme:'Migration',titre:'Dreaming of elsewhere',
- texte:'Every year, many young people leave their country in search of a better life. Some travel legally to study or work abroad, but others take dangerous routes across deserts and seas. Smugglers ask them for a lot of money and many migrants never reach their destination. Those who arrive often face loneliness, discrimination and difficult working conditions. Many observers think that the solution is to create opportunities at home: jobs, good schools and hope for the youth. Others believe that legal migration should be made easier.',
- voc:[['in search of','à la recherche de','inn seurtch ov'],['legally','légalement','liigueuli'],['a smuggler','un passeur','e smeugleur'],['to reach','atteindre','tou riitch'],['loneliness','la solitude','lônlinès']],
- q:[{q:'Why do young people leave their country?',k:['better life'],a:'They leave in search of a better life.'},
-    {q:'What dangers do illegal migrants face?',k:['desert','sea','smuggler','never reach'],a:'They cross deserts and seas, pay smugglers, and many never arrive.'},
-    {q:'What problems do they face when they arrive?',k:['loneliness','discrimination','working conditions'],a:'Loneliness, discrimination and difficult working conditions.'},
-    {q:'What solution do many observers suggest?',k:['opportunities','jobs','schools','home'],a:'To create opportunities at home: jobs, good schools and hope.'}],
- p:[{q:'Would you like to live abroad? Why or why not?',a:'I would like to study abroad, but I want to come back and work in my country.'},
-    {q:'Why is illegal migration dangerous?',a:'It is dangerous because migrants cross deserts and seas and many of them die.'},
-    {q:'What can be done to keep young people in their country?',a:'We can create jobs, give scholarships and support young entrepreneurs.'}]},
-{id:'t8',theme:'Urbanisation',titre:'Life in big cities',ecoute:7,
- texte:'Today, more than half of the world\'s population lives in cities, and this number is growing fast. People move to towns because they hope to find jobs, better hospitals and good schools. But cities are not always ready to welcome so many people. Traffic jams, noise, air pollution and the lack of housing are common problems. In some areas, families live in slums without clean water or electricity. To solve these problems, town planners recommend building public transport, affordable houses and green spaces, and developing rural areas.',
- voc:[['a traffic jam','un embouteillage','e trafik djam'],['housing','le logement','haozing'],['a slum','un bidonville','e sleum'],['affordable','abordable','eufordeubeul'],['rural','rural','rourel']],
- q:[{q:'Why do people move to towns?',k:['jobs','hospitals','schools'],a:'They hope to find jobs, better hospitals and good schools.'},
-    {q:'What are the common problems in cities?',k:['traffic','noise','pollution','housing'],a:'Traffic jams, noise, air pollution and the lack of housing.'},
-    {q:'What is missing in slums?',k:['water','electricity'],a:'Clean water and electricity.'},
-    {q:'What do town planners recommend?',k:['transport','houses','green','rural'],a:'Public transport, affordable houses, green spaces and developing rural areas.'}],
- p:[{q:'Do you prefer living in a town or in a village? Why?',a:'I prefer living in a town because there are more opportunities, but life in the village is calmer.'},
-    {q:'What problems do you see in your town?',a:'In my town, there are traffic jams and some streets are dirty.'},
-    {q:'How can we reduce traffic jams?',a:'We can build more buses and trains and encourage people to share cars.'}]},
-{id:'t9',theme:'Citizenship',titre:'Fighting corruption',
- texte:'Corruption means using a position of power for personal profit. It can be a civil servant who asks for money to deliver a document, or a driver who gives a bribe to a police officer. Corruption slows down development: money that should build schools, hospitals and roads ends up in private pockets, and honest people lose confidence in institutions. To fight it, many countries have created anti-corruption agencies and encourage citizens to report abuses. But experts agree that education is the best weapon: children must learn honesty and respect for public property from an early age.',
- voc:[['profit','le profit','profit'],['a civil servant','un fonctionnaire','e siveul seurveunt'],['a bribe','un pot-de-vin','e braïb'],['to report','signaler','tou riport'],['honesty','l\'honnêteté','onesti']],
- q:[{q:'What does corruption mean?',k:['power','personal','profit'],a:'Using a position of power for personal profit.'},
-    {q:'Give an example of corruption from the text.',k:['bribe','money','document','police'],a:'A civil servant who asks for money, or a driver who gives a bribe.'},
-    {q:'Why does corruption slow down development?',k:['schools','hospitals','roads','pockets'],a:'Because money for schools, hospitals and roads ends up in private pockets.'},
-    {q:'What is the best weapon against corruption, according to experts?',k:['education'],a:'Education.'}],
- p:[{q:'Have you ever witnessed corruption? What did you think?',a:'Yes, I once saw a driver give money to a police officer. I think it is unfair and dangerous.'},
-    {q:'Why is corruption bad for a country?',a:'It is bad because public money is stolen and people lose confidence in the state.'},
-    {q:'As a student, what can you do against corruption?',a:'As a student, I can refuse to cheat in exams and teach my friends to be honest.'}]},
-{id:'t10',theme:'Sports & youth',titre:'Sport, more than a game',ecoute:17,
- texte:'For many young people, sport is a passion. It keeps the body fit, reduces stress and teaches values such as discipline, respect and team spirit. Major competitions also bring people together: during a World Cup, a whole nation can support its team. Moreover, some talented athletes become stars and earn a lot of money. However, sport also has a dark side: doping, violence in stadiums and the pressure put on young players. Coaches and parents must remind young athletes that school remains important, because very few become professionals.',
- voc:[['fit','en forme','fit'],['a value','une valeur','e valyou'],['to bring together','rassembler','tou bring tougèzeur'],['doping','le dopage','dôping'],['a coach','un entraîneur','e kôtch']],
- q:[{q:'What are the benefits of sport for the body and the mind?',k:['fit','stress'],a:'It keeps the body fit and reduces stress.'},
-    {q:'Which values does sport teach?',k:['discipline','respect','team spirit'],a:'Discipline, respect and team spirit.'},
-    {q:'What is the dark side of sport?',k:['doping','violence','pressure'],a:'Doping, violence in stadiums and pressure on young players.'},
-    {q:'Why must young athletes not abandon school?',k:['few','professional'],a:'Because very few of them become professionals.'}],
- p:[{q:'Do you practise a sport? How often?',a:'Yes, I play handball twice a week with my school team.'},
-    {q:'Can sport help a country to develop?',a:'Yes, it can create jobs, attract tourists and unite people.'},
-    {q:'Would you encourage a friend to stop school to become a footballer?',a:'No, I would advise him to continue his studies and play football at the same time.'}]}
-]};
+[
+"Vocabulary",
+"Vocabulaire",
+"Vous utilisez les bons mots, ceux du texte et d'autres."
+],
+[
+"Grammar",
+"Grammaire",
+"Vos phrases sont correctes : temps, accords, ordre des mots."
+]
+],
+"phrases": [
+[
+"Pardon, je n'ai pas compris.",
+"Sorry, could you repeat the question, please?",
+"sori, koud you ripite ze kouèstchen, pliiz"
+],
+[
+"Je réfléchis.",
+"Let me think for a second.",
+"lèt mi sink for e sèkend"
+],
+[
+"D'après le texte…",
+"According to the text, …",
+"eukordinng tou ze tèkst"
+],
+[
+"À mon avis…",
+"In my opinion, …",
+"inn maï eupinieun"
+],
+[
+"Je suis d'accord / pas d'accord.",
+"I agree. / I don't agree.",
+"aï egri / aï dônt egri"
+],
+[
+"Par exemple…",
+"For example, …",
+"for igzampeul"
+],
+[
+"Pour conclure…",
+"To conclude, …",
+"tou keunklioud"
+]
+],
+"bepc": [
+{
+"id": "b1",
+"theme": "Family",
+"titre": "A family reunion",
+"texte": "Last December, the Parker family organised a big reunion at their grandparents' house in the countryside. Uncles, aunts and cousins travelled from different towns to be there. Some of them had not seen each other for three years. Sixteen-year-old Linda was in charge of the music, while her older brother Mark helped their grandfather to prepare the yard. In the evening, everybody shared a delicious meal and the grandparents told stories about their youth. Linda was surprised to learn that her grandmother had been the best runner in her school. The reunion lasted only two days, but it reminded everyone that family ties are precious. Before leaving, they promised to meet again every year, even if it is not always easy to find the time.",
+"audio": 1,
+"voc": [
+[
+"a reunion",
+"des retrouvailles, une réunion de famille",
+"e riyounieun"
+],
+[
+"to be in charge of",
+"être chargé de",
+"tou bi inn tchardj ov"
+],
+[
+"the yard",
+"la cour",
+"ze yard"
+],
+[
+"youth",
+"la jeunesse",
+"youz"
+],
+[
+"family ties",
+"les liens familiaux",
+"fa-mi-li taïz"
+],
+[
+"precious",
+"précieux",
+"prè-cheus"
+]
+],
+"q": [
+{
+"q": "Where did the reunion take place?",
+"k": [
+"grandparents",
+"countryside"
+],
+"a": "It took place at the grandparents' house in the countryside."
+},
+{
+"q": "What was Linda in charge of?",
+"k": [
+"music"
+],
+"a": "She was in charge of the music."
+},
+{
+"q": "What did the grandparents do in the evening?",
+"k": [
+"stories",
+"told",
+"youth"
+],
+"a": "They told stories about their youth."
+},
+{
+"q": "What surprised Linda?",
+"k": [
+"grandmother",
+"runner"
+],
+"a": "She learned that her grandmother had been the best runner in her school."
+},
+{
+"q": "What did the family promise before leaving?",
+"k": [
+"meet",
+"every year",
+"again"
+],
+"a": "They promised to meet again every year."
+}
+],
+"p": [
+{
+"q": "Do you often meet your extended family? When?",
+"a": "Yes, I do. We usually meet at the end of the year and during big ceremonies such as weddings."
+},
+{
+"q": "Who is the person you admire most in your family? Why?",
+"a": "I admire my mother most because she works hard and she always encourages me at school."
+},
+{
+"q": "Why are family ties important for young people?",
+"a": "They are important because the family gives us love, advice and support when we have problems."
+},
+{
+"q": "What do you usually do to help your family?",
+"a": "I help my parents at home: I clean the house, I fetch water and I look after my little sister."
+}
+]
+},
+{
+"id": "b2",
+"theme": "School",
+"titre": "A difficult start",
+"texte": "When Daniel moved to a new school at the beginning of the year, he felt lonely and lost. The building was much bigger than his old school, and he did not know anybody in his class. During the first weeks, his marks in mathematics went down because he was too shy to ask questions. One day, his English teacher noticed that he looked sad and invited him to join the school's debate club. At first, Daniel was afraid of speaking in public, but the other members were friendly and patient. Little by little, he gained confidence. He made new friends, started asking questions in class and even helped a classmate with his homework. By the end of the term, Daniel had become one of the best students in his class.",
+"audio": 1,
+"voc": [
+[
+"lonely",
+"seul, isolé",
+"LONN-li"
+],
+[
+"marks",
+"les notes",
+"marks"
+],
+[
+"shy",
+"timide",
+"chaï"
+],
+[
+"a debate club",
+"un club de débat",
+"e di-BÉIT kleub"
+],
+[
+"to gain confidence",
+"prendre confiance",
+"tou guéinn KONN-fi-deuns"
+],
+[
+"the term",
+"le trimestre",
+"ze teurm"
+]
+],
+"q": [
+{
+"q": "How did Daniel feel at the beginning of the year?",
+"k": [
+"lonely",
+"lost"
+],
+"a": "He felt lonely and lost."
+},
+{
+"q": "Why did his marks in mathematics go down?",
+"k": [
+"shy",
+"questions"
+],
+"a": "Because he was too shy to ask questions."
+},
+{
+"q": "Who helped him?",
+"k": [
+"English teacher",
+"teacher"
+],
+"a": "His English teacher helped him."
+},
+{
+"q": "What did the teacher invite him to do?",
+"k": [
+"debate",
+"club",
+"join"
+],
+"a": "She invited him to join the school's debate club."
+},
+{
+"q": "What had Daniel become by the end of the term?",
+"k": [
+"best",
+"students"
+],
+"a": "He had become one of the best students in his class."
+}
+],
+"p": [
+{
+"q": "How did you feel on your first day in secondary school?",
+"a": "I felt a little nervous because everything was new, but I quickly made friends."
+},
+{
+"q": "Which school club would you like to join? Why?",
+"a": "I would like to join the English club because it helps me to speak better and to be more confident."
+},
+{
+"q": "What do you do when you do not understand a lesson?",
+"a": "I ask my teacher or a classmate, and I read the lesson again at home."
+},
+{
+"q": "What is your favourite subject and why?",
+"a": "My favourite subject is English because I want to travel and communicate with people from other countries."
+}
+]
+},
+{
+"id": "b3",
+"theme": "Health",
+"titre": "Prevention is better than cure",
+"texte": "In many towns, mosquitoes are most dangerous during the rainy season, when water stays in old tyres, buckets and gutters. That is why the health club of Hillside Secondary School decided to organise an awareness campaign. On Saturday morning, the students visited families in the neighbourhood. They explained that people should sleep under treated mosquito nets, empty containers that hold water and go to the health centre as soon as they have a fever. Some parents admitted that they often bought medicine at the market without seeing a doctor. The students told them that this can be dangerous, because fake medicine does not cure the disease. At the end of the day, the club distributed fifty mosquito nets offered by a local pharmacy.",
+"audio": 1,
+"voc": [
+[
+"an awareness campaign",
+"une campagne de sensibilisation",
+"eun eu-WÈR-neus kam-PÉINN"
+],
+[
+"a mosquito net",
+"une moustiquaire",
+"e meus-KI-to nèt"
+],
+[
+"a gutter",
+"une gouttière, un caniveau",
+"e GEU-teur"
+],
+[
+"a fever",
+"de la fièvre",
+"e FI-veur"
+],
+[
+"fake medicine",
+"un faux médicament",
+"féik MÈD-sinn"
+],
+[
+"to cure",
+"guérir",
+"tou kiour"
+]
+],
+"q": [
+{
+"q": "When are mosquitoes most dangerous?",
+"k": [
+"rainy season"
+],
+"a": "They are most dangerous during the rainy season."
+},
+{
+"q": "What did the health club organise?",
+"k": [
+"awareness",
+"campaign"
+],
+"a": "It organised an awareness campaign."
+},
+{
+"q": "Give two pieces of advice the students gave.",
+"k": [
+"mosquito nets",
+"empty",
+"containers",
+"health centre"
+],
+"a": "People should sleep under treated mosquito nets and empty containers that hold water."
+},
+{
+"q": "Why is buying medicine at the market dangerous?",
+"k": [
+"fake",
+"cure"
+],
+"a": "Because fake medicine does not cure the disease."
+},
+{
+"q": "What did the club distribute at the end of the day?",
+"k": [
+"fifty",
+"mosquito nets"
+],
+"a": "It distributed fifty mosquito nets."
+}
+],
+"p": [
+{
+"q": "What do you do to protect yourself from malaria?",
+"a": "I sleep under a mosquito net and I make sure there is no stagnant water around our house."
+},
+{
+"q": "Have you ever taken part in an awareness campaign?",
+"a": "Yes, I have. Last year, my class explained to people how to keep the neighbourhood clean."
+},
+{
+"q": "Why do some people buy medicine in the street?",
+"a": "Some people buy medicine in the street because it is cheaper and they do not have money for the doctor."
+},
+{
+"q": "What can the government do to improve people's health?",
+"a": "The government can build more health centres and give free mosquito nets to families."
+}
+]
+},
+{
+"id": "b4",
+"theme": "Environment",
+"titre": "Our school goes green",
+"texte": "Two years ago, the yard of Greenfield Secondary School was full of plastic bags and bottles. Every afternoon, the wind carried the rubbish into the classrooms. Then the students decided to act. With the help of their science teacher, they created an environment club. They placed bins in every corner of the school, started sorting waste and planted more than a hundred trees around the playground. They also convinced the canteen to stop selling drinks in plastic bags. Today, the school is clean and shady, and students eat their lunch under the trees. The club has even won a regional prize. Its president, Grace, says that small actions can make a big difference if everybody takes part.",
+"audio": 1,
+"voc": [
+[
+"rubbish",
+"les ordures",
+"REU-bich"
+],
+[
+"a bin",
+"une poubelle",
+"e binn"
+],
+[
+"to sort waste",
+"trier les déchets",
+"tou sort wéist"
+],
+[
+"shady",
+"ombragé",
+"CHÉI-di"
+],
+[
+"to convince",
+"convaincre",
+"tou keun-VINNS"
+],
+[
+"a prize",
+"un prix (récompense)",
+"e praïz"
+]
+],
+"q": [
+{
+"q": "What was the problem in the school yard two years ago?",
+"k": [
+"plastic",
+"bags",
+"bottles",
+"rubbish"
+],
+"a": "The yard was full of plastic bags and bottles."
+},
+{
+"q": "Who helped the students?",
+"k": [
+"science teacher"
+],
+"a": "Their science teacher helped them."
+},
+{
+"q": "How many trees did they plant?",
+"k": [
+"hundred"
+],
+"a": "They planted more than a hundred trees."
+},
+{
+"q": "What did they convince the canteen to do?",
+"k": [
+"stop",
+"plastic bags",
+"drinks"
+],
+"a": "They convinced the canteen to stop selling drinks in plastic bags."
+},
+{
+"q": "What does Grace think?",
+"k": [
+"small actions",
+"difference"
+],
+"a": "She thinks that small actions can make a big difference."
+}
+],
+"p": [
+{
+"q": "Is your school clean? Explain.",
+"a": "My school is quite clean because we sweep the classrooms every morning, but there are not enough bins."
+},
+{
+"q": "What can students do to protect the environment?",
+"a": "Students can plant trees, use bins and avoid throwing plastic bags on the ground."
+},
+{
+"q": "Would you like to join an environment club? Why?",
+"a": "Yes, I would, because I want to live in a clean town and help other people to change their habits."
+},
+{
+"q": "What happens when rubbish blocks the gutters?",
+"a": "When rubbish blocks the gutters, the water cannot flow and there are floods during the rainy season."
+}
+]
+},
+{
+"id": "b5",
+"theme": "Sports & leisure",
+"titre": "A memorable final",
+"texte": "The inter-school football final took place last Saturday in front of more than two thousand spectators. For the first time in its history, Riverside College had reached the final, against the champions of the previous year. At half-time, Riverside was losing two goals to nil and the players looked discouraged. In the changing room, their coach reminded them that they had worked hard all season and asked them to play as a team. The second half was completely different. Riverside scored once, then again ten minutes before the end. As nobody scored in extra time, the match ended with a penalty shoot-out. The young goalkeeper, Peter, stopped two penalties and became the hero of the day. That evening, the whole town celebrated the victory.",
+"audio": 1,
+"voc": [
+[
+"spectators",
+"les spectateurs",
+"spèk-TÉI-teurz"
+],
+[
+"half-time",
+"la mi-temps",
+"haf-TAÏM"
+],
+[
+"discouraged",
+"découragé",
+"dis-KEU-ridjd"
+],
+[
+"the changing room",
+"le vestiaire",
+"ze TCHÉINN-djing roum"
+],
+[
+"a penalty shoot-out",
+"une séance de tirs au but",
+"e PÈ-neul-ti CHOUT-aot"
+],
+[
+"a goalkeeper",
+"un gardien de but",
+"e GOL-ki-peur"
+]
+],
+"q": [
+{
+"q": "How many spectators watched the final?",
+"k": [
+"two thousand",
+"2000"
+],
+"a": "More than two thousand spectators watched the final."
+},
+{
+"q": "What was the score at half-time?",
+"k": [
+"two",
+"nil",
+"losing"
+],
+"a": "Riverside was losing two goals to nil."
+},
+{
+"q": "What did the coach ask the players to do?",
+"k": [
+"team",
+"play"
+],
+"a": "He asked them to play as a team."
+},
+{
+"q": "How did the match end?",
+"k": [
+"penalty",
+"shoot-out"
+],
+"a": "It ended with a penalty shoot-out."
+},
+{
+"q": "Why did Peter become the hero of the day?",
+"k": [
+"stopped",
+"two penalties"
+],
+"a": "Because he stopped two penalties."
+}
+],
+"p": [
+{
+"q": "Do you practise a sport? Which one?",
+"a": "Yes, I play basketball with my friends twice a week after school."
+},
+{
+"q": "Why is sport important for young people?",
+"a": "Sport keeps us healthy, teaches us discipline and helps us to make friends."
+},
+{
+"q": "Have you ever watched an important match? Tell us about it.",
+"a": "Yes, I watched the final of our school tournament. It was very exciting because our team won at the last minute."
+},
+{
+"q": "What do you like doing in your free time apart from sport?",
+"a": "In my free time, I like reading novels, listening to music and helping my mother at home."
+}
+]
+},
+{
+"id": "b6",
+"theme": "Technology",
+"titre": "Smartphones: friend or enemy?",
+"texte": "Nowadays, most teenagers own a smartphone. It allows them to call their parents, find information for their homework and learn languages with useful applications. However, many teachers complain that some students spend too much time on social networks. Last month, a survey in a secondary school showed that one student out of three uses his phone for more than five hours a day. Some of them go to bed very late and feel tired in class the next morning. Others have been victims of cyberbullying or have shared personal information with strangers. For these reasons, the head teacher decided that phones must be switched off during lessons. Most parents agree, but they also think that young people should learn to use technology wisely.",
+"audio": 1,
+"voc": [
+[
+"to own",
+"posséder",
+"tou onn"
+],
+[
+"social networks",
+"les réseaux sociaux",
+"SO-cheul NÈT-weurks"
+],
+[
+"a survey",
+"une enquête, un sondage",
+"e SEUR-véi"
+],
+[
+"cyberbullying",
+"le cyberharcèlement",
+"SAÏ-beur-bou-li-ing"
+],
+[
+"a stranger",
+"un inconnu",
+"e STRÉINN-djeur"
+],
+[
+"wisely",
+"avec sagesse",
+"WAÏZ-li"
+]
+],
+"q": [
+{
+"q": "Give two positive uses of smartphones mentioned in the text.",
+"k": [
+"call",
+"information",
+"homework",
+"languages"
+],
+"a": "They allow teenagers to call their parents and to find information for their homework."
+},
+{
+"q": "What do many teachers complain about?",
+"k": [
+"too much time",
+"social networks"
+],
+"a": "They complain that some students spend too much time on social networks."
+},
+{
+"q": "What did the survey show?",
+"k": [
+"one",
+"three",
+"five hours"
+],
+"a": "It showed that one student out of three uses his phone for more than five hours a day."
+},
+{
+"q": "What did the head teacher decide?",
+"k": [
+"switched off",
+"lessons"
+],
+"a": "He decided that phones must be switched off during lessons."
+},
+{
+"q": "What do parents think young people should learn?",
+"k": [
+"technology",
+"wisely"
+],
+"a": "They think young people should learn to use technology wisely."
+}
+],
+"p": [
+{
+"q": "Do you have a phone? What do you use it for?",
+"a": "Yes, I have one. I use it to call my family, to listen to music and to look for information for my lessons."
+},
+{
+"q": "How many hours a day do you spend on your phone?",
+"a": "I spend about two hours a day on my phone, mostly in the evening after my homework."
+},
+{
+"q": "Do you agree that phones should be switched off in class? Why?",
+"a": "Yes, I agree, because phones distract students and they cannot concentrate on the lesson."
+},
+{
+"q": "What dangers can young people meet on the Internet?",
+"a": "They can meet strangers who lie to them, see violent videos or become victims of cyberbullying."
+}
+]
+},
+{
+"id": "b7",
+"theme": "Food & health",
+"titre": "Eating well on a small budget",
+"texte": "Many families think that eating well is expensive. In fact, a healthy diet can be cheap if you choose the right food. Local fruit and vegetables, beans, fish and eggs are full of vitamins and proteins, and they often cost less than processed food. Unfortunately, more and more young people prefer fried snacks and sweet drinks. Doctors warn that this habit can lead to obesity, diabetes and tooth decay. During a cooking competition organised by her school, fifteen-year-old Sarah prepared a balanced meal with rice, beans, vegetables and a fresh fruit juice for less than three dollars. She won the first prize and explained that her grandmother had taught her to cook simple dishes with fresh products from the market.",
+"audio": 1,
+"voc": [
+[
+"a healthy diet",
+"une alimentation saine",
+"e HÈL-zi DAÏ-eut"
+],
+[
+"beans",
+"les haricots",
+"binz"
+],
+[
+"processed food",
+"les aliments transformés",
+"PRO-sèst foud"
+],
+[
+"obesity",
+"l'obésité",
+"o-BI-si-ti"
+],
+[
+"tooth decay",
+"les caries",
+"touz di-KÉI"
+],
+[
+"a balanced meal",
+"un repas équilibré",
+"e BA-leunst mil"
+]
+],
+"q": [
+{
+"q": "According to the text, is eating well always expensive?",
+"k": [
+"cheap",
+"not"
+],
+"a": "No, a healthy diet can be cheap if you choose the right food."
+},
+{
+"q": "Which foods are full of vitamins and proteins?",
+"k": [
+"fruit",
+"vegetables",
+"beans",
+"fish",
+"eggs"
+],
+"a": "Local fruit and vegetables, beans, fish and eggs."
+},
+{
+"q": "What do doctors warn about?",
+"k": [
+"obesity",
+"diabetes",
+"tooth decay"
+],
+"a": "They warn that fried snacks and sweet drinks can lead to obesity, diabetes and tooth decay."
+},
+{
+"q": "What did Sarah prepare for the competition?",
+"k": [
+"rice",
+"beans",
+"vegetables",
+"juice"
+],
+"a": "She prepared a balanced meal with rice, beans, vegetables and a fresh fruit juice."
+},
+{
+"q": "Who taught Sarah to cook?",
+"k": [
+"grandmother"
+],
+"a": "Her grandmother taught her to cook."
+}
+],
+"p": [
+{
+"q": "What is your favourite dish? Is it healthy?",
+"a": "My favourite dish is grilled fish with vegetables. I think it is healthy because it is not too oily."
+},
+{
+"q": "How many meals do you have a day?",
+"a": "I usually have three meals a day, but sometimes I skip breakfast when I am late for school."
+},
+{
+"q": "What can schools do to help students eat well?",
+"a": "Schools can sell fruit instead of sweets and teach students about healthy food."
+},
+{
+"q": "Can you cook? What can you prepare?",
+"a": "Yes, I can cook a little. I can prepare rice, omelettes and a simple sauce."
+}
+]
+},
+{
+"id": "b8",
+"theme": "Jobs & future",
+"titre": "Choosing a career",
+"texte": "At the end of the school year, students in Year 10 must think about their future studies. For many of them, it is a difficult choice. Some want to become doctors or engineers because these jobs are well paid and respected. Others dream of becoming artists, footballers or YouTubers. Last week, a careers fair was organised in the town hall. Professionals came to talk about their jobs and to answer the students' questions. A nurse explained that her job is tiring but very rewarding, while a young computer programmer said that he started by learning on his own with free videos. Most visitors left the fair with new ideas. The counsellor's advice was simple: choose a job that matches both your talents and your passion.",
+"audio": 1,
+"voc": [
+[
+"a career",
+"une carrière",
+"e keu-RIR"
+],
+[
+"well paid",
+"bien payé",
+"wèl péid"
+],
+[
+"a careers fair",
+"un salon de l'orientation",
+"e keu-RIRZ fèr"
+],
+[
+"rewarding",
+"gratifiant",
+"ri-WOR-ding"
+],
+[
+"on his own",
+"tout seul",
+"onn hiz onn"
+],
+[
+"a counsellor",
+"un conseiller d'orientation",
+"e KAON-seu-leur"
+]
+],
+"q": [
+{
+"q": "Why do some students want to become doctors or engineers?",
+"k": [
+"well paid",
+"respected"
+],
+"a": "Because these jobs are well paid and respected."
+},
+{
+"q": "Where was the careers fair organised?",
+"k": [
+"town hall"
+],
+"a": "It was organised in the town hall."
+},
+{
+"q": "How does the nurse describe her job?",
+"k": [
+"tiring",
+"rewarding"
+],
+"a": "She says that her job is tiring but very rewarding."
+},
+{
+"q": "How did the computer programmer start?",
+"k": [
+"own",
+"free videos",
+"learning"
+],
+"a": "He started by learning on his own with free videos."
+},
+{
+"q": "What was the counsellor's advice?",
+"k": [
+"talents",
+"passion",
+"choose"
+],
+"a": "Choose a job that matches both your talents and your passion."
+}
+],
+"p": [
+{
+"q": "What would you like to do in the future? Why?",
+"a": "I would like to become a pharmacist because I want to help sick people and I like science."
+},
+{
+"q": "Who helps you to choose your future job?",
+"a": "My parents and my teachers give me advice, and I also look for information on the Internet."
+},
+{
+"q": "Is it important to speak English for your future job? Why?",
+"a": "Yes, it is important because many companies work with foreign partners and English is used everywhere."
+},
+{
+"q": "What do you prefer: a well-paid job or a job you love?",
+"a": "I prefer a job I love, because if I love my job, I will work hard and succeed."
+}
+]
+},
+{
+"id": "b9",
+"theme": "Travelling",
+"titre": "A school trip to the coast",
+"texte": "In March, the English club of Oakwood College went on a three-day trip to the coast. It was the first time that most of the students travelled without their parents. They left early in the morning by bus and arrived at the youth hostel just before lunch. During their stay, they visited a fishing village, learned how fishermen make their nets and swam in the sea under the supervision of their teachers. In the evening, they organised a talent show and sang songs in English. On the last day, one of the students lost her bag, but a kind waiter found it and brought it back to the hostel. When they came back home, all the students agreed that travelling is the best way to learn.",
+"audio": 1,
+"voc": [
+[
+"the coast",
+"la côte",
+"ze kost"
+],
+[
+"a youth hostel",
+"une auberge de jeunesse",
+"e YOUZ hos-teul"
+],
+[
+"a fishing village",
+"un village de pêcheurs",
+"e FI-ching VI-lidj"
+],
+[
+"nets",
+"les filets",
+"nèts"
+],
+[
+"under the supervision of",
+"sous la surveillance de",
+"eun-deur ze sou-peur-VI-jeun ov"
+],
+[
+"a talent show",
+"un spectacle de talents",
+"e TA-leunt cho"
+]
+],
+"q": [
+{
+"q": "How long did the trip last?",
+"k": [
+"three days"
+],
+"a": "It lasted three days."
+},
+{
+"q": "How did they travel?",
+"k": [
+"bus"
+],
+"a": "They travelled by bus."
+},
+{
+"q": "What did they learn in the fishing village?",
+"k": [
+"fishermen",
+"nets"
+],
+"a": "They learned how fishermen make their nets."
+},
+{
+"q": "What did they do in the evening?",
+"k": [
+"talent show",
+"songs"
+],
+"a": "They organised a talent show and sang songs in English."
+},
+{
+"q": "What happened on the last day?",
+"k": [
+"lost",
+"bag",
+"waiter"
+],
+"a": "One of the students lost her bag, but a kind waiter brought it back."
+}
+],
+"p": [
+{
+"q": "Have you ever travelled with your school? Where?",
+"a": "Yes, I have. Last year, we visited a museum and a factory in another town."
+},
+{
+"q": "Which place would you like to visit? Why?",
+"a": "I would like to visit Canada because it is a big country with beautiful nature and people speak English and French."
+},
+{
+"q": "What do you take with you when you travel?",
+"a": "I take some clothes, my phone, a little money and a book to read on the bus."
+},
+{
+"q": "Why is travelling a good way to learn?",
+"a": "Travelling is a good way to learn because we discover new places, new people and new cultures."
+}
+]
+},
+{
+"id": "b10",
+"theme": "Friendship",
+"titre": "A friend in need",
+"texte": "Tom and Kevin have been best friends since primary school. They live in the same street, sit next to each other in class and play in the same football team. Last term, Kevin's father lost his job and the family had serious money problems. Kevin stopped coming to the football training and spent most of his time alone. At first, Tom thought that his friend did not want to see him anymore. Then he decided to visit him and discovered the truth. Tom spoke to his parents, who offered to pay for Kevin's sports equipment. He also helped Kevin to revise for the exams every evening. In June, both boys passed their exams. Kevin says that a true friend is someone who stays with you in difficult times.",
+"audio": 1,
+"voc": [
+[
+"best friends",
+"meilleurs amis",
+"bèst frèndz"
+],
+[
+"to lose one's job",
+"perdre son emploi",
+"tou louz weunz djob"
+],
+[
+"money problems",
+"des problèmes d'argent",
+"MEU-ni PRO-bleumz"
+],
+[
+"the truth",
+"la vérité",
+"ze trouz"
+],
+[
+"equipment",
+"l'équipement",
+"i-KWIP-meunt"
+],
+[
+"to revise",
+"réviser",
+"tou ri-VAÏZ"
+]
+],
+"q": [
+{
+"q": "Since when have Tom and Kevin been friends?",
+"k": [
+"primary school"
+],
+"a": "They have been best friends since primary school."
+},
+{
+"q": "What happened to Kevin's father?",
+"k": [
+"lost",
+"job"
+],
+"a": "He lost his job."
+},
+{
+"q": "What did Tom think at first?",
+"k": [
+"did not want",
+"see him"
+],
+"a": "He thought that his friend did not want to see him anymore."
+},
+{
+"q": "How did Tom's parents help?",
+"k": [
+"pay",
+"sports equipment"
+],
+"a": "They offered to pay for Kevin's sports equipment."
+},
+{
+"q": "What is a true friend, according to Kevin?",
+"k": [
+"stays",
+"difficult times"
+],
+"a": "A true friend is someone who stays with you in difficult times."
+}
+],
+"p": [
+{
+"q": "Who is your best friend? Describe him or her.",
+"a": "My best friend is Grace. She is tall, kind and very funny, and she always helps me with mathematics."
+},
+{
+"q": "What qualities should a good friend have?",
+"a": "A good friend should be honest, loyal and ready to help in difficult times."
+},
+{
+"q": "Have you ever helped a friend? How?",
+"a": "Yes. When my friend was sick, I brought him the lessons and explained them to him."
+},
+{
+"q": "Can we have true friends on social networks?",
+"a": "I think it is difficult, because we do not really know the people we meet on social networks."
+}
+]
+}
+],
+"bac": [
+{
+"id": "t1",
+"theme": "Environment",
+"titre": "Plastic: a threat to our planet",
+"texte": "Every year, the world produces more than four hundred million tons of plastic, and a large part of it ends up in rivers and oceans. Plastic bags, bottles and packaging can take up to five hundred years to break down. In the meantime, they kill fish, seabirds and turtles, and microplastics have even been found in the water we drink and the food we eat. In many developing countries, plastic waste also blocks drains and worsens floods during the rainy season. Some governments have reacted by banning single-use plastic bags, while start-ups are inventing biodegradable alternatives made from plants. However, experts insist that laws alone will not solve the problem. Companies must reduce packaging, cities must improve waste collection and recycling, and citizens must change their consumption habits. As one environmental activist puts it, the cleanest waste is the waste that we never produce.",
+"audio": 1,
+"voc": [
+[
+"to end up",
+"finir par se retrouver",
+"tou ènd eup"
+],
+[
+"to break down",
+"se décomposer",
+"tou bréik daon"
+],
+[
+"microplastics",
+"les microplastiques",
+"MAÏ-kro-plas-tiks"
+],
+[
+"to worsen",
+"aggraver",
+"tou WEUR-seun"
+],
+[
+"biodegradable",
+"biodégradable",
+"baï-o-di-GRÉI-deu-beul"
+],
+[
+"consumption habits",
+"les habitudes de consommation",
+"keun-SEUMP-cheun HA-bits"
+]
+],
+"q": [
+{
+"q": "How much plastic does the world produce every year?",
+"k": [
+"four hundred million",
+"tons"
+],
+"a": "The world produces more than four hundred million tons of plastic every year."
+},
+{
+"q": "How long can plastic take to break down?",
+"k": [
+"five hundred years"
+],
+"a": "It can take up to five hundred years."
+},
+{
+"q": "What problem does plastic waste cause in developing countries?",
+"k": [
+"drains",
+"floods"
+],
+"a": "It blocks drains and worsens floods during the rainy season."
+},
+{
+"q": "What are start-ups doing?",
+"k": [
+"biodegradable",
+"alternatives",
+"plants"
+],
+"a": "They are inventing biodegradable alternatives made from plants."
+},
+{
+"q": "Why do experts say that laws are not enough?",
+"k": [
+"companies",
+"cities",
+"citizens",
+"habits"
+],
+"a": "Because companies, cities and citizens must also change: less packaging, better recycling and new consumption habits."
+},
+{
+"q": "Explain the activist's sentence.",
+"k": [
+"never produce",
+"waste"
+],
+"a": "It means that the best solution is to avoid producing waste in the first place."
+}
+],
+"p": [
+{
+"q": "Is plastic pollution visible in your town? Give examples.",
+"a": "Yes, it is. Plastic bags are everywhere in the streets and in the gutters, and they cause floods when it rains heavily."
+},
+{
+"q": "Do you think banning plastic bags is a good decision? Justify.",
+"a": "I think it is a good decision, but the government must also offer cheap alternatives, otherwise people will keep using plastic."
+},
+{
+"q": "What do you personally do to reduce waste?",
+"a": "I carry a reusable bag when I go shopping and I avoid buying drinks in plastic sachets."
+},
+{
+"q": "Who is the most responsible for pollution: governments, companies or citizens?",
+"a": "In my opinion, everybody is responsible, but governments must lead by making strict laws and controlling companies."
+}
+]
+},
+{
+"id": "t2",
+"theme": "Technology",
+"titre": "Living online",
+"texte": "Social media have completely changed the way young people communicate, learn and have fun. With a simple smartphone, a teenager can talk to friends on the other side of the world, follow online courses or even start a small business. However, this constant connection has a price. Psychologists observe that many adolescents suffer from anxiety and lack of sleep because they compare their lives with the perfect images they see online. Fake news spreads quickly and can influence public opinion, while cyberbullying has pushed some victims into depression. Moreover, personal data shared on the Internet are often used by companies for advertising. Faced with these challenges, several countries are considering a minimum age for social media and some schools now teach digital citizenship. The question is no longer whether we should use social media, but how we can use them responsibly.",
+"audio": 1,
+"voc": [
+[
+"a constant connection",
+"une connexion permanente",
+"e KONN-steunt keu-NÈK-cheun"
+],
+[
+"anxiety",
+"l'anxiété",
+"ang-ZAÏ-eu-ti"
+],
+[
+"fake news",
+"les fausses informations",
+"féik nyouz"
+],
+[
+"to spread",
+"se répandre",
+"tou sprèd"
+],
+[
+"personal data",
+"les données personnelles",
+"PEUR-seu-neul DÉI-teu"
+],
+[
+"digital citizenship",
+"la citoyenneté numérique",
+"DI-dji-teul SI-ti-zeun-chip"
+]
+],
+"q": [
+{
+"q": "Give two advantages of social media mentioned in the text.",
+"k": [
+"friends",
+"online courses",
+"business"
+],
+"a": "Teenagers can talk to friends all over the world and follow online courses."
+},
+{
+"q": "Why do many adolescents suffer from anxiety?",
+"k": [
+"compare",
+"perfect images"
+],
+"a": "Because they compare their lives with the perfect images they see online."
+},
+{
+"q": "What are the consequences of cyberbullying?",
+"k": [
+"depression"
+],
+"a": "It has pushed some victims into depression."
+},
+{
+"q": "How do companies use personal data?",
+"k": [
+"advertising"
+],
+"a": "They use them for advertising."
+},
+{
+"q": "What measures are some countries and schools taking?",
+"k": [
+"minimum age",
+"digital citizenship"
+],
+"a": "Some countries are considering a minimum age, and some schools teach digital citizenship."
+},
+{
+"q": "What is the real question today, according to the author?",
+"k": [
+"responsibly",
+"how"
+],
+"a": "The real question is how we can use social media responsibly."
+}
+],
+"p": [
+{
+"q": "How much time do you spend on social media every day?",
+"a": "I spend about three hours a day on social media, mostly in the evening. I know it is too much."
+},
+{
+"q": "Have you ever been a victim of fake news? Explain.",
+"a": "Yes. Once I shared a message about a free exam result website, but it was false. Since then, I check my sources."
+},
+{
+"q": "Should there be a minimum age to use social media? Why?",
+"a": "Yes, I think so, because young children are not mature enough to protect themselves from dangerous people online."
+},
+{
+"q": "Can social media help students in their studies?",
+"a": "Yes, they can. We can watch tutorials, join study groups and ask questions to teachers online."
+}
+]
+},
+{
+"id": "t3",
+"theme": "Education",
+"titre": "Educating girls, building nations",
+"texte": "Although great progress has been made, millions of girls around the world are still out of school. Poverty, early marriage, household chores and the long distance to school are among the main reasons. In some families, when money is limited, parents still prefer to send their sons to school rather than their daughters. Yet studies show that educating girls benefits the whole society. An educated woman tends to marry later, have healthier children and earn a higher income, which she generally invests in her family. To keep girls in school, some governments now provide free uniforms, school canteens and scholarships, while associations organise awareness campaigns in rural areas. Many experts agree that no country can truly develop if half of its population is left behind.",
+"audio": 1,
+"voc": [
+[
+"out of school",
+"non scolarisé",
+"aot ov skoul"
+],
+[
+"early marriage",
+"le mariage précoce",
+"EUR-li MA-ridj"
+],
+[
+"household chores",
+"les tâches ménagères",
+"HAOS-hold tchorz"
+],
+[
+"an income",
+"un revenu",
+"eun INN-keum"
+],
+[
+"a scholarship",
+"une bourse d'études",
+"e SKO-leur-chip"
+],
+[
+"to be left behind",
+"être laissé pour compte",
+"tou bi lèft bi-HAÏND"
+]
+],
+"q": [
+{
+"q": "Give three reasons why girls are out of school.",
+"k": [
+"poverty",
+"early marriage",
+"chores",
+"distance"
+],
+"a": "Poverty, early marriage and household chores."
+},
+{
+"q": "What do some parents do when money is limited?",
+"k": [
+"sons",
+"rather than",
+"daughters"
+],
+"a": "They prefer to send their sons to school rather than their daughters."
+},
+{
+"q": "What are the benefits of educating a woman?",
+"k": [
+"marry later",
+"healthier",
+"income"
+],
+"a": "She tends to marry later, have healthier children and earn a higher income."
+},
+{
+"q": "What do some governments provide?",
+"k": [
+"uniforms",
+"canteens",
+"scholarships"
+],
+"a": "They provide free uniforms, school canteens and scholarships."
+},
+{
+"q": "What do associations do in rural areas?",
+"k": [
+"awareness campaigns"
+],
+"a": "They organise awareness campaigns."
+},
+{
+"q": "Explain the last sentence of the text.",
+"k": [
+"half",
+"population",
+"develop"
+],
+"a": "It means that a country needs both men and women to be educated in order to develop."
+}
+],
+"p": [
+{
+"q": "Are boys and girls treated equally in your school?",
+"a": "Yes, mostly. In my class, there are as many girls as boys, and some girls are among the best students."
+},
+{
+"q": "Why do some girls drop out of school?",
+"a": "Some girls drop out because of pregnancy, early marriage or because their parents need help at home."
+},
+{
+"q": "What can be done to keep girls in school?",
+"a": "The government can give scholarships to girls and punish people who force them into early marriage."
+},
+{
+"q": "Would you allow your future daughter to study as long as she wants? Why?",
+"a": "Of course, because education is the key to independence and success for everybody."
+}
+]
+},
+{
+"id": "t4",
+"theme": "Health",
+"titre": "Drugs: a deadly trap",
+"texte": "Drug abuse has become a serious concern in many secondary schools. Some teenagers try cannabis, pills or alcohol out of curiosity, to imitate their friends or to forget their problems. Others are influenced by songs and videos that present drugs as cool. What starts as a single experiment can quickly turn into addiction. Users often lose interest in their studies, become aggressive and may commit crimes to buy their doses. Doctors also warn that drugs can cause mental illness and permanent damage to the brain. To fight this phenomenon, the police regularly arrest dealers near schools, but prevention remains the most effective weapon. Many schools now invite former addicts to share their experience, and specialists encourage parents to talk openly with their children. As a former user said during a conference, saying no to drugs is the first step to saying yes to life.",
+"audio": 1,
+"voc": [
+[
+"drug abuse",
+"la toxicomanie",
+"DREUG eu-BIOUS"
+],
+[
+"out of curiosity",
+"par curiosité",
+"aot ov kiou-ri-O-si-ti"
+],
+[
+"addiction",
+"la dépendance",
+"eu-DIK-cheun"
+],
+[
+"a dealer",
+"un trafiquant, un dealer",
+"e DI-leur"
+],
+[
+"a former addict",
+"un ancien toxicomane",
+"e FOR-meur A-dikt"
+],
+[
+"permanent damage",
+"des dommages irréversibles",
+"PEUR-meu-neunt DA-midj"
+]
+],
+"q": [
+{
+"q": "Why do some teenagers try drugs?",
+"k": [
+"curiosity",
+"imitate",
+"friends",
+"forget"
+],
+"a": "Out of curiosity, to imitate their friends or to forget their problems."
+},
+{
+"q": "What can a single experiment turn into?",
+"k": [
+"addiction"
+],
+"a": "It can quickly turn into addiction."
+},
+{
+"q": "Give two consequences of drug use on students.",
+"k": [
+"studies",
+"aggressive",
+"crimes"
+],
+"a": "They lose interest in their studies and become aggressive."
+},
+{
+"q": "What do doctors warn about?",
+"k": [
+"mental illness",
+"brain"
+],
+"a": "Drugs can cause mental illness and permanent damage to the brain."
+},
+{
+"q": "What is the most effective weapon against drugs?",
+"k": [
+"prevention"
+],
+"a": "Prevention is the most effective weapon."
+},
+{
+"q": "Explain the former user's sentence.",
+"k": [
+"no to drugs",
+"yes to life"
+],
+"a": "It means that refusing drugs is the first step towards a healthy and happy life."
+}
+],
+"p": [
+{
+"q": "Why are drugs dangerous for young people?",
+"a": "Drugs are dangerous because they destroy our health, our studies and our relationships with our family."
+},
+{
+"q": "What would you do if a friend offered you drugs?",
+"a": "I would refuse politely but firmly, and I would advise my friend to stop and talk to an adult."
+},
+{
+"q": "Who should fight against drugs: parents, schools or the police?",
+"a": "All of them. Parents should talk to their children, schools should educate students and the police should arrest dealers."
+},
+{
+"q": "Do songs and videos influence young people's behaviour?",
+"a": "Yes, they do. Many young people want to imitate their favourite stars, even when their behaviour is dangerous."
+}
+]
+},
+{
+"id": "t5",
+"theme": "Employment",
+"titre": "Young graduates, few jobs",
+"texte": "Every year, thousands of young graduates leave university full of hope, but many of them struggle to find a job. Employers often complain that applicants lack practical skills and work experience, while graduates say that companies ask for experience without giving them a chance to get it. As a result, some young people accept jobs that have nothing to do with their studies, and others remain unemployed for years. Faced with this situation, more and more young people are turning to entrepreneurship. Thanks to mobile money and social networks, they create small businesses in farming, fashion, transport or digital services. Some governments and banks now offer training and small loans to young entrepreneurs. However, starting a business is risky, and many projects fail in the first two years. Experts believe that schools should teach practical skills and that companies should offer more internships.",
+"audio": 1,
+"voc": [
+[
+"a graduate",
+"un diplômé",
+"e GRA-djou-eut"
+],
+[
+"to struggle",
+"avoir du mal, lutter",
+"tou STREU-gueul"
+],
+[
+"an applicant",
+"un candidat",
+"eun A-pli-keunt"
+],
+[
+"unemployed",
+"au chômage",
+"eun-im-PLOÏD"
+],
+[
+"entrepreneurship",
+"l'entrepreneuriat",
+"onn-treu-preu-NEUR-chip"
+],
+[
+"an internship",
+"un stage",
+"eun INN-teurn-chip"
+]
+],
+"q": [
+{
+"q": "What do employers complain about?",
+"k": [
+"practical skills",
+"experience"
+],
+"a": "They complain that applicants lack practical skills and work experience."
+},
+{
+"q": "What do graduates say about companies?",
+"k": [
+"experience",
+"chance"
+],
+"a": "They say that companies ask for experience without giving them a chance to get it."
+},
+{
+"q": "What are many young people turning to?",
+"k": [
+"entrepreneurship"
+],
+"a": "They are turning to entrepreneurship."
+},
+{
+"q": "In which sectors do they create businesses?",
+"k": [
+"farming",
+"fashion",
+"transport",
+"digital"
+],
+"a": "In farming, fashion, transport or digital services."
+},
+{
+"q": "What do some governments and banks offer?",
+"k": [
+"training",
+"loans"
+],
+"a": "They offer training and small loans."
+},
+{
+"q": "What do experts recommend?",
+"k": [
+"practical skills",
+"internships"
+],
+"a": "Schools should teach practical skills and companies should offer more internships."
+}
+],
+"p": [
+{
+"q": "Is unemployment a problem in your country? Explain.",
+"a": "Yes, it is a big problem. Many young people with degrees are jobless or work as motorbike taxi drivers."
+},
+{
+"q": "Would you like to create your own business? In which field?",
+"a": "Yes, I would like to create a computer services company, because technology is growing fast."
+},
+{
+"q": "Is a diploma enough to find a job today?",
+"a": "No, it is not enough. You also need skills, experience, good English and a good network."
+},
+{
+"q": "What should the government do to reduce youth unemployment?",
+"a": "The government should support young entrepreneurs and encourage companies to hire young graduates."
+}
+]
+},
+{
+"id": "t6",
+"theme": "Gender equality",
+"titre": "Women in leadership",
+"texte": "In recent decades, women have entered almost every profession: they are pilots, engineers, ministers and company directors. In several countries, laws now require political parties to present a minimum number of women candidates. Nevertheless, women remain under-represented in positions of power. In parliaments around the world, only about one seat out of four is occupied by a woman, and very few women manage large companies. Several obstacles explain this situation: stereotypes that present leadership as a male quality, the difficulty of combining a career with family responsibilities and, sometimes, open discrimination. Supporters of gender equality argue that societies lose talent when women are excluded. Others think that quotas are unfair and that positions should be given on merit only. One thing is certain: young girls need role models to believe that nothing is impossible for them.",
+"audio": 1,
+"voc": [
+[
+"a decade",
+"une décennie",
+"e DÈ-kéid"
+],
+[
+"under-represented",
+"sous-représenté",
+"eun-deur-rè-pri-ZÈN-tid"
+],
+[
+"a seat",
+"un siège",
+"e sit"
+],
+[
+"a stereotype",
+"un stéréotype",
+"e STÈ-ri-o-taïp"
+],
+[
+"on merit",
+"au mérite",
+"onn MÈ-rit"
+],
+[
+"a role model",
+"un modèle",
+"e ROL mo-deul"
+]
+],
+"q": [
+{
+"q": "Give examples of professions women have entered.",
+"k": [
+"pilots",
+"engineers",
+"ministers",
+"directors"
+],
+"a": "They are pilots, engineers, ministers and company directors."
+},
+{
+"q": "What do some laws require political parties to do?",
+"k": [
+"minimum",
+"women candidates"
+],
+"a": "They require them to present a minimum number of women candidates."
+},
+{
+"q": "What proportion of parliament seats do women occupy?",
+"k": [
+"one",
+"four"
+],
+"a": "About one seat out of four."
+},
+{
+"q": "Give two obstacles to women's leadership.",
+"k": [
+"stereotypes",
+"family",
+"discrimination"
+],
+"a": "Stereotypes and the difficulty of combining a career with family responsibilities."
+},
+{
+"q": "Why are some people against quotas?",
+"k": [
+"unfair",
+"merit"
+],
+"a": "They think quotas are unfair and that positions should be given on merit only."
+},
+{
+"q": "What do young girls need, according to the author?",
+"k": [
+"role models"
+],
+"a": "They need role models."
+}
+],
+"p": [
+{
+"q": "Can a woman be a good president? Justify your answer.",
+"a": "Yes, of course. Leadership depends on competence and honesty, not on gender."
+},
+{
+"q": "Who does the housework in your family?",
+"a": "At home, my mother and my sisters do most of the housework, but my father and I are learning to help more."
+},
+{
+"q": "Are you for or against quotas for women? Why?",
+"a": "I am for quotas for a period, because they help women to enter politics, but competence must remain important."
+},
+{
+"q": "Name a woman you admire and explain why.",
+"a": "I admire my aunt, who is a doctor. She studied very hard and now she saves lives every day."
+}
+]
+},
+{
+"id": "t7",
+"theme": "Migration",
+"titre": "The dangerous road to elsewhere",
+"texte": "Every year, thousands of young people leave their countries in the hope of a better life abroad. Some travel legally to study or work, but many others choose illegal routes through deserts and seas. They pay large sums of money to smugglers who promise them an easy journey. In reality, the trip is often a nightmare: migrants face hunger, violence, exploitation and the risk of drowning. Those who arrive in Europe or North America do not always find the paradise they expected. Without papers, they live in fear, accept badly paid jobs and are sometimes rejected by local populations. At the same time, the money sent home by migrants helps many families to survive. Governments and international organisations are trying to fight smuggling networks, but many observers believe that the best solution is to create opportunities for young people in their own countries.",
+"audio": 1,
+"voc": [
+[
+"abroad",
+"à l'étranger",
+"eu-BROD"
+],
+[
+"a smuggler",
+"un passeur",
+"e SMEU-gleur"
+],
+[
+"a nightmare",
+"un cauchemar",
+"e NAÏT-mèr"
+],
+[
+"to drown",
+"se noyer",
+"tou draon"
+],
+[
+"papers",
+"les papiers (documents)",
+"PÉI-peurz"
+],
+[
+"a network",
+"un réseau",
+"e NÈT-weurk"
+]
+],
+"q": [
+{
+"q": "Why do young people leave their countries?",
+"k": [
+"better life",
+"abroad"
+],
+"a": "They leave in the hope of a better life abroad."
+},
+{
+"q": "Who do illegal migrants pay?",
+"k": [
+"smugglers"
+],
+"a": "They pay smugglers."
+},
+{
+"q": "What dangers do migrants face during the journey?",
+"k": [
+"hunger",
+"violence",
+"exploitation",
+"drowning"
+],
+"a": "They face hunger, violence, exploitation and the risk of drowning."
+},
+{
+"q": "How do migrants without papers live?",
+"k": [
+"fear",
+"badly paid",
+"rejected"
+],
+"a": "They live in fear and accept badly paid jobs."
+},
+{
+"q": "What is the positive side of migration mentioned in the text?",
+"k": [
+"money",
+"families",
+"survive"
+],
+"a": "The money sent home helps many families to survive."
+},
+{
+"q": "What do many observers believe?",
+"k": [
+"opportunities",
+"own countries"
+],
+"a": "They believe that the best solution is to create opportunities for young people in their own countries."
+}
+],
+"p": [
+{
+"q": "Would you like to live abroad? Why or why not?",
+"a": "I would like to study abroad for a few years, but I want to come back and work in my country."
+},
+{
+"q": "Why do some young people take such dangerous risks?",
+"a": "They take risks because they are desperate and they believe that life is easy in rich countries."
+},
+{
+"q": "How can we discourage illegal migration?",
+"a": "We can inform young people about the real dangers and give them jobs and training at home."
+},
+{
+"q": "What are the advantages of studying abroad?",
+"a": "Studying abroad allows us to learn a new language, discover another culture and get a good education."
+}
+]
+},
+{
+"id": "t8",
+"theme": "Urbanisation",
+"titre": "Cities under pressure",
+"texte": "Today, more than half of the world's population lives in cities, and this proportion keeps growing. Young people leave villages because cities offer more schools, hospitals, jobs and entertainment. However, rapid urbanisation creates serious problems. In many big cities, the number of inhabitants grows faster than housing, roads and public services. As a result, slums develop on the outskirts, traffic jams become part of daily life and air pollution increases. Insecurity and the high cost of living are also major concerns for urban families. Meanwhile, villages lose their young workers, and agriculture suffers. To meet these challenges, urban planners recommend building affordable housing, developing public transport and creating green spaces. Some governments are also trying to develop secondary towns and rural areas, so that young people no longer feel that the capital is their only chance.",
+"audio": 1,
+"voc": [
+[
+"urbanisation",
+"l'urbanisation",
+"eur-beu-naï-ZÉI-cheun"
+],
+[
+"housing",
+"le logement",
+"HAO-zing"
+],
+[
+"a slum",
+"un bidonville",
+"e sleum"
+],
+[
+"the outskirts",
+"la périphérie",
+"ze AOT-skeurts"
+],
+[
+"a traffic jam",
+"un embouteillage",
+"e TRA-fik djam"
+],
+[
+"affordable",
+"abordable",
+"eu-FOR-deu-beul"
+]
+],
+"q": [
+{
+"q": "What proportion of the world's population lives in cities?",
+"k": [
+"more than half"
+],
+"a": "More than half of the world's population lives in cities."
+},
+{
+"q": "Why do young people leave villages?",
+"k": [
+"schools",
+"hospitals",
+"jobs",
+"entertainment"
+],
+"a": "Because cities offer more schools, hospitals, jobs and entertainment."
+},
+{
+"q": "Give two problems caused by rapid urbanisation.",
+"k": [
+"slums",
+"traffic jams",
+"pollution"
+],
+"a": "Slums develop and traffic jams become part of daily life."
+},
+{
+"q": "What are the consequences for villages?",
+"k": [
+"young workers",
+"agriculture"
+],
+"a": "Villages lose their young workers and agriculture suffers."
+},
+{
+"q": "What do urban planners recommend?",
+"k": [
+"affordable housing",
+"public transport",
+"green spaces"
+],
+"a": "They recommend affordable housing, public transport and green spaces."
+},
+{
+"q": "What are some governments trying to do?",
+"k": [
+"secondary towns",
+"rural areas"
+],
+"a": "They are trying to develop secondary towns and rural areas."
+}
+],
+"p": [
+{
+"q": "Do you prefer living in a city or in a village? Why?",
+"a": "I prefer living in a city because there are more opportunities, but life in the village is calmer and cheaper."
+},
+{
+"q": "What are the main problems of your town?",
+"a": "The main problems are traffic jams, rubbish in the streets and the high cost of rent."
+},
+{
+"q": "What can be done to reduce traffic jams?",
+"a": "The government can build more roads, develop public transport and encourage people to share cars."
+},
+{
+"q": "How can we encourage young people to stay in rural areas?",
+"a": "We can bring electricity, Internet and modern farming equipment to villages."
+}
+]
+},
+{
+"id": "t9",
+"theme": "Citizenship",
+"titre": "Corruption: everybody's business",
+"texte": "Corruption is often described as one of the greatest obstacles to development. It takes many forms: a bribe given to a police officer, a public contract awarded to a friend, or money stolen from a hospital budget. Its consequences are dramatic. Roads are badly built, medicines disappear from health centres, and competent young people lose hope when jobs are given to those who pay. Corruption also destroys citizens' trust in their institutions. To fight this plague, many countries have created anti-corruption agencies and require officials to declare their assets. Journalists and whistle-blowers play an important role by revealing scandals, sometimes at the risk of their lives. However, laws are not enough if citizens accept small acts of corruption in their daily lives. As a civic education teacher reminded her students, integrity starts with refusing to cheat in exams.",
+"audio": 1,
+"voc": [
+[
+"a bribe",
+"un pot-de-vin",
+"e braïb"
+],
+[
+"a public contract",
+"un marché public",
+"e PEU-blik KONN-trakt"
+],
+[
+"trust",
+"la confiance",
+"treust"
+],
+[
+"a plague",
+"un fléau",
+"e pléig"
+],
+[
+"assets",
+"les biens, le patrimoine",
+"A-sèts"
+],
+[
+"a whistle-blower",
+"un lanceur d'alerte",
+"e WI-seul blo-weur"
+]
+],
+"q": [
+{
+"q": "Give two forms of corruption mentioned in the text.",
+"k": [
+"bribe",
+"contract",
+"stolen"
+],
+"a": "A bribe given to a police officer and a public contract awarded to a friend."
+},
+{
+"q": "What are the consequences of corruption on public services?",
+"k": [
+"roads",
+"medicines"
+],
+"a": "Roads are badly built and medicines disappear from health centres."
+},
+{
+"q": "Why do competent young people lose hope?",
+"k": [
+"jobs",
+"pay"
+],
+"a": "Because jobs are given to those who pay."
+},
+{
+"q": "What measures have many countries taken?",
+"k": [
+"agencies",
+"declare",
+"assets"
+],
+"a": "They have created anti-corruption agencies and require officials to declare their assets."
+},
+{
+"q": "What role do journalists and whistle-blowers play?",
+"k": [
+"revealing",
+"scandals"
+],
+"a": "They reveal scandals."
+},
+{
+"q": "Explain the teacher's last sentence.",
+"k": [
+"integrity",
+"cheat",
+"exams"
+],
+"a": "It means that honesty begins with small daily choices, like not cheating in exams."
+}
+],
+"p": [
+{
+"q": "Have you ever witnessed an act of corruption? Explain.",
+"a": "Yes. I once saw a driver give money to a police officer to avoid a fine."
+},
+{
+"q": "Why is cheating in exams a form of corruption?",
+"a": "Because the cheater gets a result he does not deserve and takes the place of honest students."
+},
+{
+"q": "What can young people do against corruption?",
+"a": "Young people can refuse to give bribes, denounce corruption and become honest leaders tomorrow."
+},
+{
+"q": "Do you think corruption can disappear one day?",
+"a": "It is difficult, but it can be reduced with strong institutions, good education and severe punishment."
+}
+]
+},
+{
+"id": "t10",
+"theme": "Sports & youth",
+"titre": "Sport: more than a game",
+"texte": "For millions of young people, sport is much more than a leisure activity. It keeps the body healthy, reduces stress and teaches values such as discipline, team spirit and respect for the rules. Major competitions like the World Cup or the Olympic Games bring nations together and give young athletes the chance to become role models. Some sports stars use their fame to build schools and hospitals in their home countries. However, the world of sport also has a darker side. Some athletes take illegal substances to improve their performance, and many young footballers are deceived by false agents who promise them a career abroad. In addition, the dream of becoming a professional leads some teenagers to abandon their studies, although only a tiny minority succeed. Specialists therefore advise young talents to combine training and education, so that they always have a second chance.",
+"audio": 1,
+"voc": [
+[
+"a leisure activity",
+"une activité de loisir",
+"e LÈ-jeur ak-TI-vi-ti"
+],
+[
+"team spirit",
+"l'esprit d'équipe",
+"tim SPI-rit"
+],
+[
+"fame",
+"la célébrité",
+"féim"
+],
+[
+"illegal substances",
+"les produits dopants",
+"i-LI-gueul SEUB-steun-siz"
+],
+[
+"to deceive",
+"tromper",
+"tou di-SIV"
+],
+[
+"a tiny minority",
+"une infime minorité",
+"e TAÏ-ni maï-NO-ri-ti"
+]
+],
+"q": [
+{
+"q": "Give three values that sport teaches.",
+"k": [
+"discipline",
+"team spirit",
+"respect"
+],
+"a": "Discipline, team spirit and respect for the rules."
+},
+{
+"q": "What do major competitions do?",
+"k": [
+"bring nations together",
+"role models"
+],
+"a": "They bring nations together and give young athletes the chance to become role models."
+},
+{
+"q": "How do some sports stars use their fame?",
+"k": [
+"schools",
+"hospitals"
+],
+"a": "They build schools and hospitals in their home countries."
+},
+{
+"q": "What is the darker side of sport?",
+"k": [
+"illegal substances",
+"false agents"
+],
+"a": "Some athletes take illegal substances and young footballers are deceived by false agents."
+},
+{
+"q": "Why is abandoning school a risk for young athletes?",
+"k": [
+"tiny minority",
+"succeed"
+],
+"a": "Because only a tiny minority succeed as professionals."
+},
+{
+"q": "What do specialists advise?",
+"k": [
+"combine",
+"training",
+"education"
+],
+"a": "They advise young talents to combine training and education."
+}
+],
+"p": [
+{
+"q": "Which sport do you practise or follow? Why?",
+"a": "I follow football because it is exciting and it brings people together, especially during big competitions."
+},
+{
+"q": "Who is your favourite sportsperson? Why do you admire him or her?",
+"a": "I admire a famous footballer who built a hospital in his home village. He is successful and generous."
+},
+{
+"q": "Should young athletes leave school to train full-time?",
+"a": "No, they should not. They must continue their studies because a career in sport can stop at any time."
+},
+{
+"q": "How can sport help to fight delinquency?",
+"a": "Sport keeps young people busy, teaches them discipline and gives them positive goals."
+}
+]
+}
+]
+};
