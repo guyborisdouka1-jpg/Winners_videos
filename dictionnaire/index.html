@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dictionnaire anglais-français avec prononciation · Winners' English Center</title>
+<meta name="description" content="Tapez un mot anglais : son sens en français dans plusieurs contextes, des exemples, la prononciation audio, l'IPA et la prononciation écrite en français. Gratuit.">
+<meta property="og:title" content="Dictionnaire anglais-français gratuit avec prononciation">
+<meta property="og:description" content="Le sens, des exemples, le son et la prononciation de chaque mot anglais.">
+<meta property="og:image" content="https://winnersenglishcenter.com/img/icon-512.png">
+<link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--a:#F2B33D;--bg:#F5F5FA;--card:#fff;--ink:#1B1C33;--mu:#6B6E8A;--line:#DFE0EC}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--d);color:#fff;padding:18px 16px 70px;text-align:center}
+header a{color:#fff;text-decoration:none;font-size:13px;opacity:.85}
+header h1{margin:8px 0 4px;font-size:24px}header p{margin:0;opacity:.85;font-size:14px}
+.wrap{max-width:720px;margin:-52px auto 0;padding:0 14px 40px}
+.sb{position:relative;background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(47,52,128,.18);padding:8px;display:flex;gap:6px}
+.sb input{flex:1;border:0;font-size:19px;padding:12px;outline:0;border-radius:12px;min-width:0}
+.sb button{border:0;background:var(--a);color:var(--d);font-weight:800;border-radius:12px;padding:0 18px;font-size:16px}
+#sug{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.12);z-index:5;overflow:hidden}
+#sug div{padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;gap:10px;align-items:baseline}
+#sug div:last-child{border:0}#sug b{color:var(--d)}#sug span{color:var(--mu);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sug div.on,#sug div:hover{background:#FFF7E6}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.hw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hw h2{margin:0;font-size:32px;color:var(--d)}
+.snd{border:0;background:var(--d);color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;flex:none}
+.snd.slow{background:#fff;color:var(--d);border:2px solid var(--d);width:44px;height:44px;font-size:13px;font-weight:800}
+.cat{color:var(--mu);font-style:italic;margin-top:4px}
+.pr{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pr div{background:var(--bg);border-radius:12px;padding:8px 12px}
+.pr small{display:block;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.pr b{font-size:19px}.ipa{font-family:"Lucida Sans Unicode","Arial Unicode MS",system-ui,sans-serif}.frp b{color:#C0392B}
+.sense{border-top:1px solid var(--line);padding:12px 0 4px}
+.sense .n{display:inline-block;background:var(--a);color:var(--d);font-weight:800;border-radius:8px;padding:1px 8px;font-size:13px;margin-right:6px}
+.sense .ctx{color:var(--d);font-weight:700;font-size:13px}
+.sense .def{font-size:18px;font-weight:600;margin:4px 0}
+.ex{background:#F8F8FC;border-left:4px solid var(--a);border-radius:8px;padding:8px 10px;margin:6px 0}
+.ex i{color:var(--mu)}
+.xp h3{margin:14px 0 6px;font-size:16px;color:var(--d)}.xp div{padding:6px 0;border-bottom:1px dashed var(--line)}.xp b{color:var(--d)}
+.muted{color:var(--mu);font-size:14px}
+.tip{font-size:13px;color:var(--mu);margin-top:10px}
+.promo{background:linear-gradient(135deg,var(--d),#4A50B0);color:#fff}
+.promo h3{margin:0 0 6px;color:var(--a)}.promo p{margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns a{background:var(--a);color:var(--d);text-decoration:none;font-weight:800;padding:10px 14px;border-radius:12px;font-size:14px}
+.btns a.o{background:transparent;color:#fff;border:2px solid #fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 12px;text-decoration:none;color:var(--d);font-size:14px;cursor:pointer}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <a href="/">← Winners' English Center</a>
+  <h1>📖 Dictionnaire anglais-français</h1>
+  <p>Le sens, des exemples, le son et la prononciation de chaque mot</p>
+</header>
+<div class="wrap">
+  <form class="sb" id="f" autocomplete="off">
+    <input id="q" type="search" placeholder="Tapez un mot anglais… (ou français)" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <button type="submit">Chercher</button>
+    <div id="sug" hidden></div>
+  </form>
+  <div id="res"></div>
+  <div class="card" id="start">
+    <b>Comment ça marche ?</b>
+    <p class="muted">Tapez un mot anglais : vous entendez sa prononciation, vous voyez l'écriture phonétique (IPA), la prononciation écrite à la française, et tous ses sens en français avec des exemples. Vous pouvez aussi taper un mot français pour trouver le mot anglais.</p>
+    <div class="chips" id="ex"></div>
+  </div>
+  <div class="card promo">
+    <h3>Vous voulez parler anglais avec assurance ?</h3>
+    <p>Un dictionnaire aide à comprendre un mot. Pour <b>parler</b> anglais, il faut s'entraîner avec un coach : cours en présentiel à Cocody Riviera Palmeraie ou en ligne dans notre application, du niveau débutant jusqu'à l'avancé.</p>
+    <div class="btns">
+      <a href="/appli/">📚 Voir nos programmes</a>
+      <a class="o" href="/">🌐 Notre site</a>
+      <a class="o" href="https://www.facebook.com/108178682182393" target="_blank" rel="noopener">Facebook</a>
+      <a class="o" href="https://wa.me/2250767037284" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <footer>© Winners' English Center · Abidjan · winnersenglishcenter.com</footer>
+</div>
+<script>
+(function(){
+var IDX=null,IDXW={},DATA={},IPA=null,FORMS={},NOTE='',sug=document.getElementById('sug'),q=document.getElementById('q'),res=document.getElementById('res'),AU=new Audio(),selI=-1;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fold(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+function getJ(u,cb){fetch(u).then(function(r){return r.ok?r.json():null}).then(cb).catch(function(){cb(null)})}
+function loadIdx(cb){if(IDX)return cb();getJ('/dictionnaire/data/index.json?v=1',function(j){IDX=j||[];IDX.forEach(function(x){IDXW[x[0]]=x});getJ('/dictionnaire/data/forms.json?v=1',function(g){FORMS=g||{};cb()})})}
+function say(w,slow,mp3){try{if(mp3){AU.pause();AU.src='/dictionnaire/audio/'+mp3+'.mp3';AU.playbackRate=slow?0.7:1;AU.play().catch(function(){tts(w,slow)});AU.onerror=function(){tts(w,slow)};return}}catch(e){}tts(w,slow)}
+function tts(w,slow){var ss=window.speechSynthesis;if(!ss)return;ss.cancel();var u=new SpeechSynthesisUtterance(w),V=ss.getVoices().filter(function(v){return/^en[-_]US/i.test(v.lang)});if(V.length)u.voice=V.find(function(v){return/Google|Samantha|Natural|Neural/i.test(v.name)})||V[0];u.lang='en-US';u.rate=slow?0.6:0.85;ss.speak(u)}
+function suggest(){var t=fold(q.value);selI=-1;if(!t){sug.hidden=true;return}loadIdx(function(){
+  var a=[],b=[];IDX.forEach(function(x){if(x[0].indexOf(t)===0)a.push(x);else if(t.length>2&&fold(x[2]).indexOf(t)>=0)b.push(x)});
+  a.sort(function(x,y){return x[0].length-y[0].length});var L=a.slice(0,6).concat(b.slice(0,6-Math.min(6,a.length)));
+  if(!L.length){sug.hidden=true;return}
+  sug.innerHTML=L.map(function(x,i){return '<div data-w="'+esc(x[0])+'"><b>'+esc(x[0]==='i'?'I':x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('');sug.hidden=false})}
+function show(w,auto){w=fold(w);sug.hidden=true;document.getElementById('start').style.display='none';if(!w)return;
+  loadIdx(function(){
+    NOTE='';if(!IDXW[w]&&FORMS[w]){NOTE='« '+w+' » est une forme de « '+FORMS[w]+' ».';w=FORMS[w]}
+    if(!IDXW[w]){ // recherche depuis le français
+      var m=IDX.filter(function(x){return fold(x[2]).split(/[|,;()]/).some(function(p){return fold(p).replace(/^(le|la|les|l'|un|une|des|du|de|se|s')\s*/,'')===w||fold(p)===w})});
+      if(!m.length)m=IDX.filter(function(x){return fold(x[2]).indexOf(w)>=0}).slice(0,12);
+      if(m.length===1){return show(m[0][0],auto)}
+      if(m.length){res.innerHTML='<div class="card"><b>« '+esc(q.value)+' » en anglais :</b><div class="chips">'+m.slice(0,12).map(function(x){return '<a data-w="'+esc(x[0])+'">'+esc(x[0])+' <span class="muted">· '+esc(x[1])+'</span></a>'}).join('')+'</div></div>';return}
+      return other(w,auto)}
+    var k=w[0];if(DATA[k])return render(DATA[k][w],auto);
+    getJ('/dictionnaire/data/'+k+'.json?v=1',function(j){DATA[k]=j||{};render(DATA[k][w],auto)})})}
+function other(w,auto){var go=function(){var p=IPA[w];if(!p){res.innerHTML='<div class="card"><b>Mot introuvable : « '+esc(w)+' ».</b><p class="muted">Vérifiez l\'orthographe, ou écrivez le mot au singulier / à l\'infinitif (ex. « children » → « child », « went » → « go »).</p></div>';return}
+    res.innerHTML='<div class="card"><div class="hw"><button class="snd" data-say="'+esc(w)+'">🔊</button><button class="snd slow" data-say="'+esc(w)+'" data-slow="1">lent</button><h2>'+esc(w)+'</h2></div>'+prons(p[0],p[1])+'<p class="tip">L\'explication de ce mot arrive bientôt dans le dictionnaire. En attendant, voici sa prononciation.</p></div>';if(auto)tts(w)};
+  if(IPA)go();else getJ('/dictionnaire/data/ipa.json?v=1',function(j){IPA=j||{};go()})}
+function prons(i,f){return '<div class="pr">'+(i?'<div class="ipa"><small>IPA (anglais américain)</small><b>'+esc(i)+'</b></div>':'')+(f?'<div class="frp"><small>À la française</small><b>'+esc(f)+'</b></div>':'')+'</div>'+(f&&/[A-ZÉÈÔÏ]{2}/.test(f)?'<p class="tip">La syllabe en MAJUSCULES se prononce plus fort.</p>':'')}
+function render(e,auto){if(!e){res.innerHTML='';return}var key=e.w.toLowerCase();
+  var h='<div class="card"><div class="hw"><button class="snd" data-say="'+esc(e.w)+'" data-mp3="'+esc(key)+'">🔊</button><button class="snd slow" data-say="'+esc(e.w)+'" data-mp3="'+esc(key)+'" data-slow="1">lent</button><div><h2>'+esc(e.w)+'</h2><div class="cat">'+esc(e.g)+'</div></div></div>'+prons(e.i,e.f)+(NOTE?'<p class="tip">ℹ️ '+esc(NOTE)+'</p>':'');
+  e.s.forEach(function(s,n){h+='<div class="sense"><span class="n">'+(n+1)+'</span>'+(s[0]?'<span class="ctx">'+esc(s[0])+'</span>':'')+'<div class="def">'+esc(s[1])+'</div><div class="ex">🇬🇧 '+esc(s[2])+'<br><i>🇫🇷 '+esc(s[3])+'</i></div></div>'});
+  if(e.x&&e.x.length)h+='<div class="xp"><h3>💬 Expressions courantes</h3>'+e.x.map(function(x){return '<div><b>'+esc(x[0])+'</b> : '+esc(x[1])+'</div>'}).join('')+'</div>';
+  res.innerHTML=h+'</div>';try{history.replaceState(null,'','?m='+encodeURIComponent(key))}catch(er){}
+  if(auto)say(e.w,false,key)}
+q.addEventListener('input',suggest);
+q.addEventListener('keydown',function(ev){var it=sug.querySelectorAll('div');if(sug.hidden||!it.length)return;if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();selI=(selI+(ev.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach(function(d,i){d.classList.toggle('on',i===selI)})}});
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();var it=sug.querySelectorAll('div');var w=(selI>=0&&it[selI])?it[selI].dataset.w:q.value;q.value=w==='i'?'I':w;show(w,true);q.blur()});
+document.addEventListener('click',function(ev){var s=ev.target.closest('[data-say]');if(s){say(s.dataset.say,!!s.dataset.slow,s.dataset.mp3);return}
+  var d=ev.target.closest('#sug div,.chips a');if(d){q.value=d.dataset.w==='i'?'I':d.dataset.w;show(d.dataset.w,true);return}
+  if(!ev.target.closest('.sb'))sug.hidden=true});
+document.getElementById('ex').innerHTML=['run','get','time','school','beautiful','travailler'].map(function(w){return '<a data-w="'+w+'">'+w+'</a>'}).join('');
+var m=new URLSearchParams(location.search).get('m');if(m){q.value=m;show(m,false)}
+})();
+</script>
+</body>
+</html>
