@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace Secrétaire · Winners' English Center</title><link rel="icon" href="/img/icon-192.png"><meta name="robots" content="noindex">
+<style>
+:root{--d:#2F3480;--a:#F2B33D;--bg:#F5F5FA;--ink:#1B1C33;--mu:#6B6E8A;--line:#DFE0EC;--ok:#1E8E3E;--ko:#C0392B}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--d);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.85;font-size:13px}
+.wrap{max-width:820px;margin:auto;padding:12px}.tabs{display:flex;gap:6px;overflow-x:auto}.tab{border:0;background:#fff;border-radius:20px;padding:8px 14px;font-weight:700;color:var(--d);white-space:nowrap;cursor:pointer}.tab.on{background:var(--d);color:#fff}
+.card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}h3{margin:0 0 8px;color:var(--d)}.muted{color:var(--mu);font-size:14px}
+input,select,textarea{font:inherit;padding:9px;border:1px solid var(--line);border-radius:10px;max-width:100%}textarea{width:100%;min-height:70px}
+.btn{border:0;background:var(--a);color:var(--d);font-weight:800;border-radius:10px;padding:9px 14px;cursor:pointer}.btn.d{background:var(--d);color:#fff}.btn.s{padding:5px 10px;font-size:13px}
+.row{border-top:1px solid var(--line);padding:10px 0}.g{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.good{background:var(--ok);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}.bad{background:var(--ko);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+</style></head><body>
+<header><h1>🗂️ Espace Secrétaire</h1><p>Winners' English Center · Cocody Riviera Palmeraie</p></header>
+<div class="wrap"><div class="tabs" id="tabs"></div><div id="v"></div></div>
+<script>
+(function(){
+var URL='https://script.google.com/macros/s/AKfycbzCzJuEgyc7I7jEbSdJsiQCy6O0AMxb7Epmcy6t1qkyn4PF0OpxA3D39HUsuDRMYmP9/exec';
+var SK='';try{SK=localStorage.getItem('wec_sec')||''}catch(e){}
+var V=document.getElementById('v'),TAB='tac',D=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function enc(s){return encodeURIComponent(s==null?'':s)}
+function api(q,cb){var n='cb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script');window[n]=function(d){delete window[n];s.remove();if(d&&d.err==='cle'){SK='';try{localStorage.removeItem('wec_sec')}catch(e){}login('Clé incorrecte.');return}cb(d||{})};s.onerror=function(){cb({ok:false})};s.src=URL+'?skey='+enc(SK)+'&'+q+'&callback='+n;document.body.appendChild(s)}
+function login(m){document.getElementById('tabs').innerHTML='';V.innerHTML='<div class="card"><h3>🔑 Connexion</h3><p class="muted">'+(m||'Tapez la clé que le coach vous a donnée.')+'</p><div class="g"><input id="k" type="password" autocomplete="off"><button class="btn d" id="kb">Entrer</button></div></div>';document.getElementById('kb').onclick=function(){SK=document.getElementById('k').value.trim();try{localStorage.setItem('wec_sec',SK)}catch(e){}load()}}
+var TABS=[['tac','📋 Mes tâches'],['pros','📞 Prospects'],['pay','💰 Paiements'],['etu','👥 Étudiants'],['cal','📆 Publications'],['cr','🌙 Compte rendu']];
+function tabs(){document.getElementById('tabs').innerHTML=TABS.map(function(t){return '<button class="tab'+(t[0]===TAB?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){TAB=b.dataset.t;show()}})}
+function load(){if(!SK)return login();V.innerHTML='<div class="card muted">Chargement…</div>';api('action=secliste',function(d){D=d;show()})}
+function show(){tabs();({tac:tac,pros:pros,pay:pay,etu:etu,cal:cal,cr:cr})[TAB]()}
+function tac(){var T=D.taches||[],todo=T.filter(function(x){return x.statut!=='fait'});
+  V.innerHTML='<div class="card"><h3>📋 Tâches à faire ('+todo.length+')</h3>'+(todo.length?todo.map(function(x){return '<div class="row"><b>'+esc(x.tache)+'</b><br><span class="muted">'+esc(x.cat)+(x.ech?' · avant le '+esc(x.ech):'')+' · donnée le '+esc(x.cree)+'</span><textarea data-n="'+x.id+'" placeholder="Votre note pour le coach (ce que vous avez fait, résultat…)"></textarea><div class="g"><button class="btn d s" data-f="'+x.id+'" data-st="fait">✅ Fait</button><button class="btn s" data-f="'+x.id+'" data-st="en cours">⏳ En cours</button></div></div>'}).join(''):'<p class="muted">Bravo, aucune tâche en attente 🎉</p>')+'</div>'+
+   '<div class="card"><h3>✅ Tâches terminées</h3>'+T.filter(function(x){return x.statut==='fait'}).slice(0,20).map(function(x){return '<div class="row"><span class="good">fait '+esc(x.fait)+'</span> '+esc(x.tache)+(x.note?'<br><span class="muted">📝 '+esc(x.note)+'</span>':'')+'</div>'}).join('')+'</div>';
+  document.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){b.textContent='…';api('action=secfait&id='+b.dataset.f+'&statut='+enc(b.dataset.st)+'&note='+enc(document.querySelector('[data-n="'+b.dataset.f+'"]').value),function(){load()})}})}
+function pros(){var L=D.prospects||[];
+  V.innerHTML='<div class="card"><h3>📞 Nouveau prospect</h3><div class="g"><input id="pn" placeholder="Nom"><input id="pt" placeholder="Téléphone" style="width:140px"><input id="pp" placeholder="Programme voulu"><select id="ps"><option>Visite au bureau</option><option>Appel</option><option>WhatsApp</option><option>Facebook</option><option>TikTok</option><option>Bouche-à-oreille</option></select></div><textarea id="pf" placeholder="Suite à donner (rappeler le…, envoyer le lien…)"></textarea><button class="btn d" id="pa">Enregistrer</button></div>'+
+   '<div class="card"><h3>Derniers prospects</h3>'+(L.length?L.map(function(x){var t=String(x.tel||'').replace(/\D/g,'');if(t.length===10)t='225'+t;return '<div class="row"><b>'+esc(x.nom)+'</b> · '+esc(x.tel)+' · '+esc(x.prog)+' <span class="muted">('+esc(x.src)+', '+esc(x.date)+')</span>'+(x.suite?'<br><span class="muted">➡️ '+esc(x.suite)+'</span>':'')+(t?' <a class="btn s" target="_blank" href="https://wa.me/'+t+'?text='+enc('Bonjour, ici l\'équipe Winners\' English Center. Voici le lien pour découvrir nos programmes : https://winnersenglishcenter.com/ . Nous restons à votre disposition.')+'">💬 WhatsApp</a>':'')+'</div>'}).join(''):'<p class="muted">Aucun prospect.</p>')+'</div>';
+  document.getElementById('pa').onclick=function(){api('action=secprospect&nom='+enc(document.getElementById('pn').value)+'&tel='+enc(document.getElementById('pt').value)+'&prog='+enc(document.getElementById('pp').value)+'&src='+enc(document.getElementById('ps').value)+'&suite='+enc(document.getElementById('pf').value),function(){load();TAB='pros'})}}
+function pay(){var E=D.paiements||[],m=new Date().toISOString().slice(0,7),nonP=E.filter(function(x){return !x.moisPaye});
+  V.innerHTML='<div class="card"><h3>💰 Enregistrer un paiement reçu</h3><div class="g"><select id="yc">'+(D.etudiants||[]).filter(function(x){return x.code&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).map(function(x){return '<option value="'+esc(x.code)+'">'+esc(x.nom)+'</option>'}).join('')+'</select><select id="yt"><option value="mensualité">Mensualité</option><option value="inscription">Inscription</option><option value="autre">Autre</option></select><input id="ym" type="month" value="'+m+'"><input id="ya" type="number" value="1000" style="width:110px"> F<select id="yo"><option>espèces</option><option>Wave</option><option>Orange Money</option><option>MTN MoMo</option><option>Moov Money</option></select><button class="btn d" id="ys">Enregistrer</button></div><p id="yr" class="muted"></p></div>'+
+   '<div class="card"><h3>⏳ Pas encore payé ce mois ('+nonP.length+')</h3>'+nonP.map(function(x){return '<div class="row"><b>'+esc(x.nom)+'</b> · '+esc(x.tel)+' <span class="muted">'+esc(x.prog)+'</span></div>'}).join('')+'</div>';
+  document.getElementById('yt').onchange=function(){document.getElementById('ya').value=this.value==='inscription'?1500:1000};
+  document.getElementById('ys').onclick=function(){var r=document.getElementById('yr');r.textContent='…';api('action=secpaie&code='+enc(document.getElementById('yc').value)+'&type='+enc(document.getElementById('yt').value)+'&mois='+document.getElementById('ym').value+'&montant='+enc(document.getElementById('ya').value)+'&mode='+enc(document.getElementById('yo').value),function(x){r.textContent=x.ok?'✅ Enregistré · reçu n° '+x.recu:'Erreur'})}}
+function etu(){V.innerHTML='<div class="card"><h3>👥 Étudiants</h3><table><tr><th>Nom</th><th>Téléphone</th><th>Programme</th></tr>'+(D.etudiants||[]).filter(function(x){return x.code&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).map(function(x){return '<tr><td>'+esc(x.nom)+'</td><td>'+esc(x.tel)+'</td><td>'+esc(x.prog)+'</td></tr>'}).join('')+'</table></div>'}
+function cal(){V.innerHTML='<div class="card"><h3>📆 Calendrier de publication</h3><p class="muted">Préparé par le coach.</p><div style="white-space:pre-wrap">'+esc(D.cal||'Rien pour le moment.')+'</div></div>'}
+function cr(){V.innerHTML='<div class="card"><h3>🌙 Compte rendu de la journée</h3><p class="muted">Ce que vous avez fait aujourd\'hui, les appels, les visites, les paiements, les difficultés.</p><textarea id="ct" style="min-height:160px"></textarea><button class="btn d" id="cs">Envoyer au coach</button> <span id="cr" class="muted"></span></div>';
+  document.getElementById('cs').onclick=function(){api('action=seccr&texte='+enc(document.getElementById('ct').value),function(x){document.getElementById('cr').textContent=x.ok?'✅ Envoyé':'Erreur';if(x.ok)document.getElementById('ct').value=''})}}
+load();
+})();
+</script></body></html>

@@ -72,6 +72,7 @@ audio{width:100%;margin:8px 0}
 .mic{border-top:1px solid var(--line);padding:10px 0}.mic.ok .mt{color:var(--ok)}.mt{font-size:18px;font-weight:700;margin:0}.mt2{font-size:17px;margin:6px 0 0}.mp{color:var(--p);font-weight:600;margin:2px 0}.mw.ok{color:var(--ok);font-weight:700}.mw.ko{color:var(--p);text-decoration:underline wavy}.mf{color:var(--p);font-weight:700}.mic audio,#fra audio{width:100%;margin-top:6px}
 .exbar{position:sticky;top:0;z-index:4}.exbar b{display:inline-block;margin-right:8px}#extm{float:right;font-weight:800;font-size:18px}.exq{border-top:1px solid var(--line);padding:10px 0}.exo{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px;margin:6px 0;cursor:pointer}.exo.on{border-color:var(--d);background:var(--soft)}.exo input{accent-color:var(--d);width:20px!important;height:20px;flex:none;margin:0;padding:0}.exo{justify-content:flex-start;text-align:left}
 </style>
+<script>try{var _r=new URLSearchParams(location.search).get("ref");if(_r)localStorage.setItem("wec_ref",_r.toUpperCase().slice(0,20))}catch(e){}</script>
 </head>
 <body><script src="/appli/offline.js"></script>
 <div class="top">
@@ -120,6 +121,7 @@ function markStep(L,step,score){
   var x=lp(L.id), first=!x.s[step];
   x.s[step]=Date.now(); if(score)x.sc[step]=score; save();
   if(first){toast('✅ Étape terminée : '+SL[step].replace(/^\S+ /,''));send({etape:step,lecon:lname(L),score:score?score[0]+' sur '+score[1]:''})}
+  if(first)try{sendAns(L,step,score)}catch(e){}
 }
 function send(o){
   var url=C.suiviURL; if(!url||ME.coach||ME.visite)return;
@@ -804,6 +806,7 @@ function home(){simuOk();
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
   examsCard();myVideosCard();loadLiens();
   if(window.wecOfflineWire){var OF=[];COURSE.lessons.forEach(function(L){if(L.audio)OF.push(L.audio)});OF.push('cours/'+window.PID+'/livre.pdf');if(GRAM[window.PID])OF.push('cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1');wecOfflineWire('wof',OF)}
+  try{corrLoad()}catch(e){}
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   if(!ME.visite)document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs');login()}};
   else if(!APP.__vl){APP.__vl=1;APP.addEventListener('click',function(e){if(!ME||!ME.visite)return;var t=e.target.closest('a,button,.les,.rem,input');if(!t||t.closest('.vok')||t.closest('.prog'))return;e.preventDefault();e.stopPropagation();visiteLock()},true)}
@@ -1385,6 +1388,35 @@ else if(vo&&PROGS_ALL.some(function(x){return x[0]===vo&&x[5]}))location.replace
 else if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',location.pathname)}catch(e){}
   if(!me||norm(me.code)!==qc){login();document.getElementById('code').value=qc;check(qc)} else enter(me);}
 else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}if(ck){login();document.getElementById('code').value='WEC-COACH';check('WEC-COACH')}else login();}
+/* ---- Réponses envoyées au coach + corrections du coach ---- */
+function ansItems(){var B=document.getElementById('body');if(!B)return[];var out=[],seen=[];
+  B.querySelectorAll('select,input[type=text],input:not([type]),textarea,input[type=radio]:checked').forEach(function(el){
+    var row=el.closest('.mrow,.exq,.wrr,li,tr,p,div');if(!row||seen.indexOf(row)>=0)return;seen.push(row);
+    var c=row.cloneNode(true);c.querySelectorAll('button,script,style').forEach(function(x){x.remove()});
+    var src=row.querySelectorAll('select,input,textarea');c.querySelectorAll('select,input,textarea').forEach(function(x,i){var o=src[i],v='';
+      if(o.tagName==='SELECT')v=o.selectedIndex>=0?o.options[o.selectedIndex].text:'';else if(o.type==='radio'||o.type==='checkbox')v=o.checked?'☑':'';else v=o.value;
+      var sp=document.createElement('b');sp.textContent=' ['+(v||'…')+'] ';x.replaceWith(sp)});
+    var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+    var ok=/✅/.test(t)||!!row.querySelector('.good,.ok')?true:/❌/.test(t)||!!row.querySelector('.bad')?false:null;
+    out.push({q:t.slice(0,300),ok:ok})});
+  return out.slice(0,80)}
+function sendAns(L,step,score){var url=C.suiviURL;if(!url||ME.coach||ME.visite)return;var it=ansItems();if(!it.length)return;
+  var o={type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:(SL[step]||step).replace(/^\S+ /,''),score:score?score[0]+' / '+score[1]:'',items:it};
+  try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
+var CORR=null;
+function corrLoad(){if(!C.suiviURL||!ME||ME.visite||ME.coach)return;
+  try{var rf=localStorage.getItem('wec_ref');if(rf&&!localStorage.getItem('wec_ref_ok_'+ME.code)){fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'parrain',pc:rf,code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom})});localStorage.setItem('wec_ref_ok_'+ME.code,'1')}}catch(e){}
+  var draw=function(){var hero=APP.querySelector('.hero');if(!hero||!CORR||!CORR.length)return;var old=document.getElementById('corrc');if(old)old.remove();
+    var nv=CORR.filter(function(x){return !x.vu}).length,d=document.createElement('details');d.className='card';d.id='corrc';if(nv)d.open=true;
+    d.innerHTML='<summary style="font-weight:700;cursor:pointer">📝 Corrections de l\'équipe Winners\''+(nv?' <span style="background:#C0392B;color:#fff;border-radius:10px;padding:1px 8px;font-size:13px">'+nv+' nouvelle'+(nv>1?'s':'')+'</span>':'')+'</summary>'+
+      CORR.slice(0,30).map(function(x){var it=[];try{it=JSON.parse(x.rep||'[]')}catch(e){}
+        return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.lecon)+' · '+esc(x.etape)+'</b> <span class="muted">('+esc(x.date)+(x.score?' · '+esc(x.score):'')+')</span>'+
+        (x.note?'<p style="margin:6px 0"><b>Note : '+esc(x.note)+'</b></p>':'')+(x.com?'<p style="margin:6px 0;background:#FFF7E6;border-left:4px solid var(--a,#F2B33D);padding:8px;border-radius:8px">💬 '+esc(x.com).replace(/\n/g,'<br>')+'</p>':'')+
+        (it.length?'<details><summary class="muted" style="cursor:pointer">Voir mes réponses</summary>'+it.map(function(q){return '<div style="font-size:14px;padding:3px 0">'+(q.ok===true?'✅ ':q.ok===false?'❌ ':'• ')+esc(q.q.replace(/[✅❌❔]/g,''))+'</div>'}).join('')+'</details>':'')+'</div>'}).join('');
+    hero.after(d);d.addEventListener('toggle',function(){if(d.open&&nv){nv=0;var s=document.createElement('script');s.src=C.suiviURL+'?action=corrvu&code='+encodeURIComponent(ME.code)+'&callback=void';document.body.appendChild(s);CORR.forEach(function(x){x.vu=true})}})};
+  if(CORR)return draw();
+  var n='_cr'+Date.now(),s=document.createElement('script');window[n]=function(r){CORR=(r&&r.corr)||[];draw()};s.src=C.suiviURL+'?action=mescorr&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s)}
+
 })();
 </script>
 <script src="/appli/back.js"></script><script>wecNav(['home','lesson','dayWork','examIntro','examRun','examResult','releve','attestation','profil','micro','installPage','pausePage'],'home')</script><script src="/cours/mots/audio.js?v=2" defer></script>
