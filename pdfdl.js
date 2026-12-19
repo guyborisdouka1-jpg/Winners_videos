@@ -44,10 +44,10 @@
     var co=K[0]==='__coach';
     o.innerHTML='<div style="background:#fff;max-width:420px;width:100%;border-radius:18px;padding:20px 18px"><p style="margin:0 0 6px;font-weight:800;color:#2F3480;font-size:18px">🔒 Document réservé</p>'+
       (co?'<p style="margin:0 0 6px;color:#333">Ce corrigé est réservé à l’équipe Winners’.</p>':
-      '<p style="margin:0 0 10px;color:#333">Ce document est réservé aux <b>étudiants inscrits</b> : il s\'ouvre tout seul dans leur espace étudiant. Si l’équipe Winners’ vous a donné un <b>code d\'accès</b>, tapez-le ici.</p>'+
+      '<p style="margin:0 0 10px;color:#333">Ce document est réservé aux <b>étudiants inscrits</b> : il s\'ouvre tout seul dans leur espace étudiant. Vous pouvez lire gratuitement un extrait. Si l’équipe Winners’ vous a donné un <b>code d\'accès</b>, tapez-le ici.</p>'+
       '<input id="pdfC" autocomplete="off" autocapitalize="characters" placeholder="Code d\'accès (ex. PDF-XXXXXX)" style="width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #d6d9ea;border-radius:12px;font-size:17px;text-transform:uppercase"><p id="pdfE" style="color:#B83A35;margin:6px 0 0;font-size:14px"></p>'+
       '<button type="button" id="pdfV" style="'+bs+';background:#2F3480;color:#fff">🔓 Ouvrir le document</button>'+
-      '<a href="/appli/student/" data-nopdf style="'+bs+';background:#eef0fb;color:#2F3480">🔑 Je suis étudiant : entrer mon code élève</a>'+
+      (/\/livre[^\/]*\.pdf$/i.test(u.pathname)?'<a href="/appli/livre/?f='+encodeURIComponent(u.pathname.replace(/^\//,''))+'" data-nopdf style="'+bs+';background:#1F8A4C;color:#fff">📖 Lire un extrait gratuit (1re leçon)</a>':'')+'<a href="/appli/student/" data-nopdf style="'+bs+';background:#eef0fb;color:#2F3480">🔑 Je suis étudiant : entrer mon code élève</a>'+
       '<a href="/appli/#nosProgs" data-nopdf style="'+bs+';background:#FFF6E0;color:#8a5a00">📚 Découvrir nos programmes</a>')+
       '<button type="button" id="pdfX" style="'+bs+';background:none;color:#666">Fermer</button></div>';
     document.body.appendChild(o);o.querySelector('#pdfX').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
