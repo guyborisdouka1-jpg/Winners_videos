@@ -2,7 +2,7 @@
 (function(){
 var LOGO='https://winnersenglishcenter.com/logo.png';
 /* Signature : image /img/signature.png si elle existe, sinon signature manuscrite stylisée */
-var SIG='<div class="s" style="position:relative;height:12mm"><img src="https://winnersenglishcenter.com/img/signature.png" alt="" style="height:15mm;position:absolute;left:50%;top:-2mm;transform:translateX(-50%)" onerror="this.outerHTML=\'G. B. Douka\'"></div>';
+var SIG='<div class="s" style="position:relative;height:24mm"><img src="https://winnersenglishcenter.com/img/signature.png" alt="" style="height:24mm;max-width:70mm;object-fit:contain;position:absolute;left:50%;top:0;transform:translateX(-50%)" onload="var q=document.querySelector(\'.seal\');if(q)q.style.visibility=\'hidden\'" onerror="this.outerHTML=\'G. B. Douka\'"></div>';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">';
 var BASE='*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#E9EBF5;color:#16183A;font-family:"Plus Jakarta Sans",Arial,sans-serif}'+
