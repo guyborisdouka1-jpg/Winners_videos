@@ -373,6 +373,62 @@ function micro(L){
     count();
   }
 }
+/* ---------- 📚 Lexique de la leçon (par thème, prononciation, exemples, exercices) ---------- */
+function lexLoad(cb){window.LEXIQUE=window.LEXIQUE||{};if(window.LEXIQUE[window.PID]||lexLoad.no)return cb&&cb();if(lexLoad.q){lexLoad.q.push(cb);return}lexLoad.q=[cb];
+  var sc=document.createElement('script');sc.src='cours/'+window.PID+'/lexique.js?v=1';
+  function done(){var q=lexLoad.q;lexLoad.q=null;q.forEach(function(f){f&&f()})}
+  sc.onload=done;sc.onerror=function(){lexLoad.no=1;done()};document.head.appendChild(sc)}
+function lexRich(L){var X=(window.LEXIQUE||{})[window.PID];return X&&X[L.id]||null}
+function lexOf(L){var R=lexRich(L);if(R)return R;
+  var it=(L.vocab||[]).map(function(v){return isZ()?{t:v[0],p:v[1],m:v[2]}:{t:v[0],m:v[1]}});
+  return [{c:isFR()?'Words of the lesson':'Les mots de la leçon',it:it}]}
+function lexAll(L){var a=[];lexOf(L).forEach(function(c){c.it.forEach(function(x){a.push(x)})});return a}
+function lexLg(){return isFR()?'fr':'en'}
+function lexCard(L){var E=isFR(),R=lexRich(L),n=lexAll(L).length,x=(P.lex||{})[L.id],ko=((P.lexKO||{})[L.id]||[]).length;
+  return '<div class="card" style="border:2px solid var(--d)"><h3>📚 '+(E?'My lesson word list':'Mon lexique de la leçon')+(x&&x.best>=80?' ✅':'')+'</h3><p class="muted" style="margin:0">'+(R?(E?n+' words and expressions by theme, with pronunciation and examples.':n+' mots et expressions classés par thème, avec la prononciation et des exemples.'):(E?n+' words of the lesson, to hear and practise.':n+' mots de la leçon, à écouter et à travailler.'))+(x?' '+(E?'Best score: ':'Meilleur score : ')+x.best+' %':'')+'</p><button class="btn b-d lxo">📚 '+(E?'Open my word list':'Ouvrir mon lexique')+'</button>'+(ko?'<button class="btn b-g lxk">🔁 '+(E?'Review my mistakes':'Revoir mes erreurs')+' ('+ko+')</button>':'')+'</div>'}
+function lexWire(L,root,back){var o=root.querySelector('.lxo'),k=root.querySelector('.lxk');if(o)o.onclick=function(){lexique(L,back)};if(k)k.onclick=function(){lexQuiz(L,back,true)}}
+function lexique(L,back){var E=isFR(),C=lexOf(L),R=lexRich(L);
+  var h='<button class="back" id="bk">← '+(E?'Back to the lesson':'Retour à la leçon')+'</button><div class="card hero"><p class="muted" style="margin:0">'+esc(lname(L))+' — '+esc(L.title)+'</p><h2 style="margin:4px 0">📚 '+(E?'My word list':'Mon lexique')+'</h2><p class="muted" style="margin:0">'+(E?'Tap a word to hear it. Then practise with the exercises at the bottom.':'Touchez un mot pour l\'entendre. Ensuite, entraînez-vous avec les exercices en bas.')+'</p></div>';
+  if(C.length>1)h+='<div class="card" style="padding:10px 12px"><div style="display:flex;flex-wrap:wrap;gap:6px">'+C.map(function(c,i){return '<a href="#lx'+i+'" class="lxc" data-i="'+i+'" style="background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;text-decoration:none;color:var(--d);font-weight:700">'+esc(c.c)+'</a>'}).join('')+'</div></div>';
+  C.forEach(function(c,ci){h+='<div class="card" id="lx'+ci+'"><h3 style="margin-bottom:2px">'+esc(c.c)+'</h3>'+(c.fr?'<p class="muted" style="margin:0 0 6px">'+esc(c.fr)+'</p>':'');
+    c.it.forEach(function(x,i){h+='<div class="lxi" data-c="'+ci+'" data-i="'+i+'" style="padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="color:var(--d)">🔊 '+esc(x.t)+'</b><span style="text-align:right">'+esc(x.m)+'</span></div>'+
+      (x.p?'<div style="color:#B83A35;font-size:13.5px">'+esc(x.p)+'</div>':'')+(x.e?'<div style="font-size:14px;margin-top:3px"><i>'+esc(x.e)+'</i>'+(x.ef?'<br><span class="muted">'+esc(x.ef)+'</span>':'')+'</div>':'')+(x.n?'<div class="muted" style="font-size:13px;margin-top:2px">💡 '+esc(x.n)+'</div>':'')+'</div>'});
+    h+='</div>'});
+  var ko=((P.lexKO||{})[L.id]||[]).length;
+  h+='<div class="card"><h3>🧠 '+(E?'Practise':'Je m\'entraîne')+'</h3><p class="muted">'+(E?'10 questions: meaning, translation and sentences to complete. Your mistakes are kept so you can review them.':'10 questions : sens, traduction et phrases à compléter. Vos erreurs sont gardées pour les revoir.')+'</p><button class="btn b-d" id="lxq">▶ '+(E?'Start the exercises':'Commencer les exercices')+'</button>'+(ko?'<button class="btn b-g" id="lxk">🔁 '+(E?'Review my mistakes':'Revoir mes erreurs')+' ('+ko+')</button>':'')+'</div>';
+  APP.innerHTML=h;window.scrollTo(0,0);
+  document.getElementById('bk').onclick=function(){if(back)back();else lesson(L,'voc')};
+  APP.querySelectorAll('.lxi').forEach(function(d){d.onclick=function(){var x=C[+d.dataset.c].it[+d.dataset.i];sayWord(x.t,lexLg())}});
+  APP.querySelectorAll('.lxc').forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById('lx'+a.dataset.i);if(t)t.scrollIntoView({behavior:'smooth'})}});
+  document.getElementById('lxq').onclick=function(){lexQuiz(L,back,false)};var kb=document.getElementById('lxk');if(kb)kb.onclick=function(){lexQuiz(L,back,true)};
+}
+function lexBlank(x){if(!x.e)return null;var t=String(x.t).split(' / ')[0].replace(/\(.*?\)/g,'').replace(/…|\.\.\./g,'').trim();if(t.length<2)return null;
+  var re=new RegExp('\\b'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');if(!re.test(x.e))return null;return {s:x.e.replace(re,'_____'),a:x.e.match(re)[0]}}
+function lexQuiz(L,back,onlyKO){var E=isFR(),A=lexAll(L),P0=A;if(A.length<4){toast(E?'Not enough words in this lesson.':'Pas assez de mots dans cette leçon.');return}
+  P.lexKO=P.lexKO||{};var KO=P.lexKO[L.id]||[];if(onlyKO){P0=A.filter(function(x){return KO.indexOf(x.t)>=0});if(!P0.length){toast(E?'No mistakes to review!':'Aucune erreur à revoir !');return}}
+  var items=shuffle(P0).slice(0,onlyKO?Math.min(10,P0.length*2):10);while(items.length<Math.min(10,onlyKO?P0.length*2:10))items.push(P0[items.length%P0.length]);
+  var Q=items.map(function(x,i){var bl=lexBlank(x),ty=i%3===2&&bl?'b':(i%2?'mt':'tm');var others=shuffle(A.filter(function(y){return y.t!==x.t}));
+    if(ty==='b')return {x:x,ty:ty,q:bl.s,o:shuffle([bl.a].concat(others.slice(0,3).map(function(y){return String(y.t).split(' / ')[0]}))),a:bl.a};
+    if(ty==='mt')return {x:x,ty:ty,q:x.m,o:shuffle([x.t].concat(others.slice(0,3).map(function(y){return y.t}))),a:x.t};
+    return {x:x,ty:ty,q:x.t,o:shuffle([x.m].concat(others.slice(0,3).map(function(y){return y.m}))),a:x.m}});
+  var i=0,sc=0,bad={};
+  function show(){if(i>=Q.length){var p=Math.round(100*sc/Q.length);P.lex=P.lex||{};var o=P.lex[L.id]||{best:0};o.best=Math.max(o.best,p);o.last=p;o.d=Date.now();P.lex[L.id]=o;
+      var ko=KO.filter(function(t){return !(t in bad)||bad[t]});Object.keys(bad).forEach(function(t){if(bad[t]&&ko.indexOf(t)<0)ko.push(t)});P.lexKO[L.id]=ko;save();
+      send({etape:'lexique',lecon:lname(L),detail:(onlyKO?'Révision des erreurs : ':'Lexique : ')+sc+'/'+Q.length,score:p+'%'});
+      APP.innerHTML='<div class="card hero" style="text-align:center"><p style="font-size:46px;margin:4px 0">'+(p>=80?'🏆':p>=50?'👍':'💪')+'</p><h2 style="margin:0">'+sc+' / '+Q.length+'</h2><p class="muted">'+(p>=80?(E?'Very good! You know these words.':'Très bien ! Vous connaissez ces mots.'):(E?'Keep going: review the words, then try again.':'Continuez : relisez les mots, puis recommencez.'))+'</p></div><div class="card">'+(ko.length?'<p><b>'+(E?'Words to review: ':'Mots à revoir : ')+'</b>'+ko.map(esc).join(' · ')+'</p><button class="btn b-d" id="lr">🔁 '+(E?'Review my mistakes':'Revoir mes erreurs')+' ('+ko.length+')</button>':'<p>✅ '+(E?'No mistakes left to review.':'Plus aucune erreur à revoir.')+'</p>')+'<button class="btn b-g" id="la">▶ '+(E?'New exercises':'Nouveaux exercices')+'</button><button class="btn b-g" id="lw">📚 '+(E?'Back to my word list':'Retour à mon lexique')+'</button></div>';
+      window.scrollTo(0,0);var lr=document.getElementById('lr');if(lr)lr.onclick=function(){lexQuiz(L,back,true)};document.getElementById('la').onclick=function(){lexQuiz(L,back,false)};document.getElementById('lw').onclick=function(){lexique(L,back)};return}
+    var q=Q[i],tt=q.ty==='b'?(E?'Complete the sentence':'Complétez la phrase'):q.ty==='mt'?(E?'Which word means…':'Quel mot veut dire…'):(E?'What does it mean?':'Que veut dire…');
+    APP.innerHTML='<button class="back" id="bk">← '+(E?'My word list':'Mon lexique')+'</button><div class="card"><p class="muted" style="margin:0">'+(onlyKO?'🔁 ':'🧠 ')+(i+1)+' / '+Q.length+' · '+tt+'</p><p style="font-size:20px;font-weight:800;color:var(--d);margin:10px 0">'+(q.ty==='tm'?'🔊 ':'')+esc(q.q)+'</p>'+(q.ty==='b'&&q.x.ef?'<p class="muted" style="margin:0 0 8px">'+esc(q.x.ef)+'</p>':'')+q.o.map(function(o,k){return '<button class="btn b-g lqo" data-k="'+k+'" style="text-align:left">'+esc(o)+'</button>'}).join('')+'<div id="lqf"></div></div>';
+    document.getElementById('bk').onclick=function(){lexique(L,back)};if(q.ty==='tm')sayWord(q.x.t,lexLg());
+    var lock=false;APP.querySelectorAll('.lqo').forEach(function(b){b.onclick=function(){if(lock)return;lock=true;var ok=q.o[+b.dataset.k]===q.a;if(ok)sc++;if(!ok)bad[q.x.t]=true;else if(!(q.x.t in bad))bad[q.x.t]=false;
+      b.style.background=ok?'#DFF5E5':'#FBE1E1';if(!ok)APP.querySelectorAll('.lqo').forEach(function(c){if(q.o[+c.dataset.k]===q.a)c.style.background='#DFF5E5'});
+      sayWord(q.x.t,lexLg());document.getElementById('lqf').innerHTML='<p style="font-weight:700;margin:8px 0">'+(ok?'✅ '+(E?'Correct!':'Bonne réponse !'):'❌ '+esc(q.x.t)+' = '+esc(q.x.m))+'</p>'+(q.x.e?'<p class="muted" style="margin:0"><i>'+esc(q.x.e)+'</i></p>':'')+'<button class="btn b-d" id="lqn">'+(i+1<Q.length?(E?'Next →':'Suivant →'):(E?'See my score':'Voir mon score'))+'</button>';
+      document.getElementById('lqn').onclick=function(){i++;show()}}})}
+  show()}
+function lexPrint(L){var R=lexRich(L);if(!R)return '';var FR=isFR();
+  return '<div style="break-before:page"><div class="sec"><div class="st"><span class="num" style="background:#2F3480">📚</span><div><b>'+(FR?'Word list of the lesson':'Lexique de la leçon')+'</b><small>'+(FR?'Use it while you do the exercises.':'Servez-vous-en pendant les exercices.')+'</small></div></div>'+
+    R.map(function(c){return '<div style="margin:0 0 10px;break-inside:avoid"><div style="background:#2F3480;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px">'+esc(c.c)+(c.fr?' <span style="font-weight:400;color:#F2B33D">· '+esc(c.fr)+'</span>':'')+'</div>'+
+      c.it.map(function(x){return '<div style="display:flex;gap:10px;padding:4px 2px;border-bottom:1px dashed #ccc;font-size:13px"><b style="flex:0 0 32%">'+esc(x.t)+(x.p?'<br><span style="color:#B83A35;font-weight:400">'+esc(x.p)+'</span>':'')+'</b><span style="flex:0 0 26%">'+esc(x.m)+'</span><span style="flex:1;color:#444"><i>'+esc(x.e||'')+'</i></span></div>'}).join('')+'</div>'}).join('')+'</div></div>'}
 /* 🔊 Mot prononcé au toucher (voix du téléphone) */
 function sayWord(t,lg){try{var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;
   t=String(t||'').replace(/\([^)]*\)/g,' ').replace(/…|\.\.\./g,' ').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim();if(!t)return;
@@ -804,7 +860,7 @@ function endCard(){
 }
 
 /* ---------- Leçon ---------- */
-function lesson(L,step){
+function lesson(L,step){try{lexLoad()}catch(e){}
   var x=lp(L.id); if(!x.open){x.open=Date.now();save()}
   var h='<button class="back" id="bk">← Mon cours</button><div class="card hero"><p class="muted" style="margin:0">'+lname(L)+' · '+(isFR()||isZ()?esc(L.en):esc(L.theme)+(L.cefr?' · CEFR '+L.cefr:''))+'</p><h2 style="margin:4px 0 0">'+esc(L.title)+'</h2><button class="btn b-a" id="pr" style="margin-top:12px;padding:10px">'+(isZ()?'🖨️ Imprimer cette leçon':'🖨️ Fiche d\'exercices à imprimer')+'</button></div><div class="steps">';
   ST(L).forEach(function(s){h+='<button data-s="'+s[0]+'" class="'+(s[0]===step?'on ':'')+(x.s[s[0]]?'done':'')+'">'+(x.s[s[0]]?'✓ ':'')+s[1]+'</button>'});
@@ -1007,6 +1063,7 @@ function sVoc(L,b){
     '<div class="card"><h3>🃏 Révision</h3><p class="muted">Touchez une ligne pour entendre le mot et voir ou cacher '+(COURSE.defs?'la définition':'la traduction')+'.</p>'+L.vocab.map(function(v){return '<div class="flash"><b>🔊 '+esc(v[0])+'</b><span class="fr h">'+esc(v[1])+'</span></div>'}).join('')+'</div>'+(L.phrases?'<div class="card"><h3>💼 Boîte à phrases : à utiliser dès demain</h3><p class="muted">Lisez chaque phrase à voix haute en suivant la prononciation en rouge (la syllabe en MAJUSCULES se dit plus fort).</p>'+L.phrases.map(function(p){return '<div style="padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(p[0])+'</b><div style="color:#B83A35;font-size:14px">🔊 '+esc(p[1])+'</div><div class="muted">'+esc(p[2])+'</div></div>'}).join('')+'</div>':'');
   b.innerHTML=h;
   b.querySelectorAll('.flash').forEach(function(f,i){f.onclick=function(){f.querySelector('.fr').classList.toggle('h');sayWord(L.vocab[i][0],isFR()?'fr':'en')}});
+  var lxb=document.createElement('div');b.appendChild(lxb);lexLoad(function(){if(!lxb.isConnected)return;lxb.innerHTML=lexCard(L);lexWire(L,lxb)});
   b.querySelectorAll('.mrow select').forEach(function(s){s.onchange=function(){sel[s.parentNode.dataset.i]=s.value;x.vm=sel;save()}});
   document.getElementById('vchk').onclick=function(){
     var good=0;
@@ -1231,6 +1288,7 @@ function printSheet(L){
   h+=sec(n++,'#1f9d55','Writing',FR?'Write 3 sentences in French about yourself, linked to the lesson.':'Écrivez 3 phrases sur vous en lien avec la leçon.')+'<div class="ln"></div><div class="ln"></div><div class="ln"></div></div>';
   h+=(FR?'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audio & answers</div><div class="t"><b>Answers, audio and more exercises</b> are in your Winners student space.<br>Not enrolled yet? Practise with <b>Coach Winner</b> in Cocody Riviera Palmeraie or online.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Our courses</div></div></div>':'<div class="foot"><div class="qr"><img src="'+O+'/img/qr-eleve.png" alt=""><br>Audios & corrigés</div><div class="t"><b>Les corrigés, les audios et d\'autres exercices</b> sont dans votre espace étudiant Winners.<br>Pas encore inscrit(e) ? Venez pratiquer avec <b>Coach Winner</b> à Cocody Riviera Palmeraie ou en ligne.<br>📞 <b>'+esc(tel)+'</b> · 🌐 <b>'+site+'</b></div><div class="qr"><img src="'+O+'/img/qr-site.png" alt=""><br>Nos formations</div></div></div>')+
    '</div></body></html>';
+  var lx=lexPrint(L);if(lx)h=h.replace(/<\/div><\/body><\/html>$/,lx+'</div></body></html>');
   w.document.open();w.document.write(h);w.document.close();
 }
 
