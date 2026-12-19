@@ -6,6 +6,8 @@
 <style>
 :root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--soft:#f3f4fa;--line:#e3e5ef}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5fb;color:#1d1d2b;line-height:1.5}
+.tb{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:7px 14px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}.tb:active{background:rgba(255,255,255,.3)}
+.btn.bk2{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;max-width:320px;margin:16px auto 0;background:#fff;color:var(--d);border:2px solid var(--d);border-radius:999px;padding:11px 22px;box-shadow:0 3px 10px rgba(47,52,128,.12)}.btn.bk2:active{background:var(--soft)}
 .top{background:var(--d);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.top a{color:#fff;font-weight:400;font-size:14px;text-decoration:none}
 .w{max-width:680px;margin:0 auto;padding:0 12px 60px}.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 h1{color:var(--d);font-size:23px;margin:0 0 6px}h2{color:var(--d);font-size:19px;margin:0 0 8px}h3{color:var(--p);font-size:15px;margin:14px 0 6px}
@@ -36,7 +38,7 @@ select,input[type=text]{font-size:15px;padding:6px 8px;border:2px solid var(--li
 .speaking{background:#fff3c4!important;border-radius:8px}.play{background:var(--ok);color:#fff}
 .dlg div[data-say],.line[data-say]{padding:6px 4px}.dlg div[data-say]:after,.line[data-say] b:after,.song div[data-say]:after{content:' 🔊';font-size:12px}
 </style></head><body>
-<div class="top"><span>🎒 ANGLAIS SCOLAIRE</span><a href="/appli/">← Appli</a></div>
+<div class="top"><span style="display:flex;align-items:center;gap:10px"><button type="button" class="tb" id="tbk" style="display:none">← Retour</button><span>🎒 ANGLAIS SCOLAIRE</span></span><a href="/appli/">← Appli</a></div>
 <div class="w" id="app"></div>
 <script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/cp1.js?v=2"></script><script src="/cours/ecole/6e.js?v=2"></script><script src="/cours/ecole/cp2.js?v=1"></script><script src="/cours/ecole/ce1.js?v=1"></script><script src="/cours/ecole/ce2.js?v=1"></script><script src="/cours/ecole/cm1.js?v=1"></script><script src="/cours/ecole/cm2.js?v=1"></script><script src="/cours/ecole/audio.js?v=3"></script><script src="/cours/ecole/exams.js?v=1"></script><script src="/appli/wec-docs.js?v=1"></script>
 <script>
@@ -112,8 +114,8 @@ function classe(id){var c=cls(id),U=E.units[id]||[];
   var XS=Object.keys(window.ECOLE_EXAMS||{}).map(function(k){return ECOLE_EXAMS[k]}).filter(function(x){return x.cls===id});
   if(XS.length){h+='<div class="card"><h2>📝 Examens</h2><p class="muted" style="margin-top:0">3 examens dans l\'année. Le code d\'accès est donné par Coach Winner. Avec 10/20 ou plus à l\'examen final : attestation de fin d\'année.</p>'+
     XS.map(function(x){var r=PR['x_'+x.id];return '<div class="it" data-x="'+x.pid+'"><span class="num">'+(r?(r.n>=10?'✅':'📝'):'📝')+'</span><span style="flex:1"><b>'+esc(x.titre)+'</b><br><span class="muted">'+esc(x.unites)+' · en '+esc(x.mois)+(r?' · Note : <b>'+r.n+'/20</b>':'')+'</span></span><span>›</span></div>'}).join('')+(XS.some(function(x){return PR['x_'+x.id]})?'<button class="btn b-d" id="relc">📄 Relevé de notes de l\'année</button>':'')+'</div>'}
-  h+='<button class="btn b-g" id="bk">← Toutes les classes</button>';
-  app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){go('')};var rc=document.getElementById('relc');if(rc)rc.onclick=function(){releveE(c)};
+  h+='<button class="btn bk2" id="bk">← Retour aux classes</button>';
+  app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){window.wecBack()};var rc=document.getElementById('relc');if(rc)rc.onclick=function(){releveE(c)};
   app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){if(x.classList.contains('lk'))verrou();else go('l/'+id+'/'+x.dataset.l)}});
   var lvk=document.getElementById('lvk');if(lvk)lvk.onclick=function(e){e.preventDefault();verrou()};
   app.querySelectorAll('[data-x]').forEach(function(x){x.onclick=function(){go('x/'+id+'/'+x.dataset.x)}})}
@@ -225,7 +227,7 @@ function exam(cid,pid){var x=(window.ECOLE_EXAMS||{})[cid+'_'+pid],c=cls(cid);if
   var done=PR['x_'+x.id];
   app.innerHTML=lvl(c,'—','—').replace('Unit — · Lesson —',esc(x.unites))+'<div class="card"><h1>📝 '+esc(x.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.nom)+' · '+esc(x.unites)+' · noté sur 20 · environ 20 minutes</p>'+(done?'<p>Dernière note : <b>'+done.n+'/20</b> ('+esc(mention(done.n))+')</p>':'')+
     '<input class="xin" id="xnom" placeholder="Nom et prénom de l\'élève" value="'+esc((done&&done.nom)||PR.nom||'')+'"><input class="xin" id="xtel" type="tel" inputmode="tel" placeholder="WhatsApp d\'un parent (ex : 07 00 00 00 00)" value="'+esc(PR.tel||'')+'"><input class="xin" id="xmail" type="email" placeholder="Email d\'un parent (facultatif : le résultat y est envoyé)" value="'+esc(PR.mail||'')+'"><input class="xin" id="xcode" inputmode="numeric" placeholder="Code d\'examen (donné par Coach Winner)"><div id="xerr" class="muted" style="color:var(--p)"></div><button class="btn b-d" id="xgo">Commencer l\'examen</button>'+
-    '<a class="btn b-g" href="/cours/ecole/examens/'+x.id+'.pdf">🖨️ Version papier (PDF)</a></div><button class="btn b-g" id="bk">← Retour</button>';
+    '<a class="btn b-g" href="/cours/ecole/examens/'+x.id+'.pdf">🖨️ Version papier (PDF)</a></div><button class="btn bk2" id="bk">← Retour</button>';
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+cid)};
   document.getElementById('xgo').onclick=async function(){var nom=document.getElementById('xnom').value.trim(),code=document.getElementById('xcode').value.replace(/\D/g,''),er=document.getElementById('xerr');
     var tel=document.getElementById('xtel').value.trim(),mail=document.getElementById('xmail').value.trim();
@@ -267,7 +269,7 @@ function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour Coach Win
    '<p class="muted" id="xst">'+(PR['s_'+r.id]?'✅ Résultat envoyé à Coach Winner.':'⏳ Envoi du résultat à Coach Winner…')+'</p>'+
    (ok?'<p>Bravo ! '+(x.pid==='final'?'Vous avez réussi l\'examen final de '+esc(c.nom)+' !':'Continuez comme ça.')+'</p>':'<p>Révisez les leçons ('+esc(x.unites)+') et refaites les mini-quiz, puis demandez un nouveau passage à Coach Winner.</p>')+'</div>'+
    (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button><a class="btn b-a" href="/appli/#programmes" style="display:block;text-align:center;text-decoration:none">▶ Continuer : choisir un nouveau programme</a>':'')+'<button class="btn b-d" id="rel">📄 Relevé de notes</button>'+
-   '<a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Écrire à Coach Winner sur WhatsApp</a><button class="btn b-g" id="bk">← Retour à la classe</button>';
+   '<a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Écrire à Coach Winner sur WhatsApp</a><button class="btn bk2" id="bk">← Retour à la classe</button>';
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)};document.getElementById('rel').onclick=function(){releveE(c,r.nom)}}
 function annee(){var d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y}
 function attest(c,x,r){var D=window.WECDOC;if(!D){alert('Réessayez dans un instant.');return}
@@ -298,13 +300,15 @@ function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
   var h=L.type==='kid'?kid(cid,lid,L):college(cid,lid,L);
   h+='<div id="end"></div>';app.innerHTML=h;scrollTo(0,0);
   var end=document.getElementById('end');
-  function endW(){var U=[].concat.apply([],(E.units[cid]||[]).map(function(u){return u.lessons})),nx=U[U.indexOf(lid)+1];end.innerHTML='<div class="card qz"><h2>🏁 Mini-quiz : 5 questions</h2><p class="muted" style="margin-top:0">Vérifiez ce que vous avez appris. 4 bonnes réponses sur 5 = leçon validée !</p><div id="qzb"></div></div>'+(nx?'<button class="btn b-a" id="nxl">Leçon suivante : '+esc(E.lessons[nx].titre)+' →</button>':'')+fin(lid,L.type==='kid')+'<button class="btn b-g" id="bk">← Retour aux leçons</button>';if(nx)document.getElementById('nxl').onclick=function(){go('l/'+cid+'/'+nx)};document.getElementById('bk').onclick=function(){go('c/'+cid)};document.getElementById('done').onclick=function(){PR[lid]=Date.now();save();endW()};quizWire(document.getElementById('qzb'),L,lid,function(){var d=document.getElementById('done');if(d&&PR[lid])d.textContent='✅ Leçon terminée'})}
+  function endW(){var U=[].concat.apply([],(E.units[cid]||[]).map(function(u){return u.lessons})),nx=U[U.indexOf(lid)+1];end.innerHTML='<div class="card qz"><h2>🏁 Mini-quiz : 5 questions</h2><p class="muted" style="margin-top:0">Vérifiez ce que vous avez appris. 4 bonnes réponses sur 5 = leçon validée !</p><div id="qzb"></div></div>'+(nx?'<button class="btn b-a" id="nxl">Leçon suivante : '+esc(E.lessons[nx].titre)+' →</button>':'')+fin(lid,L.type==='kid')+'<button class="btn bk2" id="bk">← Retour aux leçons</button>';if(nx)document.getElementById('nxl').onclick=function(){go('l/'+cid+'/'+nx)};document.getElementById('bk').onclick=function(){go('c/'+cid)};document.getElementById('done').onclick=function(){PR[lid]=Date.now();save();endW()};quizWire(document.getElementById('qzb'),L,lid,function(){var d=document.getElementById('done');if(d&&PR[lid])d.textContent='✅ Leçon terminée'})}
   if(L.type==='kid'){kidWire(L);endW()}
   else{var sb=document.getElementById('ses');
     function showS(i){SES=i;app.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.s===i)});sb.innerHTML=sesHtml(L.sessions[i],i)+(i<L.sessions.length-1?'<button class="btn b-d" id="nx">Session '+(i+2)+' →</button>':'');exoWire(sb,L.sessions[i],i);var nx=document.getElementById('nx');if(nx)nx.onclick=function(){showS(i+1);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};end.style.display=i===L.sessions.length-1?'':'none'}
     app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showS(+t.dataset.s)}});SES=0;showS(0);endW()}}
 
-function route(){var h=location.hash.slice(1).split('/');if(h[0]==='x'&&h[2])exam(h[1],h[2]);else if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else if(h[0]==='g')home(h[1]);else home()}
+function parentHash(){var h=location.hash.slice(1).split('/');if(!h[0])return null;if((h[0]==='l'||h[0]==='x')&&h[1])return 'c/'+h[1];if(h[0]==='c'&&h[1]){var c=cls(h[1]);return c?'g/'+(c.cycle==='Primaire'?'p':'c'):''}return ''}
+window.wecBack=function(){var p=parentHash();if(p===null)return false;if(p==='')location.hash='';else go(p);return true};
+function route(){var tb=document.getElementById('tbk');if(tb){tb.style.display=location.hash.length>1?'':'none';tb.onclick=window.wecBack}var h=location.hash.slice(1).split('/');if(h[0]==='x'&&h[2])exam(h[1],h[2]);else if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else if(h[0]==='g')home(h[1]);else home()}
 window.onhashchange=route;route();setTimeout(xSend,1500);
 /* élève inscrit : mensualité impayée ou accès retiré → retour en version découverte (vérifié à chaque ouverture) */
 (function(){var me=null;try{if(localStorage.getItem('wec_coach'))return;me=JSON.parse(localStorage.getItem('wec_eleve')||'null')}catch(e){}if(!me||!me.code||!/^(primaire|college|ecole)$/.test(me.prog||'')||!C.suiviURL)return;
