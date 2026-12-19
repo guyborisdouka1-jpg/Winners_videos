@@ -196,6 +196,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
     <li>🃏 Flashcards et quiz de l'actu</li>
     <li>💬 Une phrase et un défi chaque jour</li>
     <li>📝 Test de niveau et test de placement</li>
+    <li>📖 Un dictionnaire anglais-français avec le son</li>
   </ul>
   <button id="helloInst" class="hidden" style="background:#F2B33D;color:#1B1C33;border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:16px;font-family:inherit;width:100%;max-width:340px;margin-bottom:10px;cursor:pointer">📲 Installer l'appli sur mon téléphone</button>
   <button id="helloGo" style="background:#fff;color:#2F3480;border:0;border-radius:14px;padding:14px 22px;font-weight:700;font-size:16px;font-family:inherit;width:100%;max-width:340px;cursor:pointer">Commencer à apprendre →</button>
@@ -210,6 +211,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
 
 <!-- ======================= ACCUEIL ======================= -->
 <section class="view on" id="v-home">
+  <form class="card" action="/dictionnaire/" method="get" style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid #F2B33D;margin-top:0" onsubmit="var v=this.m.value.trim();if(!v){location.href='/dictionnaire/';return false}"><span style="font-size:26px">📖</span><span style="flex:1;min-width:0"><b style="display:block;margin-bottom:6px">Dictionnaire anglais-français</b><span style="display:flex;gap:8px"><input name="m" type="search" placeholder="Tapez un mot…" autocomplete="off" autocapitalize="off" style="flex:1;min-width:0;padding:10px 12px;border:1px solid #DFE0EC;border-radius:10px;font:inherit;font-size:16px"><button type="submit" style="background:#2F3480;color:#fff;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer">Chercher</button></span><small class="muted" style="display:block;margin-top:6px">Sens en français, exemples, son et prononciation · gratuit</small></span></form>
   <div class="install hidden" id="installBar"><span style="font-size:26px">📲</span><div><b>Installez l'appli</b><span style="font-size:13px">Sur votre écran d'accueil, en 1 clic</span></div><button onclick="installer()">Installer</button></div>
   <div id="homeProg"></div>
   <button class="card" onclick="go('test')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;border:2px solid var(--a)"><span style="font-size:30px">📝</span><span style="flex:1"><b style="display:block">Test rapide (5 min)</b><span class="muted">Gratuit : découvrez votre niveau d'anglais</span></span><span style="font-size:22px;color:var(--muted)">›</span></button>
