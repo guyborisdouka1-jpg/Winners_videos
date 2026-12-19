@@ -898,7 +898,7 @@ function lesson(L,step){try{lexLoad()}catch(e){}
   document.getElementById('pr').onclick=function(){isZ()?printZ(L):printSheet(L)};
   APP.querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
   var on=APP.querySelector('.steps .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'});
-  ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep,zl:sZL,zx:sZX,zq:sZQ,zb:sZB})[step](L,document.getElementById('body'));
+  ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep,zl:sZL,zx:sZX,zq:sZQ,zb:sZB})[step](L,document.getElementById('body'));window.__curL=L;window.__curS=step;wireAnsHook();
   if(step===dwSteps().x){var mz=document.createElement('div');mz.innerHTML=micTeaser(L);document.getElementById('body').before(mz);mz.querySelector('.mtz').onclick=function(){micro(L)}}
 }
 function nextBtn(L,step){
@@ -1409,6 +1409,7 @@ else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec
 /* ---- Réponses envoyées au coach + corrections du coach ---- */
 function ansItems(){var B=document.getElementById('body');if(!B)return[];var out=[],seen=[];
   B.querySelectorAll('select,input[type=text],input:not([type]),textarea,input[type=radio]:checked').forEach(function(el){
+    if(el.tagName==='TEXTAREA'&&el.value.length>60){out.push({q:'✍️ Texte écrit : '+el.value.slice(0,1500),ok:null});return}
     var row=el.closest('.mrow,.exq,.wrr,li,tr,p,div');if(!row||seen.indexOf(row)>=0)return;seen.push(row);
     var c=row.cloneNode(true);c.querySelectorAll('button,script,style').forEach(function(x){x.remove()});
     var src=row.querySelectorAll('select,input,textarea');c.querySelectorAll('select,input,textarea').forEach(function(x,i){var o=src[i],v='';
@@ -1418,7 +1419,23 @@ function ansItems(){var B=document.getElementById('body');if(!B)return[];var out
     var ok=/✅/.test(t)||!!row.querySelector('.good,.ok')?true:/❌/.test(t)||!!row.querySelector('.bad')?false:null;
     out.push({q:t.slice(0,300),ok:ok})});
   return out.slice(0,80)}
-function sendAns(L,step,score){var url=C.suiviURL;if(!url||ME.coach||ME.visite)return;var it=ansItems();if(!it.length)return;
+var ANS_LAST={};
+function wireAnsHook(){var B=document.getElementById('body');if(!B||B.__ah)return;B.__ah=1;
+  var BUF=[],BT=null,BL=null,BS=null,flush=function(){if(!BUF.length||!BL)return;var it=BUF.slice();BUF=[];
+      var g=it.filter(function(x){return x.ok===true}).length;postAns(BL,BS,[g,it.length],it)};
+  B.addEventListener('click',function(e){var o=e.target.closest('.opt');
+    if(o){setTimeout(function(){var w=o.parentNode,q=w&&w.previousElementSibling,ch=w&&w.querySelector('.opt.good,.opt.bad,.opt.sel,.opt.on')||o;
+      if(BL&&(BL!==window.__curL||BS!==window.__curS))flush();BL=window.__curL;BS=window.__curS;
+      var qt=(q?q.textContent:'').replace(/\s+/g,' ').trim().slice(0,200);
+      if(!BUF.some(function(x){return x.qt===qt}))BUF.push({qt:qt,q:qt+' → ['+ch.textContent.trim()+']',ok:ch.classList.contains('good')?true:ch.classList.contains('bad')?false:null});
+      clearTimeout(BT);BT=setTimeout(flush,5000)},300);return}
+    var b=e.target.closest('button');if(!b||!/Corriger|Vérifier|Check|Submit|Envoyer|terminé/i.test(b.textContent))return;
+    setTimeout(function(){try{if(window.__curL)sendAns(window.__curL,window.__curS,null,true)}catch(er){}},900)},true)}
+function sendAns(L,step,score,clic){var url=C.suiviURL;if(!url||ME.coach||ME.visite)return;var it=ansItems();if(!it.length)return;
+  var sig=L.id+step+JSON.stringify(it);if(ANS_LAST[L.id+step]===sig)return;ANS_LAST[L.id+step]=sig;
+  if(!score){var g=it.filter(function(x){return x.ok===true}).length,n=it.filter(function(x){return x.ok!==null}).length;if(n)score=[g,n]}
+  postAns(L,step,score,it)}
+function postAns(L,step,score,it){var url=C.suiviURL;if(!url||ME.coach||ME.visite||!it.length)return;it=it.map(function(x){return {q:x.q,ok:x.ok}});
   var o={type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:(SL[step]||step).replace(/^\S+ /,''),score:score?score[0]+' / '+score[1]:'',items:it};
   try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
 var CORR=null;
