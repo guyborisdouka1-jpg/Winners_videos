@@ -432,7 +432,7 @@ function lexPrint(L){var R=lexRich(L);if(!R)return '';var FR=isFR();
 /* 🔊 Mot prononcé au toucher (voix du téléphone) */
 function sayWord(t,lg){try{var ss=window.speechSynthesis||{cancel:function(){}};
   t=String(t||'').replace(/\([^)]*\)/g,' ').replace(/…|\.\.\./g,' ').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim();if(!t)return;
-  if(lg!=='fr'&&window.MOTS_AUDIO&&MOTS_AUDIO[t]){ss.cancel();if(window._mA){_mA.pause()}var a=window._mA=new Audio('/cours/mots/audio/'+MOTS_AUDIO[t]+'.mp3');a.onerror=function(){MOTS_AUDIO[t]=0;sayWord(t,lg)};a.play().catch(function(){});return}
+  var mk=(lg==='fr'?'fr|':'')+t;if(window.MOTS_AUDIO&&MOTS_AUDIO[mk]){ss.cancel();if(window._mA){_mA.pause()}var a=window._mA=new Audio('/cours/mots/audio/'+MOTS_AUDIO[mk]+'.mp3');a.onerror=function(){MOTS_AUDIO[mk]=0;sayWord(t,lg)};a.play().catch(function(){});return}
   if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;ss.cancel();var u=new SpeechSynthesisUtterance(t),V=ss.getVoices()||[],pre=lg==='fr'?'fr':'en',best=null,sc=-1;
   V.forEach(function(v){if((v.lang||'').toLowerCase().replace('_','-').indexOf(pre)!==0)return;var n=v.name+' '+v.lang,k=0;
     if(lg==='en'){if(/en-US/i.test(v.lang))k+=4;else if(/en-GB/i.test(v.lang))k+=1}else if(/fr-FR/i.test(v.lang))k+=2;
@@ -1387,6 +1387,6 @@ else if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',loc
 else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}if(ck){login();document.getElementById('code').value='WEC-COACH';check('WEC-COACH')}else login();}
 })();
 </script>
-<script src="/appli/back.js"></script><script>wecNav(['home','lesson','dayWork','examIntro','examRun','examResult','releve','attestation','profil','micro','installPage','pausePage'],'home')</script><script src="/cours/mots/audio.js" defer></script>
+<script src="/appli/back.js"></script><script>wecNav(['home','lesson','dayWork','examIntro','examRun','examResult','releve','attestation','profil','micro','installPage','pausePage'],'home')</script><script src="/cours/mots/audio.js?v=2" defer></script>
 <script src="/pdfdl.js"></script></body>
 </html>
