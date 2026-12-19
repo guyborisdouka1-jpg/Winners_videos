@@ -899,6 +899,7 @@ function lesson(L,step){try{lexLoad()}catch(e){}
   APP.querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
   var on=APP.querySelector('.steps .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'});
   ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep,zl:sZL,zx:sZX,zq:sZQ,zb:sZB})[step](L,document.getElementById('body'));window.__curL=L;window.__curS=step;wireAnsHook();
+  if(isZ()&&(step==='zl'||step==='zb')){var zb0=document.getElementById('body'),lxz=document.createElement('div');zb0.insertBefore(lxz,zb0.firstChild);lexLoad(function(){if(!lxz.isConnected)return;lxz.innerHTML=lexCard(L);lexWire(L,lxz)})}
   if(step===dwSteps().x){var mz=document.createElement('div');mz.innerHTML=micTeaser(L);document.getElementById('body').before(mz);mz.querySelector('.mtz').onclick=function(){micro(L)}}
 }
 function nextBtn(L,step){
