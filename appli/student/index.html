@@ -418,7 +418,7 @@ function lexique(L,back){var E=isFR(),C=lexOf(L),R=lexRich(L);
       r.onresult=function(e){t.value=(t.value?t.value+' ':'')+e.results[0][0].transcript;keep()};r.onerror=function(e){b.textContent=e.error==='not-allowed'?'Micro bloqué : autorisez-le puis réessayez':'Je n\'ai pas entendu, réessayez'};r.onend=function(){if(/écoute/.test(b.textContent))b.textContent='🎙️ Répondre au micro'};try{r.start()}catch(e){}}});
     lps.onclick=function(){var o=keep(),it=XP2.p.map(function(q,i){return {q:q+' → '+(o[i]||'(pas de réponse)'),ok:null}});
       if(!XP2.p.some(function(q,i){return (o[i]||'').trim()})){document.getElementById('lxpr').textContent='Écrivez au moins une réponse.';return}
-      var SU=(window.CENTRE||{}).suiviURL;if(SU&&!ME.coach&&!ME.visite)try{fetch(SU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:'Lexique – Practice (oral/écrit)',items:it})})}catch(e){}
+      var SU=(window.CENTRE||{}).suiviURL;if(SU&&!ME.coach&&!ME.visite)try{fetch(SU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:'Lexique – Practice (oral/écrit)',items:[{m:L.id+'|lex'}].concat(it)})})}catch(e){}
       o._sent=new Date().toLocaleDateString('fr-FR');P.lexP[L.id]=o;save();document.getElementById('lxpr').textContent='✅ Réponses enregistrées et envoyées à l\'équipe Winners\'. La correction apparaîtra sur votre page d\'accueil.'}}
   document.getElementById('lxq').onclick=function(){lexQuiz(L,back,false)};var kb=document.getElementById('lxk');if(kb)kb.onclick=function(){lexQuiz(L,back,true)};
 }
@@ -1435,7 +1435,7 @@ function sendAns(L,step,score,clic){var url=C.suiviURL;if(!url||ME.coach||ME.vis
   var sig=L.id+step+JSON.stringify(it);if(ANS_LAST[L.id+step]===sig)return;ANS_LAST[L.id+step]=sig;
   if(!score){var g=it.filter(function(x){return x.ok===true}).length,n=it.filter(function(x){return x.ok!==null}).length;if(n)score=[g,n]}
   postAns(L,step,score,it)}
-function postAns(L,step,score,it){var url=C.suiviURL;if(!url||ME.coach||ME.visite||!it.length)return;it=it.map(function(x){return {q:x.q,ok:x.ok}});
+function postAns(L,step,score,it){var url=C.suiviURL;if(!url||ME.coach||ME.visite||!it.length)return;it=[{m:L.id+'|'+step}].concat(it.map(function(x){return {q:x.q,ok:x.ok}}));
   var o={type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:(SL[step]||step).replace(/^\S+ /,''),score:score?score[0]+' / '+score[1]:'',items:it};
   try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
 var CORR=null;
@@ -1447,8 +1447,8 @@ function corrLoad(){if(!C.suiviURL||!ME||ME.visite||ME.coach)return;
       CORR.slice(0,30).map(function(x){var it=[];try{it=JSON.parse(x.rep||'[]')}catch(e){}
         return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.lecon)+' · '+esc(x.etape)+'</b> <span class="muted">('+esc(x.date)+(x.score?' · '+esc(x.score):'')+')</span>'+
         (x.note?'<p style="margin:6px 0"><b>Note : '+esc(x.note)+'</b></p>':'')+(x.com?'<p style="margin:6px 0;background:#FFF7E6;border-left:4px solid var(--a,#F2B33D);padding:8px;border-radius:8px">💬 '+esc(x.com).replace(/\n/g,'<br>')+'</p>':'')+
-        (it.length?'<details><summary class="muted" style="cursor:pointer">Voir mes réponses</summary>'+it.map(function(q){return '<div style="font-size:14px;padding:3px 0">'+(q.ok===true?'✅ ':q.ok===false?'❌ ':'• ')+esc(q.q.replace(/[✅❌❔]/g,''))+'</div>'}).join('')+'</details>':'')+'</div>'}).join('');
-    hero.after(d);d.addEventListener('toggle',function(){if(d.open&&nv){nv=0;var s=document.createElement('script');s.src=C.suiviURL+'?action=corrvu&code='+encodeURIComponent(ME.code)+'&callback=void';document.body.appendChild(s);CORR.forEach(function(x){x.vu=true})}})};
+        (function(){var m=(it[0]&&it[0].m)||'';it=it.filter(function(q){return q.q});return m?'<button class="btn b-g crr" data-m="'+esc(m)+'" style="margin:4px 0">✏️ Corriger et renvoyer</button>':''})()+(it.length?'<details><summary class="muted" style="cursor:pointer">Voir mes réponses</summary>'+it.map(function(q){return '<div style="font-size:14px;padding:3px 0">'+(q.ok===true?'✅ ':q.ok===false?'❌ ':'• ')+esc(q.q.replace(/[✅❌❔]/g,''))+'</div>'}).join('')+'</details>':'')+'</div>'}).join('');
+    hero.after(d);d.querySelectorAll('.crr').forEach(function(b){b.onclick=function(){var p=b.dataset.m.split('|'),L=COURSE.lessons.filter(function(x){return x.id===p[0]})[0];if(!L)return;if(p[1]==='lex'){lexLoad(function(){lexique(L)})}else lesson(L,p[1])}});d.addEventListener('toggle',function(){if(d.open&&nv){nv=0;var s=document.createElement('script');s.src=C.suiviURL+'?action=corrvu&code='+encodeURIComponent(ME.code)+'&callback=void';document.body.appendChild(s);CORR.forEach(function(x){x.vu=true})}})};
   if(CORR)return draw();
   var n='_cr'+Date.now(),s=document.createElement('script');window[n]=function(r){CORR=(r&&r.corr)||[];draw()};s.src=C.suiviURL+'?action=mescorr&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s)}
 
