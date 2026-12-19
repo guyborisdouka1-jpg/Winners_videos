@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{border-bottom:1px so
 </style></head><body>
 <div class="top"><span>🎤 ORAL BEPC & BAC</span><a href="/appli/">← Appli</a></div>
 <main class="w" id="app"></main>
-<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/oral/data.js"></script>
+<script src="/programmes.js"></script><script src="/appli/back.js"></script><script src="/cours/oral/data.js"></script><script src="/cours/oral/images.js?v=1"></script>
 <script>
 function WMH(){var u=navigator.userAgent;if(/iphone|ipad|ipod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'Sur iPhone : Réglages › Safari › Micro › « Autoriser », puis rouvrez la page.';if(/android/i.test(u))return 'Sur Android : touchez le cadenas 🔒 à côté de l\'adresse › Autorisations › Micro › Autoriser (appli installée : Paramètres › Applications › Chrome › Autorisations › Micro).';return 'Sur ordinateur : cadenas 🔒 à gauche de l\'adresse › Micro › Autoriser, puis rechargez la page.'}
 
@@ -105,17 +105,18 @@ function sujet(id){var s=byId(id);if(!s){home();return}if(!open(s)){locked(s);re
 }
 
 /* ---------- Oral blanc noté sur 20 ---------- */
-function blanc(ex){if(!FULL){location.href=INSC;return}var L=O[ex],s=L[Math.floor(Math.random()*L.length)],R={q:[],p:[]},step=0,PREP=ex==='bepc'?5:10;
+function blanc(ex){if(!FULL){location.href=INSC;return}var IM=((window.ORAL_IMG||{})[ex])||[],isImg=IM.length&&Math.random()<0.5,L=isImg?IM:O[ex],s=L[Math.floor(Math.random()*L.length)],R={q:[],p:[]},step=0,PREP=ex==='bepc'?5:10;
+  var PIC=isImg?'<figure style="margin:8px 0"><img src="'+s.img+'" alt="" style="width:100%;border-radius:12px"><figcaption class="muted" style="font-size:11px">Photo : <a href="'+s.page+'" target="_blank" rel="noopener">Wikimedia Commons</a> · '+esc(s.lic)+'</figcaption></figure>':'';
   function show(){var h='<div class="card"><span class="muted">Oral blanc '+(ex==='bepc'?'BEPC':'BAC')+' · '+esc(s.theme)+'</span><h1>'+esc(s.titre)+'</h1></div>';
-    if(step===0){h+='<div class="card"><h2>⏳ Préparation : '+PREP+' minutes</h2><div class="txt">'+esc(s.texte)+'</div><p class="muted">Lisez le texte en silence, cherchez le sens des mots difficiles, préparez-vous à le lire à voix haute.</p><p class="score" id="cd">'+PREP+':00</p><button class="btn b-d" id="nx">Je suis prêt(e) →</button></div>';}
-    else if(step===1){h+='<div class="card"><h2>📖 Lisez le texte à voix haute</h2><div class="txt">'+esc(s.texte)+'</div><div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Question suivante →</button></div>';}
-    else if(step<=1+s.q.length){var q=s.q[step-2];h+='<div class="card"><h2>❓ Question '+(step-1)+' / '+s.q.length+'</h2><p class="txt" style="font-weight:700">'+esc(q.q)+'</p><div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Suivante →</button></div>';}
+    if(step===0){h+='<div class="card"><h2>⏳ Préparation : '+PREP+' minutes</h2>'+(isImg?PIC+'<p class="muted">🖼️ Vous avez tiré une <b>image</b>. Observez-la bien : qui ? où ? quoi ? pourquoi ? Préparez une description de 6 à 8 phrases en anglais, puis votre opinion sur le thème.</p>':'<div class="txt">'+esc(s.texte)+'</div><p class="muted">Lisez le texte en silence, cherchez le sens des mots difficiles, préparez-vous à le lire à voix haute.</p>')+'<p class="score" id="cd">'+PREP+':00</p><button class="btn b-d" id="nx">Je suis prêt(e) →</button></div>';}
+    else if(step===1){h+='<div class="card"><h2>'+(isImg?'🖼️ Décrivez l\'image à voix haute':'📖 Lisez le texte à voix haute')+'</h2>'+(isImg?PIC+'<p class="muted">Commencez par : « In this picture, I can see… »</p>':'<div class="txt">'+esc(s.texte)+'</div>')+'<div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Question suivante →</button></div>';}
+    else if(step<=1+s.q.length){var q=s.q[step-2];h+='<div class="card"><h2>❓ Question '+(step-1)+' / '+s.q.length+'</h2>'+(isImg?PIC:'')+'<p class="txt" style="font-weight:700">'+esc(q.q)+'</p><div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Suivante →</button></div>';}
     else if(step<=1+s.q.length+2){var p=s.p[step-2-s.q.length];h+='<div class="card"><h2>🗣️ L\'examinateur vous demande</h2><p class="txt" style="font-weight:700">'+esc(p.q)+'</p><div id="mm"></div><button class="btn b-d" id="nx" style="display:none">Suivante →</button></div>';}
     else return result();
     app.innerHTML=h;scrollTo(0,0);
     if(step===0){var end=Date.now()+PREP*60000,ti=setInterval(function(){var r=Math.max(0,end-Date.now());if(!$('cd')){clearInterval(ti);return}$('cd').textContent=Math.floor(r/60000)+':'+('0'+Math.floor(r%60000/1000)).slice(-2);if(r<=0){clearInterval(ti);step=1;show()}},500);$('nx').onclick=function(){clearInterval(ti);step=1;show()};return}
     mic($('mm'),function(t,sec){if(t==null){R.nosr=1}
-      if(step===1){R.lec=t==null?0:readScore(s.texte,t).acc;R.wpm=!t?0:s.texte.split(/\s+/).length/(sec/60)}
+      if(step===1){if(isImg){var nw=t?words(t).length:0;R.lec=Math.min(1,nw/40);R.wpm=!t?0:nw/(sec/60)*1.4}else{R.lec=t==null?0:readScore(s.texte,t).acc;R.wpm=!t?0:s.texte.split(/\s+/).length/(sec/60)}}
       else if(step<=1+s.q.length)R.q[step-2]=t!=null&&qHit(s.q[step-2],t);
       else R.p.push(t||'');
       $('nx').style.display='';$('nx').onclick=function(){step++;show()}},true);
@@ -126,7 +127,7 @@ function blanc(ex){if(!FULL){location.href=INSC;return}var L=O[ex],s=L[Math.floo
       pw=words(R.p.join(' ')),uniq={};pw.forEach(function(w){uniq[w]=1});var nv=Object.keys(uniq).length,voc=c4(nv>=30?4:nv>=20?3:nv>=10?2:1),
       gra=c4(Math.round((R.p.filter(function(t){return words(t).length>=8}).length/2)*4)),tot=comp+pron+flu+voc+gra;
     PR['blanc_'+ex]=tot;save();send({etape:'Oral blanc '+(ex==='bepc'?'BEPC':'BAC'),lecon:s.titre,score:tot+' / 20'});
-    var rows=[['Compréhension',comp,R.q.filter(Boolean).length+' bonne(s) réponse(s) sur '+s.q.length],['Aisance',flu,Math.round(R.wpm)+' mots/minute en lecture'],['Prononciation',pron,Math.round(R.lec*100)+' % des mots bien reconnus'],['Vocabulaire',voc,nv+' mots différents dans vos réponses'],['Grammaire',gra,'phrases complètes et développées']];
+    var rows=[['Compréhension',comp,R.q.filter(Boolean).length+' bonne(s) réponse(s) sur '+s.q.length],['Aisance',flu,Math.round(R.wpm)+(isImg?' (rythme de parole)':' mots/minute en lecture')],(isImg?['Description de l\'image',pron,Math.round(R.lec*40)+' mots pour décrire l\'image (objectif : 40)']:['Prononciation',pron,Math.round(R.lec*100)+' % des mots bien reconnus']),['Vocabulaire',voc,nv+' mots différents dans vos réponses'],['Grammaire',gra,'phrases complètes et développées']];
     app.innerHTML='<div class="card" style="text-align:center"><h2>🏁 Votre note indicative</h2><p class="score">'+tot+' / 20</p><p class="muted">'+(tot>=14?'Très bien, continuez comme ça !':tot>=10?'C\'est bien, mais vous pouvez faire mieux : retravaillez les sujets.':'Courage : entraînez-vous sur chaque sujet, puis refaites un oral blanc.')+'</p></div><div class="card"><table>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b><br><span class="muted">'+r[2]+'</span></td><td style="text-align:right;font-weight:800;color:var(--d)">'+r[1]+' / 4</td></tr>'}).join('')+'</table><p class="muted">Note calculée par l\'application, à titre d\'entraînement. L’équipe Winners’ reçoit votre résultat. Pour une note d\'examinateur, réservez un oral blanc au cabinet.</p></div>'+coachCard(tot>=14?'Gardez ce niveau jusqu\'à l\'examen':'Gagnez des points avec l’équipe Winners’',tot>=14?'Un dernier oral blanc en face à face avec l’équipe Winners’ vous met en pleine confiance pour le jour J.':'L\'application vous donne une note indicative. L’équipe Winners’, lui, reprend avec vous chaque point faible, en face à face, jusqu\'à l\'examen.')+'<button class="btn b-a" onclick="blanc(\''+ex+'\')">🎲 Un autre oral blanc</button><button class="btn b-g" onclick="location.hash=\'\'">← Retour</button>';scrollTo(0,0)}
   show();
 }
