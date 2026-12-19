@@ -430,9 +430,10 @@ function lexPrint(L){var R=lexRich(L);if(!R)return '';var FR=isFR();
     R.map(function(c){return '<div style="margin:0 0 10px;break-inside:avoid"><div style="background:#2F3480;color:#fff;border-radius:8px;padding:4px 10px;font-weight:700;font-size:14px">'+esc(c.c)+(c.fr?' <span style="font-weight:400;color:#F2B33D">· '+esc(c.fr)+'</span>':'')+'</div>'+
       c.it.map(function(x){return '<div style="display:flex;gap:10px;padding:4px 2px;border-bottom:1px dashed #ccc;font-size:13px"><b style="flex:0 0 32%">'+esc(x.t)+(x.p?'<br><span style="color:#B83A35;font-weight:400">'+esc(x.p)+'</span>':'')+'</b><span style="flex:0 0 26%">'+esc(x.m)+'</span><span style="flex:1;color:#444"><i>'+esc(x.e||'')+'</i></span></div>'}).join('')+'</div>'}).join('')+'</div></div>'}
 /* 🔊 Mot prononcé au toucher (voix du téléphone) */
-function sayWord(t,lg){try{var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return;
+function sayWord(t,lg){try{var ss=window.speechSynthesis||{cancel:function(){}};
   t=String(t||'').replace(/\([^)]*\)/g,' ').replace(/…|\.\.\./g,' ').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim();if(!t)return;
-  ss.cancel();var u=new SpeechSynthesisUtterance(t),V=ss.getVoices()||[],pre=lg==='fr'?'fr':'en',best=null,sc=-1;
+  if(lg!=='fr'&&window.MOTS_AUDIO&&MOTS_AUDIO[t]){ss.cancel();if(window._mA){_mA.pause()}var a=window._mA=new Audio('/cours/mots/audio/'+MOTS_AUDIO[t]+'.mp3');a.onerror=function(){MOTS_AUDIO[t]=0;sayWord(t,lg)};a.play().catch(function(){});return}
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;ss.cancel();var u=new SpeechSynthesisUtterance(t),V=ss.getVoices()||[],pre=lg==='fr'?'fr':'en',best=null,sc=-1;
   V.forEach(function(v){if((v.lang||'').toLowerCase().replace('_','-').indexOf(pre)!==0)return;var n=v.name+' '+v.lang,k=0;
     if(lg==='en'){if(/en-US/i.test(v.lang))k+=4;else if(/en-GB/i.test(v.lang))k+=1}else if(/fr-FR/i.test(v.lang))k+=2;
     if(/Google|Natural|Neural|Enhanced|Premium|Samantha|Ava|Allison|Aaron|Daniel|Serena|Thomas|Am[ée]lie/i.test(n))k+=3;if(v.localService)k+=1;if(k>sc){sc=k;best=v}});
@@ -1386,5 +1387,6 @@ else if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',loc
 else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}if(ck){login();document.getElementById('code').value='WEC-COACH';check('WEC-COACH')}else login();}
 })();
 </script>
-<script src="/appli/back.js"></script><script>wecNav(['home','lesson','dayWork','examIntro','examRun','examResult','releve','attestation','profil','micro','installPage','pausePage'],'home')</script><script src="/pdfdl.js"></script></body>
+<script src="/appli/back.js"></script><script>wecNav(['home','lesson','dayWork','examIntro','examRun','examResult','releve','attestation','profil','micro','installPage','pausePage'],'home')</script><script src="/cours/mots/audio.js" defer></script>
+<script src="/pdfdl.js"></script></body>
 </html>
