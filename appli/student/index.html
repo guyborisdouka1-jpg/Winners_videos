@@ -662,7 +662,7 @@ function attestation(x){
     d0=P&&P.first?new Date(P.first).toLocaleDateString(E?'en-GB':'fr-FR'):'',fo=(P.profil&&P.profil.formule)||'';
   var html=D.attestation({lang:E?'en':'fr',nom:nom,num:x.attestation,date:x.fait||'',verif:'winnersenglishcenter.com/appli/?verif='+x.attestation,
     intro:E?'The Director of Winners\' English Center, English language training centre in Cocody Riviera Palmeraie (Abidjan), hereby certifies that':'Le Directeur de Winners\' English Center, centre de formation en langue anglaise sis à Cocody Riviera Palmeraie (Abidjan), atteste que',
-    details:[[E?'Programme':'Programme',COURSE.nom],[E?'Level':'Niveau',pa[E?4:3]||''],[E?'Training period':'Période de formation',d0&&x.fait?(E?'From '+d0+' to '+x.fait:'Du '+d0+' au '+x.fait):''],[E?'Learning mode':'Modalité',fo],[E?'Skills assessed':'Compétences évaluées',comp],[E?'Student code':'Code étudiant',ME.code]],
+    details:[[E?'Programme':'Programme',COURSE.nom],[E?'Level':'Niveau',pa[E?4:3]?pa[E?4:3]+(/:/.test(pa[E?4:3])?', etc.':''):''],[E?'Training period':'Période de formation',d0&&x.fait?(E?'From '+d0+' to '+x.fait:'Du '+d0+' au '+x.fait):''],[E?'Learning mode':'Modalité',fo],[E?'Skills assessed':'Compétences évaluées',comp],[E?'Student code':'Code étudiant',ME.code]],
     corps:(E?'has regularly attended the training and successfully passed the final exam of the programme':'a suivi avec assiduité la formation et réussi l\'examen final du programme')+'<br><b class="pr">'+esc(COURSE.nom)+'</b>',
     chips:[[E?'Mark':'Note',fmtN(x.note)+' / 20'],[E?'Grade':'Mention',x.mention||'']],
     apercu:x.attestation==='APERÇU-COACH'?'APERÇU / TEST : attestation fictive (mode coach)':''});
