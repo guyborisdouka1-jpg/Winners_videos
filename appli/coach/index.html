@@ -90,7 +90,7 @@ function login(msg){
   APP.innerHTML='<div class="card"><h2>🔒 Espace Coach</h2><p class="muted">Réservé aux coachs de Winners\' English Center. Entrez votre code secret.</p>'+(msg?'<p style="color:var(--p);font-weight:700">'+esc(msg)+'</p>':'')+'<form id="f"><input id="k" type="password" placeholder="Code secret" autocomplete="current-password"><button class="btn b-d">Entrer</button></form></div>';
   document.getElementById('f').onsubmit=function(e){e.preventDefault();KEY=document.getElementById('k').value.trim();load(true)};
 }
-function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;AVIS=null;PREV=null;
+function load(first){CLUB=null;PARS=null;ECO=null;CODES=null;AVIS=null;PREV=null;COH=null;
   if(C.suiviURL&&KEY&&ROLE!=='adjoint')setTimeout(function(){if(!PREV)api('action=prevliste',function(d){if(d&&d.ok&&!PREV){PREV=d.liste||[];if(DATA)render()}})},1500);
   if(!C.suiviURL){APP.innerHTML='<div class="card">Le suivi n\'est pas encore branché.</div>';return}
   if(!DATA)APP.innerHTML='<div class="card empty">⏳ Chargement de vos étudiants…</div>';
@@ -130,14 +130,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   else{e.preventDefault();try{navigator.clipboard.writeText(t).catch(function(){})}catch(x){}var dl=document.createElement('a');dl.href=PH;dl.download='winners.jpg';document.body.appendChild(dl);dl.click();dl.remove();
     alert('Cet appareil ne peut pas joindre la photo automatiquement (faites-le depuis votre téléphone).\nLa photo vient d\'être téléchargée et le texte copié : la discussion WhatsApp va s\'ouvrir, ajoutez-y la photo puis collez le texte.');window.open(a.href,'_blank')}},true);
 function render(){setTimeout(photoWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['pre','🔔 À prévenir',PREV?(pvNew()||''):''],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['avi','⭐ Avis',AVIS?AVIS.filter(function(x){return x.statut==='en attente'}).length||'':''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['prg','📣 Programmes',''],['rep','📒 Mes contacts',''],['plus','➕ Coach + (corrections, présences, paiements…)',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['coh','🎓 Inscriptions cohorte',COH?COH.filter(function(x){return !x.archive&&cohSt(x)==='à contacter'}).length||'':''],['pre','🔔 À prévenir',PREV?(pvNew()||''):''],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['avi','⭐ Avis',AVIS?AVIS.filter(function(x){return x.statut==='en attente'}).length||'':''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['prg','📣 Programmes',''],['rep','📒 Mes contacts',''],['plus','➕ Coach + (corrections, présences, paiements…)',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
   if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'||t[0]==='eco'||t[0]==='cod'});if(['etu','exa','eco','cod'].indexOf(TAB)<0)TAB='etu'}
   var h=photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){if(b.dataset.t==='plus'){location.href='/appli/coach/plus/';return}TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,prg:paneProg,club:paneClub,eco:paneEcole,cod:paneCodes,avi:paneAvis,pre:paneVenir,par:paneParents,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,prg:paneProg,club:paneClub,eco:paneEcole,cod:paneCodes,avi:paneAvis,pre:paneVenir,coh:paneCoh,par:paneParents,adj:paneAdj})[TAB](P);
 }
 
 
@@ -520,6 +520,30 @@ function paneExa(P){
 
 /* ---------- 📇 Contacts et liste de diffusion ---------- */
 function vcf(L){return L.filter(function(s){return wa(s.tel)}).map(function(s){return 'BEGIN:VCARD\r\nVERSION:3.0\r\nFN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC\r\nN:'+String(s.nom).replace(/[\r\n;]/g,' ')+' – WEC;;;;\r\nTEL;TYPE=CELL:+'+wa(s.tel)+'\r\n'+(s.email?'EMAIL:'+s.email+'\r\n':'')+'NOTE:Winners\' English Center · '+String(s.cours||'').replace(/[\r\n]/g,' ')+'\r\nEND:VCARD'}).join('\r\n')}
+
+/* ---------- 🎓 Inscriptions cohorte (formulaire de la page /cohorte/) ---------- */
+var COH=null,COHSUB='act',COHST=['à contacter','contacté','inscrit','pas intéressé'],COHIC={'à contacter':'📩','contacté':'📞','inscrit':'🎓','pas intéressé':'🚫'};
+function cohSt(x){return COHST.indexOf(x.statut)>=0?x.statut:'à contacter'}
+function cohMsg(x){var p=String(x.nom||'').trim().split(/\s+/)[0]||'';return 'Bonjour '+p+' 😊\n\nC\'est l’équipe Winners’. Merci pour votre inscription à la cohorte du *lundi 11 janvier 2027* ('+(x.programme||'')+') ! 🎉\n\nJe vous contacte pour confirmer votre place et votre groupe. Avez-vous un moment pour en parler ?\n\nÀ très vite !\nL’équipe Winners’'}
+function paneCoh(P){
+  if(!COH){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement…</p></div>';api('action=cohliste',function(d){if(d&&d.ok){COH=d.liste||[];render()}else P.innerHTML='<div class="card"><h2>🎓 Inscriptions cohorte</h2><p class="muted">Cette rubrique s\'active dès la mise à jour du serveur (à faire avec votre PC). Les inscriptions faites sur la page de la cohorte y arriveront automatiquement. En attendant, chaque inscription vous arrive aussi par email.</p><a class="btn b-g" href="/cohorte/" target="_blank" rel="noopener">👀 Voir la page d\'inscription</a></div>'});return}
+  var act=COH.filter(function(x){return !x.archive}),arch=COH.filter(function(x){return x.archive}),cnt={};COHST.forEach(function(s){cnt[s]=act.filter(function(x){return cohSt(x)===s}).length});
+  var subs=[['act','📋 Tous',act.length]].concat(COHST.map(function(s){return [s,COHIC[s]+' '+s.charAt(0).toUpperCase()+s.slice(1),cnt[s]]})).concat([['arch','🗄️ Retirés',arch.length]]);
+  var h='<div class="card"><h2>🎓 Inscriptions cohorte</h2><p class="muted">Les personnes inscrites sur la page de la cohorte du 11 janvier 2027 (et depuis le résultat du test). Changez le statut après chaque échange ; « Retirer » range la personne dans « Retirés » sans rien effacer.</p>'+
+    '<p>📩 À contacter : <b>'+cnt['à contacter']+'</b> · 📞 Contactés : <b>'+cnt['contacté']+'</b> · 🎓 Inscrits : <b>'+cnt['inscrit']+'</b> · 🚫 Pas intéressés : <b>'+cnt['pas intéressé']+'</b></p><a class="btn b-g" href="/cohorte/" target="_blank" rel="noopener">👀 Voir la page d\'inscription</a></div>'+
+    '<div class="row" style="flex-wrap:wrap;gap:6px;margin:0 2px 10px">'+subs.map(function(s){return '<button class="btn '+(COHSUB===s[0]?'b-d':'tel')+' cht" data-s="'+s[0]+'" style="width:auto;padding:8px 12px">'+s[1]+' ('+s[2]+')</button>'}).join('')+'</div>';
+  var L=COHSUB==='arch'?arch:COHSUB==='act'?act:act.filter(function(x){return cohSt(x)===COHSUB});
+  L=L.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+  h+=L.length?L.map(function(x){var t=wa(x.tel);return '<div class="card"><b>'+esc(x.nom)+'</b> <span class="muted">· '+esc(String(x.date||'').slice(0,10))+'</span>'+
+    '<p class="muted" style="margin:4px 0">🎯 <b>'+esc(x.programme||'')+'</b>'+(x.formule?' · 📍 '+esc(x.formule):'')+'<br>📱 '+esc(x.tel||'')+(x.email?' · ✉️ '+esc(x.email):'')+(x.score?'<br>📝 Test : '+esc(x.score)+' '+esc(x.niveau||''):'')+(x.source?'<br><i>'+esc(x.source)+'</i>':'')+'</p>'+
+    '<div class="row" style="flex-wrap:wrap">'+(t?'<a class="btn tel" href="tel:+'+t+'">📞 Appeler</a><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(x.tel,cohMsg(x))+'">💬 WhatsApp</a>':'')+(x.email?'<a class="btn tel" href="mailto:'+encodeURIComponent(x.email)+'?subject='+encodeURIComponent('Votre inscription à la cohorte du 11 janvier · Winners\' English Center')+'&body='+encodeURIComponent(cohMsg(x).replace(/\*/g,''))+'">✉️ Email</a>':'')+'</div>'+
+    (x.archive?'<button class="btn b-g chb" data-r="'+x.r+'" data-a="0">↩️ Remettre dans la liste</button>':'<label class="lb">Statut</label><select class="chs" data-r="'+x.r+'">'+COHST.map(function(s){return '<option value="'+s+'"'+(cohSt(x)===s?' selected':'')+'>'+COHIC[s]+' '+s+'</option>'}).join('')+'</select><button class="btn b-g chb" data-r="'+x.r+'" data-a="1" style="margin-top:8px">🗄️ Retirer</button>')+'</div>'}).join(''):'<div class="card"><p class="muted">Personne ici pour l\'instant.</p></div>';
+  P.innerHTML=h;
+  P.querySelectorAll('.cht').forEach(function(b){b.onclick=function(){COHSUB=b.dataset.s;render()}});
+  function get(r){return COH.filter(function(x){return String(x.r)===String(r)})[0]}
+  P.querySelectorAll('.chs').forEach(function(sl){sl.onchange=function(){var x=get(sl.dataset.r),old=cohSt(x);sl.disabled=true;api('action=cohstatut&r='+x.r+'&s='+encodeURIComponent(sl.value),function(d){sl.disabled=false;if(d&&d.ok){x.statut=sl.value;render()}else{sl.value=old;alert('Échec de l\'enregistrement. Réessayez.')}})}});
+  P.querySelectorAll('.chb').forEach(function(b){b.onclick=function(){var x=get(b.dataset.r),a=b.dataset.a==='1';if(a&&!confirm('Retirer '+x.nom+' de la liste ? (La personne est rangée dans « Retirés », rien n\'est effacé.)'))return;b.disabled=true;api('action=cohretire&r='+x.r+'&a='+(a?1:0),function(d){b.disabled=false;if(d&&d.ok){x.archive=a;render()}else alert('Échec de l\'enregistrement. Réessayez.')})}});
+}
 /* ---------- 🔔 À prévenir (demandes « Je veux être prévenu(e) ») ---------- */
 var PREV=null,PVSUB='new';
 var COHORTES={gen:'lundi 11 janvier 2027',pro:'lundi 11 janvier 2027'};

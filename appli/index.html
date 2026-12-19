@@ -282,6 +282,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:8px 0 16px}
       <p id="advice" style="text-align:center"></p>
       <div id="clubTest" class="okmsg hidden" style="margin-top:10px;text-align:center"></div>
     </div>
+    <div id="testCoh"></div>
     <div id="testProg"></div>
     <a class="btn b-wa" id="waTest" target="_blank" rel="noopener">📲 Envoyer mon résultat à l’équipe Winners’</a>
     <p class="muted" style="text-align:center">WhatsApp s'ouvre avec votre résultat déjà écrit : appuyez simplement sur <b>Envoyer</b>.</p>
@@ -806,12 +807,13 @@ function appliquerCouleurs(){
 }
 appliquerCouleurs();
 
+function cohBtns(){return '<a class="btn b-a" href="/cohorte/#inscription" style="display:block;text-align:center;text-decoration:none">✍️ Je m\'inscris</a><button class="btn b-ghost" style="background:#fff;color:#2F3480" onclick="go(\'test\')">📝 Faire le test gratuit</button>'}
 function carteProg(compteur){
   if(!P||!OUVERT){
     const enc=PM.phase==='encours';
-    return '<div class="card promo"><h2 style="margin-bottom:4px">'+(enc?(P.emoji||'🎓')+' '+esc(P.nom)+' : en cours':'🚀 Cohorte 2027 : inscriptions bientôt')+'</h2>'+
-      '<p>'+(enc?'Les inscriptions sont closes pour ce programme.':'<b>Anglais général</b> et <b>anglais business</b>, en petit groupe à Cocody ou en ligne. Les places sont limitées.')+' Laissez votre numéro : vous serez <b>prévenu(e) en premier</b> de la prochaine session.</p>'+
-      '<button class="btn b-a" onclick="go(\'promo\')">Me prévenir de la prochaine session →</button></div>';
+    return '<div class="card promo"><h2 style="margin-bottom:4px">'+(enc?(P.emoji||'🎓')+' '+esc(P.nom)+' : en cours':'🚀 Cohorte du 11 janvier 2027 : inscriptions ouvertes')+'</h2>'+
+      '<p>'+(enc?'Les inscriptions sont closes pour ce programme. La prochaine cohorte (<b>anglais général</b> et <b>anglais business</b>) démarre le <b>lundi 11 janvier 2027</b>.':'<b>Anglais général</b> et <b>anglais business</b>, en petit groupe à Cocody ou en ligne. Début le <b>lundi 11 janvier 2027</b>. Les places sont limitées.')+'</p>'+
+      cohBtns()+'</div>';
   }
   return '<div class="card promo"><h2 style="margin-bottom:4px">'+(P.emoji||'')+' '+esc(P.nom)+'</h2>'+
     (P.duree?'<div class="price" style="font-size:20px">📅 '+esc(P.duree)+'</div>':'')+
@@ -820,8 +822,8 @@ function carteProg(compteur){
     (compteur?'<button class="btn b-a" onclick="go(\'promo\')">Voir le programme et m\'inscrire →</button>':'')+'</div>';
 }
 function rendreProgramme(){
-  $('homeProg').innerHTML=(P&&OUVERT)?((P.visuel?'<img class="visuel" src="'+P.visuel+'" alt="'+esc(P.nom)+'" onclick="go(\'promo\')" style="cursor:pointer">':'')+carteProg(true)):'<button class="card" onclick="go(\'promo\')" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,#2F3480,#1B1C33);border:0;padding:10px"><img src="pub/cohorte_2027_visuel.jpg" alt="Cohorte 2027" style="width:92px;height:92px;object-fit:cover;object-position:50% 70%;border-radius:12px;flex:none"><span style="flex:1"><b style="display:block;color:#F2B33D;font-size:16px">🚀 Cohorte 2027 : début le 11 janvier</b><span style="font-size:13.5px;opacity:.92">Anglais général et anglais business. Places limitées.</span><span style="display:inline-block;margin-top:6px;font-size:13px;font-weight:700;background:#F2B33D;color:#1B1C33;border-radius:999px;padding:5px 10px">Me prévenir →</span></span></button>';
-  $('testProg').innerHTML=carteProg(false);
+  $('homeProg').innerHTML=(P&&OUVERT)?((P.visuel?'<img class="visuel" src="'+P.visuel+'" alt="'+esc(P.nom)+'" onclick="go(\'promo\')" style="cursor:pointer">':'')+carteProg(true)):'<div class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:#fff;background:linear-gradient(135deg,#2F3480,#1B1C33);border:0;padding:10px"><img src="pub/cohorte_2027_visuel.jpg" alt="Cohorte 2027" onclick="location.href=\'/cohorte/\'" style="cursor:pointer;width:92px;height:92px;object-fit:cover;object-position:50% 70%;border-radius:12px;flex:none"><span style="flex:1;min-width:150px"><b style="display:block;color:#F2B33D;font-size:16px">🚀 Cohorte 2027 : début le 11 janvier</b><span style="font-size:13.5px;opacity:.92">Anglais général et anglais business. Places limitées.</span></span><span style="display:flex;gap:8px;width:100%"><a href="/cohorte/#inscription" style="flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:800;background:#F2B33D;color:#1B1C33;border-radius:999px;padding:9px 10px">✍️ Je m\'inscris</a><button onclick="go(\'test\')" style="flex:1;font:inherit;font-size:14px;font-weight:800;background:#fff;color:#2F3480;border:0;border-radius:999px;padding:9px 10px;cursor:pointer">📝 Faire le test gratuit</button></span></div>';
+  $('testProg').innerHTML=(P&&OUVERT)?carteProg(false):'';
   let h='';
   if(P&&OUVERT){
     h+=(P.visuel?'<img class="visuel" src="'+P.visuel+'" alt="">':'')+'<div class="card promo"><h2>'+(P.emoji||'')+' '+esc(P.nom)+'</h2>'+(P.duree?'<div class="price" style="font-size:20px">📅 '+esc(P.duree)+'</div>':'')+'<p>'+esc(P.accroche||'')+'</p></div>';
@@ -834,9 +836,10 @@ function rendreProgramme(){
     $('pMontant').innerHTML=opts.map(o=>'<option>'+o+'</option>').join('');
   }else{
     if(!P)h+='<img class="visuel" src="pub/cohorte_2027_visuel.jpg" alt="Cohorte 2027 : anglais général et anglais business">';
-    h+=carteProg(false).replace(/<button[\s\S]*?<\/button>/,'');
-    $('formTitre').textContent='🔔 Préviens-moi de la prochaine session';
+    h+=carteProg(false);
+    $('formTitre').textContent='🔔 Être prévenu(e) de la prochaine session';
     $('inscrire').textContent='📲 M\'inscrire sur la liste d\'attente';
+    $('formCard').classList.add('hidden');
     $('payCard').classList.add('hidden');
   }
   $('promoProg').innerHTML=h;
@@ -907,9 +910,16 @@ function finish(){
   $('t2').classList.add('hidden');$('t3').classList.remove('hidden');
   $('score').textContent=s+' / 20';$('level').textContent='Niveau : '+lvl;$('advice').textContent=adv;
   store('wec_level',lvl);store('wec_niv',niv);
+  const prg=s<=10?'general':'business',PNM={general:'Anglais général',business:'Anglais business'},
+    pwhy=prg==='general'?"Avec ce score, l'anglais général vous fera gagner les bases solides et la confiance pour parler au quotidien.":"Avec ce score, vous avez les bases : l'anglais business vous fera parler en réunion, écrire des emails et réussir vos entretiens.";
+  try{localStorage.setItem('wec_test_info',JSON.stringify({score:s,niveau:lvl,prog:prg,nom:$('nom').value.trim(),tel:$('tel').value.trim(),email:$('temail').value.trim(),date:new Date().toISOString().slice(0,10)}))}catch(e){}
+  $('testCoh').innerHTML='<div class="card" style="border:2px solid #F2B33D"><div class="muted" style="text-align:center">🎯 Le programme conseillé pour vous</div><h2 style="text-align:center;margin:4px 0 6px">'+(prg==='general'?'🗣️ ':'💼 ')+PNM[prg]+'</h2><p style="text-align:center;margin:0 0 10px">'+pwhy+'</p></div>'+
+    '<div class="card" style="background:linear-gradient(135deg,#2F3480,#1B1C33);color:#fff;border:0"><img src="pub/cohorte_2027_visuel.jpg" alt="Cohorte du 11 janvier 2027" style="width:100%;border-radius:12px;display:block;margin-bottom:10px"><b style="display:block;color:#F2B33D;font-size:18px">🚀 Cohorte du 11 janvier</b><p style="margin:6px 0 0">Le programme <b>'+PNM[prg]+'</b> démarre le <b>lundi 11 janvier 2027</b>, pour 3 mois, en petit groupe au cabinet à Cocody Riviera Palmeraie ou en ligne. Les places sont limitées.</p>'+
+    '<a class="btn b-a" href="/cohorte/?p='+prg+'&src=test#inscription" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Voir le programme et m\'inscrire →</a></div>';
+  if(window.CENTRE&&CENTRE.suiviURL&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('temail').value.trim()))try{fetch(CENTRE.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'testmail',nom:$('nom').value.trim(),email:$('temail').value.trim(),tel:$('tel').value.trim(),score:s,niveau:lvl,prog:prg})})}catch(e){}
   let m="Bonjour l’équipe Winners’ 👋\nJ'ai fait le test de niveau sur l'application.\n\n👤 Nom : "+$('nom').value.trim()+"\n📱 WhatsApp : "+$('tel').value.trim()+"\n📊 Score : "+s+"/20 – "+lvl+"\n📍 Cours : "+$('mode').value;
   if(parrain())m+="\n👫 Parrainé(e) par : "+parrain();
-  m+=(P&&OUVERT)?"\n\nJe veux m'inscrire à la "+P.nom+" "+(P.emoji||""):"\n\nJe veux être prévenu(e) de la prochaine session.";
+  m+=(P&&OUVERT)?"\n\nJe veux m'inscrire à la "+P.nom+" "+(P.emoji||""):"\n\nJe veux m'inscrire à la cohorte du 11 janvier ("+(s<=10?'Anglais général':'Anglais business')+").";
   $('waTest').href=wa(m);
   clubJoin({nom:$('nom').value.trim(),tel:$('tel').value.trim(),email:$('temail').value.trim(),niveau:lvl,objectif:'',commune:'',source:'test rapide ('+s+'/20)'+(((location.search.match(/[?&]src=([a-z0-9_-]+)/)||[])[1])?' | '+(location.search.match(/[?&]src=([a-z0-9_-]+)/)||[])[1]:'')},function(r){const b=$('clubTest');if(b&&r&&r.ok){b.innerHTML='🎉 <b>Vous faites maintenant partie du Winners\' English Club.</b> Vérifiez votre boîte mail : votre première leçon gratuite vous attend'+(r.cadeau?', avec votre cadeau de bienvenue':'')+'.'+(r.wa?'<a class="btn b-wa" href="'+esc(r.wa)+'" target="_blank" rel="noopener">💬 Rejoindre le groupe WhatsApp du club</a>':'');b.classList.remove('hidden')}});
   window.scrollTo({top:0});
