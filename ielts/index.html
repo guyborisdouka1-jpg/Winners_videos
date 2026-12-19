@@ -417,7 +417,7 @@ function attPDF(d,s){const W=2339,H=1654,c=document.createElement("canvas");c.wi
   const no="N° WIP-"+(s.code.split("-").pop())+"-"+d.to.replace(/-/g,"");
   x.textAlign="left";x.font="30px "+F;x.fillStyle="#222";x.fillText("Fait à Abidjan, le "+fr(d.to),250,1340);x.font="26px "+F;x.fillStyle="#666";x.fillText(no,250,1390);
   x.textAlign="center";x.strokeStyle=NV;x.lineWidth=2;x.beginPath();x.moveTo(W-830,1330);x.lineTo(W-250,1330);x.stroke();
-  x.font="30px "+F;x.fillStyle="#222";x.fillText("Coach Winner — Guy Boris Douka",W-540,1380);x.fillText("Winners' English Center",W-540,1424);
+  x.font="30px "+F;x.fillStyle="#222";x.fillText("L’équipe Winners’ — Guy Boris Douka",W-540,1380);x.fillText("Winners' English Center",W-540,1424);
   ct("Attestation de préparation délivrée par Winners' English Center. Elle ne remplace pas le résultat officiel de l'IELTS. · winnersenglishcenter.com",1500,"italic 24px "+F,"#777");
   const bin=atob(c.toDataURL("image/jpeg",0.92).split(",")[1]);const PW=841.89,PH=595.28;let o="%PDF-1.4\n";const off=[];
   const obj=(n,t)=>{off[n]=o.length;o+=n+" 0 obj\n"+t+"\nendobj\n"};

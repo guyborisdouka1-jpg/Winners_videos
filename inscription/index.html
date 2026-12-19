@@ -45,7 +45,7 @@ ul.pay{padding-left:18px;margin:8px 0}
 <main id="app">
   <span class="tag" id="tag">📝 Inscription</span>
   <h1>Je m'inscris</h1>
-  <p class="muted">Remplissez ce formulaire en 2 minutes : Coach Winner vous contacte sur WhatsApp pour confirmer votre inscription et votre groupe.</p>
+  <p class="muted">Remplissez ce formulaire en 2 minutes : L’équipe Winners’ vous contacte sur WhatsApp pour confirmer votre inscription et votre groupe.</p>
   <form class="card" id="f" novalidate>
     <h2>👤 Vos coordonnées</h2>
     <label class="f">Les cours sont pour</label>
@@ -88,7 +88,7 @@ ul.pay{padding-left:18px;margin:8px 0}
       <option value="Je ne connais pas mon niveau">Je ne connais pas mon niveau</option>
     </select>
     <div class="err" id="e-pg">Choisissez un programme.</div>
-    <div class="note hidden" id="nt">Pas de souci ! Faites notre <a href="../site/test-niveau-anglais-gratuit/" target="_blank" rel="noopener"><b>test de niveau gratuit</b></a> (10 minutes), ou envoyez simplement le formulaire : Coach Winner vous fera passer le test.</div>
+    <div class="note hidden" id="nt">Pas de souci ! Faites notre <a href="../site/test-niveau-anglais-gratuit/" target="_blank" rel="noopener"><b>test de niveau gratuit</b></a> (10 minutes), ou envoyez simplement le formulaire : L’équipe Winners’ vous fera passer le test.</div>
     <label class="f">Le type de cours</label>
     <div class="opts" id="fo">
       <label><input type="radio" name="fo" value="Cabinet en groupe"> Au cabinet, en groupe</label>
@@ -160,7 +160,7 @@ $('f').addEventListener('submit',function(e){
   var pren=(E?pn:nom).split(' ')[0];
   var done=function(){
     $('app').innerHTML='<span class="tag">✅ Inscription envoyée</span><h1>Merci '+esc(pren)+' !</h1>'+
-    '<p>Coach Winner a bien reçu votre demande. Il vous contacte sur WhatsApp pour confirmer '+(E?'l\'inscription de votre enfant, son groupe et ses horaires':'votre inscription, votre groupe et vos horaires')+'.</p>'+
+    '<p>L’équipe Winners’ a bien reçu votre demande. Il vous contacte sur WhatsApp pour confirmer '+(E?'l\'inscription de votre enfant, son groupe et ses horaires':'votre inscription, votre groupe et vos horaires')+'.</p>'+
     '<div class="card"><b>📝 En attendant : votre test de niveau</b><p class="muted">10 minutes, gratuit, pour savoir par où commencer.</p><a class="btn btn-red" href="../site/test-niveau-anglais-gratuit/">Faire mon test de niveau gratuit</a></div>'+
     '<div class="card"><b>📱 Votre future application</b><p class="muted">Après votre inscription, vous recevez votre code personnel : vos leçons, vos audios et vos exercices corrigés seront dans l\'application Winners.</p><a class="btn btn-ghost" href="../appli/">Découvrir l\'application</a></div>'+
     (P&&P.paiementTexte?'<div class="card"><b>💳 Pour réserver votre place</b><p class="price">'+esc(P.paiementTexte)+'.</p><ul class="pay">'+PAY.map(function(o){return '<li>'+esc(o.op)+' : <b>'+esc(o.num)+'</b></li>';}).join('')+'</ul></div>':'')+

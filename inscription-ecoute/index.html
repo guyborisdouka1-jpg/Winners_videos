@@ -40,7 +40,7 @@ ul.pay{padding-left:18px;margin:8px 0}
 <main id="app">
   <span class="tag">🎧 30 jours d'écoute · Acte 3</span>
   <h1>Je réserve ma place</h1>
-  <p class="muted">🎧 Ton casque d'écoute est inclus ! Pratique chaque jour avec des audios, des PDF et des exercices, puis des rencontres chaque week-end au cabinet (ou en ligne). Départ le 1er décembre. Remplis ce formulaire : Coach Winner te contacte sur WhatsApp.</p>
+  <p class="muted">🎧 Ton casque d'écoute est inclus ! Pratique chaque jour avec des audios, des PDF et des exercices, puis des rencontres chaque week-end au cabinet (ou en ligne). Départ le 1er décembre. Remplis ce formulaire : L’équipe Winners’ te contacte sur WhatsApp.</p>
   <form class="card" id="f" novalidate>
     <label class="f" for="nm">Votre nom et prénom</label>
     <input type="text" id="nm" autocomplete="name" placeholder="Ex. : Emma Smith">
@@ -93,7 +93,7 @@ $('f').addEventListener('submit',function(e){
   if(!ok) return;
   $('go').disabled=true; $('go').textContent='Envoi…';
   var pren=nom.split(' ')[0];
-  var msg="Bonjour "+pren+" 👋, ici Coach Winner de Winners' English Center.\nMerci pour ta réservation au challenge 30 jours d'écoute anglophone – Acte 3 🎧 (niveau "+mode+", "+lieu+").\n\nDépart le 1er décembre. Ton casque d'écoute est inclus, à récupérer au cabinet (Cocody Riviera Palmeraie).\n\nPour confirmer ta place : réservation de 5 000 F\n📲 Wave / Mobile Money : "+PAY.join(' · ')+"\nEnvoie-moi la capture du paiement ici et je t'ajoute au groupe du challenge.\n\nÀ très vite !\nCoach Winner";
+  var msg="Bonjour "+pren+" 👋, ici l’équipe Winners’ de Winners' English Center.\nMerci pour ta réservation au challenge 30 jours d'écoute anglophone – Acte 3 🎧 (niveau "+mode+", "+lieu+").\n\nDépart le 1er décembre. Ton casque d'écoute est inclus, à récupérer au cabinet (Cocody Riviera Palmeraie).\n\nPour confirmer ta place : réservation de 5 000 F\n📲 Wave / Mobile Money : "+PAY.join(' · ')+"\nEnvoie-moi la capture du paiement ici et je t'ajoute au groupe du challenge.\n\nÀ très vite !\nL’équipe Winners’";
   var telI=td.length===10?'225'+td:td.replace(/^00/,'');
   var body={_subject:'🎧 Réservation 30 jours d\'écoute : '+nom+' ('+mode+', '+lieu+')',_template:'table',_captcha:'false','Nom':nom,'Téléphone':tel,'Email':email||'(non donné)','Niveau':mode,'Lieu':lieu,'1 clic : message WhatsApp prêt':'https://wa.me/'+telI+'?text='+encodeURIComponent(msg)};
   if(email) body._replyto=email;
@@ -104,7 +104,7 @@ $('f').addEventListener('submit',function(e){
   
   var done=function(){
     $('app').innerHTML='<span class="tag">✅ Réservation envoyée</span><h1>Merci '+esc(pren)+' !</h1>'+
-    '<p>Coach Winner t\'écrit sur WhatsApp pour confirmer ta place et t\'ajouter au groupe du challenge.</p>'+
+    '<p>L’équipe Winners’ t\'écrit sur WhatsApp pour confirmer ta place et t\'ajouter au groupe du challenge.</p>'+
     '<div class="card"><b>✅ Pour confirmer ta place</b><p class="price">Ta place est confirmée après le paiement de la réservation de 5 000 F.</p>'+
     '<ul class="pay">'+PAY.map(function(n){return '<li>Wave / Mobile Money : <b>'+esc(n)+'</b></li>';}).join('')+'</ul>'+
     '<p class="muted">📍 Tu peux aussi passer au cabinet (Cocody Riviera Palmeraie) pour réserver et récupérer ton casque.</p></div>'+

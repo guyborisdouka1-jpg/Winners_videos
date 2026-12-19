@@ -41,7 +41,7 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);bor
     <label for="prog">Le programme suivi</label>
     <select id="prog"><option value="">Choisissez…</option><option>English From Zero</option><option>Anglais A1-A2</option><option>Anglais B1-B2</option><option>Anglais C1-C2</option><option>Professional English</option><option>English for Job Interviews</option><option>English for Visa Interviews</option><option>Anglais Concours ENA</option><option>Oral d'anglais BEPC & BAC</option><option>Anglais du primaire</option><option>Anglais collège et lycée</option><option>English for Preschoolers</option><option>Anglais Noël</option><option>Speaking Weekend</option><option>Cours à domicile</option><option>Traduction</option><option>Autre</option></select>
     <label for="txt">Votre avis</label><textarea id="txt" rows="5" placeholder="Ce que vous avez aimé, ce que vous avez appris, ce que l'anglais vous a apporté…"></textarea>
-    <label for="ct">Votre WhatsApp ou email <span class="muted" style="font-weight:400">(facultatif, il ne sera pas publié)</span></label><input id="ct" placeholder="Pour que Coach Winner puisse vous remercier">
+    <label for="ct">Votre WhatsApp ou email <span class="muted" style="font-weight:400">(facultatif, il ne sera pas publié)</span></label><input id="ct" placeholder="Pour que l’équipe Winners’ puisse vous remercier">
     <label class="chk"><input type="checkbox" id="acc" checked> <span>J'accepte que mon avis soit publié sur le site et l'application de Winners' English Center, avec mon prénom et l'initiale de mon nom.</span></label>
     <div class="err" id="err" hidden></div>
     <button class="btn" id="go">Envoyer mon avis</button>
@@ -72,7 +72,7 @@ $('go').onclick=function(){var nom=$('nom').value.trim(),t=$('txt').value.trim()
   if(t.length<10){e.textContent='Écrivez votre avis (au moins une phrase).';e.hidden=false;return}
   e.hidden=true;var b=this;b.disabled=true;b.textContent='Envoi…';
   fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'avis',nom:nom,programme:$('prog').value,note:N,texte:t,contact:$('ct').value.trim(),accord:$('acc').checked})})
-  .then(function(r){return r.json()}).then(function(d){if(d&&d.ok){$('formCard').innerHTML='<h2>🙏 Merci '+esc(nom.split(' ')[0])+' !</h2><p class="ok">Votre avis a bien été envoyé à Coach Winner.</p><p class="muted">'+($('acc').checked?'Il apparaîtra sur le site après sa relecture.':'Il restera privé, comme vous l\'avez choisi.')+'</p>'}else{b.disabled=false;b.textContent='Envoyer mon avis';e.textContent='L\'envoi n\'a pas marché. Réessayez.';e.hidden=false}})
+  .then(function(r){return r.json()}).then(function(d){if(d&&d.ok){$('formCard').innerHTML='<h2>🙏 Merci '+esc(nom.split(' ')[0])+' !</h2><p class="ok">Votre avis a bien été envoyé à l’équipe Winners’.</p><p class="muted">'+($('acc').checked?'Il apparaîtra sur le site après sa relecture.':'Il restera privé, comme vous l\'avez choisi.')+'</p>'}else{b.disabled=false;b.textContent='Envoyer mon avis';e.textContent='L\'envoi n\'a pas marché. Réessayez.';e.hidden=false}})
   .catch(function(){b.disabled=false;b.textContent='Envoyer mon avis';e.textContent='Pas de connexion. Réessayez dans un instant.';e.hidden=false})};
 })();
 </script>

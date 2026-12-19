@@ -42,7 +42,7 @@ m1: {
       { q: "He ___ got a car.", o: ["have", "has", "is"], a: "has", k: "le verbe TO HAVE" },
       { q: "Écrivez la forme négative : « I am tired. » → I ___ tired.", t: 1, a: ["am not", "'m not"], k: "la négation de TO BE" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute en anglais, comme à l'oral avec Coach Winner. Parlez au moins 20 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute en anglais, comme à l'oral avec l’équipe Winners’. Parlez au moins 20 secondes par question.", items: [
       { q: "Say hello and introduce yourself: your name, your age, where you are from.", fr: "Dites bonjour et présentez-vous : votre nom, votre âge, d'où vous venez.", kw: [["hello", "hi", "good morning", "good afternoon", "good evening"], ["my name", "i am", "i'm"], ["years old"], ["from", "live"]], min: 20 },
       { q: "Talk about your family: who is in your family?", fr: "Parlez de votre famille : qui la compose ?", kw: [["mother", "father", "brother", "sister", "wife", "husband", "children", "son", "daughter"], ["have got", "has got", "have", "has"], ["is", "are"], ["my", "his", "her"]], min: 20 },
       { q: "Describe something you have: your phone, your car or your house (colour, size).", fr: "Décrivez quelque chose que vous avez : votre téléphone, votre voiture ou votre maison (couleur, taille).", kw: [["have got", "have", "has"], ["black", "white", "red", "blue", "green", "grey", "yellow", "brown"], ["big", "small", "new", "old", "beautiful"], ["it is", "it's", "my"]], min: 20 }
@@ -90,7 +90,7 @@ m2: {
       { q: "Écrivez le verbe au passé : « I play » → yesterday, I ___.", t: 1, a: ["played"], k: "le passé en -ED" },
       { q: "My car is ___ than your car. (petit)", o: ["smaller", "more small", "smallest"], a: "smaller", k: "le comparatif" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute en anglais, comme à l'oral avec Coach Winner. Parlez au moins 20 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute en anglais, comme à l'oral avec l’équipe Winners’. Parlez au moins 20 secondes par question.", items: [
       { q: "Describe your day: what time do you get up, and what do you do?", fr: "Décrivez votre journée : à quelle heure vous levez-vous, et que faites-vous ?", kw: [["get up", "wake up"], ["o'clock", "half past", "at"], ["work", "school", "breakfast", "lunch"], ["i go", "i have", "i eat", "i work"]], min: 20 },
       { q: "What did you do yesterday?", fr: "Qu'avez-vous fait hier ?", kw: [["yesterday"], ["was", "were"], ["went", "worked", "played", "watched", "visited", "ate", "cooked"], ["i", "with"]], min: 20 },
       { q: "What are you going to do next weekend?", fr: "Qu'allez-vous faire le week-end prochain ?", kw: [["going to", "will"], ["weekend", "saturday", "sunday"], ["visit", "go", "watch", "play", "rest", "see"], ["with", "my"]], min: 20 }
@@ -153,7 +153,7 @@ final: {
       { q: "Can you ___ me, please? (aider)", o: ["help", "helps", "helping"], a: "help", k: "CAN" },
       { q: "She ___ like coffee. (négation)", o: ["doesn't", "don't", "isn't"], a: "doesn't", k: "la négation avec DO / DOES" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute en anglais, comme à l'oral avec Coach Winner. Parlez au moins 30 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute en anglais, comme à l'oral avec l’équipe Winners’. Parlez au moins 30 secondes par question.", items: [
       { q: "Introduce yourself completely: name, age, nationality, family, job.", fr: "Présentez-vous complètement : nom, âge, nationalité, famille, métier.", kw: [["my name", "i am", "i'm"], ["years old"], ["have got", "have", "married", "children", "brother", "sister"], ["work", "job", "student", "teacher", "nurse"]], min: 30 },
       { q: "You are in a restaurant. Order your food and a drink, and ask for the bill.", fr: "Vous êtes au restaurant. Commandez un plat et une boisson, puis demandez l'addition.", kw: [["i would like", "i'd like", "can i have", "could i have"], ["please"], ["bill", "check", "how much"], ["water", "juice", "coffee", "tea", "chicken", "fish", "rice"]], min: 30 },
       { q: "Tell me about your last holiday or your last weekend.", fr: "Parlez de vos dernières vacances ou de votre dernier week-end.", kw: [["last", "yesterday"], ["was", "were"], ["went", "visited", "ate", "saw", "played"], ["with", "and"]], min: 30 },

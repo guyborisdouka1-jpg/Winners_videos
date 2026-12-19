@@ -40,7 +40,7 @@ ul.pay{padding-left:18px;margin:8px 0}
 <main id="app">
   <span class="tag">🗣️ Speaking Weekend</span>
   <h1>Je m'inscris</h1>
-  <p class="muted">Chaque samedi de 19 h à 20 h 30, en ligne (Google Meet), en petits groupes. Remplissez ce formulaire : Coach Winner vous contacte pour confirmer votre place.</p>
+  <p class="muted">Chaque samedi de 19 h à 20 h 30, en ligne (Google Meet), en petits groupes. Remplissez ce formulaire : L’équipe Winners’ vous contacte pour confirmer votre place.</p>
   <form class="card" id="f" novalidate>
     <label class="f" for="nm">Votre nom et prénom</label>
     <input type="text" id="nm" autocomplete="name" placeholder="Ex. : Emma Smith">
@@ -86,7 +86,7 @@ $('f').addEventListener('submit',function(e){
   if(!ok) return;
   $('go').disabled=true; $('go').textContent='Envoi…';
   var pren=nom.split(' ')[0];
-  var msg="Bonjour "+pren+" 👋, ici Coach Winner de Winners' English Center.\nMerci pour votre inscription au Speaking Weekend 🗣️ (niveau "+mode+").\n\nChaque samedi de 19 h à 20 h 30, en ligne sur Google Meet.\n💳 10 000 F par mois (4 séances)\n📲 Wave / Mobile Money : "+PAY.join(' · ')+"\nEnvoyez-moi la capture de votre paiement ici et je vous ajoute au groupe.\n\nÀ très vite !\nCoach Winner";
+  var msg="Bonjour "+pren+" 👋, ici l’équipe Winners’ de Winners' English Center.\nMerci pour votre inscription au Speaking Weekend 🗣️ (niveau "+mode+").\n\nChaque samedi de 19 h à 20 h 30, en ligne sur Google Meet.\n💳 10 000 F par mois (4 séances)\n📲 Wave / Mobile Money : "+PAY.join(' · ')+"\nEnvoyez-moi la capture de votre paiement ici et je vous ajoute au groupe.\n\nÀ très vite !\nL’équipe Winners’";
   var telI=td.length===10?'225'+td:td.replace(/^00/,'');
   var body={_subject:'🗣️ Inscription Speaking Weekend : '+nom+' ('+mode+')',_template:'table',_captcha:'false','Nom':nom,'Téléphone':tel,'Email':email||'(non donné)','Niveau':mode,'1 clic : message WhatsApp prêt':'https://wa.me/'+telI+'?text='+encodeURIComponent(msg)};
   if(email) body._replyto=email;
@@ -97,7 +97,7 @@ $('f').addEventListener('submit',function(e){
   
   var done=function(){
     $('app').innerHTML='<span class="tag">✅ Inscription envoyée</span><h1>Merci '+esc(pren)+' !</h1>'+
-    '<p>Coach Winner vous écrit sur WhatsApp pour confirmer votre place et vous ajouter au groupe.</p>'+
+    '<p>L’équipe Winners’ vous écrit sur WhatsApp pour confirmer votre place et vous ajouter au groupe.</p>'+
     '<div class="card"><b>💳 Pour réserver votre place</b><p class="price">10 000 F par mois pour 4 séances, chaque samedi de 19 h à 20 h 30 sur Google Meet.</p>'+
     '<ul class="pay">'+PAY.map(function(n){return '<li>Wave / Mobile Money : <b>'+esc(n)+'</b></li>';}).join('')+'</ul></div>'+
     '<a class="btn btn-ghost" href="../#speaking-weekend">Retour au programme</a>';

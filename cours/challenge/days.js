@@ -1,4 +1,4 @@
-/* 90 Listening Challenge : contenus des jours (audios et scripts de Coach Winner). */
+/* 90 Listening Challenge : contenus des jours (audios et scripts de l’équipe Winners’). */
 window.CHALLENGE={
 "total": 90,
 "bonus": 10,

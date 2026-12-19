@@ -51,7 +51,7 @@ m1: {
       { q: "À ta place, je ___ (prendre) le train. — Write the conditional.", t: 1, a: ["prendrais"], k: "the conditional" },
       { q: "___ on allait à la plage ?", o: ["Et si", "Quand", "Parce que"], a: "Et si", k: "making suggestions" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with Coach Winner. Speak for at least 45 seconds per question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with the Winners’ team. Speak for at least 45 seconds per question.", items: [
       { q: "Comparez deux villes que vous connaissez : laquelle préférez-vous et pourquoi ?", fr: "Compare two cities you know: which one do you prefer and why?", kw: [["plus", "moins", "aussi"], ["que"], ["je prefere", "j'aime mieux", "meilleur", "meilleure"], ["parce que", "car", "donc"]], min: 45 },
       { q: "Un ami est très stressé par son travail. Donnez-lui des conseils.", fr: "A friend is very stressed by work. Give them some advice.", kw: [["tu devrais", "vous devriez", "a ta place", "a votre place"], ["je", "il faut"], ["repos", "reposer", "vacances", "sport", "dormir", "parler"], ["parce que", "si", "pour"]], min: 45 },
       { q: "Proposez une sortie à un ami pour ce week-end, et organisez-la (où, quand, comment).", fr: "Suggest an outing to a friend this weekend and organise it (where, when, how).", kw: [["et si", "on pourrait", "ca te dit", "tu veux"], ["samedi", "dimanche", "week-end", "heure"], ["cinema", "restaurant", "plage", "parc", "concert"], ["on se retrouve", "rendez-vous", "on va"]], min: 45 }
@@ -108,7 +108,7 @@ m2: {
       { q: "Hier soir, nous ___ (regarder) un documentaire. — Write the passé composé.", t: 1, a: ["avons regardé", "avons regarde"], k: "the passé composé" },
       { q: "Selon le journal, le président ___ demain. (will arrive)", o: ["arrivera", "arrive hier", "arrivait"], a: "arrivera", k: "the future tense" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with Coach Winner. Speak for at least 45 seconds per question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with the Winners’ team. Speak for at least 45 seconds per question.", items: [
       { q: "Décrivez une personne importante pour vous : son physique et sa personnalité.", fr: "Describe someone important to you: their appearance and personality.", kw: [["il est", "elle est"], ["grand", "grande", "petit", "petite", "mince", "cheveux", "yeux"], ["gentil", "gentille", "genereux", "genereuse", "drole", "sympathique", "patient", "patiente"], ["parce que", "car", "toujours"]], min: 45 },
       { q: "Quels sont vos loisirs ? Que faites-vous pendant votre temps libre ?", fr: "What are your hobbies? What do you do in your free time?", kw: [["j'aime", "j'adore", "je prefere"], ["jouer", "lire", "regarder", "ecouter", "faire"], ["week-end", "soir", "temps libre", "souvent"], ["avec", "parce que"]], min: 45 },
       { q: "Parlez d'une émission de télévision ou d'un film que vous avez vu récemment. Qu'en pensez-vous ?", fr: "Talk about a TV programme or a film you watched recently. What do you think of it?", kw: [["j'ai vu", "j'ai regarde", "emission", "film", "serie"], ["c'etait", "c'est"], ["a mon avis", "je pense", "je trouve"], ["interessant", "drole", "ennuyeux", "genial", "bien"]], min: 45 }
@@ -183,7 +183,7 @@ final: {
       { q: "D'abord, je vais présenter le projet. ___, je parlerai du budget.", o: ["Ensuite", "Pourtant", "Car"], a: "Ensuite", k: "structuring a presentation" },
       { q: "Depuis combien de temps ___ -vous ici ? (travailler)", o: ["travaillez", "avez travaillé", "travaillerez"], a: "travaillez", k: "depuis + present" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with Coach Winner. Speak for at least 60 seconds per question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with the Winners’ team. Speak for at least 60 seconds per question.", items: [
       { q: "Entretien d'embauche : présentez votre parcours et expliquez pourquoi vous voulez ce poste.", fr: "Job interview: present your career path and explain why you want this job.", kw: [["je m'appelle", "je suis"], ["j'ai travaille", "experience", "ans", "parcours"], ["je voudrais", "je souhaite", "j'aimerais"], ["parce que", "car", "motivation", "entreprise"]], min: 60 },
       { q: "Faut-il interdire les téléphones à l'école ? Donnez votre avis avec des nuances.", fr: "Should phones be banned at school? Give a nuanced opinion.", kw: [["a mon avis", "je pense", "selon moi", "je trouve"], ["d'un cote", "d'un autre cote", "pourtant", "mais", "cependant"], ["parce que", "car", "donc"], ["d'accord", "pas d'accord", "telephone", "ecole"]], min: 60 },
       { q: "Si vous pouviez changer une chose dans votre ville, que feriez-vous ?", fr: "If you could change one thing in your city, what would you do?", kw: [["si je pouvais", "si j'etais", "si"], ["je ferais", "je changerais", "je construirais", "je mettrais", "j'aimerais"], ["ville", "quartier", "rues", "transports", "parcs"], ["parce que", "car", "pour"]], min: 60 },

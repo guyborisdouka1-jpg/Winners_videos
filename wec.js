@@ -66,13 +66,13 @@
   /* Bloc HTML « Clé d'accès » à mettre dans le formulaire du test */
   function keyField(which, style) {
     if (unlocked(which)) return '';
-    var msg = "Bonjour Coach Winner ! Je veux passer le " + LBL[which] + " gratuit. Peux-tu m'envoyer la clé d'accès ?";
+    var msg = "Bonjour l’équipe Winners’ ! Je veux passer le " + LBL[which] + " gratuit. Peux-tu m'envoyer la clé d'accès ?";
     return '<div class="wec-key" style="' + (style || '') + 'background:#FFF7E0;border:1px solid #F2B33D;border-radius:12px;padding:12px 14px;margin:10px 0">' +
       '<label for="wec-key-' + which + '" style="display:block;font-weight:700;margin-bottom:6px">🔑 Clé d\'accès au test</label>' +
       '<input id="wec-key-' + which + '" autocomplete="off" autocapitalize="characters" placeholder="Ex : ABC123" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9cfa8;border-radius:10px;font:inherit;text-transform:uppercase">' +
-      '<div id="wec-key-err-' + which + '" style="display:none;color:#B83A35;font-size:14px;margin-top:6px">Clé incorrecte. Vérifie-la avec Coach Winner.</div>' +
+      '<div id="wec-key-err-' + which + '" style="display:none;color:#B83A35;font-size:14px;margin-top:6px">Clé incorrecte. Vérifie-la avec l’équipe Winners’.</div>' +
       (which==='placement'
-        ? '<p style="margin:8px 0 0;font-size:14px">🔒 Ce test est <b>réservé aux inscrits</b> : Coach Winner te donne la clé après ton inscription. Pas encore inscrit(e) ? <a href="' + (location.pathname.indexOf('/placement')>-1 ? '../' : '') + '#test" style="color:#1f9d55;font-weight:700">Fais le test rapide gratuit (5 min)</a>.</p></div>'
+        ? '<p style="margin:8px 0 0;font-size:14px">🔒 Ce test est <b>réservé aux inscrits</b> : L’équipe Winners’ te donne la clé après ton inscription. Pas encore inscrit(e) ? <a href="' + (location.pathname.indexOf('/placement')>-1 ? '../' : '') + '#test" style="color:#1f9d55;font-weight:700">Fais le test rapide gratuit (5 min)</a>.</p></div>'
         : '<p style="margin:8px 0 0;font-size:14px">Pas encore de clé ? Elle est <b>gratuite</b> : <a target="_blank" rel="noopener" href="' + wa(msg) + '" style="color:#1f9d55;font-weight:700">demande-la sur WhatsApp</a>.</p></div>');
   }
   /* À appeler au clic sur « Commencer » : renvoie true si on peut démarrer */

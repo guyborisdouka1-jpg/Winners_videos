@@ -54,7 +54,7 @@ function words(t){return String(t||'').toLowerCase().replace(/[’']/g,"'").repl
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 /* ---------- Son : voix anglaise du téléphone, vitesse réglable ---------- */
 var RATE=.85;try{RATE=+localStorage.getItem('wec_ecole_rate')||.85}catch(e){}
-var VO=[];function loadV(){if(!window.speechSynthesis)return;var v=speechSynthesis.getVoices();VO=v.filter(function(x){return /^en[-_]GB/i.test(x.lang)});if(VO.length<2)VO=VO.concat(v.filter(function(x){return /^en[-_](US|AU|IE)/i.test(x.lang)}));if(!VO.length)VO=v.filter(function(x){return /^en/i.test(x.lang)})}
+var VO=[];function loadV(){if(!window.speechSynthesis)return;var v=speechSynthesis.getVoices();VO=v.filter(function(x){return /^en[-_]US/i.test(x.lang)});if(VO.length<2)VO=VO.concat(v.filter(function(x){return /^en[-_](GB|CA|AU|IE)/i.test(x.lang)}));if(!VO.length)VO=v.filter(function(x){return /^en/i.test(x.lang)})}
 if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
 var PLAY=0;
 var AU=window.ECOLE_AUDIO||{},CUR=null;
@@ -62,7 +62,7 @@ function speak(t,o){o=o||{};var key=String(t).trim();
   if(AU[key]){if(!o.keep){PLAY++;if(window.speechSynthesis)speechSynthesis.cancel()}if(CUR){CUR.onended=null;CUR.pause()}var a=new Audio('/cours/ecole/audio/'+AU[key]+'.mp3');CUR=a;a.playbackRate=(o.slow?Math.min(RATE,.75):RATE)/.85;
     var done=function(){if(o.el)o.el.classList.remove('speaking');if(o.end)o.end()};if(o.el)o.el.classList.add('speaking');a.onended=done;a.onerror=function(){if(o.el)o.el.classList.remove('speaking');AU[key]=0;speak(t,o)};a.play().catch(function(){});return}
   if(!window.speechSynthesis){alert('Le son n\'est pas disponible sur ce téléphone. Ouvrez la page dans Chrome.');return}
-  if(!o.keep){PLAY++;speechSynthesis.cancel()}var u=new SpeechSynthesisUtterance(String(t).replace(/…/g,'').replace(/\(.*?\)/g,''));u.lang='en-GB';
+  if(!o.keep){PLAY++;speechSynthesis.cancel()}var u=new SpeechSynthesisUtterance(String(t).replace(/…/g,'').replace(/\(.*?\)/g,''));u.lang='en-US';
   var v=VO[(o.v||0)%(VO.length||1)];if(v)u.voice=v;u.rate=(o.slow?Math.min(RATE,.75):RATE);u.pitch=o.pitch||1;if(o.end)u.onend=o.end;if(o.el){o.el.classList.add('speaking');u.onend=function(){o.el.classList.remove('speaking');if(o.end)o.end()}}speechSynthesis.speak(u)}
 /* Lecture d'un dialogue ou d'une chanson, ligne par ligne */
 function playAll(box){var els=[].slice.call(box.querySelectorAll('[data-say]')),who={},n=0,id=++PLAY;if(window.speechSynthesis)speechSynthesis.cancel();PLAY=id;
@@ -83,7 +83,7 @@ function mic(box,target,libre,cles){
   box.innerHTML='<button class="btn b-r mgo">🎤 Je le dis</button><div class="say" style="display:none"></div>';
   var b=box.querySelector('.mgo'),say=box.querySelector('.say');
   if(!SR){b.onclick=function(){say.style.display='';say.innerHTML='Dites la phrase 3 fois à voix haute, en lisant la prononciation. <span class="muted">(Pour que l\'appli vous écoute et vous corrige, ouvrez cette page dans Chrome.)</span>'};return}
-  b.onclick=function(){var r=new SR();r.lang='en-GB';r.interimResults=false;r.maxAlternatives=3;say.style.display='';say.textContent='… je vous écoute';b.disabled=true;
+  b.onclick=function(){var r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;say.style.display='';say.textContent='… je vous écoute';b.disabled=true;
     r.onresult=function(e){var best=0,txt='';for(var i=0;i<e.results[0].length;i++){var t=e.results[0][i].transcript,T=words(target).filter(function(w){return w!=='…'}),S=words(t),hit=T.filter(function(w){return S.indexOf(w)>=0}).length,sc=T.length?hit/T.length:0;if(sc>best||!txt){best=sc;txt=t}}
       if(cles){var S2=' '+words(txt).join(' ')+' ',got=cles.map(function(c){return c[1].split('|').some(function(k){return S2.indexOf(' '+words(k).join(' ')+' ')>=0})}),n=got.filter(Boolean).length,note=Math.round(20*n/cles.length);
         say.innerHTML='🗣️ « '+esc(txt)+' »<br><b style="color:'+(n===cles.length?'var(--ok)':'var(--p)')+'">Note : '+note+' / 20</b><br>'+cles.map(function(c,i){return (got[i]?'✅ ':'❌ ')+'Vous avez '+(got[i]?'':'oublié de ')+c[0]}).join('<br>')+(n<cles.length?'<br><span class="muted">Relisez le modèle et recommencez.</span>':'<br>⭐ Excellent, présentation complète !');return}
@@ -112,7 +112,7 @@ function classe(id){var c=cls(id),U=E.units[id]||[];
     u.lessons.forEach(function(lid,j){var L=E.lessons[lid];var lk=!A&&i>0;h+='<div class="it'+(lk?' lk':'')+'" data-l="'+lid+'"'+(lk?' style="opacity:.6"':'')+'><span class="num">'+(lk?'🔒':PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span>'+(PR['q_'+lid]!=null?'<span class="stars">'+(PR['q_'+lid]>=4?starsOf(PR['q_'+lid]):'🔁 À revoir')+'</span>':'')+'<span>›</span></div>'});
     h+='<p class="muted" style="margin:10px 0 0">⏳ Les unités suivantes arrivent bientôt.</p></div>'});
   var XS=Object.keys(window.ECOLE_EXAMS||{}).map(function(k){return ECOLE_EXAMS[k]}).filter(function(x){return x.cls===id});
-  if(XS.length){h+='<div class="card"><h2>📝 Examens</h2><p class="muted" style="margin-top:0">3 examens dans l\'année. Le code d\'accès est donné par Coach Winner. Avec 10/20 ou plus à l\'examen final : attestation de fin d\'année.</p>'+
+  if(XS.length){h+='<div class="card"><h2>📝 Examens</h2><p class="muted" style="margin-top:0">3 examens dans l\'année. Le code d\'accès est donné par l’équipe Winners’. Avec 10/20 ou plus à l\'examen final : attestation de fin d\'année.</p>'+
     XS.map(function(x){var r=PR['x_'+x.id];return '<div class="it" data-x="'+x.pid+'"><span class="num">'+(r?(r.n>=10?'✅':'📝'):'📝')+'</span><span style="flex:1"><b>'+esc(x.titre)+'</b><br><span class="muted">'+esc(x.unites)+' · en '+esc(x.mois)+(r?' · Note : <b>'+r.n+'/20</b>':'')+'</span></span><span>›</span></div>'}).join('')+(XS.some(function(x){return PR['x_'+x.id]})?'<button class="btn b-d" id="relc">📄 Relevé de notes de l\'année</button>':'')+'</div>'}
   h+='<button class="btn bk2" id="bk">← Retour aux classes</button>';
   app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){window.wecBack()};var rc=document.getElementById('relc');if(rc)rc.onclick=function(){releveE(c)};
@@ -149,7 +149,7 @@ function acces(){try{if(localStorage.getItem('wec_coach'))return true;var me=JSO
 function libre(cid,lid){if(acces())return true;var U=E.units[cid]||[];return !!(U[0]&&U[0].lessons.indexOf(lid)>=0)}
 function decouverte(){return acces()?'':'<div class="card" style="background:#FFF6E0;border:2px solid #F2B33D"><b>👀 Version découverte</b><p style="margin:4px 0 8px">L\'<b>unité 1</b> de chaque classe est gratuite : essayez-la avec votre enfant. Le reste du programme est réservé aux élèves inscrits.</p><a class="btn b-d" href="/appli/student/" style="text-decoration:none">🔑 J\'ai un code élève</a><a class="btn b-g" href="/anglais-ecole/" style="text-decoration:none">Voir les tarifs et inscrire mon enfant</a></div>'}
 function verrou(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(20,22,50,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99';
-  o.innerHTML='<div class="card" style="max-width:420px;width:100%"><h2>🔒 Réservé aux élèves inscrits</h2><p>Cette partie du programme s\'ouvre avec le <b>code élève</b> que Coach Winner donne à l\'inscription. L\'unité 1 de chaque classe reste gratuite.</p><a class="btn b-d" href="/appli/student/" style="text-decoration:none">🔑 Entrer mon code élève</a><a class="btn b-g" href="/anglais-ecole/" style="text-decoration:none">Voir les tarifs et inscrire mon enfant</a><button class="btn b-g" type="button">Fermer</button></div>';
+  o.innerHTML='<div class="card" style="max-width:420px;width:100%"><h2>🔒 Réservé aux élèves inscrits</h2><p>Cette partie du programme s\'ouvre avec le <b>code élève</b> que l’équipe Winners’ donne à l\'inscription. L\'unité 1 de chaque classe reste gratuite.</p><a class="btn b-d" href="/appli/student/" style="text-decoration:none">🔑 Entrer mon code élève</a><a class="btn b-g" href="/anglais-ecole/" style="text-decoration:none">Voir les tarifs et inscrire mon enfant</a><button class="btn b-g" type="button">Fermer</button></div>';
   o.querySelector('button').onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o)}
 function college(cid,lid,L){var c=cls(cid);
   var P=pos(cid,lid);var h=lvl(c,P[0],P[1])+'<div class="card"><span class="step">'+esc(L.skill)+'</span><h1>Lesson '+P[1]+' : '+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
@@ -186,10 +186,10 @@ function exoWire(root,s,si){
   (s.dire||[]).forEach(function(d,k){mic(document.getElementById('md'+si+'_'+k),d.en,d.libre,d.cles)})}
 
 /* ---------- Fin de leçon : niveau suivant + nos services ---------- */
-function fin(lid,kidType){var msg=encodeURIComponent('Bonjour Coach Winner, je voudrais inscrire mon enfant au programme d\'anglais scolaire de Winners\' English Center.');
+function fin(lid,kidType){var msg=encodeURIComponent('Bonjour l’équipe Winners’, je voudrais inscrire mon enfant au programme d\'anglais scolaire de Winners\' English Center.');
   return '<button class="btn b-ok" id="done">'+(PR[lid]?'✅ Leçon terminée':'✅ J\'ai fini cette leçon')+'</button>'+
    '<div class="card" style="background:linear-gradient(135deg,var(--d),#4a50a8);color:#fff"><h2 style="color:#fff">🚀 Et maintenant ?</h2><p style="margin:0">'+(kidType?'Chaque semaine, votre enfant découvre de nouveaux mots, toujours en jouant. Pas à pas, il arrivera en 6e <b>en avance</b>, sans peur de l\'anglais.':'Chaque leçon du programme de 6e est prête dans l\'appli : vocabulaire, grammaire expliquée en français, exercices corrigés et oral. Votre enfant révise exactement ce qu\'il voit en classe.')+'</p>'+
-   '<p style="margin:10px 0 0">Avec <b>Winners\' English Center</b> : l\'application, le suivi par Coach Winner et des cours au centre à Cocody Riviera Palmeraie.</p>'+
+   '<p style="margin:10px 0 0">Avec <b>Winners\' English Center</b> : l\'application, le suivi par l’équipe Winners’ et des cours au centre à Cocody Riviera Palmeraie.</p>'+
    '<a class="btn b-a" href="https://wa.me/'+WA+'?text='+msg+'" target="_blank" rel="noopener">💬 Inscrire mon enfant</a><a class="btn b-g" href="https://winnersenglishcenter.com/" style="margin-top:8px">🌐 Découvrir Winners\' English Center</a>'+
    '<p class="muted" style="color:#dfe1f5;margin:10px 0 0">📞 '+esc(C.telAffiche||'07 67 03 72 84')+' · Facebook : Winners\' English Center</p></div>'}
 
@@ -220,21 +220,21 @@ function mention(n){return n>=16?'Très bien':n>=14?'Bien':n>=12?'Assez bien':n>
 async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
 function micCap(box,cb){if(!SR){box.innerHTML='<p class="muted">Le micro automatique n\'est pas disponible ici (ouvrez la page dans Chrome). Un adulte écoute et coche :</p>';cb(null);return}
   box.innerHTML='<button class="btn b-r mgo" style="margin-top:6px">🎤 Parler</button><div class="say" style="display:none"></div>';var b=box.querySelector('.mgo'),say=box.querySelector('.say');
-  b.onclick=function(){var r=new SR();r.lang='en-GB';r.continuous=false;r.interimResults=false;r.maxAlternatives=3;say.style.display='';say.textContent='… je vous écoute';b.disabled=true;
+  b.onclick=function(){var r=new SR();r.lang='en-US';r.continuous=false;r.interimResults=false;r.maxAlternatives=3;say.style.display='';say.textContent='… je vous écoute';b.disabled=true;
     r.onresult=function(e){var t=e.results[0][0].transcript;say.textContent='🗣️ « '+t+' »';cb(t,[].map.call(e.results[0],function(a){return a.transcript}))};
     r.onerror=function(){say.textContent='Je n\'ai rien entendu. Réessayez.'};r.onend=function(){b.disabled=false;b.textContent='🎤 Recommencer'};try{r.start()}catch(x){b.disabled=false}}}
 function exam(cid,pid){var x=(window.ECOLE_EXAMS||{})[cid+'_'+pid],c=cls(cid);if(!x){go('c/'+cid);return}
   var done=PR['x_'+x.id];
   app.innerHTML=lvl(c,'—','—').replace('Unit — · Lesson —',esc(x.unites))+'<div class="card"><h1>📝 '+esc(x.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.nom)+' · '+esc(x.unites)+' · noté sur 20 · environ 20 minutes</p>'+(done?'<p>Dernière note : <b>'+done.n+'/20</b> ('+esc(mention(done.n))+')</p>':'')+
-    '<input class="xin" id="xnom" placeholder="Nom et prénom de l\'élève" value="'+esc((done&&done.nom)||PR.nom||'')+'"><input class="xin" id="xtel" type="tel" inputmode="tel" placeholder="WhatsApp d\'un parent (ex : 07 00 00 00 00)" value="'+esc(PR.tel||'')+'"><input class="xin" id="xmail" type="email" placeholder="Email d\'un parent (facultatif : le résultat y est envoyé)" value="'+esc(PR.mail||'')+'"><input class="xin" id="xcode" inputmode="numeric" placeholder="Code d\'examen (donné par Coach Winner)"><div id="xerr" class="muted" style="color:var(--p)"></div><button class="btn b-d" id="xgo">Commencer l\'examen</button>'+
+    '<input class="xin" id="xnom" placeholder="Nom et prénom de l\'élève" value="'+esc((done&&done.nom)||PR.nom||'')+'"><input class="xin" id="xtel" type="tel" inputmode="tel" placeholder="WhatsApp d\'un parent (ex : 07 00 00 00 00)" value="'+esc(PR.tel||'')+'"><input class="xin" id="xmail" type="email" placeholder="Email d\'un parent (facultatif : le résultat y est envoyé)" value="'+esc(PR.mail||'')+'"><input class="xin" id="xcode" inputmode="numeric" placeholder="Code d\'examen (donné par l’équipe Winners’)"><div id="xerr" class="muted" style="color:var(--p)"></div><button class="btn b-d" id="xgo">Commencer l\'examen</button>'+
     '<a class="btn b-g" href="/cours/ecole/examens/'+x.id+'.pdf">🖨️ Version papier (PDF)</a></div><button class="btn bk2" id="bk">← Retour</button>';
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+cid)};
   document.getElementById('xgo').onclick=async function(){var nom=document.getElementById('xnom').value.trim(),code=document.getElementById('xcode').value.replace(/\D/g,''),er=document.getElementById('xerr');
     var tel=document.getElementById('xtel').value.trim(),mail=document.getElementById('xmail').value.trim();
     if(nom.length<3){er.textContent='Écrivez le nom et le prénom de l\'élève.';return}
-    if(tel.replace(/\D/g,'').length<8){er.textContent='Écrivez le numéro WhatsApp d\'un parent : Coach Winner y suit les résultats.';return}
+    if(tel.replace(/\D/g,'').length<8){er.textContent='Écrivez le numéro WhatsApp d\'un parent : L’équipe Winners’ y suit les résultats.';return}
     if(mail&&!/^\S+@\S+\.\S+$/.test(mail)){er.textContent='L\'email ne semble pas correct (vous pouvez aussi le laisser vide).';return}
-    if((await sha(code+'|'+x.id+'|WEC-ECOLE'))!==x.h){er.textContent='Code incorrect. Demandez le code à Coach Winner.';return}
+    if((await sha(code+'|'+x.id+'|WEC-ECOLE'))!==x.h){er.textContent='Code incorrect. Demandez le code à l’équipe Winners’.';return}
     PR.nom=nom;PR.tel=tel;PR.mail=mail;save();examRun(c,x,nom)}}
 function examRun(c,x,nom){var A={},h='<div class="card"><h1>📝 '+esc(x.titre)+' · '+esc(c.nom)+'</h1><p class="muted" style="margin:0">Élève : <b>'+esc(nom)+'</b> · Répondez à toutes les questions, puis touchez « Terminer ».</p></div>';
   x.parts.forEach(function(p,pi){var tot=p.pts*((p.k==='trou'||p.k==='oral6')?4:p.items.length);h+='<div class="card"><h2>'+esc(p.t)+' <span class="muted">/ '+tot+'</span></h2><p class="muted" style="margin-top:0">'+esc(p.c)+'</p>';
@@ -261,15 +261,15 @@ function examRun(c,x,nom){var A={},h='<div class="card"><h1>📝 '+esc(x.titre)+
     PR.xq=(PR.xq||[]).concat([{type:'ecole',exam:x.id,nom:nom,tel:PR.tel||'',email:PR.mail||'',note:n,detail:det.map(function(z){return z.t+' '+z.n+'/'+z.s}).join(' · '),id:r.id}]);save();examEnd(c,x,r);xSend()}}
 function xSend(){var q=PR.xq||[];if(!q.length||!C.suiviURL||xSend.busy)return;xSend.busy=1;var d=q[0];
   fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){xSend.busy=0;
-    if(r&&(r.ok||r.err)){PR.xq=(PR.xq||[]).filter(function(z){return z.id!==d.id});if(r.ok)PR['s_'+d.id]=1;save();var el=document.getElementById('xst');if(el&&r.ok)el.innerHTML='✅ Résultat envoyé à Coach Winner'+(d.email?' et par email au parent':'')+'.';xSend()}})
+    if(r&&(r.ok||r.err)){PR.xq=(PR.xq||[]).filter(function(z){return z.id!==d.id});if(r.ok)PR['s_'+d.id]=1;save();var el=document.getElementById('xst');if(el&&r.ok)el.innerHTML='✅ Résultat envoyé à l’équipe Winners’'+(d.email?' et par email au parent':'')+'.';xSend()}})
   .catch(function(){xSend.busy=0;var el=document.getElementById('xst');if(el)el.innerHTML='📶 Pas de connexion : le résultat sera envoyé automatiquement à la prochaine ouverture de l\'application.'})}
-function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour Coach Winner, résultat d\'examen : '+r.nom+' · '+c.nom+' · '+x.titre+' : '+r.n+'/20 ('+mention(r.n)+').');
+function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour l’équipe Winners’, résultat d\'examen : '+r.nom+' · '+c.nom+' · '+x.titre+' : '+r.n+'/20 ('+mention(r.n)+').');
   app.innerHTML='<div class="card" style="text-align:center"><p style="font-size:54px;margin:4px 0">'+(r.n>=16?'🏆':ok?'🎉':'💪')+'</p><h1>'+r.n+' / 20</h1><p style="font-size:18px;margin:0"><b>'+esc(mention(r.n))+'</b></p><p class="muted">'+esc(r.nom)+' · '+esc(c.nom)+' · '+esc(x.titre)+' · '+esc(r.d)+'</p>'+
    (r.det?'<div style="text-align:left;margin:10px auto;max-width:340px">'+r.det.map(function(z){return '<div style="display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:4px 0"><span>'+esc(z.t)+'</span><b>'+z.n+' / '+z.s+'</b></div>'}).join('')+'</div>':'')+
-   '<p class="muted" id="xst">'+(PR['s_'+r.id]?'✅ Résultat envoyé à Coach Winner.':'⏳ Envoi du résultat à Coach Winner…')+'</p>'+
-   (ok?'<p>Bravo ! '+(x.pid==='final'?'Vous avez réussi l\'examen final de '+esc(c.nom)+' !':'Continuez comme ça.')+'</p>':'<p>Révisez les leçons ('+esc(x.unites)+') et refaites les mini-quiz, puis demandez un nouveau passage à Coach Winner.</p>')+'</div>'+
+   '<p class="muted" id="xst">'+(PR['s_'+r.id]?'✅ Résultat envoyé à l’équipe Winners’.':'⏳ Envoi du résultat à l’équipe Winners’…')+'</p>'+
+   (ok?'<p>Bravo ! '+(x.pid==='final'?'Vous avez réussi l\'examen final de '+esc(c.nom)+' !':'Continuez comme ça.')+'</p>':'<p>Révisez les leçons ('+esc(x.unites)+') et refaites les mini-quiz, puis demandez un nouveau passage à l’équipe Winners’.</p>')+'</div>'+
    (ok&&x.pid==='final'?'<button class="btn b-a" id="att">🎓 Imprimer l\'attestation</button><a class="btn b-a" href="/appli/#programmes" style="display:block;text-align:center;text-decoration:none">▶ Continuer : choisir un nouveau programme</a>':'')+'<button class="btn b-d" id="rel">📄 Relevé de notes</button>'+
-   '<a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Écrire à Coach Winner sur WhatsApp</a><button class="btn bk2" id="bk">← Retour à la classe</button>';
+   '<a class="btn b-g" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+msg+'">💬 Écrire à l’équipe Winners’ sur WhatsApp</a><button class="btn bk2" id="bk">← Retour à la classe</button>';
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)};document.getElementById('rel').onclick=function(){releveE(c,r.nom)}}
 function annee(){var d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y}
 function attest(c,x,r){var D=window.WECDOC;if(!D){alert('Réessayez dans un instant.');return}
@@ -292,7 +292,7 @@ function releveE(c,nom){var D=window.WECDOC;if(!D){alert('Réessayez dans un ins
     ident:[['Élève',nom||'—'],['Classe',c.nom+' · '+c.titre],['Programme','Anglais scolaire · Winners\' English Center'],['Année scolaire',annee()]],
     note:rf?rf.n+' / 20':(moy!=null?fr(moy)+' / 20':'—'),mention:rf?mention(rf.n):(moy!=null?'Moyenne':'—'),decision:dec,admis:rf&&rf.n>=10,
     blocs:blocs.concat([['Appréciation','<p style="font-size:13px;margin:0"><b>'+esc(app)+'</b>'+(moy!=null?'<br>Moyenne des évaluations passées : '+fr(moy)+' / 20 ('+faits.length+' sur '+R.length+').':'')+(rf&&rf.n>=10?'<br>Attestation de fin d\'année délivrée.':'')+'</p>']]),
-    message:'<b>Continuez !</b> Coach Winner accompagne votre enfant vers le niveau suivant : winnersenglishcenter.com · WhatsApp 07 67 03 72 84'});
+    message:'<b>Continuez !</b> l’équipe Winners’ accompagne votre enfant vers le niveau suivant : winnersenglishcenter.com · WhatsApp 07 67 03 72 84'});
   if(!D.open(html))alert('Autorisez les fenêtres pour ouvrir le relevé.')}
 
 function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
@@ -312,7 +312,7 @@ function route(){var tb=document.getElementById('tbk');if(tb){tb.style.display=l
 window.onhashchange=route;route();setTimeout(xSend,1500);
 /* élève inscrit : mensualité impayée ou accès retiré → retour en version découverte (vérifié à chaque ouverture) */
 (function(){var me=null;try{if(localStorage.getItem('wec_coach'))return;me=JSON.parse(localStorage.getItem('wec_eleve')||'null')}catch(e){}if(!me||!me.code||!/^(primaire|college|ecole)$/.test(me.prog||'')||!C.suiviURL)return;
-  var n='ec'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(d&&(d.impaye||d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs')}catch(e){}route();if(d.impaye)alert('💳 La mensualité de ce mois n\'est pas encore réglée (à régler avant le 5 du mois). Dès que Coach Winner reçoit le paiement, reconnectez-vous avec votre code élève.')}};
+  var n='ec'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(d&&(d.impaye||d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs')}catch(e){}route();if(d.impaye)alert('💳 La mensualité de ce mois n\'est pas encore réglée (à régler avant le 5 du mois). Dès que l’équipe Winners’ reçoit le paiement, reconnectez-vous avec votre code élève.')}};
   sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&callback='+n;document.body.appendChild(sc)})();
 })();
 </script>

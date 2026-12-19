@@ -174,7 +174,7 @@ var cur=Math.min(WEEKS.length,Math.max(1,S.cur||1));
 function chk(n,k){var on=!!wk(n)[k];return '<div class="chk'+(on?' ok':'')+'" data-k="'+k+'">'+(on?'✅ Fait':'⬜ Je marque cette partie comme faite')+'</div>'}
 function render(){
   var W=WEEKS[cur-1],w=wk(cur),h='';
-  h+='<div class="card"><h1>Bonjour Coach Winner 👋</h1><p class="muted" style="margin:0">Un peu chaque week-end : rappels le vendredi soir, le samedi matin et soir, et le dimanche matin.</p></div>';
+  h+='<div class="card"><h1>Bonjour l’équipe Winners’ 👋</h1><p class="muted" style="margin:0">Un peu chaque week-end : rappels le vendredi soir, le samedi matin et soir, et le dimanche matin.</p></div>';
   h+=SW('sem');h+='<div class="tabs">'+WEEKS.map(function(x){return '<button class="tab'+(x.n===cur?' on':'')+'" data-w="'+x.n+'">Semaine '+x.n+' · '+pct(x.n)+' %</button>'}).join('')+'</div>';
   h+='<div class="card"><h2>'+esc(W.titre)+'</h2><div class="bar"><i style="width:'+pct(cur)+'%"></i></div><p class="muted">'+pct(cur)+' % fait'+(w.quiz?' · Quiz : '+w.quiz+'/'+W.quiz.length:'')+'</p></div>';
   h+='<div class="card"><h2>🗞️ Mots du moment</h2><table>'+W.mots.map(function(m){return '<tr><td><b>'+esc(m[0])+'</b><br>'+esc(m[1])+'<div class="ex">'+esc(m[2])+'</div></td></tr>'}).join('')+'</table>'+chk(cur,'mots')+'</div>';
@@ -213,7 +213,7 @@ function modH(m,n){var d=!!im()[m.id],h='<details class="mod" data-m="'+m.id+'"'
   h+='<div class="chk mchk'+(d?' ok':'')+'" data-m="'+m.id+'">'+(d?'✅ Module fait':'⬜ Je marque ce module comme fait')+'</div></details>';return h}
 function renderI(){
   var D=IMODS.filter(function(m){return im()[m.id]}).length,P=Math.round(100*D/IMODS.length),h='';
-  h+='<div class="card"><h1>Bonjour Coach Winner 👋</h1><p class="muted" style="margin:0">Un peu chaque week-end : rappels le vendredi soir, le samedi matin et soir, et le dimanche matin.</p></div>';
+  h+='<div class="card"><h1>Bonjour l’équipe Winners’ 👋</h1><p class="muted" style="margin:0">Un peu chaque week-end : rappels le vendredi soir, le samedi matin et soir, et le dimanche matin.</p></div>';
   h+=SW('int');
   h+='<div class="card"><h2>🎧 Programme d\'interprétariat</h2><p>Pour devenir interprète pas à pas : d\'abord les techniques, puis un module par domaine. Chaque module a un glossaire, des phrases à interpréter à voix haute, une simulation et un petit quiz. Travaillez toujours à voix haute et enregistrez-vous avec votre téléphone.</p><div class="bar"><i style="width:'+P+'%"></i></div><p class="muted">'+D+' module'+(D>1?'s':'')+' fait'+(D>1?'s':'')+' sur '+IMODS.length+' · '+P+' %</p></div>';
   h+='<div class="card"><h2>Partie 1 · Les techniques</h2><p class="muted">Anglais professionnel et technique, méthode, reformulation, consécutive, simultanée et simulations.</p>'+INTERP.tech.map(function(m,i){return modH(m,i+1)}).join('')+'</div>';

@@ -10,7 +10,7 @@
 window.CENTRE = {
   nom: "Winners' English Center",
   slogan: "I speak English, and you?",
-  coach: "Coach Winner",
+  coach: "L’équipe Winners’",
   whatsapp: "2250767037284",          // format international, sans + ni espaces
   telAffiche: "07 67 03 72 84",
   adresse: "Cocody Riviera Palmeraie, non loin de Chez Samer",
@@ -81,11 +81,11 @@ window.PROGRAMMES = [
     ],
     faq: [
       ["Je suis débutant complet, je peux venir ?", "Oui ! Le test de niveau nous permet de te placer dans le groupe qui te correspond."],
-      ["Comment se passent les cours en ligne ?", "En direct avec Coach Winner, avec les mêmes exercices oraux qu'en présentiel. Il te faut juste un téléphone et une connexion."],
+      ["Comment se passent les cours en ligne ?", "En direct avec l’équipe Winners’, avec les mêmes exercices oraux qu'en présentiel. Il te faut juste un téléphone et une connexion."],
       ["Je peux payer en deux fois ?", "Oui. Le total est de 45 000 F : vous payez 25 000 F à l'inscription, et il vous reste 20 000 F à payer avant le 7 décembre."],
       ["C'est quoi les supports à 10 000 F ?", "Ton document de cours, les audios et les vidéos pour pratiquer à la maison entre les séances."],
       ["Quels jours ont lieu les cours ?", "2 séances de 2 h par semaine. Les jours et horaires des groupes te sont communiqués à l'inscription."],
-      ["Je suis déjà élève de Winners' English Center…", "Écris à Coach Winner sur WhatsApp, il te dira comment continuer."]
+      ["Je suis déjà élève de Winners' English Center…", "Écris à l’équipe Winners’ sur WhatsApp, il te dira comment continuer."]
     ],
     agenda: [
       ["2026-10-26", "Ouverture des inscriptions"],

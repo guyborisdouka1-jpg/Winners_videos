@@ -53,7 +53,7 @@ m1: {
       { q: "___ you speak English?", o: ["Do", "Does", "Are"], a: "Do", k: "les questions au présent simple" },
       { q: "Choose the correct sentence.", o: ["I always am tired.", "I am always tired.", "Always I am tired."], a: "I am always tired.", k: "la place des adverbes de fréquence" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec Coach Winner. Parlez au moins 30 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec l’équipe Winners’. Parlez au moins 30 secondes par question.", items: [
       { q: "Introduce yourself: your name, your age, where you live and what you do.", fr: "Présentez-vous : nom, âge, où vous habitez, ce que vous faites.", kw: [["my name", "i am", "i'm"], ["years old"], ["live"], ["work", "student", "study", "job"]], min: 30 },
       { q: "Talk about your family: who is in your family, and what do they do?", fr: "Parlez de votre famille : qui la compose et ce que font ses membres.", kw: [["mother", "father", "parents"], ["brother", "sister", "children", "son", "daughter"], ["has got", "have got", "have", "has"], ["is a", "works", "work"]], min: 30 },
       { q: "Describe your typical day, from the morning to the evening.", fr: "Décrivez une journée type, du matin au soir.", kw: [["get up", "wake up"], ["breakfast", "lunch", "dinner"], ["always", "usually", "often", "sometimes", "never"], ["go to", "bed", "work", "school"]], min: 30 }
@@ -110,7 +110,7 @@ m2: {
       { q: "He ___ (not / eat) breakfast this morning. — Écrivez la forme négative.", t: 1, a: ["didn't eat", "did not eat"], k: "la négation au prétérit" },
       { q: "The meeting is ___ 9 o'clock.", o: ["at", "on", "in"], a: "at", k: "at / on / in (le temps)" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec Coach Winner. Parlez au moins 30 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec l’équipe Winners’. Parlez au moins 30 secondes par question.", items: [
       { q: "What did you do last weekend? Give as many details as you can.", fr: "Qu'avez-vous fait le week-end dernier ? Donnez un maximum de détails.", kw: [["last weekend", "saturday", "sunday"], ["went", "visited", "watched", "played", "cooked", "did"], ["with"], ["it was", "was"]], min: 30 },
       { q: "What do you like doing in your free time? Why?", fr: "Qu'aimez-vous faire pendant votre temps libre ? Pourquoi ?", kw: [["like", "love", "enjoy"], ["ing"], ["because"], ["weekend", "evening", "free time"]], min: 30 },
       { q: "Explain how to go from your home to a place near you (a shop, a church, a school…).", fr: "Expliquez comment aller de chez vous à un endroit proche (un magasin, une église, une école…).", kw: [["go straight", "straight"], ["turn left", "turn right", "left", "right"], ["next to", "near", "opposite", "between", "behind"], ["street", "road", "minutes"]], min: 30 }
@@ -187,7 +187,7 @@ final: {
       { q: "I'm sure you ___ pass your exam!", o: ["will", "are", "do"], a: "will", k: "« will » pour prédire" },
       { q: "Where ___ you go on holiday last year? — Écrivez le mot qui manque.", t: 1, a: ["did"], k: "les questions au prétérit" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec Coach Winner. Parlez au moins 40 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec l’équipe Winners’. Parlez au moins 40 secondes par question.", items: [
       { q: "Introduce yourself and your family.", fr: "Présentez-vous et présentez votre famille.", kw: [["my name", "i am", "i'm"], ["live"], ["mother", "father", "brother", "sister", "children", "wife", "husband"], ["has got", "have got", "work", "is a"]], min: 40 },
       { q: "Describe your daily routine and your free time.", fr: "Décrivez votre routine quotidienne et votre temps libre.", kw: [["get up", "wake up"], ["always", "usually", "often", "sometimes", "never"], ["like", "love", "enjoy"], ["evening", "weekend", "morning"]], min: 40 },
       { q: "Tell me about a holiday or a special day in the past.", fr: "Racontez-moi des vacances ou une journée spéciale dans le passé.", kw: [["last", "ago", "when i was"], ["went", "visited", "was", "were"], ["saw", "ate", "bought", "took", "had"], ["because", "and then", "then"]], min: 40 },

@@ -46,14 +46,14 @@ function menu(){
   document.getElementById('rs').onclick=function(){if(confirm('Effacer l\'accès sur ce téléphone ? Il faudra retaper votre clé.')){reset();form('')}};
 }
 function form(msg){
-  APP.innerHTML='<div class="card"><h2>🔑 Votre clé coach</h2><p class="muted">Tapez la clé que Coach Winner vous a donnée. Vous la tapez <b>une seule fois</b> : ensuite, tout s\'ouvre sans code sur ce téléphone.</p><input id="k" type="password" autocomplete="off" placeholder="Votre clé"><button class="btn b-d" id="go">Ouvrir mon accès</button><p class="err" id="m">'+(msg||'')+'</p></div>';
+  APP.innerHTML='<div class="card"><h2>🔑 Votre clé coach</h2><p class="muted">Tapez la clé que l’équipe Winners’ vous a donnée. Vous la tapez <b>une seule fois</b> : ensuite, tout s\'ouvre sans code sur ce téléphone.</p><input id="k" type="password" autocomplete="off" placeholder="Votre clé"><button class="btn b-d" id="go">Ouvrir mon accès</button><p class="err" id="m">'+(msg||'')+'</p></div>';
   var b=document.getElementById('go'),i=document.getElementById('k');
   i.onkeydown=function(e){if(e.key==='Enter')b.click()};
   b.onclick=function(){var k=i.value.trim();if(k.length<4){document.getElementById('m').textContent='Clé trop courte.';return}
     b.disabled=true;b.textContent='Vérification…';
     fetch(C.suiviURL+'?action=coachok&k='+encodeURIComponent(k)).then(function(r){return r.json()}).then(function(d){
       if(d&&d.ok){reset();try{localStorage.setItem('wec_coach',JSON.stringify(k))}catch(e){}menu()}
-      else{b.disabled=false;b.textContent='Ouvrir mon accès';document.getElementById('m').textContent='Clé incorrecte. Vérifiez-la avec Coach Winner.'}
+      else{b.disabled=false;b.textContent='Ouvrir mon accès';document.getElementById('m').textContent='Clé incorrecte. Vérifiez-la avec l’équipe Winners’.'}
     }).catch(function(){b.disabled=false;b.textContent='Ouvrir mon accès';document.getElementById('m').textContent='Pas de connexion internet. Réessayez.'})};
 }
 if(/[?&]reset/.test(location.search)){reset();try{history.replaceState(null,'',location.pathname)}catch(e){}}

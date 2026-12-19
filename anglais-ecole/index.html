@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>L'anglais de l'école, du CP1 à la Terminale · Winners' English Center</title>
-<meta name="description" content="Votre enfant révise l'anglais de sa classe dans l'application : leçons en images, audio, exercices corrigés, oral avec le micro, examens et suivi par Coach Winner.">
+<meta name="description" content="Votre enfant révise l'anglais de sa classe dans l'application : leçons en images, audio, exercices corrigés, oral avec le micro, examens et suivi par l’équipe Winners’.">
 <meta property="og:title" content="🎒 L'anglais de l'école, du CP1 à la Terminale">
 <meta property="og:description" content="Leçons en images, audio, exercices corrigés, oral et examens. L'unité 1 de chaque classe est gratuite : essayez avec votre enfant.">
 <meta property="og:image" content="https://winnersenglishcenter.com/img/icon-512.png">
@@ -43,7 +43,7 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);bor
       <li><b>Un mini-quiz après chaque leçon</b> pour vérifier ce qu'il a retenu.</li>
       <li><b>Le livre de cours en PDF</b>, à lire ou à imprimer.</li>
       <li><b>3 examens dans l'année</b> (décembre, mars, juin) : le résultat vous est envoyé, et une attestation récompense l'année réussie.</li>
-      <li><b>Le suivi de Coach Winner</b>, qui voit les résultats et vous conseille.</li>
+      <li><b>Le suivi de l’équipe Winners’</b>, qui voit les résultats et vous conseille.</li>
     </ul>
   </div>
   <div class="card"><h2>📚 Les programmes</h2>
@@ -74,7 +74,7 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);bor
   </div>
   <form class="card" id="f">
     <h2>🎓 Inscrire mon enfant</h2>
-    <p class="muted" style="margin-top:0">Coach Winner vous contacte pour finaliser l'inscription et vous donne le code élève de votre enfant.</p>
+    <p class="muted" style="margin-top:0">L’équipe Winners’ vous contacte pour finaliser l'inscription et vous donne le code élève de votre enfant.</p>
     <label for="parent">Votre nom (parent)</label><input id="parent" required autocomplete="name">
     <label for="enfant">Prénom de l'enfant</label><input id="enfant" required>
     <label for="classe">Sa classe</label><select id="classe" required><option value="">Choisissez…</option><option>CP1</option><option>CP2</option><option>CE1</option><option>CE2</option><option>CM1</option><option>CM2</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>2nde</option><option>1re</option><option>Terminale</option></select>
@@ -94,7 +94,7 @@ $('f').onsubmit=function(ev){ev.preventDefault();var e=$('err'),cl=$('classe').v
   if(o.ptel.replace(/\D/g,'').length<8){e.textContent='Écrivez votre numéro WhatsApp.';e.hidden=false;return}
   e.hidden=true;var b=$('go');b.disabled=true;b.textContent='Envoi…';
   fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.ok!==false){$('f').innerHTML='<p class="ok">✅ Merci ! Votre demande est bien envoyée.</p><p>Coach Winner vous contacte rapidement pour finaliser l\'inscription de '+o.nom.replace(/[<>&"]/g,'')+'. En attendant, essayez l\'unité 1 gratuite : <a href="/appli/ecole/">ouvrir l\'anglais de l\'école</a>.</p>';try{window.fbq&&fbq('track','Lead',{content_name:'anglais-ecole'})}catch(x){}}
+    if(d&&d.ok!==false){$('f').innerHTML='<p class="ok">✅ Merci ! Votre demande est bien envoyée.</p><p>L’équipe Winners’ vous contacte rapidement pour finaliser l\'inscription de '+o.nom.replace(/[<>&"]/g,'')+'. En attendant, essayez l\'unité 1 gratuite : <a href="/appli/ecole/">ouvrir l\'anglais de l\'école</a>.</p>';try{window.fbq&&fbq('track','Lead',{content_name:'anglais-ecole'})}catch(x){}}
     else{b.disabled=false;b.textContent='Inscrire mon enfant';e.textContent='L\'envoi n\'a pas marché. Réessayez.';e.hidden=false}})
   .catch(function(){b.disabled=false;b.textContent='Inscrire mon enfant';e.textContent='Pas de connexion. Réessayez dans un instant.';e.hidden=false})};
 })();

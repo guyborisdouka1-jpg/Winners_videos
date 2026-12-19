@@ -51,7 +51,7 @@ m1: {
       { q: "I enjoy ___ (swim) in the sea. — Écrivez le verbe.", t: 1, a: ["swimming"], k: "gérondif / infinitif" },
       { q: "She decided ___ a new job.", o: ["to look for", "looking for", "look for"], a: "to look for", k: "gérondif / infinitif" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec Coach Winner. Parlez au moins 45 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec l’équipe Winners’. Parlez au moins 45 secondes par question.", items: [
       { q: "Tell me about an important experience you have had in your life. What have you learned from it?", fr: "Parlez d'une expérience importante de votre vie. Qu'en avez-vous appris ?", kw: [["i have", "i've", "have been", "have never", "have learned", "have learnt"], ["because"], ["experience", "life", "learned", "learnt"], ["since", "for", "ever", "never", "already"]], min: 45 },
       { q: "Should young people be allowed to use social media before the age of sixteen? Give your opinion and reasons.", fr: "Les jeunes devraient-ils utiliser les réseaux sociaux avant 16 ans ? Donnez votre avis et vos raisons.", kw: [["in my opinion", "i think", "i believe", "personally"], ["because", "since", "as"], ["however", "but", "on the other hand", "although"], ["should", "shouldn't"]], min: 45 },
       { q: "You are in a job interview. Describe your strengths and one thing you are working on.", fr: "Vous êtes en entretien d'embauche. Décrivez vos points forts et un point que vous améliorez.", kw: [["strength", "good at", "skilled"], ["experience", "worked", "job"], ["improve", "working on", "weakness"], ["team", "problem", "organised", "organized", "calm"]], min: 45 }
@@ -108,7 +108,7 @@ m2: {
       { q: "That's the teacher ___ helped me.", o: ["who", "which", "whose"], a: "who", k: "les propositions relatives" },
       { q: "This is the book ___ (que) I told you about. — Écrivez le pronom relatif.", t: 1, a: ["that", "which"], k: "les propositions relatives" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec Coach Winner. Parlez au moins 45 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec l’équipe Winners’. Parlez au moins 45 secondes par question.", items: [
       { q: "Tell me a story about something surprising that happened to you. What were you doing when it happened?", fr: "Racontez une histoire surprenante qui vous est arrivée. Que faisiez-vous quand c'est arrivé ?", kw: [["was", "were"], ["ing"], ["when", "suddenly", "while"], ["had", "then", "after", "finally"]], min: 45 },
       { q: "How is technology changing the way we live and work? Give examples.", fr: "Comment la technologie change-t-elle notre façon de vivre et de travailler ? Donnez des exemples.", kw: [["technology", "phone", "internet", "ai", "computer"], ["is used", "are used", "is done", "are done", "has been", "have been"], ["for example", "for instance", "like"], ["because", "so", "however"]], min: 45 },
       { q: "What can ordinary people do to protect the environment?", fr: "Que peuvent faire les gens ordinaires pour protéger l'environnement ?", kw: [["recycle", "recycling", "plastic", "waste"], ["should", "can", "could"], ["environment", "planet", "pollution"], ["because", "for example", "also"]], min: 45 }
@@ -183,7 +183,7 @@ final: {
       { q: "If I had known, I ___ you.", o: ["would tell", "would have told", "will tell"], a: "would have told", k: "le third conditional" },
       { q: "If she ___ (leave) earlier, she wouldn't have missed the train. — Écrivez le verbe.", t: 1, a: ["had left"], k: "le third conditional" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec Coach Winner. Parlez au moins 60 secondes par question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Répondez à voix haute à chaque question, comme à l'oral avec l’équipe Winners’. Parlez au moins 60 secondes par question.", items: [
       { q: "Introduce yourself and describe how your English has improved during this programme.", fr: "Présentez-vous et décrivez les progrès de votre anglais pendant ce programme.", kw: [["i have", "i've", "have improved", "have learned", "have learnt"], ["since", "for", "now", "before"], ["better", "more", "confident", "easier"], ["because", "thanks to"]], min: 60 },
       { q: "Is working from home a good thing? Give your opinion, with arguments for and against.", fr: "Le télétravail est-il une bonne chose ? Donnez votre avis, avec des arguments pour et contre.", kw: [["in my opinion", "i think", "i believe", "personally"], ["on the one hand", "on the other hand", "however", "although", "but"], ["because", "since", "as a result"], ["home", "office", "work"]], min: 60 },
       { q: "Tell me about a decision you regret, or a mistake you made. What would you have done differently?", fr: "Parlez d'une décision que vous regrettez ou d'une erreur. Qu'auriez-vous fait autrement ?", kw: [["if i had", "if i'd"], ["would have", "wouldn't have", "could have", "should have"], ["regret", "mistake", "decision"], ["when", "because", "then"]], min: 60 },

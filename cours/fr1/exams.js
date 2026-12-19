@@ -51,7 +51,7 @@ m1: {
       { q: "Je ___ du Canada.", o: ["viens", "venir", "vient"], a: "viens", k: "venir de" },
       { q: "C'est ___ amie. (my, feminine noun starting with a vowel)", o: ["mon", "ma", "mes"], a: "mon", k: "possessives" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with Coach Winner. Speak for at least 30 seconds per question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with the Winners’ team. Speak for at least 30 seconds per question.", items: [
       { q: "Présentez-vous : votre nom, votre âge, votre pays et votre ville.", fr: "Introduce yourself: name, age, country and city.", kw: [["je m'appelle", "je suis"], ["ans"], ["j'habite", "habite", "je viens"], ["canada", "angleterre", "etats-unis", "ville", "pays"]], min: 30 },
       { q: "Quelle est la date de votre anniversaire ? Quelle saison préférez-vous, et pourquoi ?", fr: "When is your birthday? Which season do you prefer, and why?", kw: [["anniversaire", "le"], ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"], ["printemps", "ete", "automne", "hiver"], ["parce que", "car"]], min: 30 },
       { q: "Quel temps fait-il aujourd'hui ? Racontez votre journée : à quelle heure commencez-vous ?", fr: "What is the weather like today? Talk about your day: what time do you start?", kw: [["il fait", "il pleut", "il neige"], ["heure", "heures"], ["je commence", "je travaille", "je vais"], ["le matin", "le soir", "aujourd'hui"]], min: 30 }
@@ -108,7 +108,7 @@ m2: {
       { q: "___ chaussures sont trop petites. (these)", o: ["Ces", "Cette", "Ce"], a: "Ces", k: "demonstratives" },
       { q: "Allez tout droit, puis ___ à gauche. (turn, vous form)", o: ["tournez", "tourner", "tourne"], a: "tournez", k: "the imperative" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with Coach Winner. Speak for at least 30 seconds per question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with the Winners’ team. Speak for at least 30 seconds per question.", items: [
       { q: "Décrivez votre maison et votre famille.", fr: "Describe your home and your family.", kw: [["maison", "appartement"], ["chambre", "cuisine", "salon", "jardin"], ["mere", "pere", "femme", "mari", "enfants", "frere", "soeur"], ["il y a", "j'ai", "nous avons"]], min: 30 },
       { q: "Vous êtes au marché. Demandez des fruits et des légumes, et le prix.", fr: "You are at the market. Ask for fruit and vegetables, and the price.", kw: [["je voudrais", "je veux", "donnez-moi"], ["kilo", "pommes", "tomates", "bananes", "legumes", "fruits"], ["combien", "coute", "prix"], ["s'il vous plait", "merci"]], min: 30 },
       { q: "Expliquez à un touriste comment aller de votre maison à la pharmacie.", fr: "Explain to a tourist how to go from your home to the chemist's.", kw: [["tournez", "allez", "continuez"], ["a gauche", "a droite", "tout droit"], ["a cote", "en face", "pres", "devant", "derriere"], ["pharmacie", "rue", "minutes"]], min: 30 }
@@ -185,7 +185,7 @@ final: {
       { q: "C'est la ___ ville du pays. (most beautiful)", o: ["plus belle", "plus beau", "très belle"], a: "plus belle", k: "superlatives" },
       { q: "Elle est ___ heureuse. (very)", o: ["très", "beaucoup", "trop de"], a: "très", k: "adverbs" }
     ]},
-    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with Coach Winner. Speak for at least 45 seconds per question.", items: [
+    { id: "s", nom: "Speaking", consigne: "Answer out loud in French, as in an oral exam with the Winners’ team. Speak for at least 45 seconds per question.", items: [
       { q: "Présentez-vous : nom, âge, pays, famille, travail.", fr: "Introduce yourself: name, age, country, family, job.", kw: [["je m'appelle", "je suis"], ["ans"], ["j'habite", "je viens"], ["je travaille", "travail", "enfants", "famille", "mari", "femme"]], min: 45 },
       { q: "Racontez votre week-end dernier.", fr: "Tell me about last weekend.", kw: [["samedi", "dimanche", "week-end", "hier"], ["j'ai", "je suis alle", "je suis allee", "nous avons"], ["mange", "regarde", "visite", "joue", "achete"], ["c'etait", "avec"]], min: 45 },
       { q: "Quand vous étiez enfant, comment était votre vie ? Qu'est-ce que vous aimiez ?", fr: "When you were a child, what was your life like? What did you like?", kw: [["quand j'etais", "j'etais", "enfant", "petit", "petite"], ["j'aimais", "je jouais", "j'allais", "j'habitais"], ["c'etait", "il y avait"], ["avec", "tous les jours", "souvent"]], min: 45 },

@@ -38,7 +38,7 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);bor
       <li><b>Un échange avec vos RH</b><br><span class="muted">Vos besoins : postes concernés, situations en anglais (clients, emails, réunions, voyages), objectifs et calendrier.</span></li>
       <li><b>Un test de niveau pour chaque collaborateur</b><br><span class="muted">Test en ligne de 83 questions. Nous formons des groupes de même niveau.</span></li>
       <li><b>Un programme sur mesure</b><br><span class="muted">Les modules choisis selon votre secteur, avec des mises en situation tirées de votre quotidien.</span></li>
-      <li><b>Les cours et l'application</b><br><span class="muted">Cours avec Coach Winner (sur site, à Cocody ou en ligne) et, entre les cours, l'application Winners : leçons, audios, exercices corrigés et oral avec le micro.</span></li>
+      <li><b>Les cours et l'application</b><br><span class="muted">Cours avec l’équipe Winners’ (sur site, à Cocody ou en ligne) et, entre les cours, l'application Winners : leçons, audios, exercices corrigés et oral avec le micro.</span></li>
       <li><b>Un bilan pour les RH</b><br><span class="muted">Chaque mois : présence, progression et résultats aux examens. À la fin : test de sortie et attestation pour chaque collaborateur.</span></li>
     </ol>
   </div>
@@ -57,13 +57,13 @@ input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);bor
   </div>
   <div class="card"><h2>📍 Les formules</h2>
     <div class="grid">
-      <div class="tile"><b>👥 Groupe dans vos locaux</b><span class="muted">Coach Winner se déplace. Idéal à partir de 4 collaborateurs.</span></div>
+      <div class="tile"><b>👥 Groupe dans vos locaux</b><span class="muted">L’équipe Winners’ se déplace. Idéal à partir de 4 collaborateurs.</span></div>
       <div class="tile"><b>🏫 Groupe à Cocody Riviera Palmeraie</b><span class="muted">Dans notre salle, au calme, loin des interruptions du bureau.</span></div>
       <div class="tile"><b>💻 En ligne</b><span class="muted">Pour les équipes dispersées ou très occupées.</span></div>
       <div class="tile"><b>🎯 Coaching individuel de cadres</b><span class="muted">Pour un dirigeant qui doit présenter, négocier ou voyager rapidement.</span></div>
     </div>
   </div>
-  <div class="card"><h2>👨‍🏫 Votre formateur</h2><p style="margin:0"><b>Coach Winner (Guy Boris Douka)</b>, fondateur de Winners' English Center : licence d'anglais, Master 2 en communication des organisations, traducteur anglais-français et assistant administratif bilingue dans une organisation internationale. Il connaît les situations réelles de l'entreprise en anglais.</p></div>
+  <div class="card"><h2>👨‍🏫 Votre formateur</h2><p style="margin:0"><b>L’équipe Winners’ (Guy Boris Douka)</b>, fondateur de Winners' English Center : licence d'anglais, Master 2 en communication des organisations, traducteur anglais-français et assistant administratif bilingue dans une organisation internationale. Il connaît les situations réelles de l'entreprise en anglais.</p></div>
   <div class="card" id="devis"><h2>📩 Demander une proposition</h2><p class="muted" style="margin-top:0">Nous vous répondons rapidement avec une proposition adaptée (programme, calendrier et tarif selon le nombre de collaborateurs).</p>
     <div id="f">
       <label for="ent">Entreprise</label><input id="ent" autocomplete="organization">
@@ -88,7 +88,7 @@ $('go').onclick=function(){var e=$('err'),o={type:'demande',nom:$('nom').value.t
   if(o.tel.replace(/\D/g,'').length<8&&!/@/.test(o.email)){e.textContent='Laissez un téléphone ou un email pour que nous puissions vous répondre.';e.hidden=false;return}
   e.hidden=true;var b=this;b.disabled=true;b.textContent='Envoi…';
   fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.ok!==false){$('f').innerHTML='<p class="ok">✅ Merci ! Votre demande a bien été envoyée.</p><p>Coach Winner vous contacte rapidement avec une proposition adaptée à votre entreprise.</p>';try{window.fbq&&fbq('track','Lead',{content_name:'entreprises'})}catch(x){}}
+    if(d&&d.ok!==false){$('f').innerHTML='<p class="ok">✅ Merci ! Votre demande a bien été envoyée.</p><p>L’équipe Winners’ vous contacte rapidement avec une proposition adaptée à votre entreprise.</p>';try{window.fbq&&fbq('track','Lead',{content_name:'entreprises'})}catch(x){}}
     else{b.disabled=false;b.textContent='Envoyer la demande';e.textContent='L\'envoi n\'a pas marché. Réessayez.';e.hidden=false}})
   .catch(function(){b.disabled=false;b.textContent='Envoyer la demande';e.textContent='Pas de connexion. Réessayez dans un instant.';e.hidden=false})};
 })();
