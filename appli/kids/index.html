@@ -182,7 +182,8 @@ function kNom(){var nm=PR.enfant||(me&&me.nom)||'';nm=(prompt('Prénom et nom de
 function kMention(p){return p>=90?'Excellent':p>=80?'Très bien':p>=70?'Bien':p>=60?'Validé':'Non validé'}
 function attestK(l){var D=window.WECDOC,p=PR['x'+l.id+3];if(!D){alert('Réessayez dans un instant.');return}if(p==null||p<60){alert('L\'attestation est délivrée après la réussite de l\'examen final (60 % ou plus).');return}
   var nm=kNom(),d=PR['x'+l.id+'3d']||new Date().toLocaleDateString('fr-FR');
-  var html=D.attestation({lang:'fr',titre:'ATTESTATION',sous:'de fin de niveau',intro:'Nous certifions que l\'enfant',nom:nm,num:'WEC-K-'+l.id.toUpperCase()+'-'+String(nm).toUpperCase().replace(/[^A-Z]/g,'').slice(0,6),date:d,annee:kAnnee(),
+  var html=D.attestation({lang:'fr',titre:'ATTESTATION',sous:'de fin de niveau',intro:'Le Directeur de Winners\' English Center, centre de formation en langue anglaise sis à Cocody Riviera Palmeraie (Abidjan), certifie que l\'enfant',
+    details:[['Programme','English for Preschoolers'],['Section',l.nom],['Année scolaire',kAnnee()],['Durée','8 semaines'],['Compétences évaluées','Vocabulaire · Écoute · Chansons · Expression orale'],['Examen final',d]],nom:nm,num:'WEC-K-'+l.id.toUpperCase()+'-'+String(nm).toUpperCase().replace(/[^A-Z]/g,'').slice(0,6),date:d,annee:kAnnee(),
     corps:'a suivi le programme <b class="pr">English for Preschoolers · '+esc(l.nom)+'</b><br>et réussi l\'examen final le '+esc(d)+'.',
     chips:[['Section',l.nom],['Examen final',p+' %'],['Résultat',kMention(p)]]});
   if(!D.open(html))alert('Autorisez les fenêtres pour imprimer l\'attestation.')}

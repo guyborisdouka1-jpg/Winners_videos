@@ -273,8 +273,9 @@ function examEnd(c,x,r){var ok=r.n>=10,msg=encodeURIComponent('Bonjour l’équi
   scrollTo(0,0);document.getElementById('bk').onclick=function(){go('c/'+c.id)};var at=document.getElementById('att');if(at)at.onclick=function(){attest(c,x,r)};document.getElementById('rel').onclick=function(){releveE(c,r.nom)}}
 function annee(){var d=new Date(),y=d.getFullYear();return d.getMonth()>=7?y+'-'+(y+1):(y-1)+'-'+y}
 function attest(c,x,r){var D=window.WECDOC;if(!D){alert('Réessayez dans un instant.');return}
-  var html=D.attestation({lang:'fr',titre:'ATTESTATION',sous:'de fin d\'année',intro:'Nous certifions que',nom:r.nom,num:'WEC-E-'+String(r.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(-8),date:r.d,annee:annee(),
-    corps:'a suivi le programme d\'anglais <b class="pr">'+esc(c.nom)+' · '+esc(c.titre)+'</b><br>et réussi l\'examen final de l\'année scolaire '+annee()+'.',
+  var html=D.attestation({lang:'fr',titre:'ATTESTATION',sous:'de fin d\'année',intro:'Le Directeur de Winners\' English Center, centre de formation en langue anglaise sis à Cocody Riviera Palmeraie (Abidjan), certifie que l\'élève',nom:r.nom,
+    details:[['Programme','Anglais scolaire Winners\''],['Classe',c.nom],['Année scolaire',annee()],['Modalité','Cours et application Winners\''],['Compétences évaluées',(r.det&&r.det.length?r.det.map(function(z){return z.t}).join(' · '):'Vocabulaire · Lecture · Grammaire · Écoute · Oral')],['Examen final',r.d||'']],num:'WEC-E-'+String(r.id||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(-8),date:r.d,annee:annee(),
+    corps:'a suivi avec assiduité le programme d\'anglais <b class="pr">'+esc(c.nom)+' · '+esc(c.titre)+'</b><br>et réussi l\'examen final de l\'année scolaire '+annee()+'.',
     chips:[['Note',r.n+' / 20'],['Mention',mention(r.n)]]});
   if(!D.open(html))alert('Autorisez les fenêtres pour imprimer l\'attestation.')}
 function releveE(c,nom){var D=window.WECDOC;if(!D){alert('Réessayez dans un instant.');return}

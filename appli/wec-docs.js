@@ -1,6 +1,8 @@
 /* Winners' English Center : modèles communs des attestations et des relevés (filigrane du logo, sans orange) */
 (function(){
 var LOGO='https://winnersenglishcenter.com/logo.png';
+/* Signature : image /img/signature.png si elle existe, sinon signature manuscrite stylisée */
+var SIG='<div class="s" style="position:relative;height:12mm"><img src="https://winnersenglishcenter.com/img/signature.png" alt="" style="height:15mm;position:absolute;left:50%;top:-2mm;transform:translateX(-50%)" onerror="this.outerHTML=\'G. B. Douka\'"></div>';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">';
 var BASE='*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#E9EBF5;color:#16183A;font-family:"Plus Jakarta Sans",Arial,sans-serif}'+
@@ -26,15 +28,19 @@ function attestation(o){
   '.pr{font:700 19px Montserrat,Arial;color:#1A1E63}.chips{display:flex;justify-content:center;gap:5mm;margin-top:5mm}.chip{border:.4mm solid #C9CDF2;border-radius:3mm;padding:2.2mm 6mm;min-width:38mm}.chip small{display:block;font:700 10px "Plus Jakarta Sans",Arial;color:#575C85;letter-spacing:.14em;text-transform:uppercase}.chip b{font:800 18px Montserrat,Arial;color:#1A1E63}'+
   '.ft{display:flex;justify-content:space-between;align-items:flex-end;text-align:left;font-size:11.5px;color:#575C85}.ft b{color:#1A1E63}'+
   '.sg{text-align:center;min-width:70mm}.sg .s{font:400 34px "Great Vibes","Brush Script MT",cursive;color:#2B3192;line-height:1}.sg .l{border-top:.3mm solid #1A1E63;margin:1mm 0 1.5mm}'+
+  '.det{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm 5mm;margin:3.5mm auto 0;max-width:235mm;text-align:left;border-top:.3mm solid #E3E6F7;border-bottom:.3mm solid #E3E6F7;padding:2.6mm 0}.det div{font-size:11.5px;line-height:1.3}.det small{display:block;font:700 8.6px "Plus Jakarta Sans",Arial;color:#575C85;letter-spacing:.12em;text-transform:uppercase}.det b{color:#1A1E63}'+
+  '.fo{font-size:12px;font-style:italic;color:#3B3F66;margin:2.6mm 0 0}'+
   '.seal{width:30mm;height:30mm;border-radius:50%;border:.8mm solid #2B3192;box-shadow:inset 0 0 0 1.6mm #fff,inset 0 0 0 2mm #2B3192;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 9.5px Montserrat,Arial;color:#2B3192;letter-spacing:.08em;text-align:center;transform:rotate(-8deg)}.seal big{font-size:15px;color:#E0283E}';
+ var dense=o.details&&o.details.length;if(dense)css+='h1{font-size:38px;margin-top:2mm}.n{font-size:34px;margin:2mm 0 1mm}.t{font-size:15.5px;line-height:1.45}.bar{margin-bottom:2.5mm}.chips{margin-top:3mm}.chip{padding:1.6mm 5mm}.chip b{font-size:16px}.fr{padding:8mm 16mm 7mm}';
+ var det=dense?'<div class="det">'+o.details.filter(function(d){return d&&d[1]}).map(function(d){return '<div><small>'+esc(d[0])+'</small><b>'+esc(d[1])+'</b></div>'}).join('')+'</div>':'';
  var chips=(o.chips||[]).map(function(c){return '<div class="chip"><small>'+esc(c[0])+'</small><b>'+esc(c[1])+'</b></div>'}).join('');
  var body='<div class="wrap"><div class="pg"><div class="fr"><div class="band"></div><img class="wm" src="'+LOGO+'" alt="" style="width:120mm">'+
   '<div class="z"><div class="hd"><img src="'+LOGO+'" alt=""><div><b>WINNERS\' ENGLISH CENTER</b><small>Cocody Riviera Palmeraie · Abidjan</small></div></div>'+
   '<h1>'+esc(o.titre||(en?'CERTIFICATE':'ATTESTATION'))+'</h1><div class="sub">'+esc(o.sous||(en?'of achievement':'de réussite'))+'</div></div>'+
-  '<div class="z"><p class="t">'+esc(o.intro||(en?'This is to certify that':'Nous attestons que'))+'</p><div class="n">'+esc(o.nom)+'</div><div class="bar"></div><p class="t">'+o.corps+'</p>'+(chips?'<div class="chips">'+chips+'</div>':'')+'</div>'+
-  '<div class="z ft"><div>'+(o.num?'N° <b>'+esc(o.num)+'</b><br>':'')+(o.date?(en?'Issued on ':'Délivrée le ')+'<b>'+esc(o.date)+'</b><br>':'')+(o.verif?(en?'Check it at ':'Vérifiable sur ')+esc(o.verif):'')+'</div>'+
+  '<div class="z"><p class="t">'+esc(o.intro||(en?'This is to certify that':'Nous attestons que'))+'</p><div class="n">'+esc(o.nom)+'</div><div class="bar"></div><p class="t">'+o.corps+'</p>'+(chips?'<div class="chips">'+chips+'</div>':'')+det+(o.formule!==false?'<p class="fo">'+(en?'This certificate is issued to serve and avail where and when necessary.':'En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit.')+'</p>':'')+'</div>'+
+  '<div class="z ft"><div>'+(o.num?'N° <b>'+esc(o.num)+'</b><br>':'')+(o.date?(en?'Issued in Abidjan on ':'Fait à Abidjan, le ')+'<b>'+esc(o.date)+'</b><br>':'')+(o.verif?(en?'Check it at ':'Vérifiable sur ')+esc(o.verif):'')+'</div>'+
   '<div class="seal">WINNERS\'<br>ENGLISH<br>CENTER<big>★</big>'+(o.annee||new Date().getFullYear())+'</div>'+
-  '<div class="sg"><div class="s">Coach Winner</div><div class="l"></div><b>Guy Boris Douka</b><br>'+(en?'CEO and trainer, Winners\' English Center':'CEO et formateur, Winners\' English Center')+'<br>07 67 03 72 84 · winnersenglishcenter.com</div></div>'+
+  '<div class="sg"><div style="font:700 12px Montserrat,Arial;color:#1A1E63;letter-spacing:.06em">'+(en?'THE DIRECTOR':'LE DIRECTEUR')+'</div>'+SIG+'<div class="l"></div><b>Guy Boris DOUKA</b><br>Winners\' English Center<br>07 67 03 72 84 · winnersenglishcenter.com</div></div>'+
   '</div></div></div>';
  return page(o.lang,(en?'Certificate ':'Attestation ')+(o.num||''),css,body,o.apercu);
 }
@@ -59,7 +65,7 @@ function releve(o){
  var body='<div class="wrap"><div class="pg"><img class="wm" src="'+LOGO+'" alt="" style="width:135mm"><div class="z"><div class="top"><img src="'+LOGO+'" alt=""><div><h1>'+esc(o.titre||(en?'RESULTS SHEET':'RELEVÉ DE NOTES'))+'</h1><p>Winners\' English Center · Cocody Riviera Palmeraie, Abidjan</p></div><div class="no">'+(o.num?'N°<b>'+esc(o.num)+'</b>':'')+'</div></div><div class="st"></div>'+
   '<div class="in"><div class="id">'+id+'</div>'+res+blocs+
   (o.message?'<div class="msg">'+o.message+'</div>':'')+
-  '<div class="ft"><div>'+(en?'Issued on ':'Établi le ')+esc(o.date||new Date().toLocaleDateString(en?'en-GB':'fr-FR'))+'<br>winnersenglishcenter.com · WhatsApp 07 67 03 72 84</div><div class="sg"><div class="s">Coach Winner</div><div class="l"></div><b>Guy Boris Douka</b><br>'+(en?'CEO and trainer':'CEO et formateur')+'</div></div></div></div></div></div>';
+  '<div class="ft"><div>'+(en?'Issued on ':'Établi le ')+esc(o.date||new Date().toLocaleDateString(en?'en-GB':'fr-FR'))+'<br>winnersenglishcenter.com · WhatsApp 07 67 03 72 84</div><div class="sg"><div style="font:700 11px Montserrat,Arial;color:#1A1E63;letter-spacing:.06em">'+(en?'THE DIRECTOR':'LE DIRECTEUR')+'</div>'+SIG+'<div class="l"></div><b>Guy Boris DOUKA</b><br>Winners\' English Center</div></div></div></div></div></div>';
  return page(o.lang,(en?'Results ':'Relevé ')+(o.num||''),css,body,o.apercu);
 }
 function bar(n,s){var p=s?Math.max(0,Math.min(100,Math.round(100*n/s))):0;return '<div class="pb"><i style="width:'+p+'%"></i></div>'}
