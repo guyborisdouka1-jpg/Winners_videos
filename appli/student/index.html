@@ -105,7 +105,7 @@ var ME=null, P=null, COURSE=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
-function norm(s){return String(s||'').toUpperCase().replace(/\s+/g,'')}
+function norm(s){return String(s||'').toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/[\s\u200B-\u200D\uFEFF]+/g,'')}
 function progId(p){p=String(p||'').toLowerCase().replace(/[^a-z0-9]/g,'');return p||'a1a2'}
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
 function days(ts){return ts?Math.floor((Date.now()-ts)/864e5):999}
@@ -153,7 +153,7 @@ function check(code,fresh){
     if(C.suiviURL&&!window.__sv){window.__sv=1;var n='sv'+Date.now(),sc=document.createElement('script'),fin=false;
       window[n]=function(d){fin=true;delete window[n];sc.remove();if(d&&d.ok)enter({code:code,nom:d.nom||'Étudiant',prog:progId(d.prog),email:d.email||'',tel:d.tel||'',inscrit:!!d.email});else if(d&&(d.retire||d.bloque)){window.__sv=0;pausePage({code:code,prog:''},!!d.bloque)}else{window.__sv=2;check(code,true)}};
       sc.onerror=function(){if(!fin){fin=true;window.__sv=2;check(code,true)}};sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(code)+'&callback='+n;document.body.appendChild(sc);
-      setTimeout(function(){if(!fin){fin=true;window.__sv=2;check(code,true)}},15000);return}
+      window.__slow=0;setTimeout(function(){if(!fin){fin=true;window.__slow=1;window.__sv=2;check(code,true)}},25000);return}
     if(C.suiviURL&&code!=='WEC-COACH'&&!window.__ck){window.__ck=1;/* code coach : vérifié par le serveur */
       fetch(C.suiviURL+'?action=coachok&k='+encodeURIComponent(code)).then(function(r){return r.json()}).then(function(d){if(d&&d.ok){try{if(!localStorage.getItem('wec_coach'))localStorage.setItem('wec_coach','1')}catch(e){}window.__ck=0;window.__sv=0;check('WEC-COACH',true)}else check(code,true)}).catch(function(){check(code,true)});return}
     window.__ck=0;window.__sv=0;
@@ -163,7 +163,7 @@ function check(code,fresh){
       if(done)return;
       var r=(rows||[]).filter(function(r){return norm(r[0])===code&&!/^non|^no$|^0$/i.test(r[4]||'')})[0];
       if(r){done=true;enter({code:code,nom:r[1]||'Élève',prog:progId(r[2]),email:r[3]||''})}
-      else if(!cached){done=true;login('Code incorrect ou désactivé. Vérifiez-le avec l’équipe Winners’.')}
+      else if(!cached){done=true;login(window.__slow?'Connexion lente : le serveur n\'a pas répondu à temps. Vérifiez votre internet et réessayez.':'Code incorrect ou désactivé. Vérifiez-le avec l’équipe Winners’.')}
     });
     setTimeout(function(){if(!done){done=true;login('Impossible de vérifier le code pour l\'instant. Vérifiez votre connexion internet et réessayez.')}},12000);
   }).catch(function(){login('Votre navigateur est trop ancien pour l\'espace étudiant. Ouvrez l\'appli avec Chrome.')});
@@ -1344,6 +1344,7 @@ var I18N=[
 ["pour parler avec plus d'aisance : conversations plus longues, travail, voyages, entretiens.","to speak with more ease: longer conversations, work, travel, interviews."],
 ["Autres services : cours à domicile (WIN Cours à domicile), traduction, location de la salle CHIC SALLE. Site :","Other services: home tutoring (WIN Cours à domicile), translation, CHIC SALLE room rental. Website:"],
 ["Code incorrect ou désactivé. Vérifiez-le avec l’équipe Winners’.","Wrong or inactive code. Please check it with the Winners’ team."],
+["Connexion lente : le serveur n\x27a pas répondu à temps. Vérifiez votre internet et réessayez.","Slow connection: the server did not answer in time. Check your internet and try again."],
 ["Code incorrect. Vérifiez-le avec l’équipe Winners’.","Wrong code. Please check it with the Winners’ team."],
 ["Impossible de vérifier le code pour l'instant. Vérifiez votre connexion internet et réessayez.","We can't check the code right now. Check your internet connection and try again."],
 ["Impossible de charger le cours. Vérifiez votre connexion internet puis réessayez.","The course could not load. Check your internet connection and try again."],
