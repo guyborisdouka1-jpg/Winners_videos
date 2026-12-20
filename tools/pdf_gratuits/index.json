@@ -390,5 +390,54 @@
   "title": "Les abréviations anglaises",
   "sub": "20 abréviations des SMS et des emails (ASAP, BTW…)",
   "emoji": "📱"
+ },
+ {
+  "slug": "meteo-anglais",
+  "date": "2026-12-30",
+  "title": "La météo en anglais",
+  "sub": "24 mots + les phrases pour parler du temps",
+  "emoji": "🌦️"
+ },
+ {
+  "slug": "present-perfect",
+  "date": "2026-12-31",
+  "title": "Have you ever… ?",
+  "sub": "la mini-leçon du present perfect",
+  "emoji": "✨"
+ },
+ {
+  "slug": "loisirs-anglais",
+  "date": "2027-01-01",
+  "title": "Parler de tes loisirs",
+  "sub": "20 activités + la règle play, do ou go",
+  "emoji": "⚽"
+ },
+ {
+  "slug": "dialogue-appartement",
+  "date": "2027-01-02",
+  "title": "Louer un appartement",
+  "sub": "un dialogue complet, avec la prononciation",
+  "emoji": "🔑"
+ },
+ {
+  "slug": "gonna-wanna-gotta",
+  "date": "2027-01-03",
+  "title": "Gonna, wanna, gotta…",
+  "sub": "12 mots de l'anglais parlé des natifs",
+  "emoji": "🎧"
+ },
+ {
+  "slug": "reclamation-anglais",
+  "date": "2027-01-04",
+  "title": "Se plaindre poliment",
+  "sub": "12 phrases + le modèle d'email de réclamation",
+  "emoji": "🙋"
+ },
+ {
+  "slug": "quiz-verbes-prepositions",
+  "date": "2027-01-05",
+  "title": "Quiz : wait for, listen to…",
+  "sub": "15 questions sur les verbes à préposition",
+  "emoji": "🧩"
  }
 ]

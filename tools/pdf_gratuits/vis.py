@@ -57,6 +57,13 @@ B={
 "idioms-corps":("15 idioms avec le corps","les expressions des natifs",["🦵 « Break a leg! »","👂 « I'm all ears »","🍬 « A sweet tooth »","🔊 Prononciation en français"]),
 "quiz-mots-jumeaux":("Quiz : les mots jumeaux","15 paires qu'on confond",["🔀 borrow ou lend ?","🔑 lose ou loose ?","💡 Les explications","📊 Ton score à la fin"]),
 "abreviations-anglais":("Les abréviations anglaises","20 abréviations SMS et emails",["📱 BTW, LOL, IDK…","💼 ASAP, FYI, ETA…","⚠️ Amis ou travail ?","✍️ Décode le message"]),
+"meteo-anglais":("La météo en anglais","24 mots + les phrases",["☀️ sunny, cloudy, windy…","☔ « It's raining cats and dogs! »","❌ « It makes hot »","🔊 Prononciation en français"]),
+"present-perfect":("Have you ever… ?","la mini-leçon du present perfect",["✨ have / has + participe","🌍 Parler de tes expériences","⚠️ Present perfect ou passé ?","✍️ Exercice + réponses"]),
+"loisirs-anglais":("Parler de tes loisirs","20 activités + play, do, go",["⚽ play football","🧘 do yoga","🏊 go swimming","🔊 Prononciation en français"]),
+"dialogue-appartement":("Louer un appartement","un dialogue complet en anglais",["🔑 Visiter le logement","💷 Le loyer, la caution","🛋️ Meublé ou pas ?","🔊 Prononciation en français"]),
+"gonna-wanna-gotta":("Gonna, wanna, gotta…","l'anglais parlé des natifs",["🎧 12 mots des films et séries","💬 dunno, lemme, gimme…","⚠️ Oral ou écrit ?","🎯 Mini-quiz + réponses"]),
+"reclamation-anglais":("Se plaindre poliment","12 phrases + l'email type",["🙋 « I'm afraid there's a problem »","💸 Demander un remboursement","📧 L'email de réclamation","🔊 Prononciation en français"]),
+"quiz-verbes-prepositions":("Quiz : wait for, listen to…","15 verbes à préposition",["🧩 15 questions A, B, C","❌ « depend of », « married with »","💡 Les pièges expliqués","📊 Ton score à la fin"]),
 }
 import sys
 NEW=sys.argv[1:] or list(B)

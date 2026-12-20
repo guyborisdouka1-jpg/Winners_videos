@@ -860,3 +860,105 @@ D.append(dict(slug='abreviations-anglais',date='2026-12-29',title="Les abréviat
  p1='<h2>💬 Entre amis (SMS, WhatsApp)</h2>'+table(ab[:10]),p2=table(ab[10:16],start=11)+'<h2>💼 Au travail (emails)</h2>'+table(ab[16:],start=17)+'''<h2>⚠️ Attention</h2><p><b>LOL, OMG, U, R, 2day</b> : uniquement entre amis ! Dans un email professionnel, garde seulement <b>ASAP, FYI, ETA, EOD, N/A, PS</b>… et écris le reste en entier.</p>
 <h2>✍️ Décode ce message</h2><div class="ex2">“Hi Jack! BTW, I'll be late 2moro. My ETA is 6 p.m. Can U call me ASAP? THX, TTYL!”</div>
 <p class="mu">Réponse : Salut Jack ! Au fait, je serai en retard demain. J'arrive vers 18 h. Tu peux m'appeler dès que possible ? Merci, on se parle plus tard !</p>'''))
+# ---- Semaine du 30 déc. 2026 au 5 janv. 2027 ----
+mt=[("☀️","sunny","seu-ni","ensoleillé"),("☁️","cloudy","klaou-di","nuageux"),("🌧️","rainy","réï-ni","pluvieux"),("🌬️","windy","win-di","venteux"),("🌫️","foggy","fo-gui","brumeux"),("⛈️","stormy","stor-mi","orageux"),("🔥","hot","hot","chaud"),("🌡️","warm","worm","doux, tiède"),("🧥","cool","koul","frais"),("🥶","cold","kold","froid"),("💦","humid","hyou-mid","humide"),("🏜️","dry","draï","sec"),
+("🌈","a rainbow","eu réïn-bo","un arc-en-ciel"),("⚡","lightning","laït-ning","les éclairs"),("🔊","thunder","sseun-deur","le tonnerre"),("☔","an umbrella","eunn eum-brè-leu","un parapluie"),("🌊","a flood","eu fleud","une inondation"),("❄️","snow","sno","la neige"),("🌦️","a shower","eu chaou-eur","une averse"),("🌅","the sky","zeu skaï","le ciel"),("🌀","a storm","eu storm","une tempête"),("📺","the forecast","zeu for-kâst","la météo (prévisions)"),("🌞","the sun","zeu seunn","le soleil"),("🌡️","a degree","eu di-grî","un degré")]
+mp=[("What's the weather like today?","wots zeu wè-zeur laïk tou-déï ?","Quel temps fait-il aujourd'hui ?"),("It's very hot today!","its vè-ri hot tou-déï !","Il fait très chaud aujourd'hui !"),("It's raining cats and dogs!","its réï-ning kèts ènd dogz !","Il pleut des cordes !"),("It's 32 degrees.","its seur-ti-tou di-grîz","Il fait 32 degrés."),("Take an umbrella, it might rain.","téïk eunn eum-brè-leu, it maït réïn","Prends un parapluie, il risque de pleuvoir."),("The forecast says it will be sunny.","zeu for-kâst sèz it wil bi seu-ni","La météo annonce du soleil."),("What a lovely day!","wot eu leuv-li déï !","Quelle belle journée !")]
+D.append(dict(slug='meteo-anglais',date='2026-12-30',title="La météo en anglais",sub="24 mots + les phrases pour parler du temps",emoji='🌦️',
+ tip="Les anglophones parlent TOUT le temps de la météo : c'est le sujet parfait pour commencer une conversation ! Chaque matin, décris le temps en une phrase.",
+ p1='<h2>🌤️ Le temps qu\'il fait (adjectifs)</h2>'+voct(mt[:12])+'<h2>🌈 Les mots de la météo</h2>'+voct(mt[12:]),
+ p2='<h2>💬 7 phrases à connaître</h2>'+table(mp)+'''<h2>⚠️ Le piège</h2><table class="err"><tr><td><span class="bad">❌ It makes hot. / It does cold.</span><span class="good">✅ It's hot. / It's cold.</span><span class="ex">En anglais, on dit <b>It is</b> + adjectif (pas « il fait »). Pour la pluie : <b>It's raining</b> (en ce moment).</span></td></tr></table>
+<h2>✍️ Traduis en anglais</h2><p>1. Il fait froid. · 2. Il pleut. · 3. Quel temps fait-il ? · 4. Il y a du vent.</p><p class="mu">Réponses : 1. It's cold. · 2. It's raining. · 3. What's the weather like? · 4. It's windy.</p>'''))
+D.append(dict(slug='present-perfect',date='2026-12-31',title="Have you ever… ?",sub="la mini-leçon du present perfect",emoji='✨',
+ tip="Le present perfect relie le <b>passé</b> au <b>présent</b>. Retiens la formule : <b>have / has + participe passé</b> (3e colonne des verbes irréguliers).",
+ p1='''<h2>1️⃣ La formule</h2><div class="ex2">I / you / we / they <b>have</b> (I've) + participe · he / she / it <b>has</b> (she's) + participe</div>
+<p>Verbes réguliers : participe en <b>-ed</b> (worked, visited). Irréguliers : la 3e colonne (go → <b>gone</b> / <b>been</b>, see → <b>seen</b>, eat → <b>eaten</b>).</p>
+<h2>2️⃣ L'expérience : « déjà », « jamais »</h2><p>Quand ? Peu importe : ce qui compte, c'est l'expérience.</p>
+<div class="ex2"><b>Have you ever been</b> to London? 🔊 <span style="color:#B83A35">hèv you è-veur bîn tou leunn-deunn ?</span><br>I<b>'ve never eaten</b> sushi. · She<b>'s visited</b> New York twice.</div>
+<h2>3️⃣ Un résultat maintenant</h2><div class="ex2">I<b>'ve lost</b> my keys! (= je ne les ai pas maintenant) · He<b>'s just arrived</b>. (= il vient d'arriver)</div>
+<h2>4️⃣ Les mots-indices</h2><table>
+<tr><td><b>ever</b> 🔊 è-veur</td><td class="fr">déjà (dans une question)</td></tr><tr><td><b>never</b> 🔊 nè-veur</td><td class="fr">jamais</td></tr>
+<tr><td><b>already</b> 🔊 ôl-rè-di</td><td class="fr">déjà</td></tr><tr><td><b>yet</b> 🔊 yèt</td><td class="fr">encore (négation) / déjà (question)</td></tr>
+<tr><td><b>just</b> 🔊 djeust</td><td class="fr">venir de</td></tr></table>''',
+ p2='''<h2>⚠️ Present perfect ou past simple ?</h2><table class="err">
+<tr><td><span class="bad">❌ I have seen him yesterday.</span><span class="good">✅ I saw him yesterday.</span><span class="ex">Avec un moment précis du passé (yesterday, last week, in 2020, ago) → <b>past simple</b>.</span></td></tr>
+<tr><td><span class="bad">❌ Did you ever go to Paris?</span><span class="good">✅ Have you ever been to Paris?</span><span class="ex">L'expérience de toute une vie, sans date → <b>present perfect</b>.</span></td></tr></table>
+<h2>✍️ À toi de jouer</h2><p>Mets le verbe au present perfect :</p><table>
+<tr><td class="n">1</td><td>I ______ (visit) London three times.</td></tr><tr><td class="n">2</td><td>She ______ (never / eat) Indian food.</td></tr>
+<tr><td class="n">3</td><td>______ you ever ______ (see) the sea?</td></tr><tr><td class="n">4</td><td>We ______ (just / finish) our homework.</td></tr>
+<tr><td class="n">5</td><td>He ______ (lose) his phone.</td></tr><tr><td class="n">6</td><td>I ______ (not / call) Emma yet.</td></tr></table>
+<p class="mu">Réponses : 1. have visited · 2. has never eaten · 3. Have … seen · 4. have just finished · 5. has lost · 6. haven't called</p>
+<h2>💬 Pose la question !</h2><p>Demande à un ami : <b>Have you ever…</b> flown in a plane? · met a famous person? · cooked for ten people? — Réponses : <b>Yes, I have!</b> / <b>No, I haven't.</b></p>'''))
+lo=[("⚽","play football","pléï fout-bôl","jouer au foot"),("🏀","play basketball","pléï bâs-kit-bôl","jouer au basket"),("🎸","play the guitar","pléï zeu gui-târ","jouer de la guitare"),("🎹","play the piano","pléï zeu pi-è-no","jouer du piano"),("🎮","play video games","pléï vi-di-o guéïmz","jouer aux jeux vidéo"),("♟️","play chess","pléï tchèss","jouer aux échecs"),
+("🥋","do karate","dou keu-râ-ti","faire du karaté"),("🧘","do yoga","dou yo-gueu","faire du yoga"),("🏋️","do exercise","dou èk-seur-saïz","faire du sport"),("🤸","do gymnastics","dou djim-nès-tiks","faire de la gym"),
+("🏊","go swimming","go swi-ming","aller nager"),("🏃","go running","go reu-ning","aller courir"),("🚴","go cycling","go saï-kling","faire du vélo"),("🛍️","go shopping","go cho-ping","faire les magasins"),("💃","go dancing","go dân-sing","aller danser"),("🎣","go fishing","go fi-ching","aller à la pêche"),
+("📚","read","rîd","lire"),("🎬","watch films","wotch filmz","regarder des films"),("🍳","cook","kouk","cuisiner"),("✈️","travel","trè-veul","voyager")]
+D.append(dict(slug='loisirs-anglais',date='2027-01-01',title="Parler de tes loisirs",sub="20 activités + la règle play, do ou go",emoji='⚽',
+ tip="Bonne année ! 🎉 Un nouvel an, c'est l'occasion de parler de ce que tu aimes. Apprends les loisirs avec leur verbe : <b>play</b>, <b>do</b> ou <b>go</b>.",
+ p1='''<h2>🔑 La règle play, do ou go</h2><table>
+<tr><td><b>PLAY</b> 🔊 pléï</td><td class="fr">sports avec un ballon, jeux, instruments</td></tr>
+<tr><td><b>DO</b> 🔊 dou</td><td class="fr">activités individuelles, arts martiaux</td></tr>
+<tr><td><b>GO</b> 🔊 go</td><td class="fr">activités en <b>-ing</b> (on « va » faire)</td></tr></table>'''+'<h2>⚽ PLAY</h2>'+voct(lo[:6])+'<h2>🥋 DO</h2>'+voct(lo[6:10])+'<h2>🏊 GO + -ing</h2>'+voct(lo[10:16]),
+ p2='<h2>📚 Et sans play / do / go</h2>'+voct(lo[16:])+'''<h2>💬 Les phrases pour en parler</h2><table>
+<tr><td><b>What do you do in your free time?</b><span class="pr">🔊 wot dou you dou in yor frî taïm ?</span></td><td class="fr">Que fais-tu pendant ton temps libre ?</td></tr>
+<tr><td><b>I love playing football.</b><span class="pr">🔊 aï leuv pléï-ing fout-bôl</span></td><td class="fr">J'adore jouer au foot.</td></tr>
+<tr><td><b>I go swimming every Saturday.</b><span class="pr">🔊 aï go swi-ming è-vri sè-teur-déï</span></td><td class="fr">Je vais nager tous les samedis.</td></tr>
+<tr><td><b>I'm not really into sport.</b><span class="pr">🔊 aïm not rî-li in-tou sport</span></td><td class="fr">Je ne suis pas trop sport.</td></tr></table>
+<p>⚠️ Après <b>love, like, enjoy, hate</b> → verbe en <b>-ing</b> : I enjoy <b>reading</b>.</p>
+<h2>✍️ Play, do ou go ?</h2><p>1. ___ tennis · 2. ___ yoga · 3. ___ running · 4. ___ the drums · 5. ___ shopping · 6. ___ judo</p><p class="mu">Réponses : 1. play · 2. do · 3. go · 4. play · 5. go · 6. do</p>'''))
+ap=[("Agent","Good morning! Are you Mr Turner?","goud mor-ning ! âr you mis-teur teur-neur ?","Bonjour ! Vous êtes M. Turner ?"),
+("Mark","Yes, I'm here to see the flat on Oak Street.","yèss, aïm hîr tou sî zeu flèt onn ok strît","Oui, je viens voir l'appartement de la rue Oak."),
+("Agent","Come in. This is the living room. It's bright and quiet.","keum inn. zis iz zeu li-ving roum. its braït ènd kwaï-eut","Entrez. Voici le salon. Il est lumineux et calme."),
+("Mark","How many bedrooms are there?","haou mè-ni bèd-roumz âr zèr ?","Il y a combien de chambres ?"),
+("Agent","There are two bedrooms and one bathroom.","zèr âr tou bèd-roumz ènd weunn bâss-roum","Il y a deux chambres et une salle de bains."),
+("Mark","Is it furnished?","iz it feur-nicht ?","Il est meublé ?"),
+("Agent","Yes, there's a bed, a sofa and a fridge.","yèss, zèrz eu bèd, eu so-feu ènd eu fridj","Oui, il y a un lit, un canapé et un frigo."),
+("Mark","How much is the rent?","haou meutch iz zeu rènt ?","Le loyer est de combien ?"),
+("Agent","It's eight hundred pounds a month, bills included.","its éït heunn-dreud paoundz eu meunss, bilz in-klou-did","800 livres par mois, charges comprises."),
+("Mark","Do I need to pay a deposit?","dou aï nîd tou péï eu di-po-zit ?","Je dois payer une caution ?"),
+("Agent","Yes, one month's rent. And you sign a one-year contract.","yèss, weunn meunss rènt. ènd you saïn eu weunn-yîr kon-trèkt","Oui, un mois de loyer. Et vous signez un bail d'un an."),
+("Mark","Are pets allowed?","âr pèts eu-laoud ?","Les animaux sont acceptés ?"),
+("Agent","Sorry, no pets. When would you like to move in?","so-ri, no pèts. wèn woud you laïk tou mouv inn ?","Désolé, pas d'animaux. Quand voulez-vous emménager ?"),
+("Mark","Next month, if possible. I'll take it!","nèkst meunss, if po-si-beul. aïl téïk it !","Le mois prochain si possible. Je le prends !")]
+D.append(dict(slug='dialogue-appartement',date='2027-01-02',title="Louer un appartement",sub="un dialogue complet, avec la prononciation",emoji='🔑',
+ tip="Lis le dialogue à deux : une personne fait Mark, l'autre fait l'agent immobilier. Puis change les détails (3 chambres, 600 livres…) et recommence !",
+ p1=diat(ap[:8]),p2=diat(ap[8:])+'''<h2>📌 Les mots à retenir</h2><table>
+<tr><td><b>the rent</b> (rènt) = le loyer</td><td><b>a deposit</b> (di-po-zit) = une caution</td></tr>
+<tr><td><b>furnished</b> (feur-nicht) = meublé</td><td><b>bills</b> (bilz) = les charges, factures</td></tr>
+<tr><td><b>the landlord</b> (lènd-lord) = le propriétaire</td><td><b>to move in</b> (mouv inn) = emménager</td></tr></table>
+<h2>✍️ Traduis en anglais</h2><p>1. Le loyer est de combien ? · 2. Il est meublé ? · 3. Je le prends !</p><p class="mu">Réponses : 1. How much is the rent? · 2. Is it furnished? · 3. I'll take it!</p>'''))
+gw=[("gonna","go-neu","going to","I'm <b>gonna</b> call you. (je vais t'appeler)"),("wanna","wo-neu","want to / want a","I <b>wanna</b> go home. (je veux rentrer)"),("gotta","go-teu","have got to (= must)","I've <b>gotta</b> go! (je dois y aller)"),("kinda","kaïn-deu","kind of","It's <b>kinda</b> cold. (un peu, plutôt)"),("dunno","deu-no","I don't know","I <b>dunno</b>. (je sais pas)"),("lemme","lè-mi","let me","<b>Lemme</b> see. (laisse-moi voir)"),
+("gimme","gui-mi","give me","<b>Gimme</b> a minute! (donne-moi une minute)"),("ya","yeu","you","See <b>ya</b>! (à plus !)"),("y'all","yôl","you all (US, sud)","How are <b>y'all</b>? (vous allez bien ?)"),("ain't","éïnt","am not / isn't / haven't","It <b>ain't</b> easy. (c'est pas facile)"),("whatcha","wo-tcheu","what are you / what have you","<b>Whatcha</b> doing? (tu fais quoi ?)"),("innit","i-nit","isn't it (UK)","Cold today, <b>innit</b>? (hein ?)")]
+def gwt(rows,s):
+    h='<table>'
+    for k,(a,pr,full,ex) in enumerate(rows): h+=f'<tr><td class="n">{s+k}</td><td><b>{a}</b><span class="pr">🔊 {pr}</span></td><td><b style="font-size:10pt;color:#2F3480">= {full}</b><span class="ex">{ex}</span></td></tr>'
+    return h+'</table>'
+gq=[("« I'm gonna sleep » veut dire…","I want to sleep","I'm going to sleep","I must sleep","B"),("« I gotta work » veut dire…","I must work","I like work","I worked","A"),("« Wanna come? » veut dire…","Do you want to come?","Are you coming?","Did you come?","A"),("« I dunno » veut dire…","I don't know","I don't go","I do now","A"),("« Lemme help » veut dire…","Let me help","Leave me, help","Help me","A"),("« See ya! » veut dire…","See you!","See yes!","Say yes!","A")]
+gqa=' · '.join(f'{i+1}. {r[4]}' for i,r in enumerate(gq))
+D.append(dict(slug='gonna-wanna-gotta',date='2027-01-03',title="Gonna, wanna, gotta…",sub="12 mots de l'anglais parlé des natifs",emoji='🎧',
+ tip="Dans les films, les séries et les chansons, les natifs « avalent » les mots. Apprends à les <b>reconnaître</b> à l'oral… mais garde la forme complète à l'écrit et au travail !",
+ p1=gwt(gw[:7],1),p2=gwt(gw[7:],8)+'''<h2>⚠️ Attention</h2><p>Ces formes sont <b>orales et familières</b>. Dans un email, un examen ou un entretien, écris : <b>going to, want to, have to, I don't know</b>.</p>
+<h2>🎯 Mini-quiz : que veut dire… ?</h2>'''+quizt(gq,1)+f'<p class="mu">Réponses : {gqa}</p>'))
+rc=[("I'm afraid there's a problem with…","aïm eu-fréïd zèrz eu pro-bleum wiz…","Je crains qu'il y ait un problème avec…"),("I'd like to make a complaint.","aïd laïk tou méïk eu keum-pléïnt","J'aimerais faire une réclamation."),("This isn't what I ordered.","zis i-zeunt wot aï or-deurd","Ce n'est pas ce que j'ai commandé."),("It doesn't work.","it deu-zeunt weurk","Ça ne marche pas."),("It's broken / damaged.","its bro-keunn / dè-midjd","C'est cassé / abîmé."),("The room is too noisy.","zeu roum iz tou noï-zi","La chambre est trop bruyante."),("I've been waiting for an hour.","aïv bîn wéï-ting for eunn aou-eur","J'attends depuis une heure."),
+("Could you have a look, please?","koud you hèv eu louk, plîz ?","Pourriez-vous regarder, s'il vous plaît ?"),("I'd like a refund.","aïd laïk eu rî-feund","J'aimerais être remboursé."),("Can I exchange it?","kèn aï iks-tchéïndj it ?","Puis-je l'échanger ?"),("Can I speak to the manager?","kèn aï spîk tou zeu mè-ni-djeur ?","Puis-je parler au responsable ?"),("Thank you for sorting it out.","ssènk you for sor-ting it aout","Merci d'avoir réglé le problème.")]
+D.append(dict(slug='reclamation-anglais',date='2027-01-04',title="Se plaindre poliment",sub="12 phrases + le modèle d'email de réclamation",emoji='🙋',
+ tip="En anglais, on se plaint <b>calmement et poliment</b> : on commence par « I'm afraid… » ou « Excuse me… », jamais par un reproche direct. C'est plus efficace !",
+ p1='<h2>🗣️ Signaler le problème</h2>'+table(rc[:7])+'<h2>✅ Demander une solution</h2>'+table(rc[7:],start=8),
+ p2='''<h2>📧 Le modèle d'email à copier</h2><div class="ex2" style="font-size:10pt;line-height:1.5"><b>Subject:</b> Complaint – Order no. 4521<br><br>Dear Sir or Madam,<br><br>I am writing to complain about my order no. 4521, which arrived on 3 January.<br>Unfortunately, the phone was <b>damaged</b> and the charger was missing.<br>I would be grateful if you could send me a new phone or give me a full <b>refund</b>.<br>I look forward to hearing from you.<br><br>Yours faithfully,<br>Mark Turner</div>
+<h2>📌 Les mots à retenir</h2><table>
+<tr><td><b>I am writing to complain about…</b></td><td class="fr">Je vous écris pour me plaindre de…</td></tr>
+<tr><td><b>Unfortunately</b> 🔊 eunn-for-tcheu-neut-li</td><td class="fr">Malheureusement</td></tr>
+<tr><td><b>I would be grateful if…</b> 🔊 gréït-foul</td><td class="fr">Je vous serais reconnaissant de…</td></tr></table>
+<h2>⚠️ Trop direct… et la version polie</h2><table class="err"><tr><td><span class="bad">😠 Your service is bad! Give me my money!</span><span class="good">🙂 I'm not happy with the service. I'd like a refund, please.</span></td></tr></table>'''))
+vp=[("I'm waiting ___ the bus.","for","to","after","A"),("Listen ___ me, please!","at","to","—","B"),("It depends ___ the weather.","of","from","on","C"),("She's looking ___ her keys.","for","at","after","A"),("Can you look ___ my dog this weekend? (garder)","for","after","on","B"),("I agree ___ you.","with","to","—","A"),("He's afraid ___ dogs.","from","of","about","B"),("Are you good ___ maths?","in","at","on","B"),
+("I'm interested ___ music.","by","for","in","C"),("We arrived ___ London at noon.","to","in","at","B"),("Thank you ___ your help.","for","to","of","A"),("I'm thinking ___ you.","to","about","on","B"),("She's married ___ an engineer.","with","to","—","B"),("Don't laugh ___ me!","at","on","of","A"),("I paid ___ the tickets.","—","for","to","B")]
+vpa=' · '.join(f'{i+1}. {r[4]}' for i,r in enumerate(vp))
+D.append(dict(slug='quiz-verbes-prepositions',date='2027-01-05',title="Quiz : wait for, listen to…",sub="15 questions sur les verbes à préposition",emoji='🧩',
+ tip="En anglais, beaucoup de verbes et d'adjectifs vont avec une préposition précise… souvent différente du français ! Réponds sans regarder, puis apprends les paires.",
+ p1=quizt(vp[:9],1),p2=quizt(vp[9:],10)+f'''<p class="mu">Réponses : {vpa}</p>
+<h2>💡 Les pièges des francophones</h2><table>
+<tr><td><b>depend on</b> 🔊 di-pènd onn</td><td class="fr">dépendre <b>de</b> (pas « of »)</td></tr>
+<tr><td><b>married to</b> 🔊 mè-rid tou</td><td class="fr">marié <b>avec</b> (pas « with »)</td></tr>
+<tr><td><b>arrive in</b> (ville) / <b>at</b> (lieu)</td><td class="fr">arriver <b>à</b> (jamais « arrive to »)</td></tr>
+<tr><td><b>listen to</b> · <b>wait for</b> · <b>pay for</b></td><td class="fr">écouter · attendre · payer (sans préposition en français !)</td></tr></table>
+<h2>📊 Ton résultat</h2><p><b>0 à 7</b> : relis les paires 💪 · <b>8 à 12</b> : bon niveau 🎯 · <b>13 à 15</b> : excellent 🔥</p>'''))
