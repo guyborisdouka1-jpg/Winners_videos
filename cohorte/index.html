@@ -158,7 +158,7 @@ $('inscription').onsubmit=function(e){e.preventDefault();
   var jobs=[];
   if(C.suiviURL)jobs.push(fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).catch(function(){}));
   if(C.resultatsURL)jobs.push(fetch(C.resultatsURL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'🎓 Inscription cohorte du 11 janvier : '+nom+' ('+pr+')',_template:'table',_captcha:'false','Nom':nom,'WhatsApp':tel,'Email':email,'Programme':pr,'Cours':fo,'Test':d.score?d.score+' · '+d.niveau:'pas fait','Source':src})}).catch(function(){}));
-  Promise.all(jobs).then(function(){
+  var fini=false;Promise.race([Promise.all(jobs),new Promise(function(r){setTimeout(r,1500)})]).then(function(){if(fini)return;fini=true;
     try{localStorage.setItem('wec_cohorte',JSON.stringify({nom:nom,prog:pr,date:new Date().toISOString().slice(0,10)}))}catch(x){}
     if(window.wecTrack)try{wecTrack('CompleteRegistration',{content_name:'cohorte_2027'})}catch(x){}
     document.querySelectorAll('#inscription input,#inscription button').forEach(function(x){x.disabled=true});b.style.display='none';
