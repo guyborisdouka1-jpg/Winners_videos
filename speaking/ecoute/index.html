@@ -10,13 +10,13 @@ header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;gap:10px
 main{max-width:680px;margin:auto;padding:14px}.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(46,52,131,.08)}
 h1{color:var(--navy);font-size:1.2rem;margin:0 0 4px}h2{color:var(--red);font-size:1.05rem;margin:0 0 8px}
 .r{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 0}.r b{flex:1;font-size:17px}.r i{color:var(--red)}
-button{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;cursor:pointer}button.on{background:var(--gold)}
+button{font:inherit;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;cursor:pointer}button.on{background:var(--gold)}button.on2{background:#2F3480;color:#fff}
 a.go{display:block;text-align:center;background:var(--red);color:#fff;border-radius:10px;padding:12px;font-weight:700;text-decoration:none}
 .muted{color:#6b6e8a;font-size:.9rem}
 </style></head><body>
 <header><img src="/logo.png" alt=""><div><b>Winners' Speaking Lab</b><br><span style="font-size:.85rem">Écouter les audios de la séance</span></div></header>
 <main id="M"><div class="card">Chargement…</div></main>
-<script src="/cours/speaking/fiches.js?v=4"></script>
+<script src="/cours/speaking/fiches.js?v=5"></script>
 <script>
 (function(){var Q=new URLSearchParams(location.search),S=(window.FICHES||{})[Q.get('s')],P=Q.get('p')||'',M=document.getElementById('M');
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -26,6 +26,9 @@ function row(t,sub,btns){return '<div class="r"><b>'+esc(t)+(sub?'<br><i>« '+es
 var parts=[];
 if(!P||P==='learn')parts.push(['📘 Written vs spoken',S.learn.demo.map(function(d){return row(d[0],d[1],[['🐢',d[2]],['🚀',d[3]]])}).join('')]);
 S.regles.forEach(function(r,i){if(!P||P==='r'+(i+1))parts.push([(i+1)+'. '+r.titre,r.ex.map(function(e){return row(e[0],e[1],[['🐢',e[2]],['🚀',e[3]]])}).join('')])});
+var RT=1;function prac(key,tit,p){if(P&&P!==key)return;var D=!!p.dialogue;parts.push(['🎧 '+tit,'<p class="muted">⏱️ Vitesse : <button data-sp="0.5">0,5×</button><button data-sp="0.75">0,75×</button><button data-sp="1" class="on2">1× standard</button></p>'+p.lignes.map(function(l){return row(D?l[0]+' : '+l[1]:l[0],'',[['🔊',D?l[2]:l[1]]])}).join('')+'<p><button data-all="'+key+'">▶️ Tout écouter</button><button data-rep="'+key+'">🗣️ Écoute et répète</button></p><p class="muted" data-ph="'+key+'"></p>']);PR[key]=p}
+var PR={};S.regles.forEach(function(r,i){(r.pratique||[]).forEach(function(p,j){prac('r'+(i+1)+'p'+(j+1),'Rule '+(i+1)+' · Practice '+(j+1)+' · '+p.titre,p)})});
+if(S.speak){if(!P||P==='sp')parts.push(['🗣️ Useful phrases · '+S.speak.titre,S.speak.phrases.map(function(f){return row(f[0],f[1],[['🔊',f[2]]])}).join('')]);prac('spd','Dialogue · '+S.speak.dialogue.titre,S.speak.dialogue)}
 S.try.forEach(function(t,i){var L=t.titre.charAt(0);if(P&&P!==L)return;var h='';
   if(t.k==='cache')h=t.items.map(function(it){return row(it[1],'',[['🔊',it[2]]])}).join('');
   if(t.k==='lier')h=t.items.map(function(it){return row(it[0].replace(/[\[\]]/g,''),'',[['🔊',it[1]]])}).join('');
@@ -38,5 +41,11 @@ S.try.forEach(function(t,i){var L=t.titre.charAt(0);if(P&&P!==L)return;var h='';
 M.innerHTML='<div class="card"><h1>'+esc(S.titre)+'</h1><p class="muted" style="margin:0">'+esc(S.sous)+' · 🐢 mot par mot · 🚀 comme un natif</p></div>'+parts.map(function(p){return '<div class="card"><h2>'+esc(p[0])+'</h2>'+p[1]+'</div>'}).join('')+
  '<div class="card"><p>🎙️ Pour pratiquer au micro avec correction, ouvrez la séance dans votre espace étudiant.</p><a class="go" href="/appli/student/">📚 Ouvrir Mon espace étudiant</a>'+(P?'<p style="text-align:center"><a href="?s='+esc(Q.get('s'))+'">Tous les audios de la séance</a></p>':'')+'</div>';
 document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){play(b.dataset.a,b)}});
+function seq(key,rep){var p=PR[key],D=!!p.dialogue,i=0,ph=document.querySelector('[data-ph="'+key+'"]');if(A)A.pause();var my=window.__run=(window.__run||0)+1;
+ (function nx(){if(my!==window.__run)return;if(i>=p.lignes.length){ph.textContent='';return}var l=p.lignes[i++],a=new Audio('/'+(D?l[2]:l[1]));A=a;a.playbackRate=RT;ph.textContent='🔊 '+(D?l[0]+' : '+l[1]:l[0]);var t0=Date.now();
+  a.onended=function(){var d=(Date.now()-t0)/1000;if(rep){ph.textContent='🗣️ À vous : répétez !';setTimeout(nx,(d*1.3+1)*1000)}else setTimeout(nx,350)};a.play()})()}
+document.querySelectorAll('[data-all]').forEach(function(b){b.onclick=function(){seq(b.dataset.all,false)}});document.querySelectorAll('[data-rep]').forEach(function(b){b.onclick=function(){seq(b.dataset.rep,true)}});
+document.querySelectorAll('[data-sp]').forEach(function(b){b.onclick=function(){RT=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(function(z){z.classList.toggle('on2',+z.dataset.sp===RT)});if(A)A.playbackRate=RT}});
+var _p=play;play=function(src,b){_p(src,b);A.playbackRate=RT};
 })();
 </script></body></html>
