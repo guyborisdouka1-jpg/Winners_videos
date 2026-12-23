@@ -96,7 +96,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
     <input id="nom" autocomplete="name" placeholder="Ex : Emma Smith">
     <label for="tel">Numéro WhatsApp</label>
     <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex : 07 00 00 00 00">
-    <label for="email">Email</label>
+    <label for="email">Email <span class="muted" style="font-weight:400">(facultatif)</span></label>
     <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="exemple@gmail.com">
     <label>Programme</label>
     <div class="radios">
@@ -151,7 +151,7 @@ var ops=((C.paiement||{}).operateurs)||[];$('pay').innerHTML=ops.map(function(o)
 if(location.hash==='#inscription')setTimeout(function(){$('inscription').scrollIntoView({block:'start'})},200);
 $('inscription').onsubmit=function(e){e.preventDefault();
   var nom=$('nom').value.trim(),tel=$('tel').value.trim(),email=$('email').value.trim(),pr=(document.querySelector('input[name=prog]:checked')||{}).value||'',fo=(document.querySelector('input[name=fo]:checked')||{}).value||'',er=$('err');
-  if(nom.length<2||tel.replace(/\D/g,'').length<8||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!pr){er.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp, un email valide et le programme choisi.";er.style.display='block';return}
+  if(nom.length<2||tel.replace(/\D/g,'').length<8||(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))||!pr){er.textContent="Merci d'indiquer votre nom, votre numéro WhatsApp et le programme choisi (et un email valide si vous en mettez un).";er.style.display='block';return}
   er.style.display='none';var b=$('go');b.disabled=true;b.textContent='⏳ Envoi…';
   var src='page cohorte'+(T&&T.score!=null?' · test '+T.score+'/20':'')+((q.get('src'))?' · '+q.get('src'):'');
   var d={type:'cohorte',nom:nom,tel:tel,email:email,programme:pr,formule:fo,niveau:T&&T.niveau||'',score:T&&T.score!=null?T.score+'/20':'',source:src};
