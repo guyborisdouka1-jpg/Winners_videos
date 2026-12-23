@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Anglais du Voyageur · Winners' English Center</title>
+<meta name="theme-color" content="#16214A"><link rel="icon" href="/img/icon-192.png">
+<meta property="og:title" content="L'Anglais du Voyageur"><meta property="og:description" content="Votre voyage en anglais, étape par étape : écoutez, pratiquez au micro, partez sans stress."><meta property="og:image" content="https://winnersenglishcenter.com/appli/voyage/cover.jpg">
+<style>
+:root{--n:#16214A;--n2:#22306A;--r:#C0282D;--g:#F2B33D;--sky:#EAF3FB;--ok:#1f9d55;--line:#e3e6ef;--mut:#667}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F5F7FB;color:#1b2033;line-height:1.55}
+a{color:var(--n2)}button{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--n);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top img{width:30px;height:30px;border-radius:50%;background:#fff}.top b{flex:1;font-size:15px;letter-spacing:.3px}.top a{color:#cfe0ff;font-size:13px;text-decoration:none}
+.w{max-width:720px;margin:0 auto;padding:0 14px 40px}
+.hero{background:linear-gradient(180deg,#cfe3f6 0%,#F5F7FB 100%);padding:18px 0 6px;text-align:center}
+.hero img{width:min(330px,82%);border-radius:14px;box-shadow:0 18px 40px rgba(22,33,74,.28)}
+.cta{display:inline-block;background:var(--r);color:#fff;border:0;border-radius:40px;padding:14px 26px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(192,40,45,.3)}
+.cta.n{background:var(--n)}.cta.l{background:#fff;color:var(--n);border:2px solid var(--n);box-shadow:none}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(22,33,74,.06)}
+h1{font-size:25px;color:var(--n);margin:0 0 6px;line-height:1.2}h2{font-size:20px;color:var(--n);margin:0 0 10px}h3{font-size:15px;color:var(--r);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.8px}
+.eyebrow{color:var(--r);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.mut{color:var(--mut);font-size:14px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:10px}.why div{background:var(--sky);border-radius:12px;padding:12px;font-size:14px}.why b{display:block;color:var(--n);font-size:15px}
+.fear{background:var(--n);color:#fff;border-radius:16px;padding:20px}.fear h2{color:var(--g)}
+.feat{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.feat:first-of-type{border:0}.feat i{font-style:normal;font-size:26px;width:38px;text-align:center}
+.step{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--line);margin:8px 0;background:#fff;text-decoration:none;color:inherit}
+.step .ic{font-size:26px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sky)}
+.step b{color:var(--n)}.step .mut{font-size:13px}.step .tag{margin-left:auto;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:#eef0f5;color:#889;white-space:nowrap}
+.step.on{border:2px solid var(--g);box-shadow:0 4px 14px rgba(242,179,61,.25)}.step.on .tag{background:var(--r);color:#fff}.step.done .tag{background:var(--ok);color:#fff}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:13px}.how div{background:var(--sky);border-radius:12px;padding:12px 6px}.how i{font-style:normal;font-size:26px;display:block}
+/* étape */
+.sh{background:linear-gradient(135deg,var(--n),var(--n2));color:#fff;border-radius:0 0 22px 22px;padding:18px 16px 22px;margin:0 -14px}
+.sh h1{color:#fff}.sh .eyebrow{color:var(--g)}.sh p{margin:6px 0 0;opacity:.92}
+.obj{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+.prog{display:flex;gap:6px;margin:14px 0 4px;overflow-x:auto}.prog button{flex:1;min-width:52px;border:0;background:#e4e8f2;border-radius:10px;padding:8px 4px;font-size:12px;color:#556;cursor:pointer}
+.prog button span{display:block;font-size:18px}.prog button.cur{background:var(--n);color:#fff}.prog button.ok{background:#d6f0e0;color:var(--ok)}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-end;cursor:pointer}.line.V{flex-direction:row-reverse}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;background:#e9ecf6}
+.bub{max-width:80%;padding:10px 13px;border-radius:16px;background:#fff;border:1px solid var(--line);font-size:15px}
+.line.V .bub{background:#FFF4DC;border-color:#f3d89a}.bub small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.line.play .bub{outline:3px solid var(--g)}.hidefr .bub small{display:none}
+.tool{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.pill{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;cursor:pointer;font-size:14px}
+.qa{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.qa .q{font-weight:700;color:var(--n);display:flex;gap:8px;align-items:center}.qa .r{margin-top:8px;background:#FFF4DC;border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.pr{font-style:italic;color:#8a5a00;font-size:13px}.tip{font-size:13px;color:#4a5a7a;margin-top:6px}
+.sp{border:0;background:var(--n);color:#fff;border-radius:50%;width:34px;height:34px;flex:none;cursor:pointer;font-size:14px}
+.lx{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}.lx .w1{font-weight:700;color:var(--n)}
+.wrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.wrow:first-child{border:0}.wrow div{flex:1}
+.role{background:var(--sky);border-radius:14px;padding:14px}.role .ag{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--n)}
+.mic{margin-top:10px}.mgo{background:var(--r);color:#fff;border:0;border-radius:30px;padding:12px 22px;font-weight:800;cursor:pointer}.mgo.rec{background:#111;animation:pu 1s infinite}
+@keyframes pu{50%{box-shadow:0 0 0 8px rgba(192,40,45,.25)}}
+.say{margin-top:8px;font-size:14px}.res{margin-top:8px}.ok{color:var(--ok);font-weight:700}.ko{color:var(--r);font-weight:700}
+.model{background:#fff;border-radius:10px;padding:8px 10px;margin-top:6px;display:flex;gap:8px;align-items:center}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;margin:6px 0;cursor:pointer}
+.opt.g{background:#e3f5ea;border-color:var(--ok)}.opt.b{background:#fde6e6;border-color:var(--r)}
+.chk{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.chk:first-child{border:0}.chk span{font-size:20px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.cert{text-align:center;border:3px solid var(--g);border-radius:18px;padding:20px;background:linear-gradient(#fff,#FFF8E8)}
+.inp{display:flex;gap:6px;margin-top:8px}.inp input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:24px}
+</style></head><body>
+<div class="top"><img src="/logo.png" alt=""><b>L'Anglais du Voyageur</b><a href="/appli/">Appli Winners</a></div>
+<div class="w" id="app"></div>
+<script src="data.js"></script><script src="audio/index.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},D=window.VOY,A=window.VOYA||{},app=$('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var PR={};try{PR=JSON.parse(localStorage.getItem('wec_voy')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('wec_voy',JSON.stringify(PR))}catch(e){}}
+var cur=null;function play(t,v,cb){var n=A[v+'|'+t];if(cur){cur.pause();cur.onended=null}if(!n){cb&&cb();return}cur=new Audio('audio/'+n+'.mp3');cur.onended=function(){cb&&cb()};cur.play().catch(function(){cb&&cb()})}
+var VA='af_bella',VV='am_michael',VW='af_heart';
+function sp(t,v){return '<button class="sp" data-t="'+esc(t)+'" data-v="'+v+'" aria-label="Écouter">▶</button>'}
+document.addEventListener('click',function(e){var b=e.target.closest('.sp');if(b){e.stopPropagation();play(b.dataset.t,b.dataset.v)}});
+/* ---------- micro ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function words(t){return String(t||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ')}
+function WMH(){var u=navigator.userAgent;if(/iphone|ipad|ipod/i.test(u))return 'Sur iPhone : Réglages › Safari › Micro › « Autoriser ».';if(/android/i.test(u))return 'Sur Android : touchez le cadenas 🔒 à côté de l\'adresse › Autorisations › Micro.';return 'Cadenas 🔒 à gauche de l\'adresse › Micro › Autoriser.'}
+function mic(box,onDone){box.innerHTML='<button class="mgo">🎤 Répondre au micro</button><div class="say"></div><div class="inp"><input placeholder="…ou écrivez votre réponse"><button class="pill">OK</button></div>';
+ var b=box.querySelector('.mgo'),say=box.querySelector('.say'),on=false,r=null,txt='';
+ box.querySelector('.inp button').onclick=function(){var v=box.querySelector('input').value.trim();if(v)onDone(v)};
+ b.onclick=function(){if(on){on=false;b.classList.remove('rec');b.textContent='🎤 Recommencer';try{r.stop()}catch(e){}return}
+  if(!SR){say.textContent='La correction vocale n\'est pas disponible sur ce navigateur : ouvrez la page avec Chrome (Android) ou Safari (iPhone), ou écrivez votre réponse.';return}
+  on=true;txt='';b.classList.add('rec');b.textContent='⏹️ J\'ai fini';say.textContent='… je vous écoute';var fin='',err='';
+  r=new SR();r.lang='en-US';r.continuous=true;r.interimResults=true;
+  r.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else it+=e.results[i][0].transcript}txt=fin;say.textContent=(fin+it)||'…'};
+  r.onerror=function(e){var m={'not-allowed':'Le micro est bloqué. '+WMH(),'audio-capture':'Aucun micro trouvé sur cet appareil.','network':'La correction vocale a besoin d\'Internet.'}[e.error];if(m){err=m;on=false}};
+  r.onend=function(){if(on){try{r.start()}catch(e){}return}b.classList.remove('rec');b.textContent='🎤 Recommencer';var tt=txt.trim();if(err||!tt){say.textContent=err||'Je n\'ai rien entendu. Parlez plus fort, près du téléphone.';return}say.textContent='🗣️ « '+tt+' »';onDone(tt)};
+  try{r.start()}catch(e){}}}
+/* ---------- accueil ---------- */
+function home(){var done=PR.e2&&PR.e2.fini;
+ app.innerHTML='<div class="hero"><img src="cover.jpg" alt="L\'Anglais du Voyageur"><div style="margin:18px 0 4px"><a class="cta" href="#e2">✈️ Commencer mon voyage</a></div></div>'+
+ '<div class="card"><div class="eyebrow">Pourquoi c\'est important</div><h1>L\'anglais change votre voyage.</h1><p>Partout dans le monde, à l\'aéroport, à l\'immigration, à l\'hôtel, c\'est l\'anglais qu\'on vous parle. Avec quelques phrases justes, tout devient simple. Sans elles, chaque étape devient un stress.</p>'+
+ '<div class="why"><div><b>🛂 Passer l\'immigration</b>Comprendre les questions et répondre calmement.</div><div><b>🚕 Ne pas payer trois fois le prix</b>Demander, négocier, vérifier.</div><div><b>🏨 Être compris(e)</b>À l\'hôtel, au restaurant, en boutique.</div><div><b>⏱️ Gérer l\'imprévu</b>Vol retardé, bagage perdu, porte changée.</div></div></div>'+
+ '<div class="fear"><h2>Le moment que tout le monde redoute…</h2><p>L\'agent vous pose une question. Vous ne comprenez pas. Il répète, plus vite. Derrière vous, la file attend.</p><p><b>Ce programme est fait pour que ça ne vous arrive jamais.</b> Vous allez entendre exactement ce qu\'on vous dira, et vous entraîner à répondre, avant le vrai jour.</p></div>'+
+ '<div class="card"><div class="eyebrow">Ce que vous allez vivre</div><h2>Votre voyage, comme si vous y étiez</h2>'+
+ [['🎧','Des scènes réelles en audio','Le comptoir, l\'immigration, le taxi, l\'hôtel : de vraies voix anglaises, de vraies situations.'],['👂','Ce qu\'on va vous demander','Chaque question qu\'on vous posera, sa traduction, et la bonne réponse.'],['🎤','Vous répondez au micro','L\'appli joue l\'agent, vous répondez, elle vous dit si vous êtes compris(e).'],['🗣️','La prononciation écrite en français','Pour dire chaque phrase correctement, même en débutant.'],['🏅','Un certificat à la fin','« Prêt(e) pour le voyage » : la preuve que vous savez vous débrouiller.']].map(function(f){return '<div class="feat"><i>'+f[0]+'</i><div><b>'+f[1]+'</b><div class="mut">'+f[2]+'</div></div></div>'}).join('')+'</div>'+
+ '<div class="card"><div class="eyebrow">Votre parcours</div><h2>13 étapes, du départ au retour</h2><p class="mut">Une étape par jour, et vous êtes prêt(e) au décollage.</p>'+
+ D.etapes.map(function(s,i){var o=s.open,d=o&&done;return '<a class="step'+(o?' on':'')+(d?' done':'')+'" href="'+(o?'#'+s.id:'javascript:void 0')+'"><div class="ic">'+s.ic+'</div><div><b>'+(i+1)+'. '+esc(s.t)+'</b><div class="mut">'+esc(s.s)+'</div></div><span class="tag">'+(d?'✔ Terminé':o?'Commencer':'Bientôt')+'</span></a>'}).join('')+'</div>'+
+ '<div class="card"><div class="eyebrow">Comment l\'utiliser</div><h2>Le livret dans la poche, l\'appli pour pratiquer</h2><div class="how"><div><i>📘</i>Le livret vous suit partout, même téléphone éteint.</div><div><i>📲</i>Scannez le QR de chaque partie…</div><div><i>🎧</i>…et vivez la scène ici, en audio, avec le micro.</div></div></div>'+
+ '<div class="foot">Winners\' English Center · Cocody Riviera Palmeraie · <a href="https://winnersenglishcenter.com">winnersenglishcenter.com</a></div>';window.scrollTo(0,0)}
+/* ---------- étape ---------- */
+var PARTS=[['🎧','La scène'],['👂','On vous demande'],['📚','Lexique'],['🎤','À vous'],['✅','Quiz'],['🏅','Bilan']];
+function etape(id,p){var E=D[id];if(!E){home();return}p=+p||0;var P=PR[id]=PR[id]||{v:{}};P.v[p]=1;save();
+ var h='<div class="sh"><div class="eyebrow">Étape 2 · '+PARTS[p][1]+'</div><h1>🛫 '+esc(E.titre)+'</h1>'+(p==0?'<p>'+esc(E.accroche)+'</p><div class="obj">🎯 <b>Objectif :</b> '+esc(E.objectif)+'</div>':'')+'</div>'+
+ '<div class="prog">'+PARTS.map(function(x,i){return '<button class="'+(i==p?'cur':P.v[i]?'ok':'')+'" data-p="'+i+'"><span>'+x[0]+'</span>'+x[1]+'</button>'}).join('')+'</div><div class="card" id="body"></div>'+
+ '<div class="nav">'+(p>0?'<a class="cta l" href="#'+id+'/'+(p-1)+'">← Retour</a>':'<a class="cta l" href="#">← Accueil</a>')+(p<5?'<a class="cta n" href="#'+id+'/'+(p+1)+'">Suivant →</a>':'')+'</div>';
+ app.innerHTML=h;app.querySelectorAll('.prog button').forEach(function(b){b.onclick=function(){location.hash=id+'/'+b.dataset.p}});
+ var B=$('body');[scene,demande,lexique,jeu,quiz,bilan][p](E,B,P,id);window.scrollTo(0,0)}
+function scene(E,B){var S=E.scene;
+ B.innerHTML='<h2>🎧 Écoutez la scène</h2><p class="mut">📍 '+esc(S.lieu)+'. Écoutez d\'abord sans lire la traduction, puis réécoutez. Touchez une bulle pour la réentendre.</p><div class="tool"><button class="pill" id="pall">▶️ Écouter toute la scène</button><button class="pill" id="tfr">🙈 Cacher le français</button></div><div id="dl">'+
+ S.l.map(function(l,i){return '<div class="line '+l[0]+'" data-i="'+i+'"><div class="av">'+(l[0]=='A'?'👩🏽‍✈️':'🧑🏾')+'</div><div class="bub">'+esc(l[1])+'<small>'+esc(l[2])+'</small></div></div>'}).join('')+'</div>';
+ var L=B.querySelectorAll('.line');function pl(i,chain){L.forEach(function(x){x.classList.remove('play')});if(i>=S.l.length)return;L[i].classList.add('play');L[i].scrollIntoView({block:'center',behavior:'smooth'});play(S.l[i][1],S.l[i][0]=='A'?VA:VV,function(){if(chain)setTimeout(function(){pl(i+1,1)},450);else L[i].classList.remove('play')})}
+ L.forEach(function(x){x.onclick=function(){pl(+x.dataset.i,0)}});$('pall').onclick=function(){pl(0,1)};$('tfr').onclick=function(){var d=$('dl');d.classList.toggle('hidefr');this.textContent=d.classList.contains('hidefr')?'👁️ Montrer le français':'🙈 Cacher le français'}}
+function demande(E,B){B.innerHTML='<h2>👂 Ce qu\'on va vous demander</h2><p class="mut">Au comptoir, voici les questions que vous entendrez, et ce que vous répondez. Écoutez chaque question jusqu\'à la reconnaître sans lire.</p>'+
+ E.questions.map(function(q){return '<div class="qa"><div class="q">'+sp(q.q,VA)+'<div>« '+esc(q.q)+' »<div class="mut" style="font-weight:400">'+esc(q.fr)+'</div></div></div><div class="r">'+sp(q.r,VV)+'<div><b>'+esc(q.r)+'</b> <span class="mut">· '+esc(q.rfr)+'</span><div class="pr">🗣️ '+esc(q.pr)+'</div></div></div><div class="tip">💡 '+esc(q.astuce)+'</div></div>'}).join('')}
+function lexique(E,B){B.innerHTML='<h2>📚 Lexique du check-in</h2><p class="mut">Les mots à connaître, avec leur prononciation écrite en français. Touchez ▶ pour écouter, puis répétez à voix haute.</p>'+
+ E.lexique.map(function(g){return '<h3>'+esc(g.g)+'</h3>'+g.m.map(function(w){return '<div class="wrow">'+sp(w[0],VW)+'<div><b style="color:var(--n)">'+esc(w[0])+'</b> <span class="pr">· '+esc(w[1])+'</span><div class="mut">'+esc(w[2])+'</div></div></div>'}).join('')}).join('')+
+ '<h3>Phrases utiles</h3>'+E.phrases.map(function(w){return '<div class="wrow">'+sp(w[0],VV)+'<div><b style="color:var(--n)">'+esc(w[0])+'</b><div class="pr">🗣️ '+esc(w[1])+'</div><div class="mut">'+esc(w[2])+'</div></div></div>'}).join('')}
+function jeu(E,B,P,id){var i=0,sc=0;
+ function hit(j,t){t=' '+words(t)+' ';return j.k.every(function(g){return g.some(function(k){return t.indexOf(' '+k+' ')>-1||t.indexOf(k)>-1&&k.indexOf(' ')>-1})})}
+ function show(){if(i>=E.jeu.length){P.jeu=sc;save();B.innerHTML='<div style="text-align:center"><div style="font-size:54px">🎉</div><h2>Check-in réussi !</h2><p>Vous avez répondu correctement à <b>'+sc+' / '+E.jeu.length+'</b> questions de l\'agent.</p>'+(sc<E.jeu.length?'<p class="mut">Recommencez pour viser le sans-faute : c\'est en répétant qu\'on devient à l\'aise.</p>':'<p class="ok">Sans-faute ! Vous êtes prêt(e) pour le vrai comptoir.</p>')+'<button class="cta l" id="again">🔁 Recommencer</button></div>';$('again').onclick=function(){i=0;sc=0;show()};return}
+  var j=E.jeu[i];B.innerHTML='<h2>🎤 À vous de jouer</h2><p class="mut">L\'appli joue l\'agent. Écoutez, puis répondez au micro, comme au vrai comptoir. Question '+(i+1)+' / '+E.jeu.length+'</p><div class="role"><div class="ag">'+sp(j.a,VA)+'<span>👩🏽‍✈️ <span id="agt">'+esc(j.a)+'</span></span></div><div class="mut" style="margin-top:6px">👉 '+esc(j.fr)+'</div><div class="tool" style="margin-top:8px"><button class="pill" id="hid">🙈 Mode difficile : cacher le texte</button></div><div id="mb"></div><div class="res" id="rs"></div></div>';
+  setTimeout(function(){play(j.a,VA)},300);$('hid').onclick=function(){$('agt').textContent='• • • (écoutez)';this.remove()};
+  mic($('mb'),function(t){var ok=hit(j,t);if(ok)sc++;$('rs').innerHTML='<p class="'+(ok?'ok':'ko')+'">'+(ok?'✔️ Parfait, l\'agent vous a compris(e) !':'✘ Pas tout à fait. Écoutez le modèle et réessayez.')+'</p><div class="model">'+sp(j.m,VV)+'<b>'+esc(j.m)+'</b></div><div style="margin-top:10px">'+(ok?'':'<button class="pill" id="retry">🔁 Réessayer</button> ')+'<button class="cta n" id="nx" style="padding:10px 20px">Question suivante →</button></div>';
+   $('nx').onclick=function(){i++;show()};if($('retry'))$('retry').onclick=show})}
+ show()}
+function quiz(E,B,P){var sc=0,n=0;B.innerHTML='<h2>✅ Mini-quiz</h2><p class="mut">5 questions pour vérifier que tout est bien en place.</p>'+E.quiz.map(function(q,i){return '<div class="qa"><b>'+(i+1)+'. '+esc(q.q)+'</b>'+q.o.map(function(o,k){return '<button class="opt" data-q="'+i+'" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'</div>'}).join('')+'<p id="qs" class="ok"></p>';
+ B.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var q=E.quiz[b.dataset.q],box=b.parentNode;if(box.dataset.d)return;box.dataset.d=1;n++;var g=+b.dataset.k==q.b;if(g)sc++;b.classList.add(g?'g':'b');if(!g)box.querySelectorAll('.opt')[q.b].classList.add('g');if(n==E.quiz.length){P.quiz=sc;save();$('qs').textContent='Score : '+sc+' / '+n+(sc==n?' 🎉 Excellent !':' · Revoyez la partie « On vous demande » et réessayez.')}}})}
+function bilan(E,B,P,id){P.fini=1;save();
+ B.innerHTML='<h2>🏅 Ce que je sais faire maintenant</h2>'+E.bilan.map(function(t){return '<div class="chk"><span>✅</span>'+esc(t)+'</div>'}).join('')+
+ '<div class="cert" style="margin-top:16px"><div class="eyebrow">Étape validée</div><div style="font-size:44px">🛫</div><h2>Check-in : maîtrisé !</h2><p class="mut">Jeu de rôle : '+(P.jeu!=null?P.jeu+' / 7':'à faire')+' · Quiz : '+(P.quiz!=null?P.quiz+' / 5':'à faire')+'</p><p>Prochaine étape : <b>🛂 Sécurité & embarquement</b></p></div>'+
+ '<div class="card" style="background:var(--n);color:#fff;margin-top:16px"><h2 style="color:var(--g)">Envie d\'aller plus loin ?</h2><p>Ce programme vous prépare au voyage. Pour vraiment parler anglais avec confiance, au travail, en voyage, dans la vie, rien ne remplace un vrai coach.</p><p>✅ Cours en présentiel à Cocody, en ligne, en entreprise ou à domicile<br>✅ Préparation à l\'entretien de visa<br>✅ Speaking Lab : parler avec aisance</p><a class="cta" href="https://winnersenglishcenter.com">Découvrir nos programmes</a></div>'}
+function route(){var h=location.hash.slice(1);if(!h){home();return}var m=h.split('/');etape(m[0],m[1])}
+window.addEventListener('hashchange',route);route();
+</script></body></html>
