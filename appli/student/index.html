@@ -850,7 +850,7 @@ function home(){simuOk();
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
   examsCard();myVideosCard();loadLiens();
   if(window.wecOfflineWire){var OF=[];COURSE.lessons.forEach(function(L){if(L.audio)OF.push(L.audio)});OF.push('cours/'+window.PID+'/livre.pdf');if(GRAM[window.PID])OF.push('cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1');wecOfflineWire('wof',OF)}
-  try{corrLoad()}catch(e){}try{presLoad()}catch(e){}try{rappel()}catch(e){}
+  try{corrLoad()}catch(e){}try{presLoad()}catch(e){}try{payLoad()}catch(e){}try{rappel()}catch(e){}
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   if(!ME.visite)document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs');login()}};
   else if(!APP.__vl){APP.__vl=1;APP.addEventListener('click',function(e){if(!ME||!ME.visite)return;var t=e.target.closest('a,button,.les,.rem,input');if(!t||t.closest('.vok')||t.closest('.prog'))return;e.preventDefault();e.stopPropagation();visiteLock()},true)}
@@ -1693,6 +1693,21 @@ function presLoad(){if(!C.suiviURL||!ME||ME.visite||ME.coach||!ME.code)return;
       '<p style="margin:8px 0 0"><b>'+(E?'Total: ':'Total : ')+np+' '+(E?'present':'présence'+(np>1?'s':''))+' · '+na+' '+(E?'absent':'absence'+(na>1?'s':''))+'</b></p>'}
     d.innerHTML=h;hero.after(d)}
   get(m1);get(m2)}
+/* 💳 Payer ma mensualité : Wave / Orange Money avec le montant pré-rempli */
+function payLoad(){if(!ME||ME.visite||ME.coach||!ME.code)return;var hero=APP.querySelector('.hero');if(!hero)return;var old=document.getElementById('payc');if(old)old.remove();
+  var ct=null,last='';try{ct=JSON.parse(localStorage.getItem('wec_contrat')||'null');last=localStorage.getItem('wec_paymt')||''}catch(e){}
+  var bs='display:block;text-align:center;border-radius:12px;padding:12px;margin-top:8px;font-weight:800;font-size:16px;text-decoration:none;color:#fff',d=document.createElement('details');d.className='card';d.id='payc';
+  d.innerHTML='<summary style="font-weight:700;cursor:pointer">💳 Payer ma mensualité</summary>'+
+    (ct&&ct.u?'<a href="'+esc(ct.u)+'" style="display:block;margin:10px 0 4px;font-weight:700">📄 Mon contrat et mes versements (montant exact et date)</a>':'<p class="muted" style="margin:10px 0 4px">Le montant exact est dans votre contrat (lien reçu sur WhatsApp ou par email).</p>')+
+    '<label style="display:block;margin-top:8px;font-weight:700">Montant à payer</label><div style="display:flex;align-items:center;gap:6px"><input id="paym" type="number" inputmode="numeric" placeholder="Ex. 30000" value="'+esc(last)+'" style="flex:1;font-size:18px;padding:10px;border:1.5px solid var(--line);border-radius:10px"> <b>F</b></div>'+
+    '<a id="payW" style="'+bs+';background:#1DC3F0">🌊 Payer avec Wave</a><a id="payO" style="'+bs+';background:#FF7900">🟠 Payer avec Orange Money</a>'+
+    '<p class="muted" style="margin:8px 0 0;font-size:13px">Moov Money : 01 41 81 70 78. Après le paiement, envoyez la capture : vous recevez votre reçu.</p><a id="payC" target="_blank" rel="noopener" style="'+bs+';background:#25D366">📤 Envoyer ma capture sur WhatsApp</a><p id="payE" style="color:#C0392B;margin:6px 0 0"></p>';
+  hero.after(d);
+  var inp=d.querySelector('#paym');function m(){return String(Math.round(+inp.value||0))}
+  function upd(){var v=m(),nm=(P.profil&&P.profil.nom)||ME.nom||'';d.querySelector('#payW').href='https://pay.wave.com/m/M_ci_SKQCNXveMyrP/c/ci/?amount='+v;d.querySelector('#payO').href='https://multi.app.orange-money.com/app/v1/kapptivate/qrcode/odyssee/?id=codgen1-63272e06c88144c9a709f38af156e5ce&v=1&amount='+v;
+    d.querySelector('#payC').href='https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour l\'équipe Winners\', je suis '+nm+' ('+ME.code+'). Je viens de payer '+v+' F ('+(COURSE&&COURSE.nom||'ma formation')+'). Voici la capture de mon paiement :');try{localStorage.setItem('wec_paymt',inp.value)}catch(e){}}
+  inp.oninput=upd;upd();
+  ['payW','payO'].forEach(function(id){d.querySelector('#'+id).addEventListener('click',function(e){if(!(+inp.value>=100)){e.preventDefault();d.querySelector('#payE').textContent='Indiquez d\'abord le montant à payer.';inp.focus()}else d.querySelector('#payE').textContent=''})})}
 function corrLoad(){if(!C.suiviURL||!ME||ME.visite||ME.coach)return;
   try{var rf=localStorage.getItem('wec_ref');if(rf&&!localStorage.getItem('wec_ref_ok_'+ME.code)){fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'parrain',pc:rf,code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom})});localStorage.setItem('wec_ref_ok_'+ME.code,'1')}}catch(e){}
   var draw=function(){var hero=APP.querySelector('.hero');if(!hero||!CORR||!CORR.length)return;var old=document.getElementById('corrc');if(old)old.remove();
