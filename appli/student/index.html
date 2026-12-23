@@ -309,6 +309,32 @@ function recorder(onStop,E,max){
   .catch(function(e){onStop(micErr(e&&e.name,E))});
   st.stop=function(){clearTimeout(st.to);if(st.m&&st.m.state==='recording')st.m.stop()};return st;
 }
+/* 🎙️ Enregistrement au micro (ou vidéo jointe) envoyé à l'équipe Winners' : arrive dans les Corrections du coach, le retour s'affiche sous l'exercice */
+function upFile(blob,lecon,cb){var rd=new FileReader();rd.onload=function(){var mime=blob.type||'audio/webm',ext=/mp4|m4a|aac/.test(mime)?(/video/.test(mime)?'mp4':'m4a'):/quicktime/.test(mime)?'mov':/video/.test(mime)?'webm':'webm';
+  fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'video',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lecon,mime:mime,ext:ext,data:String(rd.result).split(',')[1]})})
+  .then(function(r){return r.text()}).then(function(t){var d={};try{d=JSON.parse(t)}catch(e){}cb(d&&d.ok&&d.id?d.id:null)}).catch(function(){cb(null)})};rd.onerror=function(){cb(null)};rd.readAsDataURL(blob)}
+function recBox(L,step,label,opt){opt=opt||{};var E=isFR(),x=lp(L.id);x.au=x.au||{};var id='rb_'+step,st=x.au[step]||'';
+  var h='<div class="model" id="'+id+'" style="border-left-color:#1E8E4E;margin-top:12px"><b>🎙️ '+label+'</b><p class="muted" style="margin:4px 0 8px">'+(E?'Record yourself here, listen, then send it to the Winners\' team. Your coach\'s feedback will appear under this exercise.':'Enregistrez-vous ici, réécoutez, puis envoyez à l\'équipe Winners\'. Le retour de votre coach s\'affichera sous cet exercice.')+'</p>'+
+    '<div class="g" style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn b-d" data-r="go">🎙️ '+(E?'Record':'Enregistrer')+'</button><button class="btn b-a" data-r="stop" style="display:none">⏹️ '+(E?'Stop':'Arrêter')+'</button>'+
+    (opt.video?'<label class="btn" style="background:var(--card);border:1.5px solid var(--line);cursor:pointer">🎬 '+(E?'Attach a video':'Joindre une vidéo')+'<input type="file" accept="video/*" capture="user" data-r="file" style="display:none"></label>':'')+'</div>'+
+    '<div data-r="pre" style="margin-top:8px"></div><p class="fb" data-r="st" style="margin:6px 0 0">'+(st?'✅ '+(E?'Sent to the Winners\' team on ':'Envoyé à l\'équipe Winners\' le ')+esc(st)+'.':'')+'</p></div>';
+  setTimeout(function(){var B=document.getElementById(id);if(!B)return;var q=function(r){return B.querySelector('[data-r="'+r+'"]')},REC=null,BLOB=null,SEC=0;
+    function preview(url,isVid){q('pre').innerHTML=(isVid?'<video controls src="'+url+'" style="width:100%;max-height:260px;border-radius:10px"></video>':'<audio controls src="'+url+'" style="width:100%"></audio>')+'<button class="btn b-g" data-r="send" style="margin-top:8px">📤 '+(E?'Send to the Winners\' team':'Envoyer à l\'équipe Winners\'')+'</button>';q('send').onclick=envoyer}
+    function envoyer(){if(ME.coach||ME.visite){q('st').textContent=E?'Coach / visitor mode: nothing is sent.':'Mode coach ou visite : rien n\'est envoyé.';return}if(!C.suiviURL||!BLOB)return;
+      if(BLOB.size>18e6){q('st').textContent=E?'This file is too big (max 18 MB). Record a shorter one.':'Ce fichier est trop lourd (18 Mo maximum). Faites un enregistrement plus court.';return}
+      var b=q('send');b.disabled=true;b.textContent=E?'Sending…':'Envoi en cours…';q('st').textContent='';
+      upFile(BLOB,lname(L)+' – '+label,function(fid){if(!fid){b.disabled=false;b.textContent='📤 '+(E?'Send again':'Renvoyer');q('st').textContent=E?'Sending failed. Check your internet and tap again.':'L\'envoi a échoué. Vérifiez votre internet et touchez à nouveau.';return}
+        var lien='https://drive.google.com/file/d/'+fid+'/view',items=[{m:L.id+'|'+step},{q:'🎧 '+label+(SEC?' ('+Math.round(SEC)+' s)':'')+' : '+lien}];
+        if(opt.texte){var t=opt.texte();if(t)items.push({q:'📝 '+t})}
+        try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:label,items:items})}).then(function(){try{rcWait()}catch(e){}})}catch(e){}
+        var d=new Date(),ds=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+'h'+('0'+d.getMinutes()).slice(-2);
+        x.au[step]=ds;save();b.remove();q('st').innerHTML='✅ '+(E?'Sent to the Winners\' team on ':'Envoyé à l\'équipe Winners\' le ')+esc(ds)+'.';toast(E?'✅ Sent to the Winners\' team':'✅ Envoyé à l\'équipe Winners\'');if(opt.onSent)opt.onSent()})}
+    q('go').onclick=function(){q('st').textContent='';q('pre').innerHTML='';REC=recorder(function(err,url,sec,blob){REC=null;q('go').style.display='';q('stop').style.display='none';if(err){q('st').textContent=err;return}q('st').textContent=E?'Listen to it, then send it (or record again).':'Réécoutez-le, puis envoyez-le (ou recommencez).';BLOB=blob;SEC=sec;preview(url,false)},E,opt.max||180);
+      if(REC){q('go').style.display='none';q('stop').style.display='';q('st').textContent=E?'🔴 Recording… tap Stop when you finish.':'🔴 Enregistrement… touchez Arrêter quand vous avez fini.'}};
+    q('stop').onclick=function(){if(REC)REC.stop()};
+    var f=q('file');if(f)f.onchange=function(){var fl=f.files&&f.files[0];if(!fl)return;BLOB=fl;SEC=0;preview(URL.createObjectURL(fl),true)};
+  },0);
+  return h}
 function micDone(L){P.mic=P.mic||{};if(!P.mic[L.id]){P.mic[L.id]=1;save();send({etape:'micro',lecon:lname(L)});toast(isFR()?'✅ Speaking practice done':'✅ Oral au micro fait')}}
 function micro(L){
   var E=isFR(),IT=micItems(L),PR=micPrompt(L),okN=0,done={};
@@ -1131,12 +1157,12 @@ function sWrite(L,b){
   if(x.s.write)fin();
 }
 function sSpeak(L,b){
-  var x=lp(L.id), wa='https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent('Bonjour l’équipe Winners’, voici mon devoir vidéo de '+lname(L)+' ('+L.title+'). — '+ME.nom);
+  var x=lp(L.id);
   b.innerHTML='<div class="card"><h3>🗣️ Speaking</h3><p>'+esc(L.speaking)+'</p><div class="model"><b>Ce qu\'il faut réussir :</b><br>'+esc(L.speakingNotes)+'</div>'+
   '<label class="check"><input type="checkbox" id="c1"'+(x.sp1?' checked':'')+'><span>J\'ai fait l\'activité orale (en classe ou à la maison avec quelqu\'un).</span></label></div>'+
-  '<div class="card"><h3>🎬 Homework : devoir vidéo</h3><p>'+esc(L.homework)+'</p><p class="muted">Enregistrez-vous avec votre téléphone, puis envoyez la vidéo à l’équipe Winners’ avant le prochain cours.</p>'+
-  '<a class="btn b-g" href="'+wa+'" target="_blank" rel="noopener">📤 Envoyer ma vidéo à l’équipe Winners’</a>'+
-  '<label class="check"><input type="checkbox" id="c2"'+(x.sp2?' checked':'')+'><span><b>J\'ai envoyé mon devoir vidéo.</b></span></label><div id="nx"></div></div>';
+  '<div class="card"><h3>🎬 Homework : devoir vidéo</h3><p>'+esc(L.homework)+'</p><p class="muted">Enregistrez-vous ci-dessous (audio), ou joignez une courte vidéo, puis envoyez-la à l’équipe Winners’ avant le prochain cours.</p>'+
+  recBox(L,'speak','Devoir oral',{video:true,onSent:function(){var c=document.getElementById('c2');if(c&&!c.checked){c.checked=true;c.onchange()}}})+
+  '<label class="check"><input type="checkbox" id="c2"'+(x.sp2?' checked':'')+'><span><b>J\'ai envoyé mon devoir.</b></span></label><div id="nx"></div></div>';
   function upd(){x.sp1=document.getElementById('c1').checked;x.sp2=document.getElementById('c2').checked;save();
     if(x.sp1&&x.sp2){if(!x.s.speak)markStep(L,'speak');var nb=document.getElementById('nx');if(!nb.innerHTML){nb.innerHTML=nextBtn(L,'speak');wireNext(L,nb)}}}
   document.getElementById('c1').onchange=upd;document.getElementById('c2').onchange=upd;
@@ -1154,12 +1180,12 @@ function checkStep(L,b,key,title,intro,items,boxes){
 }
 function sPron(L,b){
   checkStep(L,b,'pron','🔊 Écoute et répétition (prononciation)','Votre professeur prononce chaque phrase en cours. Répétez-la à voix haute 3 fois.',
-    '<div class="model" style="border-left-color:var(--a)">'+L.pron.map(function(p){return '<div style="padding:4px 0">• <b>'+esc(p)+'</b></div>'}).join('')+'</div>',
+    '<div class="model" style="border-left-color:var(--a)">'+L.pron.map(function(p){return '<div style="padding:4px 0">• <b>'+esc(p)+'</b></div>'}).join('')+'</div>'+recBox(L,'pron',isFR()?'Pronunciation – my recording':'Prononciation – mon enregistrement'),
     ['J\'ai répété chaque phrase à voix haute 3 fois.']);
 }
 function sOral(L,b){
   checkStep(L,b,'oral','🗣️ Expression orale','Répondez à voix haute, en classe ou à la maison avec quelqu\'un.',
-    '<div class="model" style="border-left-color:var(--a)">'+L.oral.map(function(p,i){return '<div style="padding:5px 0"><b>'+(i+1)+'.</b> '+esc(p)+(L.oralEn?'<br><i class="muted">🇬🇧 '+esc(L.oralEn[i])+'</i>':'')+'</div>'}).join('')+'</div>',
+    '<div class="model" style="border-left-color:var(--a)">'+L.oral.map(function(p,i){return '<div style="padding:5px 0"><b>'+(i+1)+'.</b> '+esc(p)+(L.oralEn?'<br><i class="muted">🇬🇧 '+esc(L.oralEn[i])+'</i>':'')+'</div>'}).join('')+'</div>'+recBox(L,'oral',isFR()?'Speaking – my answers':'Expression orale – mes réponses'),
     ['J\'ai fait toute l\'expression orale.']);
 }
 function sTrous(L,b){
@@ -1177,16 +1203,19 @@ function sTrous(L,b){
   };
 }
 function sDevoir(L,b){
-  var x=lp(L.id), wa='https://wa.me/'+(C.whatsapp||'2250767037284')+'?text='+encodeURIComponent('Bonjour l’équipe Winners’, voici mon devoir écrit de la '+lname(L)+' : ');
+  var x=lp(L.id),E=isFR();
   b.innerHTML='<div class="card"><h3>📝 Devoir écrit et note vocale</h3><p>'+esc(L.devoir)+'</p>'+(L.devoirEn?'<p class="muted"><i>🇬🇧 '+esc(L.devoirEn)+'</i></p>':'')+'<div class="model"><b>Exemple :</b><br>'+esc(L.exemple)+'</div>'+
   '<textarea id="wt" style="min-height:150px" placeholder="Écrivez votre texte en français ici…">'+esc(x.wt||'')+'</textarea>'+
-  '<a class="btn b-g" id="wsend" href="#" target="_blank" rel="noopener">📤 Envoyer mon texte à l’équipe Winners’</a>'+
+  '<button class="btn b-g" id="wsend">📤 '+(E?'Send my text to the Winners\' team':'Envoyer mon texte à l’équipe Winners’')+'</button><p class="fb" id="wst">'+(x.dvs?'✅ '+(E?'Text sent on ':'Texte envoyé le ')+esc(x.dvs)+'.':'')+'</p>'+
+  recBox(L,'devoir',E?'Voice note – my corrected text':'Note vocale – mon texte corrigé',{texte:function(){return (document.getElementById('wt')||{}).value||''},onSent:function(){var c=document.getElementById('c2');if(c&&!c.checked){c.checked=true;c.onchange()}}})+
   '<label class="check"><input type="checkbox" id="c1"'+(x.dv1?' checked':'')+'><span>J\'ai envoyé mon texte pour correction.</span></label>'+
   '<label class="check"><input type="checkbox" id="c2"'+(x.dv2?' checked':'')+'><span><b>J\'ai envoyé ma note vocale avec le texte corrigé.</b></span></label><div id="nx"></div></div>';
   var ta=document.getElementById('wt'),ws=document.getElementById('wsend');
-  function link(){ws.href=wa+encodeURIComponent(ta.value)}link();
-  ta.oninput=function(){x.wt=ta.value;save();link()};
-  ws.onclick=function(){if(ta.value.trim())send({etape:'texte',lecon:lname(L),texte:ta.value.slice(0,1500)})};
+  ta.oninput=function(){x.wt=ta.value;save()};
+  ws.onclick=function(){var t=ta.value.trim(),w=document.getElementById('wst');if(!t){w.textContent=E?'Write your text first.':'Écrivez d\'abord votre texte.';return}if(ME.coach||ME.visite){w.textContent=E?'Coach / visitor mode: nothing is sent.':'Mode coach ou visite : rien n\'est envoyé.';return}
+    send({etape:'texte',lecon:lname(L),texte:t.slice(0,1500)});
+    try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:E?'Written homework':'Devoir écrit',items:[{m:L.id+'|devoir'},{q:'📝 '+t.slice(0,3000)}]})}).then(function(){try{rcWait()}catch(e){}})}catch(e){}
+    var d=new Date();x.dvs=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);save();w.textContent='✅ '+(E?'Text sent on ':'Texte envoyé le ')+x.dvs+'.';var c=document.getElementById('c1');if(c&&!c.checked){c.checked=true;c.onchange()}};
   function upd(){x.dv1=document.getElementById('c1').checked;x.dv2=document.getElementById('c2').checked;save();
     if(x.dv1&&x.dv2){if(!x.s.devoir)markStep(L,'devoir');var nb=document.getElementById('nx');if(!nb.innerHTML){nb.innerHTML=nextBtn(L,'devoir');wireNext(L,nb)}}}
   document.getElementById('c1').onchange=upd;document.getElementById('c2').onchange=upd;
