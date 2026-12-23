@@ -823,7 +823,7 @@ function home(){simuOk();
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
   examsCard();myVideosCard();loadLiens();
   if(window.wecOfflineWire){var OF=[];COURSE.lessons.forEach(function(L){if(L.audio)OF.push(L.audio)});OF.push('cours/'+window.PID+'/livre.pdf');if(GRAM[window.PID])OF.push('cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1');wecOfflineWire('wof',OF)}
-  try{corrLoad()}catch(e){}try{rappel()}catch(e){}
+  try{corrLoad()}catch(e){}try{presLoad()}catch(e){}try{rappel()}catch(e){}
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   if(!ME.visite)document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs');login()}};
   else if(!APP.__vl){APP.__vl=1;APP.addEventListener('click',function(e){if(!ME||!ME.visite)return;var t=e.target.closest('a,button,.les,.rem,input');if(!t||t.closest('.vok')||t.closest('.prog'))return;e.preventDefault();e.stopPropagation();visiteLock()},true)}
@@ -1503,6 +1503,31 @@ function retourVoir(nv){var E=isFR(),d=document.createElement('div');d.id='retv'
   retourVu(nv)}
 function retourVu(nv){var s=document.createElement('script');s.src=C.suiviURL+'?action=corrvu&code='+encodeURIComponent(ME.code)+'&callback=void';document.body.appendChild(s);nv.forEach(function(x){x.vu=true})}
 var CORR=null;
+/* 📅 Mes prochains cours + ma présence du mois (fiche de présence du coach) */
+function presLoad(){if(!C.suiviURL||!ME||ME.visite||ME.coach||!ME.code)return;
+  var E=isFR(),now=new Date(),p2=function(n){return (n<10?'0':'')+n},iso=function(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())},today=iso(now),
+    m1=today.slice(0,7),nx=new Date(now.getFullYear(),now.getMonth()+1,1),m2=iso(nx).slice(0,7),R=[],k=0,code=ME.code;
+  var J=E?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],
+    M=E?['January','February','March','April','May','June','July','August','September','October','November','December']:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  function dl(s){var q=s.split('-'),d=new Date(+q[0],+q[1]-1,+q[2]);return E?J[d.getDay()]+' '+M[d.getMonth()]+' '+d.getDate():J[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]}
+  function rj(r){try{return JSON.parse(r)||{}}catch(e){return {}}}
+  function get(mo){var n='_ps'+Date.now()+mo.replace('-',''),sc=document.createElement('script'),fin=false;
+    window[n]=function(r){fin=true;delete window[n];sc.remove();if(r&&r.jours)R=R.concat(r.jours);if(++k===2)draw()};
+    sc.onerror=function(){if(!fin){fin=true;sc.remove();if(++k===2)draw()}};sc.src=C.suiviURL+'?action=mespres&code='+encodeURIComponent(code)+'&mois='+mo+'&callback='+n;document.body.appendChild(sc)}
+  function draw(){if(!ME||ME.code!==code)return;var hero=APP.querySelector('.hero');if(!hero)return;var old=document.getElementById('presc');if(old)old.remove();
+    var F=R.filter(function(x){return x.statut==='prevu'&&x.date>=today}).sort(function(a,b){return a.date<b.date?-1:1}),
+      P=R.filter(function(x){return x.statut!=='prevu'&&x.date.slice(0,7)===m1}).sort(function(a,b){return a.date<b.date?-1:1});
+    if(!F.length&&!P.length)return;
+    var np=P.filter(function(x){return x.statut!=='absent'}).length,na=P.length-np,d=document.createElement('details');d.className='card';d.id='presc';
+    if(F.length&&F[0].date<=iso(new Date(now.getTime()+864e5)))d.open=true;
+    var h='<summary style="font-weight:700;cursor:pointer">📅 '+(E?'My classes and attendance':'Mes cours et ma présence')+(F.length?' <span style="background:var(--a,#F2B33D);color:#2F3480;border-radius:10px;padding:1px 8px;font-size:13px">'+F.length+' '+(E?'upcoming':'à venir')+'</span>':'')+'</summary>';
+    if(F.length){h+='<h4 style="margin:10px 0 4px">'+(E?'My next classes':'Mes prochains cours')+'</h4>'+F.slice(0,6).map(function(x){var o=rj(x.rem);
+      return '<div style="border-top:1px solid var(--line);padding:8px 0"><b>'+esc(dl(x.date))+'</b>'+(o.h?' · '+esc(o.h):'')+(x.date===today?' <span style="color:#C0392B;font-weight:700">'+(E?'today':'aujourd\'hui')+'</span>':'')+'<br><span class="muted">'+esc([o.u,o.l,o.c].filter(Boolean).join(' · '))+'</span></div>'}).join('')}
+    if(P.length){h+='<h4 style="margin:14px 0 4px">'+(E?'My attendance – ':'Ma présence – ')+M[now.getMonth()]+'</h4>'+P.map(function(x){var o=rj(x.rem),pr=x.statut!=='absent';
+      return '<div style="border-top:1px solid var(--line);padding:6px 0">'+esc(dl(x.date))+(o.h?' · '+esc(o.h):'')+' <span style="float:right;font-weight:700;color:'+(pr?'#1E8449':'#C0392B')+'">'+(pr?(E?'✅ Present':'✅ Présent'):(E?'❌ Absent':'❌ Absent'))+'</span>'+(o.l||o.u?'<br><span class="muted">'+esc([o.u,o.l].filter(Boolean).join(' · '))+'</span>':'')+'</div>'}).join('')+
+      '<p style="margin:8px 0 0"><b>'+(E?'Total: ':'Total : ')+np+' '+(E?'present':'présence'+(np>1?'s':''))+' · '+na+' '+(E?'absent':'absence'+(na>1?'s':''))+'</b></p>'}
+    d.innerHTML=h;hero.after(d)}
+  get(m1);get(m2)}
 function corrLoad(){if(!C.suiviURL||!ME||ME.visite||ME.coach)return;
   try{var rf=localStorage.getItem('wec_ref');if(rf&&!localStorage.getItem('wec_ref_ok_'+ME.code)){fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'parrain',pc:rf,code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom})});localStorage.setItem('wec_ref_ok_'+ME.code,'1')}}catch(e){}
   var draw=function(){var hero=APP.querySelector('.hero');if(!hero||!CORR||!CORR.length)return;var old=document.getElementById('corrc');if(old)old.remove();
