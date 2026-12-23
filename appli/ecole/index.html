@@ -313,7 +313,7 @@ function route(){var tb=document.getElementById('tbk');if(tb){tb.style.display=l
 window.onhashchange=route;route();setTimeout(xSend,1500);
 /* élève inscrit : mensualité impayée ou accès retiré → retour en version découverte (vérifié à chaque ouverture) */
 (function(){var me=null;try{if(localStorage.getItem('wec_coach'))return;me=JSON.parse(localStorage.getItem('wec_eleve')||'null')}catch(e){}if(!me||!me.code||!/^(primaire|college|ecole)$/.test(me.prog||'')||!C.suiviURL)return;
-  var n='ec'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(d&&(d.impaye||d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs')}catch(e){}route();if(d.impaye)alert('💳 La mensualité de ce mois n\'est pas encore réglée (à régler avant le 5 du mois). Dès que l’équipe Winners’ reçoit le paiement, reconnectez-vous avec votre code élève.')}};
+  var n='ec'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(d&&(d.impaye||d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs')}catch(e){}route();if(d.impaye)alert('💳 La mensualité de ce mois n\'est pas encore réglée (à régler avant le 10 du mois). Dès que l’équipe Winners’ reçoit le paiement, reconnectez-vous avec votre code élève.')}};
   sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&callback='+n;document.body.appendChild(sc)})();
 })();
 </script>
