@@ -43,6 +43,10 @@ function pct(l){l=l||lv(LVL);return Math.round(100*nDone(l)/(l.weeks.length*ALLK
 function mark(n,k){if(isDone(n,k))return;(PR[n]=PR[n]||[]).push(k);save();
   [].forEach.call(document.querySelectorAll('.st[data-k="'+k+'"]'),function(el){el.classList.add('ok')});var w=WK[n],st=ALLK.indexOf(k)<4?'Cours 1':'Cours 2',lab=ST1.concat(ST2).filter(function(s){return s[0]===k})[0];
   send({etape:'cours',lecon:lv(LVL).nom+' · '+w.t,detail:st+' · '+lab[2]+(wDone(n)===ALLK.length?' · semaine terminée ✅':'')})}
+var CURW='';
+/* Résultat d'un jeu envoyé aux Corrections de l'équipe Winners' (Coach +) */
+function sendRep(etape,st,n){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||localStorage.getItem('wec_coach'))return;
+  try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'reponses',code:me.code,nom:me.nom||'',programme:'English for Preschoolers',lecon:CURW||lv(LVL).nom,etape:etape,score:st+' / '+n+' ⭐',items:[{q:(st>=n?'✅ ':'• ')+etape+' : '+st+' étoile'+(st>1?'s':'')+' sur '+n}]})})}catch(e){}}
 function send(o){var C=window.CENTRE||{};if(!C.suiviURL||!me||!me.code||localStorage.getItem('wec_coach'))return;
   o.type='suivi';o.code=me.code;o.nom=me.nom||'';o.programme='English for Preschoolers';o.email=me.email||'';o.date=new Date().toISOString();o.avancement=pct()+'%';
   try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}}
@@ -101,7 +105,7 @@ function home(){
 function okBtn(n,k,label){return '<button class="btn b-g'+(isDone(n,k)?' done':'')+'" data-ok="'+k+'">'+(isDone(n,k)?'✅ ':'')+label+'</button>'}
 function vidCard(n,k,t,txt){return '<div class="card"><h2>🎬 '+t+'</h2>'+(VID[n]?'<video id="vd" src="'+VID[n]+'" controls playsinline preload="metadata" poster="/cours/kids/persos.jpg"></video><p class="muted">'+txt+'</p>':'<div class="soon">🎨 La vidéo animée de ce thème arrive bientôt. En attendant, chantez la chanson ci-dessous.</div>')+okBtn(n,k,VID[n]?'On a regardé la vidéo':'C\'est noté')+'</div>'}
 function songCard(n,k,t,w){return '<div class="card"><h2>🎵 '+t+'</h2>'+(SONG[n]?'<button class="btn b-d" id="sg" style="font-size:20px;margin:0 0 12px">▶️ Écouter la chanson</button>':'<div class="soon" style="padding:12px;margin-bottom:10px">🎶 La chanson enregistrée arrive bientôt : chantez les paroles avec votre enfant.</div>')+'<div class="chant">'+esc(w.chant)+'</div><p class="muted">Chantez ensemble en tapant dans les mains et en faisant les gestes. Recommencez 2 ou 3 fois !</p>'+okBtn(n,k,'On a chanté ensemble')+'</div>'}
-function week(k,c){var l=lv(LVL),n=l.weeks[k-1];if(!n){home();return}if(!demoOpen(l.id,k)){demoLocked(esc(l.nom)+' · Semaine '+k+' : '+esc(WK[n].t));return}if(DEMO&&!hasLead()){leadGate();return}var w=WK[n];
+function week(k,c){var l=lv(LVL),n=l.weeks[k-1];if(!n){home();return}CURW=l.nom+' · Semaine '+k+(WK[n]?' : '+WK[n].t:'');if(!demoOpen(l.id,k)){demoLocked(esc(l.nom)+' · Semaine '+k+' : '+esc(WK[n].t));return}if(DEMO&&!hasLead()){leadGate();return}var w=WK[n];
   var h='<div class="card"><p class="muted" style="margin:0">'+esc(l.nom)+' · Semaine '+k+'</p><h1>'+esc(w.t)+'</h1><p class="muted" style="margin:2px 0 0">'+esc(w.fr)+' · '+esc(w.obj)+'</p><div class="lvt" style="margin-top:12px"><button class="lvb'+(c===1?' on':'')+'" data-c="1">Cours 1<small>Découvrir</small></button><button class="lvb'+(c===2?' on':'')+'" data-c="2">Cours 2<small>Pratiquer</small></button></div>'+stepsHtml(n,c===1?ST1:ST2)+'</div>';
   if(c===1){
     h+=vidCard(n,'v1','1. La vidéo','Regardez-la ensemble : votre enfant répète pendant les pauses.');
@@ -134,7 +138,7 @@ function week(k,c){var l=lv(LVL),n=l.weeks[k-1];if(!n){home();return}if(!demoOpe
 function refreshOk(k){var b=document.querySelector('[data-ok="'+k+'"]');if(b&&!b.classList.contains('done')){b.classList.add('done');b.innerHTML='✅ '+b.innerHTML}}
 function bravo(){play(FB[3]);$('bv').innerHTML='<div class="big">🦜🏆</div><p class="say">Yay! Well done!</p><p class="muted">Bravo ! Pip est très fier de votre enfant.</p>'}
 function game(G,r,R,st){var g=$('gm');if(!g)return;
-  if(r>=R.length){G.done(st,R.length);play(FB[0]);if(G.end){G.end(st,R.length);return}g.innerHTML='<h2>'+G.title+'</h2><div class="big">🎉</div><p class="say">Well done!</p><div class="stars">'+'⭐'.repeat(st)+'</div><button class="btn b-g" id="ag">🔁 Rejouer</button>';$('ag').onclick=function(){game(G,0,shuffle(R),0)};return}
+  if(r>=R.length){G.done(st,R.length);sendRep(G.title,st,R.length);play(FB[0]);if(G.end){G.end(st,R.length);return}g.innerHTML='<h2>'+G.title+'</h2><div class="big">🎉</div><p class="say">Well done!</p><div class="stars">'+'⭐'.repeat(st)+'</div><button class="btn b-g" id="ag">🔁 Rejouer</button>';$('ag').onclick=function(){game(G,0,shuffle(R),0)};return}
   var x=R[r];g.innerHTML='<h2>'+G.title+'</h2><p class="muted" style="margin:0">'+G.hint+'</p><button class="btn b-d" id="ls" style="font-size:20px">🔊 '+esc(x.t)+'</button><div class="opts">'+x.o.map(function(k){return '<div class="op" data-e="'+esc(k)+'">'+IT[k]+'</div>'}).join('')+'</div><p class="muted">Image '+(r+1)+' / '+R.length+'</p><div class="stars">'+'⭐'.repeat(st)+'</div>';
   $('ls').onclick=function(){sayWord(x.t)};setTimeout(function(){sayWord(x.t)},300);var tries=0;
   [].forEach.call(g.querySelectorAll('.op'),function(o){o.onclick=function(){if(o.dataset.e===x.k){o.classList.add('good');play(FB[tries?1:0]);setTimeout(function(){game(G,r+1,R,st+(tries?0:1))},1300)}else{tries++;o.classList.remove('bad');void o.offsetWidth;o.classList.add('bad');play(FB[2])}}})
