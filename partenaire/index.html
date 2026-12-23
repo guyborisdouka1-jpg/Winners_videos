@@ -40,7 +40,7 @@ function login(msg){app.innerHTML='<div class="card"><h1>🤝 Espace Partenaire<
   '<p class="err" id="pe">'+esc(msg||'')+'</p><button class="btn b-d" id="pgo">Entrer</button>'+
   '<button class="btn b-g" id="pnew">Première connexion : créer mon mot de passe</button></div>';
   $('pgo').onclick=function(){var c=norm($('pc').value),m=$('pm').value;if(!c||!m){$('pe').textContent='Écrivez votre code (WIN-…) et votre mot de passe.';return}
-    var b=this;b.disabled=true;b.textContent='⏳ Vérification…';sha(c+'|'+m).then(function(h){jp('action=partlogin&code='+c+'&mdp='+h,function(d){b.disabled=false;b.textContent='Entrer';
+    var b=this;b.disabled=true;b.textContent='⏳ Vérification…';sha(c+'|'+m).then(function(h){jp('action=pelogin&code='+c+'&mdp='+h,function(d){b.disabled=false;b.textContent='Entrer';
       if(d&&d.ok){S={c:c,h:h};try{sessionStorage.setItem('wec_part',JSON.stringify(S))}catch(e){}show(d)}else $('pe').textContent=d&&d.err==='reseau'||d&&d.err==='lent'?'Connexion impossible. Vérifiez votre internet et réessayez.':'Code ou mot de passe incorrect.'})})};
   $('pnew').onclick=first}
 function first(){app.innerHTML='<div class="card"><h1>🔑 Créer mon mot de passe</h1><p class="muted" style="margin-top:0">Utilisez le code et l\'email que vous avez donnés à l’équipe Winners’.</p>'+
@@ -52,7 +52,7 @@ function first(){app.innerHTML='<div class="card"><h1>🔑 Créer mon mot de pas
     if(!c||!/^\S+@\S+\.\S+$/.test(em)){$('pe').textContent='Écrivez votre code et votre email.';return}
     if(m.length<6){$('pe').textContent='Le mot de passe doit faire au moins 6 caractères.';return}
     if(m!==$('pm2').value){$('pe').textContent='Les deux mots de passe ne sont pas identiques.';return}
-    var b=this;b.disabled=true;sha(c+'|'+m).then(function(h){jp('action=partmdp&code='+c+'&email='+encodeURIComponent(em)+'&mdp='+h,function(d){b.disabled=false;
+    var b=this;b.disabled=true;sha(c+'|'+m).then(function(h){jp('action=pemdp&code='+c+'&email='+encodeURIComponent(em)+'&mdp='+h,function(d){b.disabled=false;
       if(d&&d.ok)login('✅ Mot de passe créé. Vous pouvez entrer.');else $('pe').textContent=d&&d.err==='deja'?'Un mot de passe existe déjà pour ce code. Demandez à l’équipe Winners’ de le remettre à zéro.':'Le code et l\'email ne correspondent pas. Vérifiez avec l’équipe Winners’.'})})}}
 function show(d){var I=d.inscrits||[],V=d.versements||[];
   app.innerHTML='<div class="card"><h1>👋 Bonjour '+esc(d.nom||'')+'</h1><p class="muted" style="margin:0">Code <b>'+esc(d.code||S.c)+'</b>'+(d.ecole?' · '+esc(d.ecole):'')+'</p></div>'+
@@ -63,6 +63,6 @@ function show(d){var I=d.inscrits||[],V=d.versements||[];
   '<div class="card"><h2>📣 Mon lien à partager</h2><p class="muted" style="margin-top:0">Envoyez-le aux parents sur WhatsApp : votre code est ajouté tout seul.</p><input readonly value="https://winnersenglishcenter.com/essai/?c='+esc(d.code||S.c)+'" onclick="this.select()"></div>'+
   '<button class="btn b-g" id="out">Se déconnecter</button>';
   $('out').onclick=function(){try{sessionStorage.removeItem('wec_part')}catch(e){}S=null;login()}}
-if(S&&S.c&&S.h)jp('action=partlogin&code='+S.c+'&mdp='+S.h,function(d){if(d&&d.ok)show(d);else login()});else login();
+if(S&&S.c&&S.h)jp('action=pelogin&code='+S.c+'&mdp='+S.h,function(d){if(d&&d.ok)show(d);else login()});else login();
 })();
 </script></body></html>

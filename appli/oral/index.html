@@ -82,9 +82,9 @@ function home(){var L=list(),done=L.filter(function(s){return PR[s.id]}).length;
   app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){EX=t.dataset.x;try{localStorage.setItem('wec_oral_ex',EX)}catch(e){}home()}});
   app.querySelectorAll('.it').forEach(function(d){d.onclick=function(){location.hash='s-'+d.dataset.s}});
   if($('cf'))$('cf').onsubmit=function(e){e.preventDefault();var c=$('cc').value.trim();if(!c)return;var bt=this.querySelector('button');bt.disabled=true;bt.textContent='⏳';
-    jp('action=login&code='+encodeURIComponent(c),function(d){bt.disabled=false;bt.textContent='🔑';
+    jp('action=login&code='+encodeURIComponent(c)+'&dev='+(function(){try{var d=localStorage.getItem('wec_dev');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('wec_dev',d)}return d}catch(e){return ''}})(),function(d){bt.disabled=false;bt.textContent='🔑';
       if(d&&d.ok&&d.prog==='oral'){try{localStorage.setItem('wec_eleve',JSON.stringify({code:c.toUpperCase(),nom:d.nom||'',prog:'oral',email:d.email||''}))}catch(x){}location.reload();return}
-      $('cm').textContent=d&&d.ok?'Ce code est celui d\'un autre cours : ouvrez votre espace étudiant.':d&&d.impaye?'La mensualité n\'est pas encore réglée. L\'accès se rouvre dès le paiement reçu.':d?'Code inconnu. Vérifiez-le avec l’équipe Winners’.':'Pas de connexion. Réessayez.'})};
+      $('cm').textContent=d&&d.appareils?'Ce code est déjà utilisé sur le nombre maximum d\'appareils (3, ou 5 avec le Pack Famille). Contactez l’équipe Winners’ pour changer d\'appareil.':d&&d.ok?'Ce code est celui d\'un autre cours : ouvrez votre espace étudiant.':d&&d.impaye?'La mensualité n\'est pas encore réglée. L\'accès se rouvre dès le paiement reçu.':d?'Code inconnu. Vérifiez-le avec l’équipe Winners’.':'Pas de connexion. Réessayez.'})};
   app.querySelectorAll('.imt').forEach(function(b,i){b.onclick=function(){if(!FULL&&i>0){location.href=INSC;return}location.hash='i-'+EX+'-'+b.dataset.m}});
   $('or').onclick=function(){if(!FULL){location.href=INSC;return}location.hash='reel-'+EX};
   $('ob').onclick=function(){if(!FULL){location.href=INSC;return}location.hash='blanc-'+EX};

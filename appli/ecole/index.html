@@ -327,9 +327,9 @@ window.wecBack=function(){var p=parentHash();if(p===null)return false;if(p==='')
 function route(){var tb=document.getElementById('tbk');if(tb){tb.style.display=location.hash.length>1?'':'none';tb.onclick=window.wecBack}var h=location.hash.slice(1).split('/');if(h[0]==='x'&&h[2])exam(h[1],h[2]);else if(h[0]==='c'&&h[1])classe(h[1]);else if(h[0]==='l'&&h[2])lecon(h[1],h[2]);else if(h[0]==='g')home(h[1]);else home()}
 window.onhashchange=route;route();setTimeout(xSend,1500);
 /* élève inscrit : mensualité impayée ou accès retiré → retour en version découverte (vérifié à chaque ouverture) */
-(function(){var me=null;try{if(localStorage.getItem('wec_coach'))return;me=JSON.parse(localStorage.getItem('wec_eleve')||'null')}catch(e){}if(!me||!me.code||!/^(primaire|college|ecole)$/.test(me.prog||'')||!C.suiviURL)return;
+(function(){var me=null;try{if(localStorage.getItem('wec_coach'))return;me=JSON.parse(localStorage.getItem('wec_eleve')||'null')}catch(e){}if(!me||!me.code||!/^(primaire|college|ecole|secondaire)$/.test(me.prog||'')||!C.suiviURL)return;
   var n='ec'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(d&&(d.impaye||d.retire||d.bloque||d.ok===false)){try{localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs')}catch(e){}route();if(d.impaye)alert('💳 La mensualité de ce mois n\'est pas encore réglée (à régler avant le 10 du mois). Dès que l’équipe Winners’ reçoit le paiement, reconnectez-vous avec votre code élève.')}};
-  sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&callback='+n;document.body.appendChild(sc)})();
+  sc.src=C.suiviURL+'?action=login&code='+encodeURIComponent(me.code)+'&dev='+(function(){try{var d=localStorage.getItem('wec_dev');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('wec_dev',d)}return d}catch(e){return ''}})()+'&callback='+n;document.body.appendChild(sc)})();
 })();
 </script>
 <script src="/pdfdl.js"></script></body></html>

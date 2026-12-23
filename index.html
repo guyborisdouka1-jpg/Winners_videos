@@ -915,11 +915,19 @@ function bindCopy(root){ root.querySelectorAll('[data-copy]').forEach(function(b
 function selectText(id){ var r=document.createRange(); r.selectNodeContents(document.getElementById(id)); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
 function openRdv(){
   var G=g(), msg="Bonjour Winners' English Center, je souhaite prendre un rendez-vous.";
-  var m=modal('<h3>Prendre un rendez-vous</h3><p class="muted">Choisissez votre moyen de contact préféré. Nous vous répondons rapidement.</p>'+
+  var m=modal('<h3>Prendre un rendez-vous</h3><p class="muted">Remplissez ce petit formulaire : notre secrétariat vous rappelle pour confirmer.</p>'+
+    '<div id="rdvF" style="display:grid;gap:8px;margin:8px 0 14px"><input id="rdvN" placeholder="Votre nom" style="padding:10px;border:1.5px solid #ddd;border-radius:10px"><input id="rdvT" type="tel" placeholder="Votre téléphone" style="padding:10px;border:1.5px solid #ddd;border-radius:10px"><div style="display:flex;gap:8px"><input id="rdvD" type="date" style="flex:1;padding:10px;border:1.5px solid #ddd;border-radius:10px"><input id="rdvH" type="time" style="flex:1;padding:10px;border:1.5px solid #ddd;border-radius:10px"></div><input id="rdvM" placeholder="Motif (inscription, information, traduction…)" style="padding:10px;border:1.5px solid #ddd;border-radius:10px"><button class="btn btn-red" id="rdvGo" type="button">📅 Envoyer ma demande</button><p id="rdvR" class="note" style="margin:0"></p></div>'+
+    '<p class="muted">Ou contactez-nous directement :</p>'+
     '<a class="btn btn-wa" target="_blank" rel="noopener" href="'+wa(msg)+'">Par WhatsApp</a>'+
     '<a class="btn btn-ghost" href="mailto:'+esc(G.email)+'?subject='+encodeURIComponent('Demande de rendez-vous')+'&body='+encodeURIComponent(msg)+'">Par email</a>'+
     '<p class="note">Si le bouton email ne s\'ouvre pas, écrivez-nous directement :</p>'+copyRow('rdv-mail',G.email)+copyRow('rdv-wa',G.whatsappDisplay));
   bindCopy(m.el);
+  var go=document.getElementById('rdvGo');if(go)go.onclick=function(){var v=function(i){return (document.getElementById(i).value||'').trim()},n=v('rdvN'),t=v('rdvT'),r=document.getElementById('rdvR');
+    if(n.length<2||t.replace(/\D/g,'').length<8){r.textContent='Merci d\'indiquer votre nom et votre numéro de téléphone.';return}
+    go.disabled=true;go.textContent='Envoi…';
+    fetch('https://script.google.com/macros/s/AKfycbzCzJuEgyc7I7jEbSdJsiQCy6O0AMxb7Epmcy6t1qkyn4PF0OpxA3D39HUsuDRMYmP9/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'rdv',nom:n,tel:t,date:v('rdvD'),heure:v('rdvH'),motif:v('rdvM')})})
+    .then(function(){document.getElementById('rdvF').innerHTML='<p style="font-weight:700;color:#1E8E4E">✅ Merci '+esc(n)+' ! Votre demande est bien reçue. Notre secrétariat vous appelle pour confirmer le rendez-vous.</p>'})
+    .catch(function(){go.disabled=false;go.textContent='📅 Envoyer ma demande';r.textContent='Pas de connexion : réessayez, ou écrivez-nous sur WhatsApp ci-dessous.'})};
 }
 
 /* ---------- certificate ---------- */
