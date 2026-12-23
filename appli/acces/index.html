@@ -33,8 +33,8 @@ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function key(){var v=get('wec_coach');try{v=JSON.parse(v)}catch(e){}return typeof v==='string'&&v.length>=4?v:''}
 function reset(){['wec_eleve','wec_coach'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}
 var LINKS=[['🧑‍🏫','Espace Coach','Étudiants, suivi, examens','appli/coach/'],
-  ['🎓','Espace étudiant','Tous les programmes ouverts (A1-A2, B1-B2, Pro, Noël…)','appli/student/'],
-  ['🎄','Anglais Noël','Les cours gratuits de décembre','appli/noel/'],
+  ['🎓','Espace étudiant','Tous les programmes ouverts (A1-A2, B1-B2, Pro, cours gratuits…)','appli/student/'],
+  ['🎁','Cours gratuits','Nos séances de cours gratuits','appli/noel/'],
   ['🎧','90 Listening Challenge','Tous les jours prêts','appli/challenge/'],
   ['🦜','English for Preschoolers','Le programme des 3-5 ans','appli/kids/'],
   ['📱','L\'application Winners','Accueil de l\'appli','appli/']];

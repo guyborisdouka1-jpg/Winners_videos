@@ -4,7 +4,7 @@
 <base href="../../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anglais Noël · Winners' English Center</title>
+<title>Cours gratuits · Winners' English Center</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#2F3480">
 <link rel="manifest" href="manifest.json">
@@ -55,7 +55,7 @@ textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radiu
 </style>
 </head>
 <body><script src="/appli/offline.js"></script>
-<div class="top"><img src="logo.png" alt=""><div><b>🎄 ANGLAIS NOËL</b><span>Winners' English Center · cours gratuits</span></div><a href="appli/">← Appli</a></div>
+<div class="top"><img src="logo.png" alt=""><div><b id="topnom">🎁 COURS GRATUITS</b><span>Winners' English Center · cours gratuits</span></div><a href="appli/">← Appli</a></div>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
 <script src="cours/challenge/days.js?v=1"></script>
@@ -73,9 +73,10 @@ function save(){ls('wec_noel',P)}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1800)}
 function shuf(a,seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)>>>0}var r=a.slice();for(var j=r.length-1;j>0;j--){h=Math.imul(h^(h>>>15),2246822519)>>>0;var k=h%(j+1),t=r[j];r[j]=r[k];r[k]=t}return r}
 function cohorte(){return '<div class="card hero"><h3>🚀 Cohorte de janvier · '+esc(N.cohorte)+'</h3><p class="muted">Dans notre local de Cocody Riviera Palmeraie, vous allez :</p><ul style="margin:6px 0 0;padding-left:20px">'+N.cohorteList.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><a class="btn b-a" href="'+PROG+'">Découvrir le programme</a></div>'}
-function home(){
+function nomMaj(){try{document.title=(N.nom||'Cours gratuits')+' · Winners\' English Center';var t=document.getElementById('topnom');if(t)t.textContent=(N.emoji||'🎁')+' '+String(N.nom||'Cours gratuits').toUpperCase()}catch(e){}}
+function home(){nomMaj();
   var done=Object.keys(P.done||{}).length;
-  var h='<div class="card hero"><h2>🎄 Anglais Noël</h2><p class="muted">6 cours gratuits dans notre local, spécial débutants. Refaites ici chaque cours : audios, quiz, prononciation et mini-test.</p><div class="bar"><i style="width:'+Math.round(100*done/6)+'%"></i></div><p class="muted" style="margin:0">'+done+' / 6 cours terminés</p></div>';
+  var h='<div class="card hero"><h2>'+esc((N.emoji||'🎁')+' '+(N.nom||'Cours gratuits'))+'</h2><p class="muted">'+esc(N.sousTitre||'6 cours gratuits dans notre local, spécial débutants')+'. Refaites ici chaque cours : audios, quiz, prononciation et mini-test.</p><div class="bar"><i style="width:'+Math.round(100*done/6)+'%"></i></div><p class="muted" style="margin:0">'+done+' / 6 cours terminés</p></div>';
   h+='<div class="card"><h3>📚 Les 6 cours</h3>'+N.cours.map(function(c){var av=!!c.la,ok=(P.done||{})[c.n];return '<button class="co'+(ok?' ok':av?'':' lk')+'" data-n="'+c.n+'"'+(av?'':' disabled')+'><span class="n">'+(ok?'✓':c.n)+'</span><span><b>Cours '+c.n+' · '+esc(c.titre)+'</b><small>'+(av?(ok?'Terminé · à revoir quand vous voulez':'Ouvert'):'🔒 Bientôt, après le cours en salle')+'</small></span></button>'}).join('')+'</div>';
   h+='<div class="card"><h3>⬇️ À télécharger</h3><a class="dl" href="cours/noel/livre.pdf"><span style="font-size:26px">📄</span><span><b>Mon Course Book (les 6 cours)</b><small class="muted">PDF à imprimer ou à lire sur le téléphone</small></span></a><a class="dl" href="cours/grammaire/grammaire-debutant.pdf"><span style="font-size:26px">📘</span><span><b>Grammaire débutant</b><small class="muted">Toute la grammaire du niveau débutant · PDF</small></span></a></div>';
   if(window.wecOfflineCard)h+=wecOfflineCard('wof');
