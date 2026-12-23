@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Votre avis compte · Winners' English Center</title>
+<link rel="icon" href="/logo.png">
+<style>
+:root{--navy:#2F3480;--red:#C0392B;--gold:#F2B33D;--bg:#f4f5fb;--line:#e3e5f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#1d2240;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:4px solid var(--red)}
+header img{width:44px;height:44px;border-radius:50%;background:#fff}
+main{max-width:680px;margin:0 auto;padding:18px 14px 50px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(46,52,131,.08);margin-bottom:12px}
+h1{font-size:1.3rem;color:var(--navy);margin:0 0 6px}h2{font-size:1rem;color:var(--navy);margin:0 0 8px}
+.muted{color:#6b6e8a;font-size:.92rem}
+.stars{display:flex;gap:6px}.stars button{font-size:30px;background:none;border:0;cursor:pointer;color:#cfd2e3;padding:0 2px}.stars button.on{color:var(--gold)}
+.nps{display:flex;flex-wrap:wrap;gap:5px}.nps button{width:40px;height:40px;border-radius:10px;border:2px solid #d7d9ea;background:#fff;font-weight:700;cursor:pointer}.nps button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input,textarea{width:100%;font:inherit;padding:11px 13px;border:2px solid #d7d9ea;border-radius:10px}
+.go{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:13px 16px;font-weight:700;background:var(--red);color:#fff;width:100%}
+.err{color:var(--red);min-height:1.2em}
+</style>
+</head><body>
+<header><img src="/logo.png" alt=""><div><b>Winners' English Center</b><br><span style="font-size:.85rem">Enquête de satisfaction</span></div></header>
+<main id="M">
+<div class="card"><h1>Votre avis compte ⭐</h1><p class="muted">2 minutes pour nous aider à faire encore mieux. Merci !</p>
+<input id="nom" placeholder="Votre nom (facultatif)" autocomplete="name"></div>
+<div class="card" id="Q"></div>
+<div class="card"><h2>Recommanderiez-vous Winners' English Center à un proche ?</h2><p class="muted">0 = pas du tout · 10 = oui, sans hésiter</p><div class="nps" id="nps"></div></div>
+<div class="card"><h2>Ce qui vous plaît le plus</h2><textarea id="plus" rows="3"></textarea><h2 style="margin-top:12px">Ce que nous pouvons améliorer</h2><textarea id="moins" rows="3"></textarea></div>
+<p class="err" id="err"></p><button class="go" id="go">Envoyer mon avis</button>
+</main>
+<script src="/programmes.js"></script>
+<script>
+(function(){
+var URL=(window.CENTRE||{}).suiviURL,Q=new URLSearchParams(location.search),CODE=Q.get('c')||'',A={},N=null;
+var QS=[['cours','Les cours (contenu, explications)'],['coach','Le coach (écoute, patience, disponibilité)'],['horaires','Les horaires et la ponctualité'],['appli','L\'appli et l\'espace étudiant'],['accueil','L\'accueil et le suivi (messages, rappels)']];
+document.getElementById('Q').innerHTML='<h2>Notez de 1 à 5 étoiles</h2>'+QS.map(function(q){return '<div style="margin:10px 0"><div>'+q[1]+'</div><div class="stars" data-q="'+q[0]+'">'+[1,2,3,4,5].map(function(i){return '<button type="button" data-v="'+i+'" aria-label="'+i+' étoile'+(i>1?'s':'')+'">★</button>'}).join('')+'</div></div>'}).join('');
+[].forEach.call(document.querySelectorAll('.stars'),function(g){[].forEach.call(g.querySelectorAll('button'),function(b){b.onclick=function(){var v=+b.dataset.v;A[g.dataset.q]=v*2;[].forEach.call(g.querySelectorAll('button'),function(x){x.classList.toggle('on',+x.dataset.v<=v)})}})});
+var np=document.getElementById('nps');np.innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(function(i){return '<button type="button" data-n="'+i+'">'+i+'</button>'}).join('');
+[].forEach.call(np.querySelectorAll('button'),function(b){b.onclick=function(){N=+b.dataset.n;[].forEach.call(np.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)})}});
+document.getElementById('go').onclick=function(){var er=document.getElementById('err');
+  if(Object.keys(A).length<QS.length||N===null){er.textContent='Merci de donner une note à chaque question.';return}
+  var b=this;b.disabled=true;b.textContent='Envoi…';er.textContent='';
+  var d={type:'satisf',code:CODE,nom:document.getElementById('nom').value.trim(),reco:N,plus:document.getElementById('plus').value.trim(),moins:document.getElementById('moins').value.trim()};for(var k in A)d[k]=A[k];
+  fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(){fini()}).catch(function(){
+    fetch(URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(fini,function(){b.disabled=false;b.textContent='Envoyer mon avis';er.textContent='Envoi impossible. Vérifiez votre connexion et réessayez.'})})};
+function fini(){document.getElementById('M').innerHTML='<div class="card"><h1>Merci beaucoup ! 🙏</h1><p>Votre avis a bien été reçu. Il nous aide à améliorer nos cours.</p>'+(N>=9?'<p>Vous aimez Winners\' ? Vous pouvez aussi <a href="/avis/">laisser un avis public</a>, ou inviter un proche avec votre lien de parrainage dans l\'appli.</p>':'')+'<p><a href="/appli/student/">📚 Retour à mon espace étudiant</a></p></div>'}
+})();
+</script>
+</body></html>
