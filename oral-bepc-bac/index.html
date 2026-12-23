@@ -88,7 +88,7 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;
 (function(){
 var C=window.CENTRE||{},f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
 function v(id){return document.getElementById(id).value.trim()}
-function done(){try{window.fbq&&fbq('track','Lead',{content_name:'oral-inscription'})}catch(e){}document.querySelector('main').innerHTML='<div class="card"><h1>🎉 Merci !</h1><p>Vos informations sont bien enregistrées. L’équipe Winners’ vous contacte très vite pour l\'inscription et le code d\'accès à l\'application.</p><a class="btn b-g" href="/appli/oral/">🎤 Essayer un sujet en attendant</a></div>'}
+function done(){try{window.fbq&&fbq('track','Lead',{content_name:'oral-inscription'})}catch(e){}document.querySelector('main').innerHTML='<div class="card"><h1>🎉 Merci !</h1><p>Vos informations sont bien enregistrées. L’équipe Winners’ vous contacte très vite pour l\'inscription et le code d\'accès à l\'application.</p>'+(window.wecPay?wecPay(2500,'Oral d\'anglais BEPC & BAC','1 500 F d\'inscription + 1 000 F pour le 1er mois.'):'')+'<a class="btn b-g" href="/appli/oral/">🎤 Essayer un sujet en attendant</a></div>'}
 f.onsubmit=function(e){e.preventDefault();m.textContent='';
   if(!v('parent')||!v('enfant')||!v('age')||!v('tel')){m.textContent='Merci de remplir votre nom, le prénom et la classe de l\'élève, et votre numéro WhatsApp.';return}
   if(v('email')&&!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='L\'email ne semble pas correct.';return}
@@ -99,5 +99,5 @@ f.onsubmit=function(e){e.preventDefault();m.textContent='';
 };
 })();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script><script src="/paybtn.js"></script></body>
 </html>

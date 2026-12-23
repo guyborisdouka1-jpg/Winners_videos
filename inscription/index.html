@@ -163,7 +163,7 @@ $('f').addEventListener('submit',function(e){
     '<p>L’équipe Winners’ a bien reçu votre demande. Il vous contacte sur WhatsApp pour confirmer '+(E?'l\'inscription de votre enfant, son groupe et ses horaires':'votre inscription, votre groupe et vos horaires')+'.</p>'+
     '<div class="card"><b>📝 En attendant : votre test de niveau</b><p class="muted">10 minutes, gratuit, pour savoir par où commencer.</p><a class="btn btn-red" href="../site/test-niveau-anglais-gratuit/">Faire mon test de niveau gratuit</a></div>'+
     '<div class="card"><b>📱 Votre future application</b><p class="muted">Après votre inscription, vous recevez votre code personnel : vos leçons, vos audios et vos exercices corrigés seront dans l\'application Winners.</p><a class="btn btn-ghost" href="../appli/">Découvrir l\'application</a></div>'+
-    (P&&P.paiementTexte?'<div class="card"><b>💳 Pour réserver votre place</b><p class="price">'+esc(P.paiementTexte)+'.</p><ul class="pay">'+PAY.map(function(o){return '<li>'+esc(o.op)+' : <b>'+esc(o.num)+'</b></li>';}).join('')+'</ul></div>':'')+
+    (P&&P.paiementTexte?'<div class="card"><b>💳 Pour réserver votre place</b><p class="price">'+esc(P.paiementTexte)+'.</p><ul class="pay">'+PAY.map(function(o){return '<li>'+esc(o.op)+' : <b>'+esc(o.num)+'</b></li>';}).join('')+'</ul></div>'+(window.wecPay&&P.acompte?wecPay(P.acompte,'Inscription '+(P.nom||''),'Montant à payer à l\'inscription.'):''):'')+
     '<a class="btn btn-ghost" href="../">Retour au site</a>';
     window.scrollTo(0,0);
   };
@@ -171,4 +171,4 @@ $('f').addEventListener('submit',function(e){
 });
 })();
 </script>
-</body></html>
+<script src="/paybtn.js"></script></body></html>

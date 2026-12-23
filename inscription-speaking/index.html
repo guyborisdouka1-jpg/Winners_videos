@@ -100,6 +100,7 @@ $('f').addEventListener('submit',function(e){
     '<p>L’équipe Winners’ vous écrit sur WhatsApp pour confirmer votre place et vous ajouter au groupe.</p>'+
     '<div class="card"><b>💳 Pour réserver votre place</b><p class="price">10 000 F par mois pour 4 séances, chaque samedi de 19 h à 20 h 30 sur Google Meet.</p>'+
     '<ul class="pay">'+PAY.map(function(n){return '<li>Wave / Mobile Money : <b>'+esc(n)+'</b></li>';}).join('')+'</ul></div>'+
+    (window.wecPay?wecPay(10000,'Speaking Weekend','1er mois : 4 séances.'):'')+
     '<a class="btn btn-ghost" href="../#speaking-weekend">Retour au programme</a>';
     window.scrollTo(0,0);
   };
@@ -107,4 +108,4 @@ $('f').addEventListener('submit',function(e){
 });
 })();
 </script>
-</body></html>
+<script src="/paybtn.js"></script></body></html>

@@ -107,6 +107,7 @@ select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px
       <p id="okTxt">L’équipe Winners’ vous contacte très vite. En attendant, un email de bienvenue vient de partir vers votre boîte (regardez aussi dans les spams ou « Promotions »).</p>
       <a class="btn b-p hidden" id="dl1" href="/entretien/lecon-1.pdf" target="_blank">📕 Télécharger la leçon 1 (PDF)</a>
       <a class="btn b-g" href="/appli/">📱 Ouvrir l'application gratuite</a>
+      <div id="payE"></div>
     </div>
   </div>
 
@@ -135,6 +136,7 @@ select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px
     fetch(U,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
       if(r&&r.ok){try{localStorage.setItem("wec_club",JSON.stringify({nom:d.nom,email:d.email,cadeau:r.cadeau||"",wa:r.wa||""}))}catch(x){}
         if(FREE){$("okTxt").textContent="Voici votre leçon 1. Vous recevrez aussi nos leçons gratuites par email (regardez dans les spams ou « Promotions »).";$("dl1").classList.remove("hidden")}
+        if(!FREE&&window.wecPay){var px={"En groupe":20000,"En privé":40000,"Coaching express":15000}[$("nFor").value];$("payE").innerHTML=wecPay(px||0,"English for Job Interviews"+(px?" ("+$("nFor").value+")":""),px?"":"Choisissez votre formule avec l'équipe Winners', puis payez ici.")}
         $("fForm").classList.add("hidden");$("fOk").classList.remove("hidden");$("inscription").scrollIntoView({behavior:"smooth"});
         if(typeof fbq==="function")try{fbq("track","Lead")}catch(x){}
       }else throw 0;
@@ -142,5 +144,5 @@ select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px
   };
 })();
 </script>
-<script src="/pdfdl.js"></script></body>
+<script src="/pdfdl.js"></script><script src="/paybtn.js"></script></body>
 </html>

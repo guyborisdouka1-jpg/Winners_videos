@@ -40,7 +40,7 @@ window.CENTRE = {
     ],
     titulaire: "",
     // Virement bancaire (laisser rib vide "" pour le masquer)
-    banque: { nom: "Djamo", titulaire: "Guy Boris Douka", rib: "CI201 01001 111607555481 35" }
+    banque: { nom: "Djamo", titulaire: "Guy Boris Douka" }  // RIB envoyé en privé, sur demande
   }
 };
 

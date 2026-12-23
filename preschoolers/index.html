@@ -102,7 +102,7 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;
 var GROUPE='https://chat.whatsapp.com/LV7ELIY3Ywc7LiNzfikxJj';
 var C=window.CENTRE||{},f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
 function v(id){return document.getElementById(id).value.trim()}
-function done(){try{window.fbq&&fbq('track','Lead',{content_name:'preschoolers-inscription'})}catch(e){}document.querySelector('main').innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>🎉 Merci !</h1><p>Vos informations sont bien enregistrées. L’équipe Winners’ vous contacte très vite pour l\'inscription de votre enfant.</p><p><b>Dernière étape : rejoignez le groupe WhatsApp des parents.</b> Vous y recevrez les nouvelles des cours, les vidéos et les conseils pour pratiquer à la maison.</p><a class="btn wa" href="'+GROUPE+'" target="_blank" rel="noopener">💬 Rejoindre le groupe des parents</a><a class="btn b-g" href="/appli/kids/">🦜 Voir l\'espace English for Preschoolers</a></div>'}
+function done(){try{window.fbq&&fbq('track','Lead',{content_name:'preschoolers-inscription'})}catch(e){}document.querySelector('main').innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>🎉 Merci !</h1><p>Vos informations sont bien enregistrées. L’équipe Winners’ vous contacte très vite pour l\'inscription de votre enfant.</p><p><b>Dernière étape : rejoignez le groupe WhatsApp des parents.</b> Vous y recevrez les nouvelles des cours, les vidéos et les conseils pour pratiquer à la maison.</p><a class="btn wa" href="'+GROUPE+'" target="_blank" rel="noopener">💬 Rejoindre le groupe des parents</a>'+(window.wecPay?wecPay(2500,'English for Preschoolers','1 500 F d\'inscription + 1 000 F pour le 1er mois.'):'')+'<a class="btn b-g" href="/appli/kids/">🦜 Voir l\'espace English for Preschoolers</a></div>'}
 f.onsubmit=function(e){e.preventDefault();m.textContent='';
   if(!v('parent')||!v('enfant')||!v('age')||!v('tel')){m.textContent='Merci de remplir votre nom, le prénom et l\'âge de l\'enfant, et votre numéro WhatsApp.';return}
   if(v('email')&&!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='L\'email ne semble pas correct.';return}
@@ -113,5 +113,5 @@ f.onsubmit=function(e){e.preventDefault();m.textContent='';
 };
 })();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script><script src="/paybtn.js"></script></body>
 </html>

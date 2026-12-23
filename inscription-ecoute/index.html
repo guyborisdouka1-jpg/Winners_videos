@@ -108,6 +108,7 @@ $('f').addEventListener('submit',function(e){
     '<div class="card"><b>✅ Pour confirmer ta place</b><p class="price">Ta place est confirmée après le paiement de la réservation de 5 000 F.</p>'+
     '<ul class="pay">'+PAY.map(function(n){return '<li>Wave / Mobile Money : <b>'+esc(n)+'</b></li>';}).join('')+'</ul>'+
     '<p class="muted">📍 Tu peux aussi passer au cabinet (Cocody Riviera Palmeraie) pour réserver et récupérer ton casque.</p></div>'+
+    (window.wecPay?wecPay(5000,'Réservation 30 jours d\'écoute','Réservation de votre place.'):'')+
     '<a class="btn btn-ghost" href="../#30-jours-ecoute">Retour au programme</a>';
     window.scrollTo(0,0);
   };
@@ -115,4 +116,4 @@ $('f').addEventListener('submit',function(e){
 });
 })();
 </script>
-</body></html>
+<script src="/paybtn.js"></script></body></html>

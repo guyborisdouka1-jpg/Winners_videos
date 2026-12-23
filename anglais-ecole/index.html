@@ -94,10 +94,10 @@ $('f').onsubmit=function(ev){ev.preventDefault();var e=$('err'),cl=$('classe').v
   if(o.ptel.replace(/\D/g,'').length<8){e.textContent='Écrivez votre numéro WhatsApp.';e.hidden=false;return}
   e.hidden=true;var b=$('go');b.disabled=true;b.textContent='Envoi…';
   fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.ok!==false){$('f').innerHTML='<p class="ok">✅ Merci ! Votre demande est bien envoyée.</p><p>L’équipe Winners’ vous contacte rapidement pour finaliser l\'inscription de '+o.nom.replace(/[<>&"]/g,'')+'. En attendant, essayez l\'unité 1 gratuite : <a href="/appli/ecole/">ouvrir l\'anglais de l\'école</a>.</p>';try{window.fbq&&fbq('track','Lead',{content_name:'anglais-ecole'})}catch(x){}}
+    if(d&&d.ok!==false){$('f').innerHTML='<p class="ok">✅ Merci ! Votre demande est bien envoyée.</p><p>L’équipe Winners’ vous contacte rapidement pour finaliser l\'inscription de '+o.nom.replace(/[<>&"]/g,'')+'. En attendant, essayez l\'unité 1 gratuite : <a href="/appli/ecole/">ouvrir l\'anglais de l\'école</a>.</p>'+(window.wecPay?wecPay(2500,'Anglais de l\'école','1 500 F d\'inscription + 1 000 F pour le 1er mois.'):'');try{window.fbq&&fbq('track','Lead',{content_name:'anglais-ecole'})}catch(x){}}
     else{b.disabled=false;b.textContent='Inscrire mon enfant';e.textContent='L\'envoi n\'a pas marché. Réessayez.';e.hidden=false}})
   .catch(function(){b.disabled=false;b.textContent='Inscrire mon enfant';e.textContent='Pas de connexion. Réessayez dans un instant.';e.hidden=false})};
 })();
 </script>
-</body>
+<script src="/paybtn.js"></script></body>
 </html>
