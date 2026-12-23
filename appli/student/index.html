@@ -1459,9 +1459,10 @@ function rcDraw(){var B=document.getElementById('body'),L=window.__curL;if(!B||!
 window.addEventListener('online',function(){Object.keys(RC).forEach(function(k){if(RC[k].st==='ko')rcSend(k,RC[k].body)})});
 function corrGet(cb){var n='_cp'+Date.now(),s=document.createElement('script');window[n]=function(r){delete window[n];s.remove();if(r&&r.corr)cb(r.corr)};s.onerror=function(){delete window[n];s.remove()};s.src=C.suiviURL+'?action=mescorr&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s)}
 function corrPoll(){if(!C.suiviURL||!ME||ME.visite||ME.coach||document.hidden)return;var t=0;try{t=+localStorage.getItem(ATTK())||0}catch(e){}
-  if(Date.now()-t>7200000)return;/* on ne vérifie que dans les 2 h après un envoi */
+  /* toutes les 30 s dans les 2 h après un envoi, sinon toutes les 2 min */
+  if(Date.now()-t>7200000&&Date.now()-(window.__cpT||0)<115000)return;window.__cpT=Date.now();
   corrGet(function(c){CORR=c;var nv=c.filter(function(x){return !x.vu});if(!nv.length)return;if(APP.querySelector('.hero')&&!document.getElementById('body')&&document.getElementById('corrc'))return corrLoad();retourAlert(nv)})}
-setInterval(corrPoll,30000);
+setInterval(corrPoll,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(corrPoll,800)});
 function retourAlert(nv){var o=document.getElementById('retb'),E=isFR(),sig=nv.map(function(x){return x.id||x.date+x.etape}).join();if(o){if(o.dataset.s===sig)return;o.remove()}
   o=document.createElement('button');o.id='retb';o.dataset.s=sig;o.setAttribute('role','alert');
   o.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:560px;margin:auto;background:#1E8E4E;color:#fff;border:0;border-radius:14px;padding:14px 16px;font:inherit;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer';
