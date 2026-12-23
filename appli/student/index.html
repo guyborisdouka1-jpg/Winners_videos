@@ -1448,19 +1448,19 @@ function rcSend(k,body){RC[k]={st:'env',body:body};rcDraw();
 /* Le retour du coach s'affiche sous l'exercice concerné */
 function retIci(x){var L=window.__curL,S=window.__curS,m='';if(!L||!document.getElementById('body'))return false;try{m=(JSON.parse(x.rep||'[]')[0]||{}).m||''}catch(e){}
   return m?m===L.id+'|'+S:(x.lecon===lname(L)&&x.etape===(SL[S]||S).replace(/^\S+ /,''))}
+function rcAncre(B){var b=window.__rcB&&B.contains(window.__rcB)?window.__rcB:[].filter.call(B.querySelectorAll('button'),function(z){return z.id!=='rcre'&&/Corriger|Vérifier|Check|terminé|finished/i.test(z.textContent)})[0]||B.querySelector('.opt'),k=b&&b.closest('.card');return k&&B.contains(k)?k:B}
 function retDraw(){var B=document.getElementById('body'),old=document.getElementById('retin');if(!B||!window.__curL){return}
   var x=(CORR||[]).filter(function(y){return (y.com||y.note)&&retIci(y)})[0];if(!x){if(old)old.remove();return}
   var E=isFR(),d=old||document.createElement('div');d.id='retin';d.className='card';d.style.cssText='border:2px solid #1E8E4E;background:#EFFAF3;color:#14321F';
   var h='<b>💬 '+(E?'Feedback from the Winners\' team':'Le retour de l\'équipe Winners\'')+'</b>'+(x.note?'<p style="margin:8px 0 0"><b>Note : '+esc(x.note)+'</b></p>':'')+(x.com?'<p style="margin:8px 0 0">'+esc(x.com).replace(/\n/g,'<br>')+'</p>':'');
   if(d.__h!==h){d.innerHTML=h;d.__h=h}
-  var rc=document.getElementById('rcpt'),b=window.__rcB&&B.contains(window.__rcB)?window.__rcB:[].filter.call(B.querySelectorAll('button'),function(z){return z.id!=='rcre'&&/Corriger|Vérifier|Check|terminé|finished/i.test(z.textContent)})[0]||B.querySelector('.opt'),k=b&&b.closest('.card');
-  var ap=rc||(k&&B.contains(k)?k:B);if(ap.nextElementSibling!==d)ap.after(d)}
+  var rc=document.getElementById('rcpt'),ap=rc||rcAncre(B);if(ap.nextElementSibling!==d)ap.after(d)}
 function rcWait(){try{localStorage.setItem(ATTK(),Date.now())}catch(e){}}
 function rcDraw(){setTimeout(retDraw,0);var B=document.getElementById('body'),L=window.__curL;if(!B||!L||!ME)return;
   var k=L.id+'|'+window.__curS,x=RC[k],E=isFR(),d=document.getElementById('rcpt');
   if(!x){if(d)d.remove();return}
   if(!d){d=document.createElement('div');d.id='rcpt';d.className='card';d.setAttribute('role','status');
-    var k0=window.__rcB&&window.__rcB.isConnected&&B.contains(window.__rcB)&&window.__rcB.closest('.card');if(k0&&k0.parentNode)k0.after(d);else B.after(d)}
+    rcAncre(B).after(d)}
   d.style.borderLeft='5px solid '+(x.st==='ko'?'#C0392B':x.st==='ok'?'#1E8E4E':'#F2B33D');
   d.innerHTML=x.st==='env'?(E?'📤 Sending your answers…':'📤 Vos réponses sont en cours d\'envoi…'):
     x.st==='ok'?(E?'<b>✅ The Winners\' team has received your answers.</b><br><span class="muted">You will be told here as soon as your feedback is ready.</span>':'<b>✅ L\'équipe Winners\' a reçu vos réponses.</b><br><span class="muted">Vous serez prévenu(e) ici dès que votre retour sera prêt.</span>'):
