@@ -110,6 +110,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
     </div>
     <p class="err" id="err"></p>
     <button class="btn b-red" id="go" type="submit">✅ Envoyer mon inscription</button>
+<p id="frais" class="muted" style="margin:8px 0 0;font-size:14px;text-align:center">Pour confirmer votre place : <b>frais d'inscription de 40 000 F</b> (anglais général) ou <b>50 000 F</b> (anglais business).</p>
     <div class="ok" id="ok"></div>
   </form>
 
@@ -126,7 +127,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
       <tr><td><b>🗣️ Anglais général</b><br><span class="muted">Frais d'inscription : 40 000 F</span></td><td style="text-align:right"><span class="prix">119 000 F</span><br><s>160 000 F</s></td></tr>
       <tr><td><b>💼 Anglais business</b><br><span class="muted">Frais d'inscription : 50 000 F</span></td><td style="text-align:right"><span class="prix">145 000 F</span><br><s>180 000 F</s></td></tr>
     </table>
-    <p class="muted" style="margin-bottom:0">Paiement par Wave, Orange Money, Moov Money ou MTN MoMo : l’équipe Winners’ vous donne les détails en confirmant votre place.</p>
+    <p class="muted" style="margin-bottom:0">Paiement par Wave (07 67 03 72 84 ou 01 41 81 70 78), Orange Money (07 67 03 72 84), Moov Money (01 41 81 70 78) ou virement bancaire (RIB envoyé sur demande).</p>
     <ul class="l pay" id="pay"></ul>
   </div>
   <footer>Winners' English Center · Cocody Riviera Palmeraie · <a href="/">winnersenglishcenter.com</a> · <a href="/appli/">L'application gratuite</a></footer>
@@ -161,7 +162,16 @@ $('inscription').onsubmit=function(e){e.preventDefault();
     try{localStorage.setItem('wec_cohorte',JSON.stringify({nom:nom,prog:pr,date:new Date().toISOString().slice(0,10)}))}catch(x){}
     if(window.wecTrack)try{wecTrack('CompleteRegistration',{content_name:'cohorte_2027'})}catch(x){}
     document.querySelectorAll('#inscription input,#inscription button').forEach(function(x){x.disabled=true});b.style.display='none';
-    var ok=$('ok');ok.innerHTML='<b style="font-size:17px">🎉 Merci '+nom.split(' ')[0].replace(/[<>&"]/g,'')+', votre inscription est bien envoyée !</b><p style="margin:6px 0 0">L’équipe Winners’ vous contacte très vite sur WhatsApp pour confirmer votre place dans la cohorte du 11 janvier ('+pr+').</p><a class="btn b-ghost" href="#tarifs">💰 Voir les tarifs et le paiement</a><a class="btn b-ghost" href="/appli/">📱 Ouvrir l\'appli gratuite</a>';ok.style.display='block';
+    var ok=$('ok');ok.innerHTML='<b style="font-size:17px">🎉 Merci '+nom.split(' ')[0].replace(/[<>&"]/g,'')+', votre inscription est bien envoyée !</b><p style="margin:6px 0 0">L’équipe Winners’ vous contacte très vite sur WhatsApp pour confirmer votre place dans la cohorte du 11 janvier ('+pr+').</p><div style="margin:12px 0 0;padding:12px;border-radius:14px;background:#FFF7E6;border:2px solid #F2B33D"><b>Pour confirmer votre place : frais d\'inscription de '+(/business/i.test(pr)?'50 000':'40 000')+' F</b><p style="margin:4px 0 8px">Choisissez :</p><button type="button" class="btn b-red" id="payNow" style="width:100%">💳 Payer maintenant</button><a class="btn b-ghost" id="payTalk" target="_blank" rel="noopener" style="width:100%;margin-top:8px">💬 Parler d\'abord à l\'équipe Winners\'</a><div id="payBox" style="display:none;margin-top:10px;text-align:left"></div></div><a class="btn b-ghost" href="#tarifs">💰 Voir tous les tarifs</a><a class="btn b-ghost" href="/appli/">📱 Ouvrir l\'appli gratuite</a>';ok.style.display='block';
+    var fr=/business/i.test(pr)?'50 000':'40 000',pn=nom.split(' ')[0],wa=function(t){return 'https://wa.me/2250767037284?text='+encodeURIComponent(t)};
+    $('payTalk').href=wa('Bonjour l\'équipe Winners\', je suis '+nom+'. Je viens de m\'inscrire à la cohorte du 11 janvier ('+pr+', '+fo+') et je souhaite échanger avec vous pour payer mes frais d\'inscription ('+fr+' F).');
+    $('payNow').onclick=function(){var B=$('payBox');B.style.display='block';this.style.display='none';
+      B.innerHTML='<p style="margin:0 0 8px">Envoyez <b>'+fr+' F</b> par l\'un de ces moyens :</p>'+
+        '<table style="width:100%;border-collapse:collapse;font-size:15px">'+
+        [['🌊 Wave','07 67 03 72 84 ou 01 41 81 70 78'],['🟠 Orange Money','07 67 03 72 84'],['🔵 Moov Money','01 41 81 70 78'],['🏦 Virement bancaire','RIB envoyé sur demande (bouton ci-dessous)']].map(function(r){return '<tr><td style="padding:6px 4px;border-bottom:1px solid #eee"><b>'+r[0]+'</b></td><td style="padding:6px 4px;border-bottom:1px solid #eee">'+r[1]+'</td></tr>'}).join('')+'</table>'+
+        '<p style="margin:10px 0 6px">Ensuite, envoyez la <b>capture de votre paiement</b> sur WhatsApp : nous confirmons votre place et vous envoyons votre reçu.</p>'+
+        '<a class="btn b-red" target="_blank" rel="noopener" style="width:100%" href="'+wa('Bonjour l\'équipe Winners\', je suis '+nom+'. Je viens de payer mes frais d\'inscription ('+fr+' F) pour la cohorte du 11 janvier ('+pr+'). Voici la capture de mon paiement :')+'">📤 Envoyer ma capture sur WhatsApp</a>'+
+        '<a class="btn b-ghost" target="_blank" rel="noopener" style="width:100%;margin-top:8px" href="'+wa('Bonjour l\'équipe Winners\', je suis '+nom+'. Je souhaite payer mes frais d\'inscription ('+fr+' F, cohorte du 11 janvier, '+pr+') par virement bancaire. Pouvez-vous m\'envoyer le RIB ?')+'">🏦 Recevoir le RIB pour un virement</a>'};
   });
 };
 })();
