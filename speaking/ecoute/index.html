@@ -24,10 +24,10 @@ if(!S||S.v!==2){M.innerHTML='<div class="card">Séance introuvable.</div>';retur
 var A=null;function play(src,b){if(A)A.pause();A=new Audio('/'+src);document.querySelectorAll('button.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');A.onended=function(){b.classList.remove('on')};A.play()}
 function row(t,sub,btns){return '<div class="r"><b>'+esc(t)+(sub?'<br><i>« '+esc(sub)+' »</i>':'')+'</b>'+btns.map(function(x){return '<button data-a="'+esc(x[1])+'">'+x[0]+'</button>'}).join('')+'</div>'}
 var parts=[];
-if(!P||P==='learn')parts.push(['📘 Written vs spoken',S.learn.demo.map(function(d){return row(d[0],d[1],[['🐢',d[2]],['🚀',d[3]]])}).join('')]);
+if(!P||P==='learn')parts.push(['📘 '+(S.learn.demoTitre||'Written vs spoken'),S.learn.demo.map(function(d){return row(d[0],d[1],[['🐢',d[2]],['🚀',d[3]]])}).join('')]);
 S.regles.forEach(function(r,i){if(!P||P==='r'+(i+1))parts.push([(i+1)+'. '+r.titre,r.ex.map(function(e){return row(e[0],e[1],[['🐢',e[2]],['🚀',e[3]]])}).join('')])});
 var RT=1;function prac(key,tit,p){if(P&&P!==key)return;var D=!!p.dialogue;parts.push(['🎧 '+tit,'<p class="muted">⏱️ Vitesse : <button data-sp="0.5">0,5×</button><button data-sp="0.75">0,75×</button><button data-sp="1" class="on2">1× standard</button></p>'+p.lignes.map(function(l){return row(D?l[0]+' : '+l[1]:l[0],'',[['🔊',D?l[2]:l[1]]])}).join('')+'<p><button data-all="'+key+'">▶️ Tout écouter</button><button data-rep="'+key+'">🗣️ Écoute et répète</button></p><p class="muted" data-ph="'+key+'"></p>']);PR[key]=p}
-var PR={};S.regles.forEach(function(r,i){(r.pratique||[]).forEach(function(p,j){prac('r'+(i+1)+'p'+(j+1),'Rule '+(i+1)+' · Practice '+(j+1)+' · '+p.titre,p)})});
+var PR={};if(S.warm)prac('W','🔥 Warm-up · Tongue twister',S.warm);if(S.devoir&&S.devoir.lignes&&S.devoir.lignes.length)prac('H','🏠 Homework · modèle',S.devoir);S.regles.forEach(function(r,i){(r.pratique||[]).forEach(function(p,j){prac('r'+(i+1)+'p'+(j+1),'Rule '+(i+1)+' · Practice '+(j+1)+' · '+p.titre,p)})});
 if(S.speak){if(!P||P==='sp')parts.push(['🗣️ Useful phrases · '+S.speak.titre,S.speak.phrases.map(function(f){return row(f[0],f[1],[['🔊',f[2]]])}).join('')]);prac('spd','Dialogue · '+S.speak.dialogue.titre,S.speak.dialogue)}
 S.try.forEach(function(t,i){var L=t.titre.charAt(0);if(P&&P!==L)return;var h='';
   if(t.k==='cache')h=t.items.map(function(it){return row(it[1],'',[['🔊',it[2]]])}).join('');
