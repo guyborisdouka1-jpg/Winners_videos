@@ -79,4 +79,4 @@ function draw(){var c=C,E=(c.ech||[]).slice().sort(function(a,b){return a.date<b
     jsonp('action=ctsigne&id='+encodeURIComponent(ID)+'&k='+encodeURIComponent(K)+'&nom='+encodeURIComponent(n),function(d){if(d.ok){C.signe=d.signe;draw();window.scrollTo(0,document.body.scrollHeight)}else{sb.disabled=false;sb.textContent='✍️ Signer mon contrat';er.textContent='La signature n\'a pas pu être enregistrée. Réessayez.'}})}}
 })();
 </script>
-</body></html>
+<script src="/pdfdl.js"></script></body></html>
