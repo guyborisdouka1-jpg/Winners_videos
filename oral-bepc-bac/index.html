@@ -65,39 +65,18 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;
   <details><summary>Sur quel appareil ?</summary><p>Téléphone, tablette ou ordinateur. Pour la correction automatique de la voix, utilisez le navigateur Chrome.</p></details>
 </div>
 <div class="card" id="tarif"><h2>💳 Formules</h2>
-  <p><b>📱 L'application jusqu'à l'oral</b> : <b>1 500 F d'inscription</b> (une seule fois), puis <b>1 000 F par mois</b>. Tous les sujets BEPC et BAC, la correction au micro et les oraux blancs notés. L'accès reste ouvert jusqu'aux oraux : en vous inscrivant dès maintenant, vous vous entraînez à votre rythme jusqu'au jour J.</p>
+  <p><b>📱 L'oral est inclus dans l'abonnement Secondaire</b> (6e à Terminale) : tous les sujets BEPC et BAC, la correction au micro et les oraux blancs notés, plus tout l'anglais du collège et du lycée.</p>
   <p><b>🏫 En plus, une séance au cabinet</b> avec l’équipe Winners’ à Cocody Riviera Palmeraie, <b>à petit prix</b>, pour un oral blanc en face à face avant l'examen.</p>
-  <p class="muted">L'accès se ferme après la session des oraux et rouvre à la rentrée pour la nouvelle année scolaire.</p>
 </div>
-<form class="card" id="f">
-    <h2 id="inscription">🎓 Inscrire mon enfant</h2>
-    <p class="muted">Remplissez ce petit formulaire : L’équipe Winners’ vous contacte pour finaliser l'inscription et vous donner le code d'accès.</p>
-    <label for="parent">Votre nom (parent)</label><input id="parent" required autocomplete="name">
-    <label for="enfant">Prénom de l'élève</label><input id="enfant" required>
-    <label for="age">Classe</label><select id="age" required><option value="">Choisissez…</option><option>3e (BEPC) · application</option><option>3e (BEPC) · forfait avec oraux au cabinet</option><option>Terminale (BAC) · application</option><option>Terminale (BAC) · forfait avec oraux au cabinet</option></select>
-    <label for="tel">Votre numéro WhatsApp</label><input id="tel" type="tel" required autocomplete="tel" placeholder="07 00 00 00 00">
-    <label for="email">Votre email (pour recevoir le suivi)</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com">
-    <label for="commune">Votre commune</label><input id="commune" placeholder="Cocody, Riviera…">
-    <button class="btn b-d" id="go">Inscrire mon enfant</button>
-    <p class="err" id="m"></p>
-  </form>
+<div class="card" id="tarif2"></div>
+<div class="card" id="f"></div>
   <p class="muted" style="text-align:center"><a href="/">winnersenglishcenter.com</a> · Cocody Riviera Palmeraie</p>
 </main>
 <script src="/programmes.js"></script>
+<script src="/paybtn.js"></script><script src="/famille.js"></script>
 <script>
-(function(){
-var C=window.CENTRE||{},f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
-function v(id){return document.getElementById(id).value.trim()}
-function done(){try{window.fbq&&fbq('track','Lead',{content_name:'oral-inscription'})}catch(e){}document.querySelector('main').innerHTML='<div class="card"><h1>🎉 Merci !</h1><p>Vos informations sont bien enregistrées. L’équipe Winners’ vous contacte très vite pour l\'inscription et le code d\'accès à l\'application.</p>'+(window.wecPay?wecPay(2500,'Oral d\'anglais BEPC & BAC','1 500 F d\'inscription + 1 000 F pour le 1er mois.'):'')+'<a class="btn b-g" href="/appli/oral/">🎤 Essayer un sujet en attendant</a></div>'}
-f.onsubmit=function(e){e.preventDefault();m.textContent='';
-  if(!v('parent')||!v('enfant')||!v('age')||!v('tel')){m.textContent='Merci de remplir votre nom, le prénom et la classe de l\'élève, et votre numéro WhatsApp.';return}
-  if(v('email')&&!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='L\'email ne semble pas correct.';return}
-  go.disabled=true;go.textContent='Envoi…';
-  var src=((location.search.match(/[?&]src=([a-z0-9_-]+)/i)||[])[1]||'oral');
-  var d={type:'parent',parent:v('parent'),enfant:v('enfant'),age:v('age'),tel:v('tel'),email:v('email'),commune:v('commune'),source:src};
-  fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok)done();else{go.disabled=false;go.textContent='Inscrire mon enfant';m.textContent='Un problème est survenu. Réessayez.'}}).catch(function(){done()});
-};
-})();
+wecTarifs('tarif2');
+wecFamille('f',{src:((location.search.match(/[?&]src=([a-z0-9_-]+)/i)||[])[1]||'oral'),classe:'3e',apres:'<a class="btn b-g" href="/appli/oral/" style="text-decoration:none">🎤 Essayer un sujet d\'oral en attendant</a>'});
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script><script src="/paybtn.js"></script></body>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
 </html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace Partenaire · Winners' English Center</title><meta name="robots" content="noindex"><meta name="theme-color" content="#2F3480"><link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--bg:#F5F5FA;--ink:#1B1C33;--muted:#5E6080;--line:#DFE0EC}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.top{background:var(--d);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}.top img{width:40px;height:40px;border-radius:50%;background:#fff}.top b{display:block}.top span{font-size:12.5px;opacity:.85}
+main{max-width:560px;margin:0 auto;padding:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{padding:0;overflow:hidden}.hero img{width:100%;display:block}
+h1{font-size:22px;margin:0 0 6px;color:var(--d)}h2{font-size:18px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;text-align:center;text-decoration:none}
+.b-d{background:var(--d);color:#fff}.wa{background:#25D366;color:#fff}.b-g{background:#ECEDF8;color:var(--ink)}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}.err{color:var(--p);font-weight:700}
+.badge{display:inline-block;background:var(--a);color:var(--d);font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:8px}
+.why{display:flex;gap:12px;align-items:flex-start;margin:14px 0}.why .i{font-size:28px;line-height:1;flex:none;width:40px;text-align:center}.why b{display:block;color:var(--d)}
+.lv{border-left:5px solid var(--a);padding:8px 12px;margin:10px 0;background:#FAFAFD;border-radius:0 12px 12px 0}.lv b{color:var(--d)}.lv small{color:var(--muted)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}.vs div{border-radius:12px;padding:10px}.vs .no{background:#FDECEC}.vs .yes{background:#E8F6EE}.vs h3{margin:0 0 6px;font-size:15px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}
+.price{text-align:center;font-size:22px;font-weight:800;color:var(--d)}
+</style><style>table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k div{background:#F4F5FF;border-radius:12px;padding:10px;text-align:center}.k b{display:block;font-size:20px;color:var(--d)}.ok{color:var(--ok);font-weight:700}.no{color:var(--p);font-weight:700}</style>
+</head><body>
+<div class="top"><img src="/logo.png" alt=""><div><b>Espace Partenaire</b><span>Winners' English Center</span></div></div>
+<main id="app"><div class="card"><p>Chargement…</p></div></main>
+<script src="/programmes.js"></script>
+<script>
+(function(){
+var C=window.CENTRE||{},app=document.getElementById('app'),$=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function norm(c){c=String(c||'').toUpperCase().replace(/\s+/g,'');var m=c.match(/^WIN-?(\d{1,4})$/);return m?'WIN-'+('00'+m[1]).slice(-3):''}
+function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('wecpart|'+t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+function jp(q,cb){var n='pt'+Date.now()+Math.floor(Math.random()*1e3),s=document.createElement('script'),t=setTimeout(function(){delete window[n];s.remove();cb({ok:false,err:'lent'})},15000);
+  window[n]=function(d){clearTimeout(t);delete window[n];s.remove();cb(d||{})};s.src=C.suiviURL+'?'+q+'&callback='+n;s.onerror=function(){clearTimeout(t);cb({ok:false,err:'reseau'})};document.body.appendChild(s)}
+var S=null;try{S=JSON.parse(sessionStorage.getItem('wec_part')||'null')}catch(e){}
+function login(msg){app.innerHTML='<div class="card"><h1>🤝 Espace Partenaire</h1><p class="muted" style="margin-top:0">Suivez les élèves inscrits avec votre code et vos commissions.</p>'+
+  '<label>Votre code partenaire</label><input id="pc" placeholder="WIN-012" style="text-transform:uppercase">'+
+  '<label>Votre mot de passe</label><input id="pm" type="password" autocomplete="current-password">'+
+  '<p class="err" id="pe">'+esc(msg||'')+'</p><button class="btn b-d" id="pgo">Entrer</button>'+
+  '<button class="btn b-g" id="pnew">Première connexion : créer mon mot de passe</button></div>';
+  $('pgo').onclick=function(){var c=norm($('pc').value),m=$('pm').value;if(!c||!m){$('pe').textContent='Écrivez votre code (WIN-…) et votre mot de passe.';return}
+    var b=this;b.disabled=true;b.textContent='⏳ Vérification…';sha(c+'|'+m).then(function(h){jp('action=partlogin&code='+c+'&mdp='+h,function(d){b.disabled=false;b.textContent='Entrer';
+      if(d&&d.ok){S={c:c,h:h};try{sessionStorage.setItem('wec_part',JSON.stringify(S))}catch(e){}show(d)}else $('pe').textContent=d&&d.err==='reseau'||d&&d.err==='lent'?'Connexion impossible. Vérifiez votre internet et réessayez.':'Code ou mot de passe incorrect.'})})};
+  $('pnew').onclick=first}
+function first(){app.innerHTML='<div class="card"><h1>🔑 Créer mon mot de passe</h1><p class="muted" style="margin-top:0">Utilisez le code et l\'email que vous avez donnés à l’équipe Winners’.</p>'+
+  '<label>Votre code partenaire</label><input id="pc" placeholder="WIN-012" style="text-transform:uppercase"><label>Votre email</label><input id="pe2" type="email" autocomplete="email">'+
+  '<label>Nouveau mot de passe (6 caractères ou plus)</label><input id="pm" type="password" autocomplete="new-password"><label>Répétez le mot de passe</label><input id="pm2" type="password" autocomplete="new-password">'+
+  '<p class="err" id="pe"></p><button class="btn b-d" id="pgo">Créer mon mot de passe</button><button class="btn b-g" id="pbk">← Retour</button></div>';
+  $('pbk').onclick=function(){login()};
+  $('pgo').onclick=function(){var c=norm($('pc').value),em=$('pe2').value.trim().toLowerCase(),m=$('pm').value;
+    if(!c||!/^\S+@\S+\.\S+$/.test(em)){$('pe').textContent='Écrivez votre code et votre email.';return}
+    if(m.length<6){$('pe').textContent='Le mot de passe doit faire au moins 6 caractères.';return}
+    if(m!==$('pm2').value){$('pe').textContent='Les deux mots de passe ne sont pas identiques.';return}
+    var b=this;b.disabled=true;sha(c+'|'+m).then(function(h){jp('action=partmdp&code='+c+'&email='+encodeURIComponent(em)+'&mdp='+h,function(d){b.disabled=false;
+      if(d&&d.ok)login('✅ Mot de passe créé. Vous pouvez entrer.');else $('pe').textContent=d&&d.err==='deja'?'Un mot de passe existe déjà pour ce code. Demandez à l’équipe Winners’ de le remettre à zéro.':'Le code et l\'email ne correspondent pas. Vérifiez avec l’équipe Winners’.'})})}}
+function show(d){var I=d.inscrits||[],V=d.versements||[];
+  app.innerHTML='<div class="card"><h1>👋 Bonjour '+esc(d.nom||'')+'</h1><p class="muted" style="margin:0">Code <b>'+esc(d.code||S.c)+'</b>'+(d.ecole?' · '+esc(d.ecole):'')+'</p></div>'+
+  '<div class="card"><div class="k"><div><b>'+I.length+'</b>inscrits</div><div><b>'+I.filter(function(x){return x.paye}).length+'</b>à jour ce mois</div><div><b>'+fmt(d.du)+' F</b>à recevoir ce mois</div><div><b>'+fmt(d.verse)+' F</b>déjà reçus</div></div>'+
+  '<p class="muted" style="margin:10px 0 0">500 F par inscription, puis 300 F chaque mois par abonnement payé. Versement par Wave chaque mois.</p></div>'+
+  '<div class="card"><h2>👨‍👩‍👧 Mes inscrits</h2>'+(I.length?'<table><tr><th>Élève</th><th>Classe</th><th>Ce mois</th></tr>'+I.map(function(x){return '<tr><td>'+esc(x.p)+'</td><td>'+esc(x.cl)+'</td><td>'+(x.paye?'<span class="ok">✅ payé</span>':'<span class="no">en attente</span>')+'</td></tr>'}).join('')+'</table>':'<p class="muted">Aucun inscrit pour l\'instant. Distribuez vos fiches : chaque parent qui scanne le QR arrive avec votre code.</p>')+'</div>'+
+  '<div class="card"><h2>💵 Mes versements</h2>'+(V.length?'<table><tr><th>Date</th><th>Montant</th></tr>'+V.map(function(x){return '<tr><td>'+esc(x.d)+'</td><td>'+fmt(x.m)+' F</td></tr>'}).join('')+'</table>':'<p class="muted">Pas encore de versement.</p>')+'</div>'+
+  '<div class="card"><h2>📣 Mon lien à partager</h2><p class="muted" style="margin-top:0">Envoyez-le aux parents sur WhatsApp : votre code est ajouté tout seul.</p><input readonly value="https://winnersenglishcenter.com/essai/?c='+esc(d.code||S.c)+'" onclick="this.select()"></div>'+
+  '<button class="btn b-g" id="out">Se déconnecter</button>';
+  $('out').onclick=function(){try{sessionStorage.removeItem('wec_part')}catch(e){}S=null;login()}}
+if(S&&S.c&&S.h)jp('action=partlogin&code='+S.c+'&mdp='+S.h,function(d){if(d&&d.ok)show(d);else login()});else login();
+})();
+</script></body></html>

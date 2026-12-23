@@ -71,7 +71,7 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;
   <div class="lv"><b>🐥 Moyenne section</b> <small>· 4 ans</small><br>Shapes · Toys · Clothes and weather · Feelings · On the move · Under the sea · Big and small · Let's move!</div>
   <div class="lv"><b>🦜 Grande section</b> <small>· 5 ans</small><br>In the jungle · In the garden · Happy birthday! · Good morning, good night · In the sky · My five senses · Story time · Show time!</div>
   <p class="muted">Chaque semaine : 🎬 une vidéo · 🎵 une chanson · 👀 les mots qui parlent · 👂 un jeu d'écoute · 🖍️ une activité · ⭐ « I can! »</p>
-  <a class="btn b-g" href="/appli/kids/?decouverte">👀 Voir l'appli et essayer la semaine 1 gratuitement</a>
+  <a class="btn b-g" href="/appli/kids/?decouverte">👀 Voir l'appli et essayer les 3 premières leçons gratuitement</a>
 </div>
 
 <div class="card">
@@ -81,37 +81,15 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;
   <details><summary>Sur quel appareil ?</summary><p>Téléphone, tablette ou ordinateur. Rien à installer, et l'appli marche même sans internet une fois le niveau téléchargé.</p></details>
   <details><summary>Mon enfant a 5 ans et n'a jamais fait d'anglais.</summary><p>L’équipe Winners’ vous conseille le bon niveau à l'inscription : on peut commencer par la petite section pour poser les bases.</p></details>
 </div>
-<div class="card" id="tarif"><h2>💳 Tarif</h2><p class="price">1 000 F par mois</p><p style="text-align:center;margin:0 0 6px"><b>+ 1 500 F d'inscription</b>, payés une seule fois</p><p class="muted" style="text-align:center;margin:0">Tout est inclus : l'appli, les vidéos, les chansons, les livres à imprimer, les examens, les diplômes et le suivi de l’équipe Winners’.</p></div>
-<form class="card" id="f">
-    <h2 id="inscription">🎓 Inscrire mon enfant</h2>
-    <p class="muted">Remplissez ce petit formulaire : L’équipe Winners’ vous contacte pour finaliser l'inscription.</p>
-    <label for="parent">Votre nom (parent)</label><input id="parent" required autocomplete="name">
-    <label for="enfant">Prénom de l'enfant</label><input id="enfant" required>
-    <label for="age">Âge de l'enfant</label><select id="age" required><option value="">Choisissez…</option><option>3 ans (petite section)</option><option>4 ans (moyenne section)</option><option>5 ans (grande section)</option><option>Autre âge</option></select>
-    <label for="tel">Votre numéro WhatsApp</label><input id="tel" type="tel" required autocomplete="tel" placeholder="07 00 00 00 00">
-    <label for="email">Votre email (pour recevoir le suivi)</label><input id="email" type="email" autocomplete="email" placeholder="nom@exemple.com">
-    <label for="commune">Votre commune</label><input id="commune" placeholder="Cocody, Riviera…">
-    <button class="btn b-d" id="go">Inscrire mon enfant</button>
-    <p class="err" id="m"></p>
-  </form>
+<div class="card" id="tarif"></div>
+<div class="card" id="f"></div>
   <p class="muted" style="text-align:center"><a href="/">winnersenglishcenter.com</a> · Cocody Riviera Palmeraie</p>
 </main>
 <script src="/programmes.js"></script>
+<script src="/paybtn.js"></script><script src="/famille.js"></script>
 <script>
-(function(){
-var GROUPE='https://chat.whatsapp.com/LV7ELIY3Ywc7LiNzfikxJj';
-var C=window.CENTRE||{},f=document.getElementById('f'),m=document.getElementById('m'),go=document.getElementById('go');
-function v(id){return document.getElementById(id).value.trim()}
-function done(){try{window.fbq&&fbq('track','Lead',{content_name:'preschoolers-inscription'})}catch(e){}document.querySelector('main').innerHTML='<div class="card hero"><img src="/cours/kids/persos.jpg" alt=""></div><div class="card"><h1>🎉 Merci !</h1><p>Vos informations sont bien enregistrées. L’équipe Winners’ vous contacte très vite pour l\'inscription de votre enfant.</p><p><b>Dernière étape : rejoignez le groupe WhatsApp des parents.</b> Vous y recevrez les nouvelles des cours, les vidéos et les conseils pour pratiquer à la maison.</p><a class="btn wa" href="'+GROUPE+'" target="_blank" rel="noopener">💬 Rejoindre le groupe des parents</a>'+(window.wecPay?wecPay(2500,'English for Preschoolers','1 500 F d\'inscription + 1 000 F pour le 1er mois.'):'')+'<a class="btn b-g" href="/appli/kids/">🦜 Voir l\'espace English for Preschoolers</a></div>'}
-f.onsubmit=function(e){e.preventDefault();m.textContent='';
-  if(!v('parent')||!v('enfant')||!v('age')||!v('tel')){m.textContent='Merci de remplir votre nom, le prénom et l\'âge de l\'enfant, et votre numéro WhatsApp.';return}
-  if(v('email')&&!/^\S+@\S+\.\S+$/.test(v('email'))){m.textContent='L\'email ne semble pas correct.';return}
-  go.disabled=true;go.textContent='Envoi…';
-  var src=((location.search.match(/[?&]src=([a-z0-9_-]+)/i)||[])[1]||'preschoolers');
-  var d={type:'parent',parent:v('parent'),enfant:v('enfant'),age:v('age'),tel:v('tel'),email:v('email'),commune:v('commune'),source:src};
-  fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok)done();else{go.disabled=false;go.textContent='Inscrire mon enfant';m.textContent='Un problème est survenu. Réessayez.'}}).catch(function(){done()});
-};
-})();
+wecTarifs('tarif');
+wecFamille('f',{src:((location.search.match(/[?&]src=([a-z0-9_-]+)/i)||[])[1]||'preschoolers'),apres:'<p style="margin-top:12px"><b>Rejoignez aussi le groupe WhatsApp des parents</b> : nouvelles des cours, vidéos et conseils pour pratiquer à la maison.</p><a class="btn wa" href="https://chat.whatsapp.com/LV7ELIY3Ywc7LiNzfikxJj" target="_blank" rel="noopener">💬 Rejoindre le groupe des parents</a>'});
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script><script src="/paybtn.js"></script></body>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body>
 </html>

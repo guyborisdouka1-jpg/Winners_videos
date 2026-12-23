@@ -168,6 +168,8 @@ function check(code,fresh){
   }).catch(function(){login('Votre navigateur est trop ancien pour l\'espace étudiant. Ouvrez l\'appli avec Chrome.')});
 }
 function enter(me){
+  if(me.prog==='prescolaire')me.prog='kids';
+  if(me.prog==='secondaire'&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me));var mp0=JSON.parse(localStorage.getItem('wec_mesprogs')||'[]');['secondaire','oral','college'].forEach(function(x){if(mp0.indexOf(x)<0)mp0.push(x)});localStorage.setItem('wec_mesprogs',JSON.stringify(mp0))}catch(e){}location.href='/appli/ecole/#g/c';return}
   if(me.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/kids/';return}
   if(me.prog==='oral'&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/oral/';return}
   if(/^(primaire|college|ecole)$/.test(me.prog)&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/ecole/#g/'+(me.prog==='primaire'?'p':me.prog==='college'?'c':'');return}
