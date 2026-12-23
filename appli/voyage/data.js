@@ -1,22 +1,16 @@
 /* L'Anglais du Voyageur — contenu de l'appli (étape modèle : Aéroport & check-in) */
 window.VOY={
-etapes:[
- {id:'e1',ic:'🧳',t:'Avant de partir',s:'Papiers, visa, valise, carte SIM'},
- {id:'e2',ic:'🛫',t:'Aéroport & check-in',s:'Enregistrer ses bagages, obtenir sa carte d\'embarquement',open:1},
- {id:'e3',ic:'🛂',t:'Sécurité & embarquement',s:'Contrôle, annonces, porte, retard'},
- {id:'e4',ic:'✈️',t:'Dans l\'avion',s:'Le personnel de bord, les repas, l\'atterrissage'},
- {id:'e5',ic:'🧾',t:'Immigration & douane',s:'L\'entretien à l\'arrivée, sans stress'},
- {id:'e6',ic:'🔁',t:'Correspondance & bagages',s:'Transit, bagage perdu ou abîmé'},
- {id:'e7',ic:'🚕',t:'Transport & directions',s:'Taxi, VTC, bus, demander son chemin'},
- {id:'e8',ic:'🏨',t:'À l\'hôtel',s:'Arrivée, chambre, petits problèmes'},
- {id:'e9',ic:'💳',t:'Argent & paiements',s:'Distributeur, change, carte refusée'},
- {id:'e10',ic:'🍽️',t:'Restaurant & shopping',s:'Commander, payer, essayer, négocier'},
- {id:'e11',ic:'💬',t:'Rencontres & conversations',s:'Se présenter, faire connaissance'},
- {id:'e12',ic:'🚑',t:'Urgences & santé',s:'Pharmacie, médecin, police, objet perdu'},
- {id:'e13',ic:'🏠',t:'Le retour',s:'Check-out, retour à l\'aéroport, bon voyage'}
+parties:[
+ {t:'Le visa',ic:'🛂',s:'Réussir son entretien à l\'ambassade',e:['v1','v2','v3','v4','v5','v6']},
+ {t:'Le départ',ic:'✈️',s:'De la préparation jusqu\'à l\'avion',e:['e1','e2','e3','e4']},
+ {t:'Sur place',ic:'🌍',s:'De l\'arrivée à toutes les situations du séjour',e:['e5','e6','e7','e8','e9','e10','e11','e12']},
+ {t:'Le retour',ic:'🏠',s:'Finir le voyage en beauté',e:['e13']}
 ],
+visa:{v1:'u01l1',v2:'u02l1',v3:'u03l1',v4:'u04l1',v5:'u05l1',v6:'u06l1'},
+visaIc:{v1:'🏛️',v2:'🎯',v3:'🔙',v4:'💼',v5:'🎓',v6:'🎙️'},
+
 e2:{
- titre:'Aéroport & check-in',
+ titre:'Aéroport & check-in',ic:'🛫',voixA:'af_bella',avA:'👩🏽‍✈️',nA:'L\'agent',jeuOk:'Check-in réussi !',cert:'Check-in : maîtrisé !',
  accroche:'Vous arrivez au comptoir avec votre valise. L\'agent vous regarde et commence à parler… vite. Dans cette étape, vous allez entendre exactement ce qu\'on vous dira, et vous entraîner à répondre — jusqu\'à recevoir votre carte d\'embarquement.',
  objectif:'Passer le check-in seul(e), comprendre chaque question et repartir avec votre carte d\'embarquement.',
  scene:{
