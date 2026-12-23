@@ -121,7 +121,6 @@ function markStep(L,step,score){
   var x=lp(L.id), first=!x.s[step];
   x.s[step]=Date.now(); if(score)x.sc[step]=score; save();
   if(first){toast('✅ Étape terminée : '+SL[step].replace(/^\S+ /,''));send({etape:step,lecon:lname(L),score:score?score[0]+' sur '+score[1]:''})}
-  if(first)try{sendAns(L,step,score)}catch(e){}
 }
 function send(o){
   var url=C.suiviURL; if(!url||ME.coach||ME.visite)return;
@@ -824,7 +823,7 @@ function home(){simuOk();
   if(CJ&&document.getElementById('cjo'))document.getElementById('cjo').onclick=function(){dayWork(CJ)};
   examsCard();myVideosCard();loadLiens();
   if(window.wecOfflineWire){var OF=[];COURSE.lessons.forEach(function(L){if(L.audio)OF.push(L.audio)});OF.push('cours/'+window.PID+'/livre.pdf');if(GRAM[window.PID])OF.push('cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1');wecOfflineWire('wof',OF)}
-  try{corrLoad()}catch(e){}
+  try{corrLoad()}catch(e){}try{rappel()}catch(e){}
   APP.querySelectorAll('.les').forEach(function(b){b.onclick=function(){var L=COURSE.lessons[+b.dataset.i];var s=ST(L).filter(function(s){return !(P.l[L.id]&&P.l[L.id].s[s[0]])})[0];lesson(L,s?s[0]:ST(L)[0][0])}});
   if(!ME.visite)document.getElementById('out').onclick=function(){if(confirm('Se déconnecter ? Votre progression reste enregistrée sur ce téléphone.')){localStorage.removeItem('wec_eleve');localStorage.removeItem('wec_mesprogs');login()}};
   else if(!APP.__vl){APP.__vl=1;APP.addEventListener('click',function(e){if(!ME||!ME.visite)return;var t=e.target.closest('a,button,.les,.rem,input');if(!t||t.closest('.vok')||t.closest('.prog'))return;e.preventDefault();e.stopPropagation();visiteLock()},true)}
@@ -898,7 +897,7 @@ function lesson(L,step){try{lexLoad()}catch(e){}
   document.getElementById('pr').onclick=function(){isZ()?printZ(L):printSheet(L)};
   APP.querySelectorAll('.steps button').forEach(function(b){b.onclick=function(){lesson(L,b.dataset.s)}});
   var on=APP.querySelector('.steps .on'); if(on)on.scrollIntoView({inline:'center',block:'nearest'});
-  ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep,zl:sZL,zx:sZX,zq:sZQ,zb:sZB})[step](L,document.getElementById('body'));window.__curL=L;window.__curS=step;wireAnsHook();rcDraw();if(!CORR&&C.suiviURL&&!ME.visite&&!ME.coach)corrGet(function(c){CORR=c;retDraw()});
+  ({voc:sVoc,read:sRead,listen:sListen,gram:sGram,write:sWrite,speak:sSpeak,extra:sExtra,pron:sPron,oral:sOral,trous:sTrous,devoir:sDevoir,rep:sRep,zl:sZL,zx:sZX,zq:sZQ,zb:sZB})[step](L,document.getElementById('body'));window.__curL=L;window.__curS=step;wireAnsHook();rcDraw();rappel();if(!CORR&&C.suiviURL&&!ME.visite&&!ME.coach)corrGet(function(c){CORR=c;retDraw()});
   if(isZ()&&(step==='zl'||step==='zb')){var zb0=document.getElementById('body'),lxz=document.createElement('div');zb0.insertBefore(lxz,zb0.firstChild);lexLoad(function(){if(!lxz.isConnected)return;lxz.innerHTML=lexCard(L);lexWire(L,lxz)})}
   if(step===dwSteps().x){var mz=document.createElement('div');mz.innerHTML=micTeaser(L);document.getElementById('body').before(mz);mz.querySelector('.mtz').onclick=function(){micro(L)}}
 }
@@ -1410,7 +1409,9 @@ else if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',loc
 else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}if(ck){login();document.getElementById('code').value='WEC-COACH';check('WEC-COACH')}else login();}
 /* ---- Réponses envoyées au coach + corrections du coach ---- */
 function ansItems(){var B=document.getElementById('body');if(!B)return[];var out=[],seen=[];
-  B.querySelectorAll('select,input[type=text],input:not([type]),textarea,input[type=radio]:checked').forEach(function(el){
+  B.querySelectorAll('.oq').forEach(function(o){var a=o.querySelector('textarea').value.trim(),f=o.querySelector('.fb').textContent;out.push({q:o.querySelector('.q').textContent.trim().slice(0,250)+' → ['+(a.slice(0,600)||'…')+']',ok:/✅/.test(f)?true:/❌/.test(f)?false:null})});
+  B.querySelectorAll('select,input[type=text],input:not([type]),textarea,input[type=radio]:checked').forEach(function(el){if(el.closest('.oq'))return;
+    var mk=el.nextElementSibling;if(el.tagName==='SELECT'&&mk&&mk.classList.contains('mk')){var av=(el.previousSibling&&el.previousSibling.textContent||'').trim().slice(-70),ap=(mk.nextSibling&&mk.nextSibling.nodeType===3?mk.nextSibling.textContent:'').trim().slice(0,40);out.push({q:(+el.dataset.i+1)+'. …'+av+' ['+(el.value||'…')+'] '+ap+'…',ok:/✅/.test(mk.textContent)?true:/❌|❔/.test(mk.textContent)?false:null});return}
     if(el.tagName==='TEXTAREA'&&el.value.length>60){out.push({q:'✍️ Texte écrit : '+el.value.slice(0,1500),ok:null});return}
     var row=el.closest('.mrow,.exq,.wrr,li,tr,p,div');if(!row||seen.indexOf(row)>=0)return;seen.push(row);
     var c=row.cloneNode(true);c.querySelectorAll('button,script,style').forEach(function(x){x.remove()});
@@ -1421,34 +1422,48 @@ function ansItems(){var B=document.getElementById('body');if(!B)return[];var out
     var ok=/✅/.test(t)||!!row.querySelector('.good,.ok')?true:/❌/.test(t)||!!row.querySelector('.bad')?false:null;
     out.push({q:t.slice(0,300),ok:ok})});
   return out.slice(0,80)}
-var ANS_LAST={};
+/* « Corriger » = pour l'élève (rien ne part). « Envoyer » = toute la rubrique part en une fois. */
+var ENV=null,ENVK='',RAP={};
+function envGet(){var k='wec_env_'+norm(ME.code)+'_'+window.PID;if(k!==ENVK){ENVK=k;ENV=ls(k)||{};RC={}}return ENV}
+function envSave(){var E=envGet(),K=Object.keys(E);if(K.length>40)K.filter(function(k){return E[k].st==='ok'}).sort(function(a,b){return E[a].t-E[b].t}).slice(0,K.length-40).forEach(function(k){delete E[k]});ls(ENVK,E)}
+function envItems(x){var o=[];Object.keys(x.s).forEach(function(k){o=o.concat(x.s[k])});Object.keys(x.o).forEach(function(k){o.push(x.o[k])});return o.slice(0,120)}
+function envRub(L,step){var E=envGet(),k=L.id+'|'+step;return E[k]=E[k]||{lec:lname(L),et:(SL[step]||step).replace(/^\S+ /,''),s:{},o:{},f:{},st:'new',t:0}}
+function envMaj(x){x.st=JSON.stringify(envItems(x))===x.sig?'ok':'new';x.t=Date.now();envSave();rcDraw()}
+function envSub(){var b=document.querySelector('#body [data-x].on');return b?b.dataset.x:''}
+/* photo des réponses à l'écran, après « Corriger » ; f = résultat du tout premier essai, question par question */
+function capture(){var L=window.__curL,step=window.__curS,B=document.getElementById('body');if(!L||!B||ME.coach||ME.visite)return;
+  if(step==='write'&&B.querySelector('#wd:not(.hidden)'))return;
+  var it=ansItems();if(!it.length)return;var x=envRub(L,step),sb=envSub();x.s[sb]=it;
+  it.forEach(function(q,i){var fk=sb+'#'+i;if(q.ok!==null&&!(fk in x.f))x.f[fk]=q.ok});
+  var c=RC[L.id+'|'+step];if(c&&c.st==='ko')delete RC[L.id+'|'+step];envMaj(x)}
 function wireAnsHook(){var B=document.getElementById('body');if(!B||B.__ah)return;B.__ah=1;
-  var BUF=[],BT=null,BL=null,BS=null,flush=function(){if(!BUF.length||!BL)return;var it=BUF.slice();BUF=[];
-      var g=it.filter(function(x){return x.ok===true}).length;postAns(BL,BS,[g,it.length],it)};
   B.addEventListener('click',function(e){var o=e.target.closest('.opt');
-    if(o){window.__rcB=o;setTimeout(function(){var w=o.parentNode,q=w&&w.previousElementSibling,ch=w&&w.querySelector('.opt.good,.opt.bad,.opt.sel,.opt.on')||o;
-      if(BL&&(BL!==window.__curL||BS!==window.__curS))flush();BL=window.__curL;BS=window.__curS;
-      var qt=(q?q.textContent:'').replace(/\s+/g,' ').trim().slice(0,200);
-      if(!BUF.some(function(x){return x.qt===qt}))BUF.push({qt:qt,q:qt+' → ['+ch.textContent.trim()+']',ok:ch.classList.contains('good')?true:ch.classList.contains('bad')?false:null});
-      clearTimeout(BT);BT=setTimeout(flush,5000)},300);return}
-    var b=e.target.closest('button');if(b&&b.id==='rcre')return;if(!b||!/Corriger|Vérifier|Check|Submit|Envoyer|terminé/i.test(b.textContent))return;window.__rcB=b;
-    setTimeout(function(){try{if(window.__curL)sendAns(window.__curL,window.__curS,null,true)}catch(er){}},900)},true)}
-function sendAns(L,step,score,clic){var url=C.suiviURL;if(!url||ME.coach||ME.visite)return;var it=ansItems();if(!it.length)return;
-  var sig=L.id+step+JSON.stringify(it);if(ANS_LAST[L.id+step]===sig)return;ANS_LAST[L.id+step]=sig;
-  if(!score){var g=it.filter(function(x){return x.ok===true}).length,n=it.filter(function(x){return x.ok!==null}).length;if(n)score=[g,n]}
-  postAns(L,step,score,it)}
-function postAns(L,step,score,it){var url=C.suiviURL;if(!url||ME.coach||ME.visite||!it.length)return;it=[{m:L.id+'|'+step}].concat(it.map(function(x){return {q:x.q,ok:x.ok}}));
-  var o={type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:lname(L),etape:(SL[step]||step).replace(/^\S+ /,''),score:score?score[0]+' / '+score[1]:'',items:it};
-  rcSend(L.id+'|'+step,JSON.stringify(o))}
+    if(o){window.__rcB=o;if(ME.coach||ME.visite)return;var w=o.parentNode,q=w.querySelector('.q')||w.previousElementSibling,qt=(q?q.textContent:'').replace(/\s+/g,' ').trim().slice(0,250),L=window.__curL,S=window.__curS,sb=envSub();
+      if(w.querySelector('.opt.good,.opt.bad'))return;/* déjà répondu */
+      setTimeout(function(){var ok=o.classList.contains('bad')?false:o.classList.contains('good')?true:null,x=envRub(L,S),k=sb+'|'+qt;x.o[k]={q:qt+' → ['+o.textContent.trim()+']',ok:ok};if(ok!==null&&!(k in x.f))x.f[k]=ok;envMaj(x)},60);return}
+    var b=e.target.closest('button');if(!b||/^rc/.test(b.id)||!/Corriger|Vérifier|Check|terminé|finished/i.test(b.textContent))return;window.__rcB=b;
+    setTimeout(function(){try{capture()}catch(er){}},700)},true);
+  var T=null;B.addEventListener('input',function(){if(window.__curS!=='write')return;clearTimeout(T);T=setTimeout(function(){try{capture()}catch(er){}},900)})}
+function envoyer(k){var x=envGet()[k];if(!x)return;var it=envItems(x),n=it.filter(function(q){return q.ok!==null}).length,g=it.filter(function(q){return q.ok===true}).length,F=Object.keys(x.f),fg=F.filter(function(f){return x.f[f]}).length;
+  var sc=n?g+' / '+n+(fg===g&&F.length===n?' (1er essai)':' (1er essai : '+fg+' / '+F.length+')'):'';
+  rcSend(k,JSON.stringify({type:'reponses',code:ME.code,nom:(P.profil&&P.profil.nom)||ME.nom,programme:COURSE.nom,lecon:x.lec,etape:x.et,score:sc,items:[{m:k}].concat(it)}),JSON.stringify(it))}
+/* rappel si on quitte une rubrique corrigée sans l'avoir envoyée */
+function rappel(){var o=document.getElementById('rapb');if(o)o.remove();if(!ME||ME.coach||ME.visite||document.getElementById('retb'))return;
+  var E=envGet(),cur=document.getElementById('body')&&window.__curL?window.__curL.id+'|'+window.__curS:'',F=isFR();
+  var k=Object.keys(E).filter(function(k){return k!==cur&&E[k].st==='new'&&!RAP[k]&&!(RC[k]&&RC[k].st==='env')}).sort(function(a,b){return E[b].t-E[a].t})[0];if(!k)return;
+  o=document.createElement('div');o.id='rapb';o.setAttribute('role','alert');o.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9990;max-width:560px;margin:auto;background:#FFF7E6;color:#3A2A00;border:2px solid #F2B33D;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)';
+  o.innerHTML='<b>'+(F?'📤 You have not sent your answers yet':'📤 Vous n\'avez pas encore envoyé vos réponses')+'</b><br>'+esc(E[k].lec)+' · '+esc(E[k].et)+'<div style="display:flex;gap:8px;margin-top:8px"><button class="btn b-d" id="rapo" style="flex:1;padding:10px">'+(F?'Send now':'Envoyer maintenant')+'</button><button class="btn b-g" id="rapn" style="flex:1;padding:10px">'+(F?'Later':'Plus tard')+'</button></div>';
+  document.body.appendChild(o);document.getElementById('rapo').onclick=function(){o.remove();envoyer(k)};document.getElementById('rapn').onclick=function(){RAP[k]=1;o.remove()}}
 /* ---- Accusé de réception + alerte « votre retour est là » ---- */
 var RC={},ATTK=function(){return 'wec_att_'+norm(ME.code)};
-function rcSend(k,body){RC[k]={st:'env',body:body};rcDraw();
-  var ko=function(){if(RC[k].body!==body)return;RC[k].st='ko';rcDraw()};
-  try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body}).then(function(){rcWait();if(RC[k].body!==body)return;RC[k].st='ok';rcDraw();toast(isFR()?'✅ Answers received by the Winners\' team':'✅ Réponses reçues par l\'équipe Winners\'')},ko)}catch(e){ko()}}
+function rcSend(k,body,sig){RC[k]={st:'env',body:body};rcDraw();
+  var ko=function(){if(RC[k]&&RC[k].body===body){RC[k].st='ko';rcDraw();toast(isFR()?'⚠️ Not sent: check your internet':'⚠️ Pas envoyé : vérifiez internet')}};
+  try{fetch(C.suiviURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:body}).then(function(){rcWait();if(!RC[k]||RC[k].body!==body)return;delete RC[k];var x=envGet()[k];if(x){x.sig=sig;envMaj(x)}toast(isFR()?'✅ Answers received by the Winners\' team':'✅ Réponses reçues par l\'équipe Winners\'')},ko)}catch(e){ko()}}
 /* Le retour du coach s'affiche sous l'exercice concerné */
 function retIci(x){var L=window.__curL,S=window.__curS,m='';if(!L||!document.getElementById('body'))return false;try{m=(JSON.parse(x.rep||'[]')[0]||{}).m||''}catch(e){}
   return m?m===L.id+'|'+S:(x.lecon===lname(L)&&x.etape===(SL[S]||S).replace(/^\S+ /,''))}
-function rcAncre(B){var b=window.__rcB&&B.contains(window.__rcB)?window.__rcB:[].filter.call(B.querySelectorAll('button'),function(z){return z.id!=='rcre'&&/Corriger|Vérifier|Check|terminé|finished/i.test(z.textContent)})[0]||B.querySelector('.opt'),k=b&&b.closest('.card');return k&&B.contains(k)?k:B}
+function rcBtn(B){return window.__rcB&&B.contains(window.__rcB)?window.__rcB:[].filter.call(B.querySelectorAll('button'),function(z){return !/^rc/.test(z.id)&&/Corriger|Vérifier|Check|terminé|finished/i.test(z.textContent)})[0]||B.querySelector('.opt')}
+function rcAncre(B){var b=rcBtn(B),k=b&&b.closest('.card');return k&&B.contains(k)?k:B}
 function retDraw(){var B=document.getElementById('body'),old=document.getElementById('retin');if(!B||!window.__curL){return}
   var x=(CORR||[]).filter(function(y){return (y.com||y.note)&&retIci(y)})[0];if(!x){if(old)old.remove();return}
   var E=isFR(),d=old||document.createElement('div');d.id='retin';d.className='card';d.style.cssText='border:2px solid #1E8E4E;background:#EFFAF3;color:#14321F';
@@ -1457,23 +1472,27 @@ function retDraw(){var B=document.getElementById('body'),old=document.getElement
   var rc=document.getElementById('rcpt'),ap=rc||rcAncre(B);if(ap.nextElementSibling!==d)ap.after(d)}
 function rcWait(){try{localStorage.setItem(ATTK(),Date.now())}catch(e){}}
 function rcDraw(){setTimeout(retDraw,0);var B=document.getElementById('body'),L=window.__curL;if(!B||!L||!ME)return;
-  var k=L.id+'|'+window.__curS,x=RC[k],E=isFR(),d=document.getElementById('rcpt');
-  if(!x){if(d)d.remove();return}
-  if(!d){d=document.createElement('div');d.id='rcpt';d.className='card';d.setAttribute('role','status');
-    rcAncre(B).after(d)}
-  d.style.borderLeft='5px solid '+(x.st==='ko'?'#C0392B':x.st==='ok'?'#1E8E4E':'#F2B33D');
-  d.innerHTML=x.st==='env'?(E?'📤 Sending your answers…':'📤 Vos réponses sont en cours d\'envoi…'):
-    x.st==='ok'?(E?'<b>✅ The Winners\' team has received your answers.</b><br><span class="muted">You will be told here as soon as your feedback is ready.</span>':'<b>✅ L\'équipe Winners\' a reçu vos réponses.</b><br><span class="muted">Vous serez prévenu(e) ici dès que votre retour sera prêt.</span>'):
-    (E?'<b>⚠️ Your answers were not sent.</b><br><span class="muted">Check your internet connection, then try again.</span>':'<b>⚠️ Vos réponses ne sont pas parties.</b><br><span class="muted">Vérifiez votre connexion internet, puis renvoyez.</span>')+'<br><button class="btn b-d" id="rcre" style="margin-top:8px">'+(E?'📤 Send again':'📤 Renvoyer mes réponses')+'</button>';
-  var b=document.getElementById('rcre');if(b)b.onclick=function(){rcSend(k,x.body)}}
-window.addEventListener('online',function(){Object.keys(RC).forEach(function(k){if(RC[k].st==='ko')rcSend(k,RC[k].body)})});
+  if(ME.visite)return;var k=L.id+'|'+window.__curS,x=envGet()[k],c=RC[k],E=isFR(),d=document.getElementById('rcpt');
+  if(!x&&!c&&!rcBtn(B)){if(d)d.remove();return}
+  if(!d){d=document.createElement('div');d.id='rcpt';d.className='card';d.setAttribute('role','status');rcAncre(B).after(d)}
+  var st=c?c.st:x?x.st:'vide',bt=function(t,g){return '<button class="btn '+(g?'b-g':'b-d')+'" id="rcgo" style="margin-top:10px">'+t+'</button>'},T=E?'📤 Send to the Winners\' team':'📤 Envoyer à l\'équipe Winners\'',mu=function(t){return '<br><span class="muted">'+t+'</span>'};
+  d.style.borderLeft='5px solid '+(st==='ko'?'#C0392B':st==='ok'?'#1E8E4E':'#F2B33D');
+  d.innerHTML=ME.coach?'<b>'+T+'</b>'+mu(E?'Coach mode: students see the send button here. Nothing is sent with your coach code.':'Mode coach : c\'est ici que l\'étudiant voit le bouton d\'envoi. Rien ne part avec votre code coach.'):
+    st==='env'?(E?'📤 Sending your answers…':'📤 Vos réponses sont en cours d\'envoi…'):
+    st==='ok'?(E?'<b>✅ The Winners\' team has received your answers.</b>'+mu('You will be told here as soon as your feedback is ready.'):'<b>✅ L\'équipe Winners\' a reçu vos réponses.</b>'+mu('Vous serez prévenu(e) ici dès que votre retour sera prêt.')):
+    st==='ko'?(E?'<b>⚠️ Your answers were not sent.</b>'+mu('Check your internet connection, then try again.'):'<b>⚠️ Vos réponses ne sont pas parties.</b>'+mu('Vérifiez votre connexion internet, puis renvoyez.'))+bt(E?'📤 Send again':'📤 Renvoyer mes réponses'):
+    st==='new'?(E?'<b>Are you sure of your answers?</b>'+mu('Take your time. When you are ready, send everything at once.'):'<b>Vous êtes sûr(e) de vos réponses ?</b>'+mu('Prenez votre temps. Quand vous êtes prêt(e), envoyez tout en une seule fois.'))+bt(x.sig?(E?'📤 Send my new answers':'📤 Envoyer mes nouvelles réponses'):T):
+    (E?'<span class="muted">Answer and check your answers first, then send them here.</span>':'<span class="muted">Répondez et corrigez d\'abord vos réponses, puis envoyez-les ici.</span>')+bt(T,1);
+  var b=document.getElementById('rcgo');if(b)b.onclick=function(){if(!envGet()[k]&&ansItems().some(function(q){return q.ok!==null||/^✍️/.test(q.q)}))capture();
+    if(!envGet()[k]){toast(E?'Check your answers first':'Corrigez d\'abord vos réponses');return}envoyer(k)}}
+window.addEventListener('online',function(){Object.keys(RC).forEach(function(k){if(RC[k].st==='ko')envoyer(k)})});
 function corrGet(cb){var n='_cp'+Date.now(),s=document.createElement('script');window[n]=function(r){delete window[n];s.remove();if(r&&r.corr)cb(r.corr)};s.onerror=function(){delete window[n];s.remove()};s.src=C.suiviURL+'?action=mescorr&code='+encodeURIComponent(ME.code)+'&callback='+n;document.body.appendChild(s)}
 function corrPoll(){if(!C.suiviURL||!ME||ME.visite||ME.coach||document.hidden)return;var t=0;try{t=+localStorage.getItem(ATTK())||0}catch(e){}
   /* toutes les 30 s dans les 2 h après un envoi, sinon toutes les 2 min */
   if(Date.now()-t>7200000&&Date.now()-(window.__cpT||0)<115000)return;window.__cpT=Date.now();
   corrGet(function(c){CORR=c;retDraw();var nv=c.filter(function(x){return !x.vu});if(!nv.length)return;if(APP.querySelector('.hero')&&!document.getElementById('body')&&document.getElementById('corrc'))return corrLoad();retourAlert(nv)})}
 setInterval(corrPoll,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(corrPoll,800)});
-function retourAlert(nv){var o=document.getElementById('retb'),E=isFR(),sig=nv.map(function(x){return x.id||x.date+x.etape}).join();if(o){if(o.dataset.s===sig)return;o.remove()}
+function retourAlert(nv){var rp=document.getElementById('rapb');if(rp)rp.remove();var o=document.getElementById('retb'),E=isFR(),sig=nv.map(function(x){return x.id||x.date+x.etape}).join();if(o){if(o.dataset.s===sig)return;o.remove()}
   o=document.createElement('button');o.id='retb';o.dataset.s=sig;o.setAttribute('role','alert');
   o.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:9998;max-width:560px;margin:auto;background:#1E8E4E;color:#fff;border:0;border-radius:14px;padding:14px 16px;font:inherit;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer';
   o.innerHTML='<b>'+(E?'🔔 Your feedback is here!':'🔔 Votre retour est là !')+'</b><br>'+esc(nv[0].lecon)+' · '+esc(nv[0].etape)+(nv.length>1?' (+'+(nv.length-1)+')':'')+'<br><u>'+(E?'Tap to read it':'Touchez ici pour le consulter')+'</u>';

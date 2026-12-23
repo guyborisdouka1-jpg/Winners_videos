@@ -35,7 +35,7 @@ function show(){tabs();if(!KEY)return askKey();V.innerHTML='<div class="card mut
 /* ---- Corrections ---- */
 function cor(){api('action=coachrep',function(d){var L=d.rep||[],f=document.createElement('div');
   var aFaire=L.filter(function(x){return !x.com&&!x.note}).length;
-  V.innerHTML='<div class="card"><h3>✍️ Réponses de vos étudiants</h3><p class="muted">Chaque étape terminée arrive ici avec les réponses. Ajoutez un commentaire et une note : l\'étudiant les voit dans son espace (carte « Corrections »). <b>'+aFaire+'</b> à corriger.</p><div class="g"><label><input type="checkbox" id="oa" checked> Seulement à corriger</label><input id="fq" placeholder="Filtrer (nom, code, leçon)"></div></div><div class="card" id="cl"></div>';
+  V.innerHTML='<div class="card"><h3>✍️ Réponses de vos étudiants</h3><p class="muted">Quand un étudiant touche « Envoyer à l\'équipe Winners\' », toute la rubrique arrive ici en une fois, avec son score au 1er essai. Ajoutez un commentaire et une note : l\'étudiant les voit dans son espace (carte « Corrections »). <b>'+aFaire+'</b> à corriger.</p><div class="g"><label><input type="checkbox" id="oa" checked> Seulement à corriger</label><input id="fq" placeholder="Filtrer (nom, code, leçon)"></div></div><div class="card" id="cl"></div>';
   function draw(){var oa=document.getElementById('oa').checked,q=document.getElementById('fq').value.toLowerCase();
     var M=L.filter(function(x){return (!oa||(!x.com&&!x.note))&&(!q||(x.nom+' '+x.code+' '+x.lecon+' '+x.prog).toLowerCase().indexOf(q)>=0)}).slice(0,80);
     document.getElementById('cl').innerHTML=M.length?M.map(function(x){var it=[];try{it=JSON.parse(x.rep||'[]').filter(function(y){return y.q})}catch(e){}var nb=it.filter(function(y){return y.ok===false}).length;
