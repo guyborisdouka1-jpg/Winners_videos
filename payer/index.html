@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payer · Winners' English Center</title><meta name="robots" content="noindex">
+<link rel="icon" href="/logo.png">
+<style>
+body{margin:0;font-family:Inter,Arial,sans-serif;background:#F4F5FB;color:#1d2240}
+header{background:#2F3480;color:#fff;display:flex;align-items:center;gap:10px;padding:12px 16px}header img{width:44px;height:44px;border-radius:50%;background:#fff}
+main{max-width:520px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{font-size:22px;margin:0 0 6px;color:#2F3480}.muted{color:#6b6e8a;font-size:14px}
+input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border:1.5px solid #d6d9ea;border-radius:12px}
+.b{display:block;text-align:center;border-radius:14px;padding:14px;margin-top:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 4px;border-bottom:1px solid #eee}
+.err{color:#C0392B;font-weight:700;margin:8px 0 0}
+</style></head><body>
+<header><img src="/logo.png" alt=""><div><b>Winners' English Center</b><br><span style="font-size:13px">Paiement sécurisé par Wave ou Orange Money</span></div></header>
+<main>
+<div class="card"><h1>💳 Payer</h1><p class="muted" id="mo" style="margin:0 0 10px"></p>
+<label style="font-weight:700">Montant</label><div style="display:flex;gap:6px;align-items:center;margin-top:4px"><input id="m" type="number" inputmode="numeric" placeholder="Ex. 15000"><b>F</b></div>
+<a class="b" id="w" style="background:#1DC3F0">🌊 Payer avec Wave</a>
+<a class="b" id="o" style="background:#FF7900">🟠 Payer avec Orange Money</a>
+<p class="err" id="e"></p>
+<p class="muted" style="margin:10px 0 0">Votre application s'ouvre avec le montant : il vous suffit de valider avec votre code secret.</p></div>
+<div class="card"><b>Autres moyens</b><table><tr><td>🔵 Moov Money</td><td>01 41 81 70 78</td></tr><tr><td>🏦 Virement bancaire</td><td>RIB envoyé sur demande</td></tr></table>
+<a class="b" id="c" target="_blank" rel="noopener" style="background:#25D366">📤 Envoyer ma capture sur WhatsApp</a>
+<p class="muted" style="margin:8px 0 0">Après votre paiement, envoyez la capture : l'équipe Winners' vous envoie votre reçu.</p></div>
+<p class="muted" style="text-align:center">Winners' English Center · Cocody Riviera Palmeraie · 07 67 03 72 84 · <a href="/">winnersenglishcenter.com</a></p>
+</main>
+<script>
+(function(){var Q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i)},mot=(Q.get('motif')||'').slice(0,80),inp=$('m');
+if(+Q.get('m'))inp.value=Math.round(+Q.get('m'));if(mot)$('mo').textContent='Pour : '+mot;
+function v(){return String(Math.round(+inp.value||0))}
+function upd(){$('w').href='https://pay.wave.com/m/M_ci_SKQCNXveMyrP/c/ci/?amount='+v();$('o').href='https://multi.app.orange-money.com/app/v1/kapptivate/qrcode/odyssee/?id=codgen1-63272e06c88144c9a709f38af156e5ce&v=1&amount='+v();
+  $('c').href='https://wa.me/2250767037284?text='+encodeURIComponent('Bonjour l\'équipe Winners\', je viens de payer '+v()+' F'+(mot?' ('+mot+')':'')+'. Voici la capture de mon paiement :')}
+inp.oninput=upd;upd();
+['w','o'].forEach(function(id){$(id).addEventListener('click',function(e){if(!(+inp.value>=100)){e.preventDefault();$('e').textContent='Indiquez d\'abord le montant.';inp.focus()}else $('e').textContent=''})});
+})();
+</script></body></html>
