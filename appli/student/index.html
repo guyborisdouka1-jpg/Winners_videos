@@ -171,6 +171,7 @@ function enter(me){
   if(me.prog==='prescolaire')me.prog='kids';
   if(me.prog==='secondaire'&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me));var mp0=JSON.parse(localStorage.getItem('wec_mesprogs')||'[]');['secondaire','oral','college'].forEach(function(x){if(mp0.indexOf(x)<0)mp0.push(x)});localStorage.setItem('wec_mesprogs',JSON.stringify(mp0))}catch(e){}location.href='/appli/ecole/#g/c';return}
   if(me.prog==='kids'){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/kids/';return}
+  if(me.prog==='voyage'&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/voyage/';return}
   if(me.prog==='oral'&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/oral/';return}
   if(/^(primaire|college|ecole)$/.test(me.prog)&&!me.coach){try{localStorage.setItem('wec_eleve',JSON.stringify(me))}catch(e){}location.href='/appli/ecole/#g/'+(me.prog==='primaire'?'p':me.prog==='college'?'c':'');return}
   var pid=/^(a1a2|b1b2|c1c2|fr1|fr2|zero|pro|jobs|noel|ena|visa|speaking)$/.test(me.prog)?me.prog:'a1a2';window.PID=pid;
@@ -866,6 +867,7 @@ var PROGS_ALL=[
   ['primaire','🧒','Anglais du primaire','CP1 à CM2 : leçons en images, jeux, exercices et oral','Primary school English (CP1-CM2)','/appli/ecole/#g/p'],
   ['college','🏫','Anglais collège et lycée','6e à Terminale : le programme de la classe, expliqué en français','Secondary school English','/appli/ecole/#g/c'],
   ['oral','🎤','Oral d\'anglais BEPC & BAC','Préparer l\'oral d\'anglais de 3e et de Terminale','English oral exam (BEPC & BAC)','/appli/oral/'],
+  ['voyage','✈️','L\'Anglais du Voyageur','Du visa au retour : l\'anglais de tout le voyage','Travel English (visa to return)','/appli/voyage/'],
   ['zero','🌱','English From Zero','Grand débutant : partir de zéro, avec la prononciation écrite en français','Complete beginner English'],
   ['a1a2','🇬🇧','Anglais A1-A2','Débutant : se présenter, parler du quotidien, voyager','Beginner English (A1-A2)'],
   ['b1b2','🚀','Anglais B1-B2','Intermédiaire : parler avec aisance, travail et études','Intermediate English (B1-B2)'],

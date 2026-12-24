@@ -29,22 +29,22 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;
 var C=window.CENTRE||{},app=document.getElementById('app'),$=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
-function norm(c){c=String(c||'').toUpperCase().replace(/\s+/g,'');var m=c.match(/^WIN-?(\d{1,4})$/);return m?'WIN-'+('00'+m[1]).slice(-3):''}
+function norm(c){c=String(c||'').toUpperCase().replace(/\s+/g,'');var m=c.match(/^(WIN|VOY)-?(\d{1,4})$/);return m?m[1]+'-'+('00'+m[2]).slice(-3):''}
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode('wecpart|'+t)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
 function jp(q,cb){var n='pt'+Date.now()+Math.floor(Math.random()*1e3),s=document.createElement('script'),t=setTimeout(function(){delete window[n];s.remove();cb({ok:false,err:'lent'})},15000);
   window[n]=function(d){clearTimeout(t);delete window[n];s.remove();cb(d||{})};s.src=C.suiviURL+'?'+q+'&callback='+n;s.onerror=function(){clearTimeout(t);cb({ok:false,err:'reseau'})};document.body.appendChild(s)}
 var S=null;try{S=JSON.parse(sessionStorage.getItem('wec_part')||'null')}catch(e){}
 function login(msg){app.innerHTML='<div class="card"><h1>🤝 Espace Partenaire</h1><p class="muted" style="margin-top:0">Suivez les élèves inscrits avec votre code et vos commissions.</p>'+
-  '<label>Votre code partenaire</label><input id="pc" placeholder="WIN-012" style="text-transform:uppercase">'+
+  '<label>Votre code partenaire</label><input id="pc" placeholder="WIN-012 ou VOY-012" style="text-transform:uppercase">'+
   '<label>Votre mot de passe</label><input id="pm" type="password" autocomplete="current-password">'+
   '<p class="err" id="pe">'+esc(msg||'')+'</p><button class="btn b-d" id="pgo">Entrer</button>'+
   '<button class="btn b-g" id="pnew">Première connexion : créer mon mot de passe</button></div>';
-  $('pgo').onclick=function(){var c=norm($('pc').value),m=$('pm').value;if(!c||!m){$('pe').textContent='Écrivez votre code (WIN-…) et votre mot de passe.';return}
+  $('pgo').onclick=function(){var c=norm($('pc').value),m=$('pm').value;if(!c||!m){$('pe').textContent='Écrivez votre code (WIN-… ou VOY-…) et votre mot de passe.';return}
     var b=this;b.disabled=true;b.textContent='⏳ Vérification…';sha(c+'|'+m).then(function(h){jp('action=pelogin&code='+c+'&mdp='+h,function(d){b.disabled=false;b.textContent='Entrer';
       if(d&&d.ok){S={c:c,h:h};try{sessionStorage.setItem('wec_part',JSON.stringify(S))}catch(e){}show(d)}else $('pe').textContent=d&&d.err==='reseau'||d&&d.err==='lent'?'Connexion impossible. Vérifiez votre internet et réessayez.':'Code ou mot de passe incorrect.'})})};
   $('pnew').onclick=first}
 function first(){app.innerHTML='<div class="card"><h1>🔑 Créer mon mot de passe</h1><p class="muted" style="margin-top:0">Utilisez le code et l\'email que vous avez donnés à l’équipe Winners’.</p>'+
-  '<label>Votre code partenaire</label><input id="pc" placeholder="WIN-012" style="text-transform:uppercase"><label>Votre email</label><input id="pe2" type="email" autocomplete="email">'+
+  '<label>Votre code partenaire</label><input id="pc" placeholder="WIN-012 ou VOY-012" style="text-transform:uppercase"><label>Votre email</label><input id="pe2" type="email" autocomplete="email">'+
   '<label>Nouveau mot de passe (6 caractères ou plus)</label><input id="pm" type="password" autocomplete="new-password"><label>Répétez le mot de passe</label><input id="pm2" type="password" autocomplete="new-password">'+
   '<p class="err" id="pe"></p><button class="btn b-d" id="pgo">Créer mon mot de passe</button><button class="btn b-g" id="pbk">← Retour</button></div>';
   $('pbk').onclick=function(){login()};
@@ -60,7 +60,7 @@ function show(d){var I=d.inscrits||[],V=d.versements||[];
   '<p class="muted" style="margin:10px 0 0">500 F par inscription, puis 300 F chaque mois par abonnement payé. Versement par Wave chaque mois.</p></div>'+
   '<div class="card"><h2>👨‍👩‍👧 Mes inscrits</h2>'+(I.length?'<table><tr><th>Élève</th><th>Classe</th><th>Ce mois</th></tr>'+I.map(function(x){return '<tr><td>'+esc(x.p)+'</td><td>'+esc(x.cl)+'</td><td>'+(x.paye?'<span class="ok">✅ payé</span>':'<span class="no">en attente</span>')+'</td></tr>'}).join('')+'</table>':'<p class="muted">Aucun inscrit pour l\'instant. Distribuez vos fiches : chaque parent qui scanne le QR arrive avec votre code.</p>')+'</div>'+
   '<div class="card"><h2>💵 Mes versements</h2>'+(V.length?'<table><tr><th>Date</th><th>Montant</th></tr>'+V.map(function(x){return '<tr><td>'+esc(x.d)+'</td><td>'+fmt(x.m)+' F</td></tr>'}).join('')+'</table>':'<p class="muted">Pas encore de versement.</p>')+'</div>'+
-  '<div class="card"><h2>📣 Mon lien à partager</h2><p class="muted" style="margin-top:0">Envoyez-le aux parents sur WhatsApp : votre code est ajouté tout seul.</p><input readonly value="https://winnersenglishcenter.com/essai/?c='+esc(d.code||S.c)+'" onclick="this.select()"></div>'+
+  '<div class="card"><h2>📣 Mon lien à partager</h2><p class="muted" style="margin-top:0">Envoyez-le sur WhatsApp : votre code est ajouté tout seul.</p><input readonly value="https://winnersenglishcenter.com/'+(/^VOY/.test(d.code||S.c)?'appli/voyage/':'essai/')+'?c='+esc(d.code||S.c)+'" onclick="this.select()"></div>'+
   '<button class="btn b-g" id="out">Se déconnecter</button>';
   $('out').onclick=function(){try{sessionStorage.removeItem('wec_part')}catch(e){}S=null;login()}}
 if(S&&S.c&&S.h)jp('action=pelogin&code='+S.c+'&mdp='+S.h,function(d){if(d&&d.ok)show(d);else login()});else login();
