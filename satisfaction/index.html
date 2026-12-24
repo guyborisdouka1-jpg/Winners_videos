@@ -19,6 +19,9 @@ h1{font-size:1.3rem;color:var(--navy);margin:0 0 6px}h2{font-size:1rem;color:var
 input,textarea{width:100%;font:inherit;padding:11px 13px;border:2px solid #d7d9ea;border-radius:10px}
 .go{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:13px 16px;font-weight:700;background:var(--red);color:#fff;width:100%}
 .err{color:var(--red);min-height:1.2em}
+.prog{height:12px;border-radius:8px;background:#e6e8f3;overflow:hidden;margin-top:8px;display:none}.prog i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+.ok{color:#1d7a3a}label.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.95rem}label.chk input{width:22px;height:22px;flex:0 0 auto;margin-top:2px}
+.vbtn{display:inline-block;font:inherit;font-weight:700;cursor:pointer;border:2px dashed var(--navy);color:var(--navy);background:#f7f8ff;border-radius:12px;padding:14px;width:100%;text-align:center}
 </style>
 </head><body>
 <header><img src="/logo.png" alt=""><div><b>Winners' English Center</b><br><span style="font-size:.85rem">Enquête de satisfaction</span></div></header>
@@ -28,6 +31,15 @@ input,textarea{width:100%;font:inherit;padding:11px 13px;border:2px solid #d7d9e
 <div class="card" id="Q"></div>
 <div class="card"><h2>Recommanderiez-vous Winners' English Center à un proche ?</h2><p class="muted">0 = pas du tout · 10 = oui, sans hésiter</p><div class="nps" id="nps"></div></div>
 <div class="card"><h2>Ce qui vous plaît le plus</h2><textarea id="plus" rows="3"></textarea><h2 style="margin-top:12px">Ce que nous pouvons améliorer</h2><textarea id="moins" rows="3"></textarea></div>
+<div class="card" id="TV"><h2>🎬 Votre témoignage en vidéo <span class="muted">(facultatif)</span></h2>
+<p class="muted">Filmez-vous 30 secondes à 1 minute avec votre téléphone : qui vous êtes, pourquoi vous apprenez l'anglais, ce que Winners' vous a apporté. Une vidéo vaut mille mots ! 🙏</p>
+<label class="vbtn" for="vf">📹 Filmer ou choisir une vidéo</label><input type="file" id="vf" accept="video/*" style="display:none">
+<p id="vinfo" class="muted" style="margin:8px 0 0"></p>
+<p class="muted" style="margin:12px 0 6px">Vous avez déjà publié votre vidéo (TikTok, Facebook, YouTube, Instagram) ? Collez le lien :</p>
+<input id="vl" placeholder="https://www.tiktok.com/@…" inputmode="url">
+<label class="chk"><input type="checkbox" id="vok"><span>J'autorise Winners' English Center à publier ma vidéo sur son site et ses réseaux sociaux. <span class="muted">(Pour un enfant : je suis son parent et je donne mon accord.)</span></span></label>
+<p class="muted" style="font-size:.85rem;margin:6px 0 0">Sans cette case, votre vidéo reste privée : seul le coach la voit.</p>
+<div class="prog" id="vp"><i></i></div><p id="vpt" class="muted" style="margin:4px 0 0"></p></div>
 <p class="err" id="err"></p><button class="go" id="go">Envoyer mon avis</button>
 </main>
 <script src="/programmes.js"></script>
@@ -39,12 +51,35 @@ document.getElementById('Q').innerHTML='<h2>Notez de 1 à 5 étoiles</h2>'+QS.ma
 [].forEach.call(document.querySelectorAll('.stars'),function(g){[].forEach.call(g.querySelectorAll('button'),function(b){b.onclick=function(){var v=+b.dataset.v;A[g.dataset.q]=v*2;[].forEach.call(g.querySelectorAll('button'),function(x){x.classList.toggle('on',+x.dataset.v<=v)})}})});
 var np=document.getElementById('nps');np.innerHTML=[0,1,2,3,4,5,6,7,8,9,10].map(function(i){return '<button type="button" data-n="'+i+'">'+i+'</button>'}).join('');
 [].forEach.call(np.querySelectorAll('button'),function(b){b.onclick=function(){N=+b.dataset.n;[].forEach.call(np.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)})}});
+var VF=null,VMAX=80*1048576,CH=3*1048576;
+document.getElementById('vf').onchange=function(){var f=this.files&&this.files[0],I=document.getElementById('vinfo');VF=null;I.className='muted';if(!f){I.textContent='';return}
+  if(!/^video\//.test(f.type||'video/')){I.textContent='Ce fichier n\'est pas une vidéo.';I.className='err';return}
+  if(f.size>VMAX){I.textContent='Vidéo trop lourde ('+Math.round(f.size/1048576)+' Mo). Maximum 80 Mo : filmez 1 minute au plus.';I.className='err';return}
+  var v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=function(){var d=v.duration;try{window.URL.revokeObjectURL(v.src)}catch(e){}
+    if(d&&isFinite(d)&&d>95){I.textContent='Votre vidéo dure '+Math.round(d)+' secondes. Merci de filmer 1 minute au plus.';I.className='err';return}
+    VF=f;I.textContent='✅ Vidéo prête : '+f.name+' ('+(f.size/1048576).toFixed(1)+' Mo'+(d&&isFinite(d)?', '+Math.round(d)+' s':'')+'). Elle partira avec votre avis.';I.className='ok'};
+  v.onerror=function(){VF=f;I.textContent='✅ Vidéo prête : '+f.name+' ('+(f.size/1048576).toFixed(1)+' Mo). Elle partira avec votre avis.';I.className='ok'};
+  try{v.src=window.URL.createObjectURL(f)}catch(e){v.onerror()}};
+function post(d){return fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+function b64(blob){return new Promise(function(ok,ko){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=ko;r.readAsDataURL(blob)})}
+function prog(k,t){var P=document.getElementById('vp');P.style.display='block';P.firstChild.style.width=Math.round(k*100)+'%';document.getElementById('vpt').textContent=t}
+function sendVideo(base){var f=VF,id='tv'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),n=Math.ceil(f.size/CH),ext=(f.name.split('.').pop()||'mp4').toLowerCase();
+  function one(i,tries){var st=i*CH;prog(i/n,'📤 Envoi de la vidéo… '+Math.round(i/n*100)+' %');
+    return b64(f.slice(st,Math.min(f.size,st+CH))).then(function(data){var d={type:'tvchunk',id:id,i:i,start:st,total:f.size,data:data,mime:f.type||'video/mp4',ext:ext};for(var k in base)d[k]=base[k];return post(d)})
+      .then(function(r){if(!r||!r.ok)throw new Error(r&&r.err||'erreur');if(i+1<n)return one(i+1,0);prog(1,'✅ Vidéo envoyée. Merci !')})
+      .catch(function(e){if(tries<2)return new Promise(function(w){setTimeout(w,1500)}).then(function(){return one(i,tries+1)});throw e})}
+  return one(0,0)}
 document.getElementById('go').onclick=function(){var er=document.getElementById('err');
   if(Object.keys(A).length<QS.length||N===null){er.textContent='Merci de donner une note à chaque question.';return}
+  var lien=document.getElementById('vl').value.trim();
+  if(lien&&!/^https:\/\/([\w-]+\.)*(tiktok\.com|facebook\.com|fb\.watch|youtube\.com|youtu\.be|instagram\.com|drive\.google\.com)\//i.test(lien)){er.textContent='Le lien de la vidéo doit venir de TikTok, Facebook, YouTube, Instagram ou Google Drive (il commence par https://).';return}
   var b=this;b.disabled=true;b.textContent='Envoi…';er.textContent='';
-  var d={type:'satisf',code:CODE,nom:document.getElementById('nom').value.trim(),reco:N,plus:document.getElementById('plus').value.trim(),moins:document.getElementById('moins').value.trim()};for(var k in A)d[k]=A[k];
-  fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(){fini()}).catch(function(){
-    fetch(URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(fini,function(){b.disabled=false;b.textContent='Envoyer mon avis';er.textContent='Envoi impossible. Vérifiez votre connexion et réessayez.'})})};
+  var nom=document.getElementById('nom').value.trim(),base={code:CODE,nom:nom,accord:document.getElementById('vok').checked,mot:document.getElementById('plus').value.trim().slice(0,300)};
+  var d={type:'satisf',code:CODE,nom:nom,reco:N,plus:document.getElementById('plus').value.trim(),moins:document.getElementById('moins').value.trim()};for(var k in A)d[k]=A[k];
+  var vid=Promise.resolve();
+  if(VF)vid=sendVideo(base);else if(lien){var l={type:'tvlien',lien:lien};for(var k2 in base)l[k2]=base[k2];vid=post(l)}
+  vid.then(function(){return post(d).catch(function(){return fetch(URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)})})}).then(function(){fini()}).catch(function(){
+    b.disabled=false;b.textContent='Réessayer l\'envoi';er.textContent=VF?'L\'envoi de la vidéo a échoué. Vérifiez votre connexion (le Wi-Fi est conseillé pour une vidéo) et réessayez.':'Envoi impossible. Vérifiez votre connexion et réessayez.'})};
 function fini(){document.getElementById('M').innerHTML='<div class="card"><h1>Merci beaucoup ! 🙏</h1><p>Votre avis a bien été reçu. Il nous aide à améliorer nos cours.</p>'+(N>=9?'<p>Vous aimez Winners\' ? Vous pouvez aussi <a href="/avis/">laisser un avis public</a>, ou inviter un proche avec votre lien de parrainage dans l\'appli.</p>':'')+'<p><a href="/appli/student/">📚 Retour à mon espace étudiant</a></p></div>'}
 })();
 </script>

@@ -184,6 +184,7 @@ textarea{min-height:96px;resize:vertical}
 .track{display:flex;gap:16px;width:max-content;animation:scroll 40s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
+.tvgrid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 0 14px}.tvcard{flex:0 0 220px;scroll-snap-align:start;padding:12px;display:grid;gap:10px}.tvf{position:relative;padding-top:177%;border-radius:12px;overflow:hidden;background:#000}.tvf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.tvl{display:block;padding:40px 10px;text-align:center;border-radius:12px;background:#2F3480;color:#fff;font-weight:700;text-decoration:none}
 .tcard{width:320px;padding:22px;display:grid;gap:12px}
 .tcard p{font-family:var(--f-display);font-size:1.05rem;font-style:italic}
 .tcard b{font-size:.9rem}.tcard small{color:var(--muted)}
@@ -465,7 +466,7 @@ footer a{color:#fff}
 (function(){
 "use strict";
 var DATA = JSON.parse(document.getElementById('site-data').textContent);
-var AVPUB = [];
+var AVPUB = [], TVPUB = [];
 (function(){var L=window.PROGRAMMES||[],now=new Date(),D0=function(s){return new Date(s+'T00:00:00Z')},D1=function(s){return new Date(s+'T23:59:59Z')};
 var P=L.filter(function(p){return !p.masquer&&D0(p.afficherDes)<=now&&now<=D1(p.inscriptions[1]);})[0]; if(!P) return;
 var f=function(n){return n.toLocaleString('fr-FR').replace(/ | /g,' ')+' F'}, strip=function(h){return String(h).replace(/<[^>]+>/g,'')};
@@ -572,7 +573,7 @@ var SECTIONS = [
  {id:'videos', label:'Vidéos', show:function(){return list('videos').length;}},
  {id:'services', label:'Services', show:function(){return list('services').length;}},
  {id:'fondateur', label:'Le fondateur', show:function(){return !!DATA.founder;}},
- {id:'temoignages', label:'Témoignages', show:function(){return list('testimonials').length||AVPUB.length;}},
+ {id:'temoignages', label:'Témoignages', show:function(){return list('testimonials').length||AVPUB.length||TVPUB.length;}},
  {id:'formations', label:'Nos formations', show:function(){return true;}},
  {id:'publications', label:'Publications', show:function(){return true;}},
  {id:'cours', label:'Cours en ligne', show:function(){return list('courses').length;}},
@@ -670,9 +671,11 @@ function secFounder(){
 function secTestimonials(){
   var items=list('testimonials').filter(function(t){return t.text;}).concat(AVPUB.map(function(a){return {text:a.texte,name:a.nom,role:'★'.repeat(a.note)+(a.prog?' · '+a.prog:'')};}));
   var btn='<div class="wrap" style="text-align:center;margin-top:14px"><a href="/avis/" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#D4AF37;color:#1d1d2b;font-weight:700;text-decoration:none">⭐ Voir tous les avis et donner le vôtre</a></div>';
-  if(!items.length) return '<section class="sec" id="temoignages"><div class="wrap">'+head('Ils témoignent','Ce que disent nos apprenants')+'</div>'+btn+'</section>';
+  if(!items.length&&!TVPUB.length) return '<section class="sec" id="temoignages"><div class="wrap">'+head('Ils témoignent','Ce que disent nos apprenants')+'</div>'+btn+'</section>';
   var cards=items.map(function(t){return '<div class="card tcard"><p>« '+esc(t.text)+' »</p><div><b>'+esc(t.name)+'</b><br><small>'+esc(t.role)+'</small></div></div>';}).join('');
-  return '<section class="sec" id="temoignages"><div class="wrap">'+head('Ils témoignent','Ce que disent nos apprenants')+'</div><div class="marquee"><div class="track">'+cards+cards+'</div></div>'+btn+'</section>';
+  var vids=TVPUB.length?'<div class="wrap"><div class="tvgrid">'+TVPUB.slice(0,6).map(function(v){var u=v.fid?'https://drive.google.com/file/d/'+encodeURIComponent(v.fid)+'/preview':'';
+    return '<div class="card tvcard">'+(u?'<div class="tvf"><iframe loading="lazy" src="'+u+'" allow="autoplay; fullscreen" allowfullscreen title="Témoignage de '+esc(v.nom)+'"></iframe></div>':'<a class="tvl" target="_blank" rel="noopener" href="'+safeUrl(v.lien)+'">▶️ Voir la vidéo</a>')+'<div><b>'+esc(v.nom)+'</b>'+(v.prog?'<br><small>'+esc(v.prog)+'</small>':'')+'</div></div>';}).join('')+'</div></div>':'';
+  return '<section class="sec" id="temoignages"><div class="wrap">'+head('Ils témoignent','Ce que disent nos apprenants')+'</div>'+vids+(items.length?'<div class="marquee"><div class="track">'+cards+cards+'</div></div>':'')+btn+'</section>';
 }
 function secSpecials(){
   var F=DATA.specialFeatured||{}, items=list('specials').filter(function(s){return !s.hideInGrid;}).sort(function(a,b){return String(b.date||'').localeCompare(String(a.date||''));});
@@ -1101,6 +1104,7 @@ window.addEventListener('beforeunload',function(e){ if(dirty){ e.preventDefault(
 window.addEventListener('hashchange',function(){ if(currentProg()){ render(); window.scrollTo(0,0); } });
 render();
 (function(){try{var C=window.CENTRE||{};if(!C.suiviURL)return;var n='avp'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(d&&d.avis&&d.avis.length){AVPUB=d.avis.slice(0,20);var y=window.scrollY;render();window.scrollTo(0,y);}};sc.src=C.suiviURL+'?action=avispublics&callback='+n;document.body.appendChild(sc);}catch(e){}})();
+(function(){try{var C=window.CENTRE||{};if(!C.suiviURL)return;var n='tvp'+Date.now(),sc=document.createElement('script');window[n]=function(d){delete window[n];sc.remove();if(d&&d.tv&&d.tv.length){TVPUB=d.tv;var y=window.scrollY;render();window.scrollTo(0,y);}};sc.src=C.suiviURL+'?action=tvpublics&callback='+n;document.body.appendChild(sc);}catch(e){}})();
 if(currentProg()) window.scrollTo(0,0);
 })();
 </script>
