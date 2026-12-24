@@ -106,17 +106,22 @@ function home(g){
 function cy0(){return true}
 
 /* ---------- Une classe : unités et leçons ---------- */
+var VIDC={cp1:1,cp2:1,ce1:1,ce2:1,cm1:1,cm2:1},VIDB='https://cdn.jsdelivr.net/gh/guyborisdouka1-jpg/wec-videos@main/ecole/';
+var VIDALL=false;/* true quand les 48 vidéos seront sur wec-videos */
+function uvid(cid,i){return i===0?'/pub/ecole/'+cid+'_u1.mp4?v=1':VIDB+cid+'_u'+(i+1)+'.mp4?v=1'}
 function classe(id){var c=cls(id),U=E.units[id]||[];
   var A=acces(),h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p><a class="btn b-d"'+' href="/cours/ecole/livre-'+id+'.pdf"'+'>📕 Le livre de cours (PDF à lire ou imprimer)'+(A?'':' 🔒')+'</a></div>'+decouverte();
   U.forEach(function(u,i){h+='<div class="card"><h2>'+u.e+' Unit '+(i+1)+' : '+esc(u.t)+' <span class="muted">('+esc(u.fr)+')</span></h2>';
+    if(VIDC[id]&&(i===0||VIDALL)){var vk=!A&&i>0;h+='<div class="it'+(vk?' lk':'')+'" data-v="'+i+'"'+(vk?' style="opacity:.6"':'')+'><span class="num">'+(vk?'🔒':'🎬')+'</span><span style="flex:1"><b>La vidéo de l\'unité</b><br><span class="muted">Tom, Lily et Pip : les mots, une histoire, un quiz et une chanson</span></span><span>▶</span></div><div id="vb'+i+'"></div>'}
     u.lessons.forEach(function(lid,j){var L=E.lessons[lid];var lk=!A&&i>0;h+='<div class="it'+(lk?' lk':'')+'" data-l="'+lid+'"'+(lk?' style="opacity:.6"':'')+'><span class="num">'+(lk?'🔒':PR[lid]?'✅':j+1)+'</span><span style="flex:1"><b>Lesson '+(j+1)+' : '+esc(L.titre)+'</b><br><span class="muted">'+esc(L.fr)+'</span></span>'+(PR['q_'+lid]!=null?'<span class="stars">'+(PR['q_'+lid]>=4?starsOf(PR['q_'+lid]):'🔁 À revoir')+'</span>':'')+'<span>›</span></div>'});
-    h+='<p class="muted" style="margin:10px 0 0">⏳ Les unités suivantes arrivent bientôt.</p></div>'});
+    h+='</div>'});
   var XS=Object.keys(window.ECOLE_EXAMS||{}).map(function(k){return ECOLE_EXAMS[k]}).filter(function(x){return x.cls===id});
   if(XS.length){h+='<div class="card"><h2>📝 Examens</h2><p class="muted" style="margin-top:0">3 examens dans l\'année. Le code d\'accès est donné par l’équipe Winners’. Avec 10/20 ou plus à l\'examen final : attestation de fin d\'année.</p>'+
     XS.map(function(x){var r=PR['x_'+x.id];return '<div class="it" data-x="'+x.pid+'"><span class="num">'+(r?(r.n>=10?'✅':'📝'):'📝')+'</span><span style="flex:1"><b>'+esc(x.titre)+'</b><br><span class="muted">'+esc(x.unites)+' · en '+esc(x.mois)+(r?' · Note : <b>'+r.n+'/20</b>':'')+'</span></span><span>›</span></div>'}).join('')+(XS.some(function(x){return PR['x_'+x.id]})?'<button class="btn b-d" id="relc">📄 Relevé de notes de l\'année</button>':'')+'</div>'}
   h+='<button class="btn bk2" id="bk">← Retour aux classes</button>';
   app.innerHTML=h;scrollTo(0,0);document.getElementById('bk').onclick=function(){window.wecBack()};var rc=document.getElementById('relc');if(rc)rc.onclick=function(){releveE(c)};
   app.querySelectorAll('[data-l]').forEach(function(x){x.onclick=function(){if(x.classList.contains('lk'))verrou();else go('l/'+id+'/'+x.dataset.l)}});
+  app.querySelectorAll('[data-v]').forEach(function(x){x.onclick=function(){if(x.classList.contains('lk')){verrou();return}var b=document.getElementById('vb'+x.dataset.v);if(b.innerHTML){b.innerHTML='';return}b.innerHTML='<video src="'+uvid(id,+x.dataset.v)+'" controls playsinline autoplay preload="metadata" style="width:100%;border-radius:14px;margin:6px 0 10px;background:#000"></video>'}});
   var lvk=document.getElementById('lvk');if(lvk)lvk.onclick=function(e){e.preventDefault();verrou()};
   app.querySelectorAll('[data-x]').forEach(function(x){x.onclick=function(){go('x/'+id+'/'+x.dataset.x)}})}
 
