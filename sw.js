@@ -1,7 +1,7 @@
 /* Winners' English Center — fonctionnement hors ligne.
    - Pages et données : réseau d'abord (toujours à jour), copie gardée pour le hors-ligne.
    - Audios, vidéos, PDF, images : gardés une fois téléchargés (cache « wec-media », jamais vidé aux mises à jour). */
-const CACHE='wec-app-v23', MEDIA='wec-media';
+const CACHE='wec-app-v24', MEDIA='wec-media';
 const BASE=['/','/index.html','/appli/','/appli/index.html','/appli/student/','/appli/kids/','/appli/noel/','/appli/challenge/','/appli/coach/','/appli/acces/','/parents/',
   '/appli/back.js','/appli/offline.js','/pdfdl.js','/programmes.js','/eleves.js','/wec.js','/test.js','/lecons.js','/actu.js','/certificats.js','/avis.js',
   '/logo.png','/manifest.json','/img/icon-192.png','/cours/kids/data.json','/cours/kids/persos.jpg','/cours/challenge/days.js','/cours/noel/data.js'];
