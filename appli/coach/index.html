@@ -629,8 +629,17 @@ function paneCodes(P){
     h+='<div class="card"><h3>📕 Codes des documents PDF (livres de cours)</h3><p class="muted">Vos étudiants inscrits ouvrent le livre de leur programme <b>sans code</b>. Ce code sert seulement si vous voulez donner le livre à quelqu\'un qui n\'est pas inscrit (ex. quelqu\'un qui achète le document). Les fiches de grammaire s\'ouvrent avec le code d\'un programme du même niveau. Les corrigés d\'examen restent réservés au Mode Coach.</p><table style="width:100%;border-collapse:collapse;font-size:14px">'+
       Object.keys(PN).filter(function(k){return CODES.pdf[k]}).map(function(k){return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 2px"><b>'+PN[k]+'</b></td><td>'+cell(CODES.pdf[k])+'</td></tr>'}).join('')+'</table></div>'}
   else if(ROLE!=='adjoint')h+='<div class="card"><p class="muted">📕 Les codes des PDF apparaîtront ici dès la mise à jour du serveur.</p></div>';
+  if(REAL==='owner'&&ROLE!=='adjoint'&&DATA&&DATA.etudiants){
+    if(!window._excL){window._excL=1;api('action=excodes',function(c){if(c&&c.ok){EXC=c.codes;render()}})}
+    var L=DATA.etudiants.filter(function(x){return x.code&&!isTest(x)}).slice().sort(function(a,b){return String(a.nom).localeCompare(String(b.nom))});
+    h+='<div class="card"><h3>👤 Codes d\'accès de mes apprenants ('+L.length+')</h3><p class="muted">Le code personnel de chaque apprenant pour entrer dans son espace étudiant (winnersenglishcenter.com/appli/student/), avec ses codes d\'examen personnels. Touchez 💬 pour lui renvoyer son code d\'accès sur WhatsApp.</p><input id="cdf" placeholder="🔎 Chercher un apprenant" style="width:100%;margin:6px 0 10px;padding:10px;border-radius:10px;border:1px solid var(--line)"><div id="cdl">'+
+      (L.length?L.map(function(x){var e=EXC[String(x.code).toUpperCase()]||{},ex=['m1','m2','final'].filter(function(k){return e[k]}).map(function(k){return '<span class="muted" style="font-size:12px">'+(k==='final'?'final':'mois '+k.slice(1))+' :</span> '+cell(e[k])}).join(' ');
+        var msg='Hello '+pren(x.nom)+' 👋\nVoici votre code d\'accès à votre espace étudiant Winners\' English Center : '+x.code+' 🔑\nOuvrez : https://winnersenglishcenter.com/appli/student/ puis tapez ce code.\nL\'équipe Winners\' English Center';
+        return '<div class="cdr" style="border-top:1px solid var(--line);padding:8px 0"><b>'+esc(x.nom||'—')+'</b> <span class="muted" style="font-size:13px">'+esc(x.cours||x.prog||'')+(retire(x)?' · retiré':'')+'</span><br>🔑 '+cell(x.code)+(x.tel?' <a class="mini" target="_blank" rel="noopener" href="'+waLink(x.tel,msg)+'">💬</a>':'')+(ex?'<br>📝 '+ex:'')+'</div>'}).join(''):'<p class="muted">Aucun apprenant pour le moment.</p>')+'</div></div>';
+  }
   P.innerHTML=h;
   P.querySelectorAll('.cpy').forEach(function(b){b.onclick=function(){try{navigator.clipboard.writeText(b.dataset.c);b.textContent='✅'}catch(e){}}});
+  var cf=document.getElementById('cdf');if(cf)cf.oninput=function(){var q=this.value.toLowerCase();document.querySelectorAll('.cdr').forEach(function(r){r.style.display=!q||r.textContent.toLowerCase().indexOf(q)>=0?'':'none'})};
 }
 /* ---------- 🎒 Examens de l'anglais de l'école (CP1 à 6e) ---------- */
 var ECO=null,EF={cl:'',ex:'',st:'',q:''};
