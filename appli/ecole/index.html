@@ -107,8 +107,8 @@ function cy0(){return true}
 
 /* ---------- Une classe : unités et leçons ---------- */
 var VIDC={cp1:1,cp2:1,ce1:1,ce2:1,cm1:1,cm2:1},VIDB='https://cdn.jsdelivr.net/gh/guyborisdouka1-jpg/wec-videos@main/ecole/';
-var VIDALL=false;/* true quand les 48 vidéos seront sur wec-videos */
-function uvid(cid,i){return i===0?'/pub/ecole/'+cid+'_u1.mp4?v=1':VIDB+cid+'_u'+(i+1)+'.mp4?v=1'}
+var VIDALL=true;
+function uvid(cid,i){return '/pub/ecole/'+cid+'_u'+(i+1)+'.mp4?v=2'}
 function classe(id){var c=cls(id),U=E.units[id]||[];
   var A=acces(),h='<div class="card"><h1>'+esc(c.nom)+' · '+esc(c.titre)+'</h1><p class="muted" style="margin:0">'+esc(c.desc)+'</p><a class="btn b-d"'+' href="/cours/ecole/livre-'+id+'.pdf"'+'>📕 Le livre de cours (PDF à lire ou imprimer)'+(A?'':' 🔒')+'</a></div>'+decouverte();
   U.forEach(function(u,i){h+='<div class="card"><h2>'+u.e+' Unit '+(i+1)+' : '+esc(u.t)+' <span class="muted">('+esc(u.fr)+')</span></h2>';
