@@ -15,7 +15,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px
 </style></head><body>
 <header><h1>🗂️ Espace Secrétaire</h1><p>Winners' English Center · Cocody Riviera Palmeraie</p></header>
 <div class="wrap"><a class="btn d" style="display:block;text-align:center;text-decoration:none;margin:6px 0 10px" href="/appli/coach/plus/">📑 Contrats · 📅 Présences · 👋 Visiteurs → ouvrir Coach +</a><div class="tabs" id="tabs"></div><div id="v"></div></div>
-<script>function ciTel(t){t=String(t||'').replace(/\D/g,'');if(t.indexOf('00')===0)t=t.slice(2);if(t.length===11&&t.indexOf('225')===0)t=t.slice(3);if(t.length===8){var d=+t.charAt(1);t=(/[23]/.test(t.charAt(0))?'27':(d<=3?'01':(d<=6?'05':'07')))+t}if(t.length===10)t='225'+t;return t}
+<script>function ciTel(t){t=String(t||'').replace(/\D/g,'');if(t.indexOf('00')===0)t=t.slice(2);if(t.length===11&&t.indexOf('225')===0)t=t.slice(3);if(t.length===12&&t.indexOf('225')===0)t=t.slice(3);if(t.length===9&&/^[157]/.test(t))t='0'+t;if(t.length===8){var d=+t.charAt(1);t=(/[23]/.test(t.charAt(0))?'27':(d<=3?'01':(d<=6?'05':'07')))+t}if(t.length===10)t='225'+t;return t}
 
 (function(){
 var URL='https://script.google.com/macros/s/AKfycbzCzJuEgyc7I7jEbSdJsiQCy6O0AMxb7Epmcy6t1qkyn4PF0OpxA3D39HUsuDRMYmP9/exec';
