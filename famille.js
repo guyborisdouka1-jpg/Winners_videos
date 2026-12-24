@@ -32,12 +32,13 @@
     var pc=wecPromo();
     el.innerHTML='<h2 id="inscription">🎓 Inscrire mon enfant</h2>'+
       '<p class="muted" style="margin-top:0">Ajoutez chaque enfant avec sa classe : le prix se calcule tout seul. L’équipe Winners’ vous envoie ensuite le code d\'accès.</p>'+
-      '<label>Votre nom (parent)</label><input id="fp" autocomplete="name">'+
+      '<div style="display:flex;gap:8px"><div style="flex:1"><label>Votre prénom</label><input id="fpp" autocomplete="given-name"></div><div style="flex:1"><label>Votre nom</label><input id="fp" autocomplete="family-name"></div></div>'+
       '<label>Votre numéro WhatsApp</label><input id="ft" type="tel" autocomplete="tel" placeholder="07 00 00 00 00">'+
       '<label>Votre email <span class="muted">(facultatif)</span></label><input id="fm" type="email" autocomplete="email" placeholder="nom@exemple.com">'+
       '<label>Votre commune</label><input id="fc" placeholder="Cocody, Riviera…">'+
       '<div id="kids">'+row(0)+'</div><button type="button" class="btn b-g" id="kadd" style="margin-top:4px">➕ Ajouter un autre enfant</button>'+
-      '<label>Code partenaire <span class="muted">(donné par le professeur, facultatif)</span></label><input id="fx" value="'+esc(pc)+'" placeholder="WIN-000" style="text-transform:uppercase">'+
+      '<label>Comment avez-vous connu Winners\' ? <span class="muted">(facultatif)</span></label><select id="fsrc"><option value="">Choisir…</option><option>Flyer du professeur</option><option>Flyer trouvé</option><option>Facebook</option><option>TikTok</option><option>Un ami / la famille</option><option>Autre</option></select>'+
+      '<label>🎟️ Code promo <span class="muted">(écrit sur votre flyer, facultatif)</span></label><input id="fx" value="'+esc(pc)+'" placeholder="Ex. WIN-007" style="text-transform:uppercase;border:2px solid #F2B33D">'+
       '<div id="fsum" style="background:#F4F5FF;border-radius:12px;padding:10px 12px;margin:12px 0"></div>'+
       '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" id="fok" style="width:auto;margin-top:4px"><span>J\'ai compris que l\'accès est réservé aux enfants déclarés de mon foyer. En cas de partage du code avec une autre famille, le code est suspendu sans remboursement.</span></label>'+
       '<p class="err" id="fe" style="color:#B83A35"></p><button type="button" class="btn b-d" id="fgo">Inscrire mon enfant</button>';
@@ -52,18 +53,18 @@
     if(opt.classe){var s0=K.querySelector('.kc');s0.value=opt.classe}
     sum();
     el.querySelector('#fgo').onclick=function(){var e=el.querySelector('#fe'),b=this;e.textContent='';
-      var p=el.querySelector('#fp').value.trim(),t=el.querySelector('#ft').value.trim(),m=el.querySelector('#fm').value.trim(),cm=el.querySelector('#fc').value.trim(),x=norm(el.querySelector('#fx').value),r=calc();
-      if(!p||t.replace(/\D/g,'').length<8){e.textContent='Écrivez votre nom et votre numéro WhatsApp.';return}
+      var pp=el.querySelector('#fpp').value.trim(),pn=el.querySelector('#fp').value.trim(),p=(pp+' '+pn).trim(),hs=el.querySelector('#fsrc').value,t=el.querySelector('#ft').value.trim(),m=el.querySelector('#fm').value.trim(),cm=el.querySelector('#fc').value.trim(),x=norm(el.querySelector('#fx').value),r=calc();
+      if(!pp||!pn||t.replace(/\D/g,'').length<8){e.textContent='Écrivez votre prénom, votre nom et votre numéro WhatsApp.';return}
       if(m&&!/^\S+@\S+\.\S+$/.test(m)){e.textContent='L\'email ne semble pas correct.';return}
       if(!r.ks.length||r.ks.some(function(k){return !k.prenom||!k.classe})){e.textContent='Pour chaque enfant, écrivez son prénom et choisissez sa classe.';return}
-      if(el.querySelector('#fx').value.trim()&&!x){e.textContent='Le code partenaire doit ressembler à WIN-012. Laissez vide si vous n\'en avez pas.';return}
+      if(el.querySelector('#fx').value.trim()&&!x){e.textContent='Le code promo doit ressembler à WIN-012. Laissez vide si vous n\'en avez pas.';return}
       if(!el.querySelector('#fok').checked){e.textContent='Cochez la case pour accepter la règle d\'accès.';return}
       b.disabled=true;b.textContent='⏳ Envoi…';
       var formule=r.cy.map(function(c){return CYC[c].n.replace(/^\S+ /,'')}).join(' + ');
-      var d={type:'parent',parent:p,tel:t,email:m,commune:cm,
+      var d={type:'parent',parent:p,prenom:pp,nom:pn,connu:hs,tel:t,email:m,commune:cm,
         enfant:r.ks.map(function(k){return k.prenom+' ('+k.classe+(k.ecole?' · '+k.ecole:'')+')'}).join(', '),
         age:r.ks.map(function(k){return k.classe}).join(', '),
-        source:(opt.src||'famille')+(x?' | code:'+x:'')+' | '+formule+' | '+r.m+' F/mois',
+        source:(opt.src||'famille')+(x?' | code:'+x:'')+(hs?' | connu: '+hs:'')+' | '+formule+' | '+r.m+' F/mois',
         code_partenaire:x,cycles:r.cy,enfants:r.ks,formule:formule,mensualite:r.m,inscription:INSCR,appareils:wecAppareils(r.cy.length)};
       var fini=false;function done(){if(fini)return;fini=true;
         try{window.fbq&&fbq('track','Lead',{content_name:opt.src||'famille'})}catch(z){}
