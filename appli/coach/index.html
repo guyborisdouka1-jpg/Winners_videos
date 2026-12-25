@@ -468,6 +468,8 @@ function noelPeople(){var P=[],byT={},byE={};
   actifs().forEach(function(s){add(s.nom,s.tel,s.email,'etu')});anciens().forEach(function(s){add(s.nom,s.tel,s.email,'ancien')});
   if(CLUB)CLUB.club.forEach(function(x){if(x.statut!=='désinscrit')add(x.nom,x.tel,x.email,'club',x.r)});
   return P}
+function noelMailto(g){var txt=NOEL_WA.replace(/\*/g,'').replace('https://winnersenglishcenter.com/joyeux-noel/','https://winnersenglishcenter.com/appli/');
+  return 'mailto:winnersenglish04@gmail.com?bcc='+g.map(function(x){return encodeURIComponent(x.e)}).join(',')+'&subject='+encodeURIComponent(NOEL_SUJET)+'&body='+encodeURIComponent(txt)}
 function waBold(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 function paneNoel(P){
   if(!CLUB){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement de vos contacts (étudiants et club)…</p></div>';api('action=clubliste',function(d){if(d&&d.ok){CLUB=d;render()}else P.innerHTML='<div class="card">Impossible de charger le club. Touchez « Actualiser ».</div>'});return}
@@ -478,7 +480,11 @@ function paneNoel(P){
   h+='<div class="card"><h2>📧 Par email ('+M.length+' personnes)</h2><p class="muted" style="margin-top:0">'+cnt(M,'etu')+' étudiants actuels · '+cnt(M,'ancien')+' anciens · '+cnt(M,'club')+' membres du club. Objet : <b>'+esc(NOEL_SUJET)+'</b></p>'+
     '<button class="btn b-g" id="nprev">👁️ Voir l\'email tel qu\'il sera reçu</button>';
   if(NOEL_STAT==='…')h+='<p class="muted">⏳ Vérification…</p>';
-  else if(NOEL_STAT==='off')h+='<p style="background:#FFF6E0;padding:10px;border-radius:10px;margin:8px 0">🔧 Le bouton d\'envoi par email s\'active dès la petite mise à jour de votre serveur (à faire avec votre PC allumé). Le WhatsApp, lui, est prêt ci-dessous.</p>';
+  else if(NOEL_STAT==='off'){var GR=[];for(var gi=0;gi<M.length;gi+=80)GR.push(M.slice(gi,gi+80));
+    h+='<p style="background:#E8F7EE;padding:10px;border-radius:10px;margin:8px 0"><b>Envoi depuis votre Gmail, tout de suite :</b><br>1️⃣ Touchez « ⬇️ Enregistrer l\'affiche » (elle va dans votre galerie).<br>2️⃣ Touchez « 📧 Groupe 1 » : Gmail s\'ouvre avec l\'objet, le texte et les adresses déjà remplis (en copie cachée : personne ne voit les adresses des autres).<br>3️⃣ Vérifiez que l\'expéditeur est <b>winnersenglish04@gmail.com</b>, touchez 📎 pour joindre l\'affiche, puis Envoyer.<br>4️⃣ Revenez ici pour le groupe suivant.</p>'+
+      '<a class="btn b-g" id="nimg" href="/img/noel2026.jpg" download="joyeux-noel-winners.jpg">⬇️ Enregistrer l\'affiche</a>'+
+      GR.map(function(g,i){return '<a class="btn b-d nmt" data-g="'+i+'" href="'+noelMailto(g)+'">📧 Groupe '+(i+1)+' ('+g.length+' personnes)</a>'}).join('')+
+      '<p class="muted">Dans Gmail, le gras ne passe pas par ce bouton : le texte arrive sans gras. L\'envoi automatique (affiche dans l\'email, gras) s\'activera après la mise à jour du serveur avec votre PC.</p>'}
   else h+=(NOEL_STAT.envoyes?'<p class="muted">Déjà envoyé à <b>'+NOEL_STAT.envoyes+'</b> personne(s)'+(NOEL_STAT.attente?' · <b>'+NOEL_STAT.attente+'</b> en attente (partent automatiquement les jours suivants)':'')+'.</p>':'')+'<button class="btn b-d" id="nsend">📧 Envoyer l\'email à '+M.length+' personnes</button><div id="nres"></div>';
   h+='</div>';
   h+='<div class="card"><h2>💬 Par WhatsApp ('+W.length+' personnes)</h2><p class="muted" style="margin-top:0">'+done+' déjà envoyés. Touchez un nom : WhatsApp s\'ouvre avec le message déjà écrit, appuyez sur Envoyer, puis revenez ici pour le suivant. L\'affiche apparaît toute seule sous le message, grâce au lien.</p>'+
@@ -497,6 +503,7 @@ function paneNoel(P){
     fetch('/img/noel2026.jpg').then(function(r){return r.blob()}).then(function(bl){var f=new File([bl],'joyeux-noel-winners.jpg',{type:'image/jpeg'});
       if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:txt});
       if(navigator.share)return navigator.share({text:txt});throw 0}).catch(function(e){if(e&&e.name==='AbortError')return;try{navigator.clipboard.writeText(txt);b.textContent='📋 Texte copié (le partage n\'est pas possible sur cet appareil)'}catch(_){}})};
+  P.querySelectorAll('.nmt').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){a.style.opacity='.55';if(a.textContent.indexOf('✅')<0)a.textContent='✅ '+a.textContent},300)})});
   var ns=document.getElementById('nsend');if(ns)ns.onclick=function(){if(!confirm('Envoyer l\'email « '+NOEL_SUJET+' » à '+M.length+' personnes ?\n(Ceux qui l\'ont déjà reçu ne le reçoivent pas deux fois.)'))return;var b=this;b.disabled=true;b.textContent='⏳ Envoi…';
     fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'noelmail',key:KEY,sujet:NOEL_SUJET,html:NOEL_HTML,liste:M.map(function(x){return {e:x.e,n:x.nom,k:x.k,r:x.r}})})}).then(function(r){return r.json()}).then(function(d){
       b.disabled=false;b.textContent='📧 Envoyer l\'email à '+M.length+' personnes';document.getElementById('nres').innerHTML=d&&d.ok?'<p style="color:var(--ok);font-weight:700">✅ '+d.envoyes+' email(s) envoyé(s)'+(d.deja?' · '+d.deja+' l\'avaient déjà reçu':'')+(d.attente?' · '+d.attente+' en attente : ils partent automatiquement les jours suivants (limite d\'envoi quotidienne).':'.')+'</p>':'<p style="color:#c00">Échec de l\'envoi. Réessayez.</p>';NOEL_STAT=null}).catch(function(){b.disabled=false;b.textContent='📧 Envoyer l\'email à '+M.length+' personnes';document.getElementById('nres').innerHTML='<p style="color:#c00">Échec de l\'envoi. Réessayez.</p>'})};
