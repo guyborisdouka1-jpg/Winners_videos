@@ -458,6 +458,9 @@ var NOEL_SUJET='Merry Christmas from Winners\' English Center 🎄',NOEL_LOADING
 var NOEL_WA='Hello, *Merry Christmas* 🎄\n\nToute l\'équipe de Winners\' English Center vous souhaite de belles fêtes, en paix et en famille.\n\nEn 2027, on parle anglais ? Une nouvelle cohorte démarre le *11 janvier* : anglais général et professionnel, en présentiel ou en ligne.\n\n👉 *Test de niveau gratuit* : https://winnersenglishcenter.com/joyeux-noel/\n\nSee you in 2027,\nL\'équipe Winners\' English Center';
 /* Email : « Bonjour + prénom » et la signature sont ajoutés par le serveur */
 var NOEL_MAIL='Merry Christmas 🎄\n\nToute l\'équipe de Winners\' English Center vous souhaite de belles fêtes, en paix et en famille.\n\nEn 2027, on parle anglais ? Une nouvelle cohorte démarre le 11 janvier : anglais général et professionnel, en présentiel ou en ligne.\n\n👉 Test de niveau gratuit : https://winnersenglishcenter.com/appli/\n\nSee you in 2027 !';
+var NOEL_WA_ETU='Hello, *Merry Christmas* 🎄\n\nToute l\'équipe de Winners\' English Center vous souhaite de belles fêtes, en paix et en famille.\n\nMerci pour votre confiance et pour tous vos efforts cette année. Pendant les fêtes, gardez le rythme : quelques minutes par jour dans votre espace étudiant suffisent 👉 https://winnersenglishcenter.com/joyeux-noel/?etudiant\n\nOn se retrouve en 2027 pour aller encore plus loin !\n\nSee you in 2027,\nL\'équipe Winners\' English Center';
+var NOEL_MAIL_ETU='Merry Christmas 🎄\n\nToute l\'équipe de Winners\' English Center vous souhaite de belles fêtes, en paix et en famille.\n\nMerci pour votre confiance et pour tous vos efforts cette année. Pendant les fêtes, gardez le rythme : quelques minutes par jour dans votre espace étudiant suffisent 👉 https://winnersenglishcenter.com/appli/student/\n\nOn se retrouve en 2027 pour aller encore plus loin !\n\nSee you in 2027 !';
+function noelWa(x){return x.k==='etu'?NOEL_WA_ETU:NOEL_WA}
 function noelLS(k,v){try{var o=JSON.parse(localStorage.getItem(k)||'{}');if(v===undefined)return o;o[v[0]]=v[1];localStorage.setItem(k,JSON.stringify(o));return o}catch(e){return {}}}
 function noelSent(){return noelLS('wec_noel26')}
 function noelMark(t){noelLS('wec_noel26',[t,Date.now()])}
@@ -471,12 +474,13 @@ function noelPeople(){var P=[],byT={},byE={};
   var R=repLoad();((R&&R.list)||[]).forEach(function(x){add(x.n,x.t,x.e,'contact')});
   return P}
 /* Les envois email : élèves (emailtous), club (clubannonce), parents (clubparannonce) ; sans doublon d'adresse */
-function noelMailPlan(){var seen={},etu=[],club=[],par=[],cont=[];
-  all().forEach(function(s){var e=noelEm(s.email);if(e&&!seen[e]){seen[e]=1;etu.push(e)}});
+function noelMailPlan(){var seen={},etu=[],anc=[],club=[],par=[],cont=[];
+  actifs().forEach(function(s){var e=noelEm(s.email);if(e&&!seen[e]){seen[e]=1;etu.push(e)}});
+  anciens().forEach(function(s){var e=noelEm(s.email);if(e&&!seen[e]){seen[e]=1;anc.push(e)}});
   (CLUB&&CLUB.club||[]).forEach(function(x){var e=noelEm(x.email);if(x.statut!=='désinscrit'&&e&&!seen[e]){seen[e]=1;club.push(x.r)}});
   (PARS&&PARS.parents||[]).forEach(function(x){var e=noelEm(x.email);if(x.statut!=='désinscrit'&&e&&!seen[e]){seen[e]=1;par.push(x.r)}});
   var R=repLoad();((R&&R.list)||[]).forEach(function(x){var e=noelEm(x.e);if(e&&!seen[e]){seen[e]=1;cont.push(e)}});
-  return {etu:etu,club:club,par:par,cont:cont}}
+  return {etu:etu,anc:anc,club:club,par:par,cont:cont}}
 function waBold(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 function paneNoel(P){
   if(!CLUB||!PARS){if(!NOEL_LOADING){NOEL_LOADING=1;P.innerHTML='<div class="card"><p class="muted">⏳ Chargement de tous vos contacts (étudiants, club, parents)…</p></div>';
@@ -484,12 +488,13 @@ function paneNoel(P){
     if(!CLUB)api('action=clubliste',function(d){if(d&&d.ok)CLUB=d;else CLUB={club:[]};fin()});else fin();
     if(!PARS)api('action=clubparents',function(d){if(d&&d.ok)PARS=d;else PARS={parents:[]};fin()});else fin()}return}
   var L=noelPeople(),W=L.filter(function(x){return x.t}),S=noelSent(),done=W.filter(function(x){return S[x.t]}).length,M=noelMailPlan(),MD=noelLS('wec_noel26_mail');
-  var nM=M.etu.length+M.club.length+M.par.length+M.cont.length;
+  var nM=M.etu.length+M.anc.length+M.club.length+M.par.length+M.cont.length;
   var KL={etu:'étudiant',ancien:'ancien étudiant',club:'club',parent:'parent',contact:'contact'};
   var h='<div class="card"><h2>🎄 Envoi « Joyeux Noël » à tout le monde</h2><p class="muted" style="margin-top:0">Étudiants actuels, anciens étudiants, membres du Club, parents et vos contacts (« Mes contacts »). Une personne qui est dans plusieurs listes ne reçoit le message qu\'une fois.</p><img src="/img/noel2026.jpg" alt="Affiche de Noël" style="width:100%;border-radius:14px;display:block"></div>';
   h+='<div class="card"><h2>📧 Par email ('+nM+' adresses)</h2><p class="muted" style="margin-top:0">Objet : <b>'+esc(NOEL_SUJET)+'</b>. Sans l\'affiche. L\'email commence tout seul par « Bonjour + prénom » et finit par votre signature.</p>'+
-    '<div style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;margin:8px 0">Bonjour Prénom,<br><br>'+waBold(NOEL_MAIL)+'<br><br><i class="muted">— votre signature</i></div>';
-  var parts=[['etu','👥 Étudiants (actuels et anciens)',M.etu.length],['club','🎁 Membres du Club',M.club.length],['par','👨‍👩‍👧 Parents',M.par.length]];
+    '<p style="margin:10px 0 4px"><b>👥 Pour vos étudiants actuels :</b></p><div style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;margin:4px 0 8px">Bonjour Prénom,<br><br>'+waBold(NOEL_MAIL_ETU)+'<br><br><i class="muted">— votre signature</i></div>'+
+    '<p style="margin:10px 0 4px"><b>🌍 Pour les anciens étudiants, le Club et les parents :</b></p><div style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;margin:4px 0 8px">Bonjour Prénom,<br><br>'+waBold(NOEL_MAIL)+'<br><br><i class="muted">— votre signature</i></div>';
+  var parts=[['etu','👥 Étudiants actuels (message remerciement)',M.etu.length],['anc','🌙 Anciens étudiants',M.anc.length],['club','🎁 Membres du Club',M.club.length],['par','👨‍👩‍👧 Parents',M.par.length]];
   h+=parts.map(function(x){return '<p style="margin:6px 0">'+(MD[x[0]]?'✅ ':'⬜ ')+x[1]+' : <b>'+x[2]+'</b>'+(MD[x[0]]?' <span class="muted">(déjà envoyé)</span>':'')+'</p>'}).join('');
   var rest=parts.filter(function(x){return !MD[x[0]]&&x[2]}).reduce(function(a,x){return a+x[2]},0);
   h+=rest?'<button class="btn b-d" id="nsend">📧 Envoyer l\'email à '+rest+' personne'+(rest>1?'s':'')+'</button>':'<p style="color:var(--ok);font-weight:700">✅ Emails envoyés.</p>';
@@ -497,13 +502,14 @@ function paneNoel(P){
   if(M.cont.length)h+='<p class="muted" style="margin-top:10px">📒 '+M.cont.length+' de vos contacts téléphone ont un email : touchez le bouton, Gmail s\'ouvre avec tout déjà rempli (copie cachée), vous appuyez sur Envoyer.</p><a class="btn b-g" href="mailto:winnersenglish04@gmail.com?bcc='+M.cont.map(encodeURIComponent).join(',')+'&subject='+encodeURIComponent(NOEL_SUJET)+'&body='+encodeURIComponent('Hello, '+NOEL_MAIL+'\nL\'équipe Winners\' English Center')+'">📧 Contacts téléphone ('+M.cont.length+') par Gmail</a>';
   h+='</div>';
   h+='<div class="card"><h2>💬 Par WhatsApp ('+W.length+' personnes)</h2><p class="muted" style="margin-top:0">'+done+' déjà envoyés. Touchez un nom : WhatsApp s\'ouvre avec le message déjà écrit. Attendez 1 à 2 secondes que l\'affiche apparaisse sous le message, puis Envoyer, et revenez ici pour le suivant.</p>'+
+    '<p class="muted">Chacun reçoit le bon message tout seul : les étudiants actuels reçoivent le message de remerciement, les autres le message avec la cohorte et le test.</p><details><summary style="cursor:pointer;font-weight:700;margin:6px 0">👁️ Voir le message des étudiants actuels</summary><p style="margin:8px 0 4px"><b>👥 Étudiants actuels :</b></p><div style="background:#E7FFDB;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;margin:4px 0">'+waBold(NOEL_WA_ETU)+'</div></details><p style="margin:8px 0 4px"><b>🌍 Tous les autres :</b></p>'+
     '<div style="background:#E7FFDB;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;margin:8px 0"><img src="/img/noel2026_og.jpg" alt="" style="width:100%;border-radius:10px;display:block;margin-bottom:8px">'+waBold(NOEL_WA)+'</div>'+
     '<button class="btn b-g" id="nshare">📤 Partager l\'affiche avec le texte (statut, groupes)</button>'+
     '<select id="nfil" style="margin-top:8px"><option value="">Tout le monde ('+W.length+')</option>'+Object.keys(KL).map(function(k){var c=W.filter(function(x){return x.k===k}).length;return c?'<option value="'+k+'">'+KL[k]+'s ('+c+')</option>':''}).join('')+'</select>'+
     '<label class="ck" style="display:block;margin:10px 0"><input type="checkbox" id="nhide"> Masquer ceux à qui c\'est déjà envoyé</label><div id="nwl"></div></div>';
   P.innerHTML=h;
   function list(){var hide=document.getElementById('nhide').checked,f=document.getElementById('nfil').value,S=noelSent(),i=0;document.getElementById('nwl').innerHTML=W.map(function(x){if(f&&x.k!==f)return '';i++;if(hide&&S[x.t])return '';
-    return '<a class="btn wa nw" style="margin:6px 0;text-align:left'+(S[x.t]?';opacity:.55':'')+'" target="_blank" rel="noopener" data-t="'+x.t+'" href="'+waLink(x.t,NOEL_WA)+'">'+(S[x.t]?'✅ ':'')+i+'. 💬 '+esc(x.nom||x.t)+' <small style="opacity:.8">· '+KL[x.k]+'</small></a>'}).join('')||'<p class="muted">Personne.</p>';
+    return '<a class="btn wa nw" style="margin:6px 0;text-align:left'+(S[x.t]?';opacity:.55':'')+'" target="_blank" rel="noopener" data-t="'+x.t+'" href="'+waLink(x.t,noelWa(x))+'">'+(S[x.t]?'✅ ':'')+i+'. 💬 '+esc(x.nom||x.t)+' <small style="opacity:.8">· '+KL[x.k]+'</small></a>'}).join('')||'<p class="muted">Personne.</p>';
     P.querySelectorAll('.nw').forEach(function(a){a.addEventListener('click',function(){noelMark(a.dataset.t);setTimeout(function(){a.style.opacity='.55';if(a.textContent.indexOf('✅')<0)a.innerHTML='✅ '+a.innerHTML},300)})})}
   list();document.getElementById('nhide').onchange=list;document.getElementById('nfil').onchange=list;
   document.getElementById('nshare').onclick=function(){var b=this,txt=NOEL_WA;
@@ -519,7 +525,8 @@ function paneNoel(P){
         else if(!d){noelLS('wec_noel26_mail',[k,Date.now()]);log.push('<p style="margin:4px 0">⏳ '+steps[i][1]+' : le serveur met du temps à répondre, l\'envoi continue sûrement. <b>Ne renvoyez pas</b> : vérifiez dans quelques minutes dans les messages envoyés de winnersenglish04@gmail.com.</p>')}
         else log.push('<p style="color:#c00;margin:4px 0">⚠️ '+steps[i][1]+' : envoi refusé par le serveur'+(d.err?' ('+esc(String(d.err))+')':'')+'.</p>');
         show();next(i+1)};
-      if(k==='etu')api('action=emailtous&cible=tous&sujet='+enc(NOEL_SUJET)+'&texte='+enc(NOEL_MAIL),cb);
+      if(k==='etu')api('action=emailtous&cible=actifs&sujet='+enc(NOEL_SUJET)+'&texte='+enc(NOEL_MAIL_ETU),cb);
+      else if(k==='anc')api('action=emailtous&cible=anciens&sujet='+enc(NOEL_SUJET)+'&texte='+enc(NOEL_MAIL),cb);
       else if(k==='club')api('action=clubannonce&sujet='+enc(NOEL_SUJET)+'&texte='+enc(NOEL_MAIL)+'&lien=&rows='+M.club.join(','),cb);
       else api('action=clubparannonce&sujet='+enc(NOEL_SUJET)+'&texte='+enc(NOEL_MAIL)+'&lien=&rows='+M.par.join(','),cb)}
     next(0)};

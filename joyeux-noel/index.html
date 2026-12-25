@@ -22,5 +22,5 @@ a.b{display:block;margin:16px 0;padding:15px;border-radius:14px;background:#F2B3
 <img src="/img/noel2026.jpg" alt="Merry Christmas from Winners' English Center">
 <a class="b" href="/appli/?src=noel2026#testrapide">👉 Faire le test de niveau gratuit</a>
 </div>
-<script>setTimeout(function(){location.replace('/appli/?src=noel2026#testrapide')},1800)</script>
+<script>var E=/etudiant/.test(location.search);if(E){var b=document.querySelector('a.b');b.href='/appli/student/';b.textContent='👉 Ouvrir mon espace étudiant'}setTimeout(function(){location.replace(E?'/appli/student/':'/appli/?src=noel2026#testrapide')},1800)</script>
 </body></html>
