@@ -473,7 +473,7 @@ function noelMailto(g){var txt=NOEL_WA.replace(/\*/g,'').replace('https://winner
 function waBold(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
 function paneNoel(P){
   if(!CLUB){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement de vos contacts (étudiants et club)…</p></div>';api('action=clubliste',function(d){if(d&&d.ok){CLUB=d;render()}else P.innerHTML='<div class="card">Impossible de charger le club. Touchez « Actualiser ».</div>'});return}
-  if(NOEL_STAT===null){NOEL_STAT='…';api('action=noelstat',function(d){NOEL_STAT=d&&d.ok?d:'off';if(TAB==='noel')render()})}
+  if(NOEL_STAT===null){NOEL_STAT='…';api('action=noelstat',function(d){NOEL_STAT=d&&d.ok&&d.noel?d:'off';if(TAB==='noel')render()})}
   var L=noelPeople(),M=L.filter(function(x){return x.e}),W=L.filter(function(x){return x.t}),S=noelSent(),done=W.filter(function(x){return S[x.t]}).length;
   var cnt=function(A,k){return A.filter(function(x){return x.k===k}).length};
   var h='<div class="card"><h2>🎄 Envoi « Joyeux Noël »</h2><p class="muted" style="margin-top:0">Vers vos étudiants actuels ('+actifs().length+'), vos anciens étudiants ('+anciens().length+') et les membres du Winners\' English Club ('+CLUB.club.filter(function(x){return x.statut!=='désinscrit'}).length+'). Une personne qui est dans plusieurs listes ne reçoit le message qu\'une fois.</p><img src="/img/noel2026.jpg" alt="Affiche de Noël" style="width:100%;border-radius:14px;display:block"></div>';
