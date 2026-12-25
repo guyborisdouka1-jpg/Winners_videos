@@ -134,14 +134,14 @@ function dirBar(){if(REAL!=='owner')return '';if(ROLE==='adjoint')return '<div c
   return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px"><button class="btn" id="vueAdj" style="flex:1;min-width:150px;margin:0;padding:12px;background:#2F3480;color:#fff;font-size:16px">🧑‍🏫 Espace Coach adjoint</button><a class="btn" href="/appli/secretaire/?dir=1" style="flex:1;min-width:150px;margin:0;padding:12px;background:#C0392B;color:#fff;font-size:16px;text-align:center;text-decoration:none">🗂️ Espace Secrétaire</a></div>'}
 function dirWire(){var a=document.getElementById('vueAdj');if(a)a.onclick=function(){try{sessionStorage.setItem('wec_vue','adjoint')}catch(e){}TAB='etu';load()};var o=document.getElementById('vueOut');if(o)o.onclick=function(){try{sessionStorage.removeItem('wec_vue')}catch(e){}ROLE='owner';TAB='etu';load()}}
 function render(){setTimeout(photoWire,0);setTimeout(dirWire,0);
-  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['coh','🎓 Inscriptions cohorte',COH?COH.filter(function(x){return !x.archive&&cohSt(x)==='à contacter'}).length||'':''],['pre','🔔 À prévenir',PREV?(pvNew()||''):''],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['avi','⭐ Avis',AVIS?AVIS.filter(function(x){return x.statut==='en attente'}).length||'':''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['all','📣 Message à tous',''],['prg','📣 Programmes',''],['rep','📒 Mes contacts',''],['plus','➕ Coach + (corrections, présences, paiements…)',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
+  var tabs=[['etu','👥 Étudiants',actifs().length],['dem','📥 Demandes',DEMS?demOpen().length:'…'],['coh','🎓 Inscriptions cohorte',COH?COH.filter(function(x){return !x.archive&&cohSt(x)==='à contacter'}).length||'':''],['pre','🔔 À prévenir',PREV?(pvNew()||''):''],['new','🆕 Nouveaux inscrits',nouveaux().length],['old','🌙 Anciens',anciens().length],['exa','📝 Examens',EXS?EXS.filter(function(x){return x.statut==='fait'&&x.sections&&x.sections.s&&x.sections.s[2]!=='coach'&&!/^WEC-(TEST|DEMO|COACH)/i.test(x.code)}).length||'':''],['club','🎁 Club',CLUB?CLUB.club.filter(function(x){return x.statut==='actif'}).length:''],['avi','⭐ Avis',AVIS?AVIS.filter(function(x){return x.statut==='en attente'}).length||'':''],['cod','🔑 Codes',''],['eco','🎒 École',ECO?ECO.res.filter(function(x){return x.statut==='nouveau'}).length||'':''],['par','👨‍👩‍👧 Parents',PARS?parGroups().filter(function(g){return g.statut==='actif'}).length:''],['noel','🎄 Joyeux Noël',''],['all','📣 Message à tous',''],['prg','📣 Programmes',''],['rep','📒 Mes contacts',''],['plus','➕ Coach + (corrections, présences, paiements…)',''],['vcf','📇 Contacts',''],['adj','👤 Coach adjoint','']];
   if(ROLE==='adjoint'){tabs=tabs.filter(function(t){return t[0]==='etu'||t[0]==='exa'||t[0]==='eco'||t[0]==='cod'});if(['etu','exa','eco','cod'].indexOf(TAB)<0)TAB='etu'}
   var h=dirBar()+photoBar()+(ROLE==='adjoint'?'<p class="muted" style="margin:0 0 8px">👤 Connecté : <b>'+esc(CNOM||'Coach adjoint')+'</b> (coach adjoint : suivi des étudiants et examens)</p>':'')+'<div class="tabs">'+tabs.map(function(t){return '<button class="tab'+(TAB===t[0]?' on':'')+'" data-t="'+t[0]+'">'+t[1]+(t[2]!==''?' <span>'+t[2]+'</span>':'')+'</button>'}).join('')+'</div><div id="pane"></div><button class="btn b-g" id="rf">↻ Actualiser</button><p class="muted" style="text-align:center">Mis à jour : '+new Date(DATA.maj).toLocaleString('fr-FR')+'</p>';
   APP.innerHTML=h;
   APP.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){if(b.dataset.t==='plus'){location.href='/appli/coach/plus/';return}TAB=b.dataset.t;render();window.scrollTo(0,0)}});
   document.getElementById('rf').onclick=function(){load()};
   var P=document.getElementById('pane');
-  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,prg:paneProg,club:paneClub,eco:paneEcole,cod:paneCodes,avi:paneAvis,pre:paneVenir,coh:paneCoh,par:paneParents,adj:paneAdj})[TAB](P);
+  ({etu:paneEtu,dem:paneDem,'new':paneNew,old:paneOld,exa:paneExa,all:paneAll,vcf:paneVcf,rep:paneRep,prg:paneProg,club:paneClub,eco:paneEcole,cod:paneCodes,avi:paneAvis,noel:paneNoel,pre:paneVenir,coh:paneCoh,par:paneParents,adj:paneAdj})[TAB](P);
 }
 
 
@@ -451,6 +451,56 @@ function paneAll(P){
     a.href=waLink(s.tel,(isEn(s)?'Hello ':'Bonjour ')+pren(s.nom)+',\n\n'+t+'\n\nL’équipe Winners’ English Center');a.textContent='✅ Ouvert';a.closest('.it').classList.add('ok')}});
 }
 
+
+
+/* ---------- 🎄 Envoi « Joyeux Noël » (email + WhatsApp) ---------- */
+var NOEL_SUJET='Merry Christmas from Winners\' English Center 🎄',NOEL_IMG='https://winnersenglishcenter.com/img/noel2026.jpg',NOEL_TEST='https://winnersenglishcenter.com/appli/?src=noel2026#testrapide',NOEL_STAT=null;
+var NOEL_WA='Hello, *Merry Christmas* 🎄\n\nToute l\'équipe de Winners\' English Center vous souhaite de belles fêtes, en paix et en famille.\n\nEn 2027, on parle anglais ? Une nouvelle cohorte démarre le *11 janvier* : anglais général et professionnel, en présentiel ou en ligne.\n\n👉 *Test de niveau gratuit* : https://winnersenglishcenter.com/joyeux-noel/\n\nSee you in 2027,\nL\'équipe Winners\' English Center';
+var NOEL_HTML='<div style="background:#f3f4fa;padding:16px 8px;font-family:Arial,Helvetica,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border-collapse:separate"><tr><td style="padding:0"><a href="'+NOEL_TEST+'"><img src="'+NOEL_IMG+'" width="560" alt="Merry Christmas from Winners\' English Center" style="width:100%;max-width:560px;height:auto;display:block;border:0"></a></td></tr><tr><td style="padding:22px 24px;color:#1d1d2b;font-size:16px;line-height:1.55">'+
+ '<p style="margin:0 0 14px">Hello, <b>Merry Christmas</b> 🎄</p><p style="margin:0 0 14px">Toute l\'équipe de Winners\' English Center vous souhaite de belles fêtes, en paix et en famille.</p><p style="margin:0 0 14px">En 2027, on parle anglais ? Une nouvelle cohorte démarre le <b>11 janvier</b> : anglais général et professionnel, en présentiel ou en ligne.</p>'+
+ '<p style="margin:0 0 14px">👉 <b>Test de niveau gratuit</b> : <a href="'+NOEL_TEST+'" style="color:#2F3480;font-weight:bold">winnersenglishcenter.com/appli</a></p><p style="margin:0">See you in 2027,<br>L\'équipe Winners\' English Center</p></td></tr></table></div>';
+function noelSent(){try{return JSON.parse(localStorage.getItem('wec_noel26')||'{}')}catch(e){return {}}}
+function noelMark(t){var o=noelSent();o[t]=Date.now();try{localStorage.setItem('wec_noel26',JSON.stringify(o))}catch(e){}}
+function noelPeople(){var P=[],byT={},byE={};
+  function add(nom,tel,email,k,r){var t=wa(tel),e=String(email||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))e='';
+    var x=(t&&byT[t])||(e&&byE[e]);if(!x){x={nom:nom,t:'',e:'',k:k,r:''};P.push(x)}
+    if(t&&!x.t){x.t=t;byT[t]=x}if(e&&!x.e){x.e=e;byE[e]=x}if(k==='club'&&r)x.r=r}
+  actifs().forEach(function(s){add(s.nom,s.tel,s.email,'etu')});anciens().forEach(function(s){add(s.nom,s.tel,s.email,'ancien')});
+  if(CLUB)CLUB.club.forEach(function(x){if(x.statut!=='désinscrit')add(x.nom,x.tel,x.email,'club',x.r)});
+  return P}
+function waBold(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}
+function paneNoel(P){
+  if(!CLUB){P.innerHTML='<div class="card"><p class="muted">⏳ Chargement de vos contacts (étudiants et club)…</p></div>';api('action=clubliste',function(d){if(d&&d.ok){CLUB=d;render()}else P.innerHTML='<div class="card">Impossible de charger le club. Touchez « Actualiser ».</div>'});return}
+  if(NOEL_STAT===null){NOEL_STAT='…';api('action=noelstat',function(d){NOEL_STAT=d&&d.ok?d:'off';if(TAB==='noel')render()})}
+  var L=noelPeople(),M=L.filter(function(x){return x.e}),W=L.filter(function(x){return x.t}),S=noelSent(),done=W.filter(function(x){return S[x.t]}).length;
+  var cnt=function(A,k){return A.filter(function(x){return x.k===k}).length};
+  var h='<div class="card"><h2>🎄 Envoi « Joyeux Noël »</h2><p class="muted" style="margin-top:0">Vers vos étudiants actuels ('+actifs().length+'), vos anciens étudiants ('+anciens().length+') et les membres du Winners\' English Club ('+CLUB.club.filter(function(x){return x.statut!=='désinscrit'}).length+'). Une personne qui est dans plusieurs listes ne reçoit le message qu\'une fois.</p><img src="/img/noel2026.jpg" alt="Affiche de Noël" style="width:100%;border-radius:14px;display:block"></div>';
+  h+='<div class="card"><h2>📧 Par email ('+M.length+' personnes)</h2><p class="muted" style="margin-top:0">'+cnt(M,'etu')+' étudiants actuels · '+cnt(M,'ancien')+' anciens · '+cnt(M,'club')+' membres du club. Objet : <b>'+esc(NOEL_SUJET)+'</b></p>'+
+    '<button class="btn b-g" id="nprev">👁️ Voir l\'email tel qu\'il sera reçu</button>';
+  if(NOEL_STAT==='…')h+='<p class="muted">⏳ Vérification…</p>';
+  else if(NOEL_STAT==='off')h+='<p style="background:#FFF6E0;padding:10px;border-radius:10px;margin:8px 0">🔧 Le bouton d\'envoi par email s\'active dès la petite mise à jour de votre serveur (à faire avec votre PC allumé). Le WhatsApp, lui, est prêt ci-dessous.</p>';
+  else h+=(NOEL_STAT.envoyes?'<p class="muted">Déjà envoyé à <b>'+NOEL_STAT.envoyes+'</b> personne(s)'+(NOEL_STAT.attente?' · <b>'+NOEL_STAT.attente+'</b> en attente (partent automatiquement les jours suivants)':'')+'.</p>':'')+'<button class="btn b-d" id="nsend">📧 Envoyer l\'email à '+M.length+' personnes</button><div id="nres"></div>';
+  h+='</div>';
+  h+='<div class="card"><h2>💬 Par WhatsApp ('+W.length+' personnes)</h2><p class="muted" style="margin-top:0">'+done+' déjà envoyés. Touchez un nom : WhatsApp s\'ouvre avec le message déjà écrit, appuyez sur Envoyer, puis revenez ici pour le suivant. L\'affiche apparaît toute seule sous le message, grâce au lien.</p>'+
+    '<div style="background:#E7FFDB;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.45;margin:8px 0"><img src="/img/noel2026_og.jpg" alt="" style="width:100%;border-radius:10px;display:block;margin-bottom:8px">'+waBold(NOEL_WA)+'</div>'+
+    '<button class="btn b-g" id="nshare">📤 Partager l\'affiche avec le texte (statut, groupes)</button>'+
+    '<label class="ck" style="display:block;margin:10px 0"><input type="checkbox" id="nhide"> Masquer ceux à qui c\'est déjà envoyé</label><div id="nwl"></div></div>';
+  P.innerHTML=h;
+  var KL={etu:'étudiant',ancien:'ancien étudiant',club:'club'};
+  function list(){var hide=document.getElementById('nhide').checked,S=noelSent();document.getElementById('nwl').innerHTML=W.map(function(x,i){if(hide&&S[x.t])return '';
+    return '<a class="btn wa nw" style="margin:6px 0;text-align:left'+(S[x.t]?';opacity:.55':'')+'" target="_blank" rel="noopener" data-t="'+x.t+'" href="'+waLink(x.t,NOEL_WA)+'">'+(S[x.t]?'✅ ':'')+(i+1)+'. 💬 '+esc(x.nom)+' <small style="opacity:.8">· '+KL[x.k]+'</small></a>'}).join('')||'<p class="muted">Personne.</p>';
+    P.querySelectorAll('.nw').forEach(function(a){a.addEventListener('click',function(){noelMark(a.dataset.t);setTimeout(function(){a.style.opacity='.55';if(a.textContent.indexOf('✅')<0)a.innerHTML='✅ '+a.innerHTML},300)})})}
+  list();document.getElementById('nhide').onchange=list;
+  document.getElementById('nprev').onclick=function(){var o=modal('<h2>📧 '+esc(NOEL_SUJET)+'</h2><p class="muted" style="margin-top:0">De : Winners\' English Center</p><iframe id="nfr" style="width:100%;height:70vh;border:1px solid #e3e5ef;border-radius:12px;background:#fff"></iframe><button class="btn b-g" id="nfc">Fermer</button>');
+    o.querySelector('#nfr').srcdoc='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0">'+NOEL_HTML+'</body>';o.querySelector('#nfc').onclick=function(){o.remove()}};
+  document.getElementById('nshare').onclick=function(){var b=this,txt=NOEL_WA;
+    fetch('/img/noel2026.jpg').then(function(r){return r.blob()}).then(function(bl){var f=new File([bl],'joyeux-noel-winners.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:txt});
+      if(navigator.share)return navigator.share({text:txt});throw 0}).catch(function(e){if(e&&e.name==='AbortError')return;try{navigator.clipboard.writeText(txt);b.textContent='📋 Texte copié (le partage n\'est pas possible sur cet appareil)'}catch(_){}})};
+  var ns=document.getElementById('nsend');if(ns)ns.onclick=function(){if(!confirm('Envoyer l\'email « '+NOEL_SUJET+' » à '+M.length+' personnes ?\n(Ceux qui l\'ont déjà reçu ne le reçoivent pas deux fois.)'))return;var b=this;b.disabled=true;b.textContent='⏳ Envoi…';
+    fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'noelmail',key:KEY,sujet:NOEL_SUJET,html:NOEL_HTML,liste:M.map(function(x){return {e:x.e,n:x.nom,k:x.k,r:x.r}})})}).then(function(r){return r.json()}).then(function(d){
+      b.disabled=false;b.textContent='📧 Envoyer l\'email à '+M.length+' personnes';document.getElementById('nres').innerHTML=d&&d.ok?'<p style="color:var(--ok);font-weight:700">✅ '+d.envoyes+' email(s) envoyé(s)'+(d.deja?' · '+d.deja+' l\'avaient déjà reçu':'')+(d.attente?' · '+d.attente+' en attente : ils partent automatiquement les jours suivants (limite d\'envoi quotidienne).':'.')+'</p>':'<p style="color:#c00">Échec de l\'envoi. Réessayez.</p>';NOEL_STAT=null}).catch(function(){b.disabled=false;b.textContent='📧 Envoyer l\'email à '+M.length+' personnes';document.getElementById('nres').innerHTML='<p style="color:#c00">Échec de l\'envoi. Réessayez.</p>'})};
+}
 
 /* ---------- 📝 Examens ---------- */
 var EXPROGS={a1a2:'Anglais A1-A2',b1b2:'Anglais B1-B2',c1c2:'Anglais C1-C2',pro:'Professional English',zero:'English From Zero',fr1:'Français 1',fr2:'Français 2',ena:'Anglais Concours ENA',speaking:'Winners\' Speaking Lab'}, EXN={m1:'Examen du mois 1',m2:'Examen du mois 2',final:'Examen final'}, EXD={m1:40,m2:40,final:90}, EXS=null;
