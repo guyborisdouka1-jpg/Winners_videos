@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mode visiteur · Winners' English Center</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5fb;color:#1d2b3a}
+.w{max-width:520px;margin:0 auto;padding:22px 16px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(30,40,90,.08);margin-bottom:14px}
+h1{font-size:23px;margin:0 0 8px;color:#2F3480}p{line-height:1.5;margin:8px 0}
+.btn{display:block;width:100%;box-sizing:border-box;text-align:center;padding:15px;border-radius:14px;border:0;font-size:17px;font-weight:700;text-decoration:none;margin-top:10px;cursor:pointer}
+.a{background:#F2B33D;color:#1d2b3a}.d{background:#2F3480;color:#fff}.g{background:#e9ebf6;color:#2F3480}
+.st{padding:10px 14px;border-radius:12px;font-weight:700}.on{background:#fff4dc;color:#8a5a00}.off{background:#e3f5ea;color:#1c6b3a}
+img{width:56px;height:56px;vertical-align:middle;margin-right:8px}
+</style></head><body><div class="w">
+<div class="card"><img src="/logo.png" alt=""><b>Winners' English Center</b></div>
+<div class="card" id="box"></div>
+</div>
+<script>
+var BK='wec_vis_backup';
+function keys(){var k=[];for(var i=0;i<localStorage.length;i++){var x=localStorage.key(i);if(/^wec/.test(x)&&x!==BK&&x!=='wec_dev')k.push(x)}return k}
+function enter(){try{if(!localStorage.getItem(BK)){var o={};keys().forEach(function(k){o[k]=localStorage.getItem(k)});localStorage.setItem(BK,JSON.stringify(o))}
+  keys().forEach(function(k){localStorage.removeItem(k)})}catch(e){alert('Impossible sur ce navigateur.');return}show()}
+function leave(){try{var o=JSON.parse(localStorage.getItem(BK)||'null');if(!o){show();return}
+  keys().forEach(function(k){localStorage.removeItem(k)});Object.keys(o).forEach(function(k){localStorage.setItem(k,o[k])});localStorage.removeItem(BK)}catch(e){}show()}
+function show(){var vis=!!localStorage.getItem(BK),b=document.getElementById('box');
+  b.innerHTML=vis?
+   '<p class="st on">👀 Vous êtes en mode visiteur</p><h1>Voyez le site comme un prospect</h1><p>Vos accès (coach, élève, codes) sont mis de côté sur ce téléphone. Vous voyez les cadenas, la version découverte et les demandes de code, comme un nouveau visiteur.</p>'+
+   '<a class="btn a" href="/">🌐 Ouvrir le site</a><a class="btn d" href="/appli/">📱 Ouvrir l\'appli</a><a class="btn g" href="/appli/ecole/">🎒 Anglais scolaire</a>'+
+   '<p style="margin-top:18px">Quand vous avez fini, revenez sur cette page :</p><button class="btn d" id="out">🔑 Revenir en mode coach</button>'
+   :
+   '<p class="st off">🔑 Vous êtes en mode normal (vos accès sont actifs)</p><h1>Mode visiteur</h1><p>Pour vérifier le site et l\'appli comme un prospect : vos accès sont mis de côté le temps de la visite, puis remis en un clic. Rien n\'est supprimé.</p>'+
+   '<button class="btn a" id="in">👀 Entrer comme visiteur</button><p class="muted" style="color:#667">Gardez le lien de cette page : https://winnersenglishcenter.com/visiteur/</p>';
+  var i=document.getElementById('in'),o=document.getElementById('out');if(i)i.onclick=enter;if(o)o.onclick=leave}
+show();
+</script></body></html>
