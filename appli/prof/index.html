@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espace Professeur · Winners' English Center</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/icon-192.png"><meta name="theme-color" content="#2F3480">
+<style>
+:root{--d:#2F3480;--p:#B83A35;--a:#F2B33D;--ok:#1f9d55;--line:#e3e5ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f5fb;color:#1d1d2b;line-height:1.5}
+.top{background:var(--d);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.top a{color:#fff;font-weight:400;font-size:14px}
+.w{max-width:640px;margin:0 auto;padding:0 12px 60px}.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h1{color:var(--d);font-size:22px;margin:0 0 6px}h2{color:var(--d);font-size:18px;margin:0 0 8px}.muted{color:#666a80;font-size:14px}
+label{display:block;font-weight:700;color:var(--d);margin-top:12px;font-size:15px}
+input,select,textarea{display:block;width:100%;margin-top:5px;font-size:16px;padding:11px;border:2px solid var(--line);border-radius:12px;font-family:inherit;background:#fff}
+textarea{min-height:110px}.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer;font-family:inherit;text-decoration:none}
+.b-a{background:var(--a);color:#1d1d2b}.b-d{background:var(--d);color:#fff}.b-g{background:#eceef8;color:var(--d)}
+.ex{border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.ex b{color:var(--d)}.tag{display:inline-block;background:#fff3c4;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
+.ok{color:var(--ok);font-weight:700}.err{color:var(--p);font-weight:700}img.pv{max-width:100%;border-radius:12px;margin-top:8px}
+</style></head><body>
+<div class="top"><span>👩‍🏫 Espace Professeur</span><a href="https://winnersenglishcenter.com/">Winners' English Center</a></div>
+<div class="w" id="app"></div>
+<script src="/programmes.js"></script>
+<script src="/cours/ecole/data.js?v=2"></script><script src="/cours/ecole/6e.js?v=2"></script>
+<script>
+var C=window.CENTRE||{},E=window.ECOLE||{units:{},lessons:{}},app=document.getElementById('app'),KEY='',ME=null,PHOTO='';
+var CLASSES=['6e','5e','4e','3e','2nde','1ère','Terminale'],TYPES=['Grammaire','Vocabulaire','Compréhension écrite','Compréhension orale','Expression écrite','Expression orale','Traduction','Révision','Autre'];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function jsonp(q,cb){var n='cb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script'),done=false;window[n]=function(d){done=true;delete window[n];s.remove();cb(d)};s.onerror=function(){if(!done){done=true;cb(null)}};s.src=C.suiviURL+'?'+q+'&callback='+n;document.body.appendChild(s);setTimeout(function(){if(!done){done=true;cb(null)}},25000)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function frDate(d){var p=String(d||'').split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d}
+function login(){app.innerHTML='<div class="card"><h1>Hello! 👋</h1><p>Cet espace permet au professeur d\'anglais de donner ses <b>exercices et devoirs de maison</b> à ses élèves, directement dans leur application Winners\' English Center.</p><label>Votre clé professeur<input id="k" placeholder="PRF-XXXXXXXX" autocapitalize="characters" autocomplete="off"></label><button class="btn b-d" id="go">Entrer</button><p id="m" class="muted"></p><p class="muted">Vous n\'avez pas de clé ? Demandez-la à Winners\' English Center : 07 67 03 72 84.</p></div>';
+  document.getElementById('go').onclick=function(){var k=document.getElementById('k').value.trim().toUpperCase();if(!k)return;check(k,document.getElementById('m'))}}
+function check(k,m){if(m)m.textContent='⏳ Vérification…';jsonp('action=proflogin&key='+encodeURIComponent(k),function(d){
+  if(d&&d.ok){KEY=k;ME=d;ls('wec_prof',k);home()}else{if(m)m.innerHTML='<span class="err">'+(d?'Clé incorrecte ou désactivée.':'Connexion lente, réessayez.')+'</span>';else{ls('wec_prof',null);login()}}})}
+function lessonField(cl){var U=E.units[cl];if(U&&U.length){return '<select id="lec"><option value="">— Choisir la leçon —</option>'+U.map(function(u,i){return '<optgroup label="Unit '+(i+1)+' : '+esc(u.t)+'">'+u.lessons.map(function(l,j){var L=E.lessons[l]||{};return '<option value="'+l+'">Lesson '+(j+1)+' : '+esc(L.titre||l)+'</option>'}).join('')+'</optgroup>'}).join('')+'<option value="autre">Autre leçon / chapitre…</option></select><input id="lect" placeholder="Titre de la leçon ou du chapitre" style="display:none">'}
+  return '<input id="lect" placeholder="Titre de la leçon ou du chapitre (ex. Unit 3 – The past simple)">'}
+function home(){var cl=ls('wec_prof_cl')||(String(ME.classes||'').match(/(6e|5e|4e|3e|2nde|1ère|Terminale)/)||['6e'])[0];
+  var t=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+  app.innerHTML='<div class="card"><h1>Hello, '+esc(ME.nom)+'!</h1><p class="muted" style="margin:0">'+esc(ME.ecole||'')+(ME.classes?' · '+esc(ME.classes):'')+'</p><p style="margin:8px 0 0">👥 Code classe à donner à vos élèves : <b style="font-size:20px">'+esc(ME.cc)+'</b></p><p class="muted" style="margin:4px 0 0">Ils l\'entrent dans l\'appli (Anglais scolaire → « Code de mon professeur ») et voient vos exercices dans leurs leçons.</p></div>'+
+  '<div class="card"><h2>📝 Donner un exercice ou un devoir</h2>'+
+  '<label>Classe<select id="cl">'+CLASSES.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+c+'</option>'}).join('')+'</select></label>'+
+  '<label>Leçon<span id="lw">'+lessonField(cl)+'</span></label>'+
+  '<div class="row"><label>Page du livre<input id="pg" inputmode="numeric" placeholder="ex. 24"></label><label>N° de l\'exercice<input id="nu" placeholder="ex. 3 et 4"></label></div>'+
+  '<label>Type d\'exercice<select id="ty">'+TYPES.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></label>'+
+  '<label>Consigne ou exercice (facultatif)<textarea id="tx" placeholder="Écrivez la consigne ou l\'exercice ici. Ex. : Conjuguez les verbes au présent simple…"></textarea></label>'+
+  '<label>Photo de l\'exercice (facultatif)<input id="ph" type="file" accept="image/*"></label><div id="pv"></div>'+
+  '<label>À rendre pour le<input id="re" type="date" value="'+t+'"></label>'+
+  '<button class="btn b-a" id="send">📤 Publier pour mes élèves</button><p id="sm"></p>'+
+  '<p class="muted">L\'exercice et sa photo s\'effacent automatiquement 1 semaine après la date de remise.</p></div>'+
+  '<div class="card"><h2>📚 Mes exercices en cours ('+(ME.exos||[]).length+')</h2><div id="li"></div></div>'+
+  '<button class="btn b-g" id="out">Se déconnecter</button>';
+  var clS=document.getElementById('cl');clS.onchange=function(){ls('wec_prof_cl',clS.value);document.getElementById('lw').innerHTML=lessonField(clS.value);wireLec()};wireLec();
+  document.getElementById('ph').onchange=function(){var f=this.files[0];PHOTO='';document.getElementById('pv').innerHTML='';if(!f)return;shrink(f,function(u){PHOTO=u;document.getElementById('pv').innerHTML=u?'<img class="pv" src="'+u+'">':'<p class="err">Photo illisible, essayez une autre.</p>'})};
+  document.getElementById('send').onclick=send;
+  document.getElementById('out').onclick=function(){ls('wec_prof',null);KEY='';ME=null;login()};
+  list()}
+function wireLec(){var s=document.getElementById('lec'),t=document.getElementById('lect');if(s)s.onchange=function(){t.style.display=s.value==='autre'?'block':'none'}}
+function shrink(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1280,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  var q=.72,u=c.toDataURL('image/jpeg',q);while(u.length>650000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}cb(u)};im.onerror=function(){cb('')};im.src=r.result};r.readAsDataURL(f)}
+function send(){var cl=document.getElementById('cl').value,s=document.getElementById('lec'),lid=s&&s.value&&s.value!=='autre'?s.value:'',titre=lid?(E.lessons[lid]||{}).titre:(document.getElementById('lect').value.trim()),
+  pg=document.getElementById('pg').value.trim(),nu=document.getElementById('nu').value.trim(),ty=document.getElementById('ty').value,tx=document.getElementById('tx').value.trim(),re=document.getElementById('re').value,m=document.getElementById('sm'),b=document.getElementById('send');
+  if(!lid&&!titre){m.innerHTML='<span class="err">Choisissez la leçon (ou écrivez son titre).</span>';return}
+  if(!tx&&!PHOTO&&!nu){m.innerHTML='<span class="err">Indiquez le numéro de l\'exercice, une consigne ou une photo.</span>';return}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(re)){m.innerHTML='<span class="err">Choisissez la date de remise.</span>';return}
+  b.disabled=true;b.textContent='⏳ Publication…';m.textContent='';
+  fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'profexo',key:KEY,classe:cl,lecon:lid,titre:titre,page:pg,num:nu,typ:ty,texte:tx,photo:PHOTO,remise:re})}).then(function(r){return r.json()}).then(function(d){
+    b.disabled=false;b.textContent='📤 Publier pour mes élèves';
+    if(d&&d.ok){PHOTO='';m.innerHTML='<span class="ok">✅ Publié ! Vos élèves le voient dans l\'appli.</span>';jsonp('action=proflogin&key='+encodeURIComponent(KEY),function(x){if(x&&x.ok){ME=x;home();document.getElementById('sm').innerHTML='<span class="ok">✅ Publié ! Vos élèves le voient dans l\'appli.</span>'}})}
+    else m.innerHTML='<span class="err">'+({date:'Date de remise invalide.',vide:'L\'exercice est vide.',photo:'Photo trop lourde.',code:'Clé refusée.'}[d&&d.err]||'Échec, réessayez.')+'</span>'})
+  .catch(function(){b.disabled=false;b.textContent='📤 Publier pour mes élèves';m.innerHTML='<span class="err">Connexion lente : vérifiez dans « Mes exercices en cours » avant de republier.</span>'})}
+function list(){var L=ME.exos||[],el=document.getElementById('li');
+  el.innerHTML=L.length?L.map(function(x){return '<div class="ex"><b>'+esc(x.classe)+' · '+esc(x.titre||x.lecon)+'</b><br>'+(x.page?'<span class="tag">Page '+esc(x.page)+'</span>':'')+(x.num?'<span class="tag">Ex. '+esc(x.num)+'</span>':'')+'<span class="tag">'+esc(x.type)+'</span><span class="tag">À rendre le '+frDate(x.remise)+'</span>'+(x.texte?'<p style="margin:6px 0 0;white-space:pre-wrap">'+esc(x.texte)+'</p>':'')+(x.photo?'<p class="muted" style="margin:4px 0 0">📷 Avec photo</p>':'')+'<button class="btn b-g del" data-id="'+esc(x.id)+'" style="padding:8px;margin-top:8px">🗑️ Retirer</button></div>'}).join(''):'<p class="muted">Aucun exercice en cours.</p>';
+  el.querySelectorAll('.del').forEach(function(b){b.onclick=function(){if(!confirm('Retirer cet exercice pour vos élèves ?'))return;b.disabled=true;jsonp('action=profdel&key='+encodeURIComponent(KEY)+'&id='+encodeURIComponent(b.dataset.id),function(d){if(d&&d.ok){ME.exos=ME.exos.filter(function(x){return x.id!==b.dataset.id});home()}else{b.disabled=false;alert('Échec, réessayez.')}})}})}
+var k0=ls('wec_prof');if(k0){app.innerHTML='<div class="card"><p class="muted">⏳ Connexion…</p></div>';check(k0,null)}else login();
+</script></body></html>
