@@ -108,7 +108,7 @@ function cy0(){return true}
 /* ---------- Une classe : unités et leçons ---------- */
 var VIDC={cp1:1,cp2:1,ce1:1,ce2:1,cm1:1,cm2:1},VIDB='https://guyborisdouka1-jpg.github.io/wec-videos/ecole/';
 var VIDALL=true;
-var VIDL=true;/* true quand les 144 vidéos de leçon seront sur wec-videos */
+var VIDL=true;var VIDS={'6e':1};/* vidéos de la professeure (collège) *//* true quand les 144 vidéos de leçon seront sur wec-videos */
 function lvid(cid,u,l){return VIDB+'lecons/'+cid+'_u'+u+'_l'+l+'.mp4?v=1'}
 function uvid(cid,i){return VIDB+'unites/'+cid+'_u'+(i+1)+'.mp4?v=2'}
 function classe(id){var c=cls(id),U=E.units[id]||[];
@@ -162,7 +162,7 @@ function college(cid,lid,L){var c=cls(cid);
   var P=pos(cid,lid);var h=lvl(c,P[0],P[1])+'<div class="card"><span class="step">'+esc(L.skill)+'</span><h1>Lesson '+P[1]+' : '+esc(L.titre)+'</h1><p class="muted" style="margin:0">'+esc(L.fr)+'</p></div>'+
    '<div class="card"><h2>📍 Learning context <span class="muted">· Situation d\'apprentissage</span></h2><div class="ctx">'+esc(L.contexte)+'</div>'+
    '<h3>GOOD TO KNOW · Bon à savoir</h3><p style="margin:0"><b>Vocabulaire :</b> '+esc(L.bon.vocab)+'</p><p style="margin:6px 0 0"><b>Ce que vous allez apprendre :</b></p><ul style="margin:4px 0">'+L.bon.fonctions.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>'+
-   '<h3>📘 My dictionary · Mon dictionnaire</h3><table>'+L.dico.map(function(d){return '<tr><td><b>'+esc(d[0])+'</b> <span class="pron">('+esc(d[2])+')</span></td><td>'+esc(d[1])+'</td></tr>'}).join('')+'</table></div>'+
+   '<h3>📘 My dictionary · Mon dictionnaire</h3><table>'+L.dico.map(function(d){return '<tr><td><b>'+esc(d[0])+'</b> <span class="pron">('+esc(d[2])+')</span></td><td>'+esc(d[1])+'</td></tr>'}).join('')+'</table></div><!--VID-->'+
    '<div class="tabs">'+L.sessions.map(function(s,i){return '<button class="tab'+(i===SES?' on':'')+'" data-s="'+i+'">Session '+(i+1)+'</button>'}).join('')+'</div><div id="ses"></div>';
   return h}
 function sesHtml(s,si){var h='<div class="card"><h2>'+esc(s.titre)+'</h2>';
@@ -321,13 +321,14 @@ function releveE(c,nom){var D=window.WECDOC;if(!D){alert('Réessayez dans un ins
 function lecon(cid,lid){var L=E.lessons[lid];if(!L){go('');return}
   if(!libre(cid,lid)){go('c/'+cid);setTimeout(verrou,50);return}
   var h=L.type==='kid'?kid(cid,lid,L):college(cid,lid,L);
-  var ps=pos(cid,lid);if(VIDC[cid]&&VIDL){var vh='<div class="card"><h2>🎬 La vidéo de la leçon</h2><p class="muted" style="margin-top:0">Regardez-la avec votre enfant avant de commencer : Tom, Lily et Pip présentent les mots, l\'histoire, les phrases à dire, un quiz et la chanson de la leçon.</p><video src="'+lvid(cid,ps[0],ps[1])+'" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000"></video></div>';h=h.indexOf('<!--VID-->')>=0?h.replace('<!--VID-->',vh):vh+h}
+  var ps=pos(cid,lid),vu=null,vt='';if(VIDC[cid]&&VIDL){vu=lvid(cid,ps[0],ps[1]);vt='Regardez-la avec votre enfant avant de commencer : Tom, Lily et Pip présentent les mots, l\'histoire, les phrases à dire, un quiz et la chanson de la leçon.'}else if(VIDS[cid]){vu=VIDB+'college/'+lid+'.mp4?v=1';vt='Regardez-la avant de commencer les sessions : la professeure vous présente les mots clés, la règle et une petite scène de la leçon.'}
+  if(vu){var vh='<div class="card"><h2>🎬 La vidéo de la leçon</h2><p class="muted" style="margin-top:0">'+vt+'</p><video id="lvid" src="'+vu+'" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000"></video></div>';h=h.indexOf('<!--VID-->')>=0?h.replace('<!--VID-->',vh):vh+h}
   h+='<div id="end"></div>';app.innerHTML=h;scrollTo(0,0);
   var end=document.getElementById('end');
   function endW(){var U=[].concat.apply([],(E.units[cid]||[]).map(function(u){return u.lessons})),nx=U[U.indexOf(lid)+1];end.innerHTML='<div class="card qz"><h2>🏁 Mini-quiz : 5 questions</h2><p class="muted" style="margin-top:0">Vérifiez ce que vous avez appris. 4 bonnes réponses sur 5 = leçon validée !</p><div id="qzb"></div></div>'+(nx?'<button class="btn b-a" id="nxl">Leçon suivante : '+esc(E.lessons[nx].titre)+' →</button>':'')+fin(lid,L.type==='kid')+'<button class="btn bk2" id="bk">← Retour aux leçons</button>';if(nx)document.getElementById('nxl').onclick=function(){go('l/'+cid+'/'+nx)};document.getElementById('bk').onclick=function(){go('c/'+cid)};document.getElementById('done').onclick=function(){PR[lid]=Date.now();save();endW()};quizWire(document.getElementById('qzb'),L,lid,function(){var d=document.getElementById('done');if(d&&PR[lid])d.textContent='✅ Leçon terminée'})}
   if(L.type==='kid'){kidWire(L);endW()}
   else{var sb=document.getElementById('ses');
-    function showS(i){SES=i;app.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.s===i)});sb.innerHTML=sesHtml(L.sessions[i],i)+(i<L.sessions.length-1?'<button class="btn b-d" id="nx">Session '+(i+2)+' →</button>':'');exoWire(sb,L.sessions[i],i);sesSend(sb,cid,L,i);var nx=document.getElementById('nx');if(nx)nx.onclick=function(){showS(i+1);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};end.style.display=i===L.sessions.length-1?'':'none'}
+    function showS(i){SES=i;app.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',+t.dataset.s===i)});sb.innerHTML=sesHtml(L.sessions[i],i)+(i<L.sessions.length-1?'<button class="btn b-d" id="nx">Session '+(i+2)+' →</button>':'')+(i===L.sessions.length-1&&document.getElementById('lvid')?'<button class="btn b-d" id="rvid">🎬 Revoir la vidéo de la leçon</button>':'');var rv=document.getElementById('rvid');if(rv)rv.onclick=function(){var v=document.getElementById('lvid');v.scrollIntoView({behavior:'smooth',block:'center'});try{v.currentTime=0;v.play()}catch(e){}};exoWire(sb,L.sessions[i],i);sesSend(sb,cid,L,i);var nx=document.getElementById('nx');if(nx)nx.onclick=function(){showS(i+1);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})};end.style.display=i===L.sessions.length-1?'':'none'}
     app.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){showS(+t.dataset.s)}});SES=0;showS(0);endW()}}
 
 function parentHash(){var h=location.hash.slice(1).split('/');if(!h[0])return null;if((h[0]==='l'||h[0]==='x')&&h[1])return 'c/'+h[1];if(h[0]==='c'&&h[1]){var c=cls(h[1]);return c?'g/'+(c.cycle==='Primaire'?'p':'c'):''}return ''}
