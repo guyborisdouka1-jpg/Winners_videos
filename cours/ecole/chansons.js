@@ -1,0 +1,5 @@
+/* Chansons chantées des leçons du primaire (vidIQ), ajoutées au fur et à mesure. Leçon → lien du MP3. */
+window.ECOLE_SONGS={
+"cp1_u1_l1":"https://ai-music-tracks.s3.us-east-1.amazonaws.com/90292964-107c-4882-a75b-16b23640e80c/e9cccb76-b3f7-4dcf-a292-4dad5d05e35f.mp3",
+"cp1_u2_l1":"https://ai-music-tracks.s3.us-east-1.amazonaws.com/90292964-107c-4882-a75b-16b23640e80c/7b269de9-3155-42b8-9df1-ed1fd5c7c8cd.mp3"
+};
