@@ -24,7 +24,7 @@
       ['prescolaire','primaire','secondaire'].map(function(k){return '<div class="tarif" style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee"><span><b>'+CYC[k].n+'</b><br><span class="muted">'+CYC[k].d+'</span></span><span style="white-space:nowrap;font-weight:800">1 500 F<small style="font-weight:400"> / mois</small></span></div>'}).join('')+
       '<p style="margin:10px 0 4px"><b>👨‍👩‍👧 Pack Famille</b> (enfants dans plusieurs cycles) : <b>2 cycles : 2 500 F / mois</b> · <b>3 cycles : 3 000 F / mois</b>.</p>'+
       '<p style="margin:4px 0"><b>Inscription : 2 000 F</b>, une seule fois pour toute la famille (le 1er mois est compris).</p>'+
-      '<p class="muted" style="margin:6px 0 0">Tout est inclus : leçons, audios, exercices corrigés, examens et attestations. Utilisable sur 3 appareils (5 avec le Pack Famille). 🎁 Les 3 premières leçons sont gratuites pour essayer.</p>'};
+      '<p class="muted" style="margin:6px 0 0">Tout est inclus : leçons, audios, exercices corrigés, examens et attestations. Utilisable sur 3 appareils (5 avec le Pack Famille). 🎁 Les premières leçons sont gratuites pour essayer.</p>'};
 
   window.wecFamille=function(id,opt){var el=document.getElementById(id);if(!el)return;opt=opt||{};var C=window.CENTRE||{};
     var opts='<option value="">Sa classe…</option>'+CLASSES.map(function(g){return '<optgroup label="'+CYC[g[0]].n.replace(/^\S+ /,'')+'">'+g[1].map(function(c){return '<option>'+c+'</option>'}).join('')+'</optgroup>'}).join('');
@@ -74,7 +74,7 @@
         var ess=r.cy[0]==='prescolaire'?'/appli/kids/?decouverte':r.cy[0]==='primaire'?'/appli/ecole/#g/p':'/appli/ecole/#g/c';
         el.innerHTML='<h2>🎉 Merci '+esc(p.split(' ')[0])+' !</h2><p>Votre inscription est bien enregistrée : <b>'+esc(formule)+'</b> pour '+r.ks.map(function(k){return esc(k.prenom)}).join(', ')+'.</p>'+(md==='autonome'?'<p>L’équipe Winners’ vous envoie le code d\'accès sur WhatsApp dès réception du paiement.</p>':'<p>L’équipe Winners’ vous appelle sur WhatsApp pour fixer les horaires des cours avec le coach et vous donner le tarif. Le code de l\'application vous est envoyé ensuite.</p>')+
           (md==='autonome'&&window.wecPay?wecPay(INSCR,'Inscription '+formule,'Inscription 2 000 F (1er mois compris). Ensuite '+fmt(r.m)+' F par mois.'):'')+
-          '<a class="btn b-g" href="'+ess+'" style="text-decoration:none">🎁 Essayer les 3 leçons gratuites en attendant</a>'+(opt.apres||'');
+          '<a class="btn b-g" href="'+ess+'" style="text-decoration:none">🎁 Essayer les leçons gratuites en attendant</a>'+(opt.apres||'');
         try{el.scrollIntoView({behavior:'smooth'})}catch(z){}}
       var j=C.suiviURL?fetch(C.suiviURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).catch(function(){}):Promise.resolve();
       Promise.race([j,new Promise(function(ok){setTimeout(ok,1500)})]).then(done)};

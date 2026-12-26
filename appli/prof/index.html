@@ -32,13 +32,13 @@ function login(){app.innerHTML='<div class="card"><h1>Hello! 👋</h1><p>Cet esp
   document.getElementById('go').onclick=function(){var k=document.getElementById('k').value.trim().toUpperCase();if(!k)return;check(k,document.getElementById('m'))}}
 function check(k,m){if(m)m.textContent='⏳ Vérification…';jsonp('action=proflogin&key='+encodeURIComponent(k),function(d){
   if(d&&d.ok){KEY=k;ME=d;ls('wec_prof',k);home()}else{if(m)m.innerHTML='<span class="err">'+(d?'Clé incorrecte ou désactivée.':'Connexion lente, réessayez.')+'</span>';else{ls('wec_prof',null);login()}}})}
-function lessonField(cl){var U=E.units[cl];if(U&&U.length){return '<select id="lec"><option value="">— Choisir la leçon —</option>'+U.map(function(u,i){return '<optgroup label="Unit '+(i+1)+' : '+esc(u.t)+'">'+u.lessons.map(function(l,j){var L=E.lessons[l]||{};return '<option value="'+l+'">Lesson '+(j+1)+' : '+esc(L.titre||l)+'</option>'}).join('')+'</optgroup>'}).join('')+'<option value="autre">Autre leçon / chapitre…</option></select><input id="lect" placeholder="Titre de la leçon ou du chapitre" style="display:none">'}
+function lessonField(cl){var U=E.units[cl];if(!(U&&U.length))return '<div class="row"><input id="un" inputmode="numeric" placeholder="Unité (ex. 3)" style="max-width:130px"><input id="lect" placeholder="Titre de la leçon (ex. The past simple)"></div>';if(U&&U.length){return '<select id="lec"><option value="">— Choisir la leçon —</option>'+U.map(function(u,i){return '<optgroup label="Unit '+(i+1)+' : '+esc(u.t)+'">'+u.lessons.map(function(l,j){var L=E.lessons[l]||{};return '<option value="'+l+'">Lesson '+(j+1)+' : '+esc(L.titre||l)+'</option>'}).join('')+'</optgroup>'}).join('')+'<option value="autre">Autre leçon / chapitre…</option></select><div class="row" id="lecw" style="display:none"><input id="un" inputmode="numeric" placeholder="Unité (ex. 3)" style="max-width:130px"><input id="lect" placeholder="Titre de la leçon ou du chapitre"></div>'}
   return '<input id="lect" placeholder="Titre de la leçon ou du chapitre (ex. Unit 3 – The past simple)">'}
 function home(){var cl=ls('wec_prof_cl')||(String(ME.classes||'').match(/(6e|5e|4e|3e|2nde|1ère|Terminale)/)||['6e'])[0];
   var t=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
   app.innerHTML='<div class="card"><h1>Hello, '+esc(ME.nom)+'!</h1><p class="muted" style="margin:0">'+esc(ME.ecole||'')+(ME.classes?' · '+esc(ME.classes):'')+'</p><p style="margin:8px 0 0">👥 Code classe à donner à vos élèves : <b style="font-size:20px">'+esc(ME.cc)+'</b></p><p class="muted" style="margin:4px 0 0">Ils l\'entrent dans l\'appli (Anglais scolaire → « Code de mon professeur ») et voient vos exercices dans leurs leçons.</p></div>'+
   '<div class="card"><h2>📝 Donner un exercice ou un devoir</h2>'+
-  '<label>Classe<select id="cl">'+CLASSES.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+c+'</option>'}).join('')+'</select></label>'+
+  '<div class="row"><label>Niveau<select id="cl">'+CLASSES.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+c+'</option>'}).join('')+'</select></label><label>Série et numéro<input id="sr" value="'+esc(ls('wec_prof_sr')||'')+'" placeholder="ex. 5, D3, A2" style="text-transform:uppercase"></label></div><p class="muted" style="margin:-4px 0 8px">Exemples : 5e <b>5</b> · 1ère <b>D3</b> · Tle <b>A2</b> · 2nde <b>C1</b></p>'+
   '<label>Leçon<span id="lw">'+lessonField(cl)+'</span></label>'+
   '<div class="row"><label>Page du livre<input id="pg" inputmode="numeric" placeholder="ex. 24"></label><label>N° de l\'exercice<input id="nu" placeholder="ex. 3 et 4"></label></div>'+
   '<label>Type d\'exercice<select id="ty">'+TYPES.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></label>'+
@@ -54,12 +54,14 @@ function home(){var cl=ls('wec_prof_cl')||(String(ME.classes||'').match(/(6e|5e|
   document.getElementById('send').onclick=send;
   document.getElementById('out').onclick=function(){ls('wec_prof',null);KEY='';ME=null;login()};
   list()}
-function wireLec(){var s=document.getElementById('lec'),t=document.getElementById('lect');if(s)s.onchange=function(){t.style.display=s.value==='autre'?'block':'none'}}
+function unitOf(lid){var hit='';Object.keys(E.units).forEach(function(c){(E.units[c]||[]).forEach(function(u,i){var j=u.lessons.indexOf(lid);if(j>=0)hit='Unit '+(i+1)+' · Lesson '+(j+1)+' : '})});return hit}
+function wireLec(){var s=document.getElementById('lec'),t=document.getElementById('lecw');if(s)s.onchange=function(){t.style.display=s.value==='autre'?'flex':'none'}}
 function shrink(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1280,w=im.width,h=im.height,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   var q=.72,u=c.toDataURL('image/jpeg',q);while(u.length>650000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}cb(u)};im.onerror=function(){cb('')};im.src=r.result};r.readAsDataURL(f)}
-function send(){var cl=document.getElementById('cl').value,s=document.getElementById('lec'),lid=s&&s.value&&s.value!=='autre'?s.value:'',titre=lid?(E.lessons[lid]||{}).titre:(document.getElementById('lect').value.trim()),
+function send(){var sr=document.getElementById('sr').value.trim().toUpperCase().replace(/\s+/g,''),cl=(document.getElementById('cl').value+(sr?' '+sr:'')).slice(0,12),s=document.getElementById('lec'),lid=s&&s.value&&s.value!=='autre'?s.value:'',un=(document.getElementById('un')||{}).value,titre=lid?unitOf(lid)+(E.lessons[lid]||{}).titre:((un&&String(un).trim()?'Unit '+String(un).trim()+' · ':'')+(document.getElementById('lect')||{value:''}).value.trim()),
   pg=document.getElementById('pg').value.trim(),nu=document.getElementById('nu').value.trim(),ty=document.getElementById('ty').value,tx=document.getElementById('tx').value.trim(),re=document.getElementById('re').value,m=document.getElementById('sm'),b=document.getElementById('send');
-  if(!lid&&!titre){m.innerHTML='<span class="err">Choisissez la leçon (ou écrivez son titre).</span>';return}
+  if(!sr){m.innerHTML='<span class="err">Écrivez la série et le numéro de la classe (ex. 5, D3, A2).</span>';return}ls('wec_prof_sr',sr);
+  if(!lid&&!(document.getElementById('lect')||{value:''}).value.trim()){m.innerHTML='<span class="err">Choisissez la leçon (ou écrivez son unité et son titre).</span>';return}
   if(!tx&&!PHOTO&&!nu){m.innerHTML='<span class="err">Indiquez le numéro de l\'exercice, une consigne ou une photo.</span>';return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(re)){m.innerHTML='<span class="err">Choisissez la date de remise.</span>';return}
   b.disabled=true;b.textContent='⏳ Publication…';m.textContent='';
