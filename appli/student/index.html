@@ -85,7 +85,7 @@ audio{width:100%;margin:8px 0}
 
 <script src="programmes.js"></script>
 <script src="wec.js"></script>
-<script src="eleves.js?v=8"></script>
+<script src="eleves.js?v=9"></script>
 <script src="/appli/progmsg.js?v=3"></script>
 <script src="/appli/wec-docs.js?v=1"></script>
 <script>
@@ -105,7 +105,7 @@ var ME=null, P=null, COURSE=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
-var ESSAI_FIN='⏳ Votre accès d\'essai est terminé. Pour continuer le programme, inscrivez-vous : l’équipe Winners’ vous donnera votre code personnel. <a href="?voir=speaking" style="font-weight:700">Voir le programme</a>';
+var ESSAI_FIN='⏳ Votre accès d\'essai est terminé. Pour continuer le programme, inscrivez-vous : l’équipe Winners’ vous donnera votre code personnel. <a href="?voir=speaking" style="font-weight:700">Voir le programme</a><br>🇬🇧 Your free trial has ended. To continue, sign up: the Winners’ team will give you your personal code.';
 function norm(s){return String(s||'').toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/[\s\u200B-\u200D\uFEFF]+/g,'')}
 function progId(p){p=String(p||'').toLowerCase().replace(/[^a-z0-9]/g,'');return p||'a1a2'}
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
