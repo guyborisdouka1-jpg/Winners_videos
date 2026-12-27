@@ -56,6 +56,7 @@ function visaStep(id){var L=((window.COURS||{}).visa||{}).lessons;if(!L)return n
 function step(id){return id.charAt(0)=='v'?visaStep(id):D[id]}
 /* ---------- accès ---------- */
 var me=null,COACH=false;try{me=JSON.parse(localStorage.getItem('wec_eleve')||'null');COACH=!!localStorage.getItem('wec_coach')||!!(me&&me.coach)}catch(e){}
+if(me&&me.exp&&!COACH&&Date.now()>Date.parse(me.exp)){me=null;try{localStorage.removeItem('wec_eleve')}catch(e){}}
 var FULL=COACH||!!(me&&me.prog==='voyage');try{if(JSON.parse(localStorage.getItem('wec_mesprogs')||'[]').indexOf('voyage')>-1)FULL=true}catch(e){}
 var FREE={e2:1};function open_(id){return FULL||FREE[id]}
 function promo(){try{var q=(location.search.match(/[?&]c=([^&#]+)/i)||[])[1];if(q){q=decodeURIComponent(q).toUpperCase().replace(/\s+/g,'');var m=q.match(/^(VOY|WIN)-?(\d{1,4})$/);if(m)localStorage.setItem('wec_promo_voy',JSON.stringify({c:m[1]+'-'+('00'+m[2]).slice(-3),t:Date.now()}))}var o=JSON.parse(localStorage.getItem('wec_promo_voy')||'null');if(o&&Date.now()-o.t<90*864e5)return o.c}catch(e){}return ''}

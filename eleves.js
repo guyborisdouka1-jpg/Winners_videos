@@ -24,6 +24,7 @@ window.ELEVES = [
   { h: "01c69b61fa8b3101c740a6c0e07a0ec33250732fdf1e1c97528b95b43ebe41fc", nom: "Invité (démo)", prog: "a1a2", email: "" },
   { h: "35e23c698049f826aa1667316b270ebe4992470fcbdde8781647ff35ad34fc1a", nom: "L’équipe Winners’ (test)", prog: "a1a2", email: "" },
 {h:'75b8eb9ed978f705f0d59c36f1e436993d142c4756ccd28a805d289f2b00c291',nom:'Future speaker',prog:'speaking',email:'',exp:'2027-01-03T23:59:59Z',essai:1},
+{h:'06729897b30428d0a5a91c6f6cd78867e044e7635c02f97694c9b9723bf70f20',nom:'Future traveller',prog:'voyage',email:'',exp:'2027-01-03T23:59:59Z',essai:1},
 {h:'b0edc8d281a622bdc9286c134d63e0291a9eb1ef14dfa1566ca54fb53fb6d020',nom:'French learner',prog:'fr1',email:'',exp:'2027-01-03T23:59:59Z',essai:1},
 {h:'61885c67677e1404ac8d93642c9e144f18075299306ec1e575b3b5717f096206',nom:'French learner',prog:'fr2',email:'',exp:'2027-01-03T23:59:59Z',essai:1}
 ];
