@@ -85,7 +85,7 @@ audio{width:100%;margin:8px 0}
 
 <script src="programmes.js"></script>
 <script src="wec.js"></script>
-<script src="eleves.js?v=7"></script>
+<script src="eleves.js?v=8"></script>
 <script src="/appli/progmsg.js?v=3"></script>
 <script src="/appli/wec-docs.js?v=1"></script>
 <script>
@@ -105,6 +105,7 @@ var ME=null, P=null, COURSE=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(function(){el.classList.remove('on')},1800)}
+var ESSAI_FIN='⏳ Votre accès d\'essai est terminé. Pour continuer le programme, inscrivez-vous : l’équipe Winners’ vous donnera votre code personnel. <a href="?voir=speaking" style="font-weight:700">Voir le programme</a>';
 function norm(s){return String(s||'').toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/[\s\u200B-\u200D\uFEFF]+/g,'')}
 function progId(p){p=String(p||'').toLowerCase().replace(/[^a-z0-9]/g,'');return p||'a1a2'}
 function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
@@ -145,7 +146,8 @@ function check(code,fresh){
   var btn=document.getElementById('go'); btn.disabled=true; btn.textContent='Vérification…';
   sha(code).then(function(h){
     var f=(window.ELEVES||[]).filter(function(e){return e.h===h})[0];
-    if(f)return enter({code:code,nom:f.nom,prog:progId(f.prog),email:f.email||'',coach:!!f.coach});
+    if(f&&f.exp&&Date.now()>Date.parse(f.exp))return login(ESSAI_FIN);
+    if(f)return enter({code:code,nom:f.nom,prog:progId(f.prog),email:f.email||'',coach:!!f.coach,exp:f.exp||'',essai:!!f.essai});
     if(!fresh){/* liste des codes peut-être ancienne sur ce téléphone : on la recharge */
       return fetch('eleves.js?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){try{(0,eval)(t)}catch(e){}check(code,true)}).catch(function(){check(code,true)});
     }
@@ -823,7 +825,7 @@ function home(){simuOk();
   var lessonsDone=COURSE.lessons.filter(function(L){return stepsDone(L.id)===ST(L).length}).length;
   var h='<div class="card hero"><p class="muted" style="margin:0">Bonjour,</p><h2 style="margin:2px 0 4px">'+(ME.visite?'Bienvenue 👋':esc((P.profil&&P.profil.nom)||ME.nom)+' 👋')+'</h2><p class="muted" style="margin:0">'+esc(COURSE.nom)+' · '+esc(COURSE.sous)+'</p>'+
     '<div class="bar"><i style="width:'+pc+'%"></i></div><p class="muted" style="margin:0">'+pc+' % du cours · '+lessonsDone+' leçon(s) terminée(s) sur '+COURSE.lessons.length+'</p>'+
-    '<button class="btn b-a" id="cj" style="background:#fff;color:var(--d)">📚 '+(isFR()?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</button>'+(nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+SL[nx.s].replace(/^\S+ /,'')+'</button>':'')+(SIMU_P[window.PID]?'<a class="btn b-a" id="simu" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="/appli/simulation/?p='+window.PID+'">'+SIMU_P[window.PID]+'</a>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur votre téléphone, à télécharger ou à imprimer quand vous voulez.':'À lire sur votre téléphone ou à télécharger quand vous voulez.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
+    '<button class="btn b-a" id="cj" style="background:#fff;color:var(--d)">📚 '+(isFR()?'I had a lesson today':'J\'ai eu cours aujourd\'hui')+'</button>'+(nx?'<button class="btn b-a" id="cont">▶ Continuer : '+lname(nx.L)+' · '+String(SL[nx.s]||((ST(nx.L).filter(function(z){return z[0]===nx.s})[0]||[])[1])||'').replace(/^\S+ /,'')+'</button>':'')+(SIMU_P[window.PID]?'<a class="btn b-a" id="simu" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="/appli/simulation/?p='+window.PID+'">'+SIMU_P[window.PID]+'</a>':'')+'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/'+window.PID+'/livre.pdf" target="_blank" rel="noopener">'+(isFR()?'📘 My course book (PDF)':'📘 Mon livre de cours (PDF)')+'</a>'+(GRAM[window.PID]?'<a class="btn b-g" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="cours/grammaire/grammaire-'+GRAM[window.PID]+'.pdf?v=1" target="_blank" rel="noopener">✏️ Mes fiches de grammaire (PDF)</a>':'')+'<p style="font-size:12.5px;opacity:.85;margin:4px 0 0;text-align:center">'+(isFR()?'Read it on your phone or download it anytime.':(GRAM[window.PID]?'À lire sur votre téléphone, à télécharger ou à imprimer quand vous voulez.':'À lire sur votre téléphone ou à télécharger quand vous voulez.'))+'</p><p style="text-align:center;margin:8px 0 0"><a href="#" id="mi" style="color:#fff;font-size:13px">'+(isFR()?'✏️ My details':'✏️ Mes informations')+'</a></p>'+'</div>';
   if(ME.visite)h+=visiteCard();
   h+='<div class="card" id="exc" style="display:none;border:2px solid var(--a)"></div>';
   var CJ=P.cj&&COURSE.lessons.filter(function(L){return L.id===P.cj.id})[0];
@@ -1575,6 +1577,7 @@ if(vo&&VOIR_OK.test(vo))visite(vo);
 else if(vo&&PROGS_ALL.some(function(x){return x[0]===vo&&x[5]}))location.replace(PROGS_ALL.filter(function(x){return x[0]===vo})[0][5]);
 else if(qc){qc=norm(decodeURIComponent(qc));try{history.replaceState(null,'',location.pathname)}catch(e){}
   if(!me||norm(me.code)!==qc){login();document.getElementById('code').value=qc;check(qc)} else enter(me);}
+else if(me&&me.code&&me.exp&&Date.now()>Date.parse(me.exp)){try{localStorage.removeItem('wec_eleve')}catch(e){}login(ESSAI_FIN)}
 else if(me&&me.code)enter(me); else{var ck=null;try{ck=localStorage.getItem('wec_coach')}catch(e){}if(ck){login();document.getElementById('code').value='WEC-COACH';check('WEC-COACH')}else login();}
 /* ---- Réponses envoyées au coach + corrections du coach ---- */
 function ansItems(){var B=document.getElementById('body');if(!B)return[];var out=[],seen=[];

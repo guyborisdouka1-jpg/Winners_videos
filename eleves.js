@@ -22,5 +22,6 @@ window.ELEVES = [
   { h: "952f284e2eabd1759ebc68449f5d494fb3ad4e5e55ab7411f4ee92ac6a534ae2", nom: "L’équipe Winners’ (test From Zero)", prog: "zero", email: "" },
   // Code de démonstration pour un collègue : WEC-DEMO-A1
   { h: "01c69b61fa8b3101c740a6c0e07a0ec33250732fdf1e1c97528b95b43ebe41fc", nom: "Invité (démo)", prog: "a1a2", email: "" },
-  { h: "35e23c698049f826aa1667316b270ebe4992470fcbdde8781647ff35ad34fc1a", nom: "L’équipe Winners’ (test)", prog: "a1a2", email: "" }
+  { h: "35e23c698049f826aa1667316b270ebe4992470fcbdde8781647ff35ad34fc1a", nom: "L’équipe Winners’ (test)", prog: "a1a2", email: "" },
+{h:'75b8eb9ed978f705f0d59c36f1e436993d142c4756ccd28a805d289f2b00c291',nom:'Future speaker',prog:'speaking',email:'',exp:'2027-01-03T23:59:59Z',essai:1}
 ];
