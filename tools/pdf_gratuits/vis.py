@@ -64,6 +64,13 @@ B={
 "gonna-wanna-gotta":("Gonna, wanna, gotta…","l'anglais parlé des natifs",["🎧 12 mots des films et séries","💬 dunno, lemme, gimme…","⚠️ Oral ou écrit ?","🎯 Mini-quiz + réponses"]),
 "reclamation-anglais":("Se plaindre poliment","12 phrases + l'email type",["🙋 « I'm afraid there's a problem »","💸 Demander un remboursement","📧 L'email de réclamation","🔊 Prononciation en français"]),
 "quiz-verbes-prepositions":("Quiz : wait for, listen to…","15 verbes à préposition",["🧩 15 questions A, B, C","❌ « depend of », « married with »","💡 Les pièges expliqués","📊 Ton score à la fin"]),
+"metiers-anglais":("Les métiers en anglais","24 métiers + les phrases",["👷 doctor, engineer, nurse…","💬 « What do you do? »","❌ « I'm teacher »","🔊 Prononciation en français"]),
+"pluriels-irreguliers":("Les pluriels pièges","child → children",["👨‍👩‍👧 men, women, people…","🦷 tooth → teeth","❌ « informations »","✍️ Exercice + réponses"]),
+"dialogue-coiffeur":("Chez le coiffeur","un dialogue complet en anglais",["💇 Expliquer la coupe","✂️ Court, dégradé, barbe…","💷 Payer et remercier","🔊 Prononciation en français"]),
+"donner-son-avis":("Donner ton avis","15 phrases pour dire ce que tu penses",["💭 « In my opinion… »","👍 Être d'accord","🤔 Ne pas être d'accord poliment","❌ « I am agree »"]),
+"quiz-a-an-the":("Quiz : a, an ou the ?","15 questions sur les articles",["🔤 15 questions A, B, C","🤔 a university ou an university ?","💡 Les 4 règles","📊 Ton score à la fin"]),
+"cv-en-anglais":("Ton CV en anglais","le modèle + les mots clés",["📄 Le modèle à copier","🧩 Les rubriques","🚀 12 verbes d'action","⚠️ Les erreurs à éviter"]),
+"idioms-animaux":("15 idioms avec les animaux","les expressions des natifs",["🐘 « The elephant in the room »","🐴 « I could eat a horse! »","🐷 « When pigs fly! »","🔊 Prononciation en français"]),
 }
 import sys
 NEW=sys.argv[1:] or list(B)

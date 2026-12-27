@@ -439,5 +439,54 @@
   "title": "Quiz : wait for, listen to…",
   "sub": "15 questions sur les verbes à préposition",
   "emoji": "🧩"
+ },
+ {
+  "slug": "metiers-anglais",
+  "date": "2027-01-06",
+  "title": "Les métiers en anglais",
+  "sub": "24 métiers + « What do you do? »",
+  "emoji": "👷"
+ },
+ {
+  "slug": "pluriels-irreguliers",
+  "date": "2027-01-07",
+  "title": "Les pluriels pièges",
+  "sub": "child → children : la mini-leçon + exercice",
+  "emoji": "👨‍👩‍👧"
+ },
+ {
+  "slug": "dialogue-coiffeur",
+  "date": "2027-01-08",
+  "title": "Chez le coiffeur",
+  "sub": "un dialogue complet, avec la prononciation",
+  "emoji": "💇"
+ },
+ {
+  "slug": "donner-son-avis",
+  "date": "2027-01-09",
+  "title": "Donner ton avis",
+  "sub": "15 phrases pour dire ce que tu penses",
+  "emoji": "💭"
+ },
+ {
+  "slug": "quiz-a-an-the",
+  "date": "2027-01-10",
+  "title": "Quiz : a, an ou the ?",
+  "sub": "15 questions sur les articles",
+  "emoji": "🔤"
+ },
+ {
+  "slug": "cv-en-anglais",
+  "date": "2027-01-11",
+  "title": "Ton CV en anglais",
+  "sub": "le modèle + les mots clés",
+  "emoji": "📄"
+ },
+ {
+  "slug": "idioms-animaux",
+  "date": "2027-01-12",
+  "title": "15 idioms avec les animaux",
+  "sub": "les expressions imagées des natifs",
+  "emoji": "🐘"
  }
 ]

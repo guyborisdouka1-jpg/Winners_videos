@@ -962,3 +962,117 @@ D.append(dict(slug='quiz-verbes-prepositions',date='2027-01-05',title="Quiz : wa
 <tr><td><b>arrive in</b> (ville) / <b>at</b> (lieu)</td><td class="fr">arriver <b>à</b> (jamais « arrive to »)</td></tr>
 <tr><td><b>listen to</b> · <b>wait for</b> · <b>pay for</b></td><td class="fr">écouter · attendre · payer (sans préposition en français !)</td></tr></table>
 <h2>📊 Ton résultat</h2><p><b>0 à 7</b> : relis les paires 💪 · <b>8 à 12</b> : bon niveau 🎯 · <b>13 à 15</b> : excellent 🔥</p>'''))
+mj=[("👩‍⚕️","a doctor","eu dok-teur","un médecin"),("👨‍🏫","a teacher","eu tî-tcheur","un enseignant"),("👩‍⚕️","a nurse","eu neurss","un(e) infirmier(e)"),("👨‍🍳","a cook / a chef","eu kouk / eu chèf","un cuisinier / un chef"),("👮","a police officer","eu po-lîss o-fi-seur","un policier"),("🧑‍⚖️","a lawyer","eu lo-yeur","un avocat"),
+("👷","an engineer","eunn èn-dji-nîr","un ingénieur"),("💻","a developer","eu di-vè-leu-peur","un développeur"),("🧾","an accountant","eunn eu-kaoun-teunt","un comptable"),("🏪","a shop assistant","eu chop eu-sis-teunt","un vendeur"),("💇","a hairdresser","eu hèr-drè-seur","un coiffeur"),("🚚","a driver","eu draï-veur","un chauffeur"),
+("🔧","a mechanic","eu mi-kè-nik","un mécanicien"),("⚡","an electrician","eunn i-lèk-tri-cheunn","un électricien"),("🪚","a carpenter","eu kâr-peunn-teur","un menuisier"),("💼","a manager","eu mè-ni-djeur","un responsable"),("📞","a receptionist","eu ri-sèp-cheu-nist","un(e) réceptionniste"),("🦷","a dentist","eu dèn-tist","un dentiste"),
+("💊","a pharmacist","eu fâr-meu-sist","un pharmacien"),("🎨","a designer","eu di-zaï-neur","un designer, graphiste"),("📰","a journalist","eu djeur-neu-list","un journaliste"),("🌾","a farmer","eu fâr-meur","un agriculteur"),("🎓","a student","eu styou-deunt","un étudiant"),("🧑‍💼","a businessman / -woman","eu biz-niss-mèn / -wou-meunn","un homme / une femme d'affaires")]
+D.append(dict(slug='metiers-anglais',date='2027-01-06',title="Les métiers en anglais",sub="24 métiers + « What do you do? »",emoji='👷',
+ tip="En anglais, on met toujours <b>a</b> ou <b>an</b> devant un métier : « I'm <b>a</b> teacher », jamais « I'm teacher ». C'est l'erreur n°1 des francophones !",
+ p1='<h2>👔 24 métiers à connaître</h2>'+voct(mj[:18]),
+ p2=voct(mj[18:])+'''<h2>💬 Parler de ton travail</h2><table>
+<tr><td><b>What do you do?</b><span class="pr">🔊 wot dou you dou ?</span></td><td class="fr">Qu'est-ce que tu fais dans la vie ?</td></tr>
+<tr><td><b>I'm an accountant.</b><span class="pr">🔊 aïm eunn eu-kaoun-teunt</span></td><td class="fr">Je suis comptable.</td></tr>
+<tr><td><b>I work for a bank / in a hospital.</b><span class="pr">🔊 aï weurk for eu bènk / inn eu hos-pi-teul</span></td><td class="fr">Je travaille pour une banque / dans un hôpital.</td></tr>
+<tr><td><b>I'm looking for a job.</b><span class="pr">🔊 aïm lou-king for eu djob</span></td><td class="fr">Je cherche un travail.</td></tr>
+<tr><td><b>I love my job because…</b><span class="pr">🔊 aï leuv maï djob bi-koz…</span></td><td class="fr">J'adore mon travail parce que…</td></tr></table>
+<h2>⚠️ L'erreur à éviter</h2><table class="err"><tr><td><span class="bad">❌ I'm engineer. / What is your job? (trop direct)</span><span class="good">✅ I'm an engineer. / What do you do?</span><span class="ex"><b>an</b> devant un son voyelle : an engineer, an accountant, an electrician.</span></td></tr></table>
+<h2>✍️ Traduis en anglais</h2><p>1. Je suis infirmière. · 2. Il est ingénieur. · 3. Elle travaille dans une école.</p><p class="mu">Réponses : 1. I'm a nurse. · 2. He's an engineer. · 3. She works in a school.</p>'''))
+D.append(dict(slug='pluriels-irreguliers',date='2027-01-07',title="Les pluriels pièges",sub="child → children : la mini-leçon + exercice",emoji='👨‍👩‍👧',
+ tip="La plupart des mots prennent un <b>-s</b> au pluriel. Mais une vingtaine de mots très courants ne suivent pas la règle : ce sont eux qu'on entend tous les jours !",
+ p1='''<h2>1️⃣ La règle de base</h2><div class="ex2">a book → two book<b>s</b> · a bus → two bus<b>es</b> · a city → two cit<b>ies</b> · a knife → two kni<b>ves</b></div>
+<p>On ajoute <b>-es</b> après s, sh, ch, x, o (box<b>es</b>, potato<b>es</b>) · consonne + y → <b>-ies</b> (bab<b>ies</b>) · souvent f / fe → <b>-ves</b> (lea<b>ves</b>, wi<b>ves</b>).</p>
+<h2>2️⃣ Les 12 pluriels irréguliers à connaître</h2><table>
+<tr><td><b>a man → men</b><span class="pr">🔊 mèn → mènn</span></td><td class="fr">homme(s)</td><td><b>a woman → women</b><span class="pr">🔊 wou-meunn → wi-minn</span></td><td class="fr">femme(s)</td></tr>
+<tr><td><b>a child → children</b><span class="pr">🔊 tchaïld → tchil-dreunn</span></td><td class="fr">enfant(s)</td><td><b>a person → people</b><span class="pr">🔊 peur-seunn → pî-peul</span></td><td class="fr">personne(s)</td></tr>
+<tr><td><b>a foot → feet</b><span class="pr">🔊 fout → fît</span></td><td class="fr">pied(s)</td><td><b>a tooth → teeth</b><span class="pr">🔊 touss → tîss</span></td><td class="fr">dent(s)</td></tr>
+<tr><td><b>a mouse → mice</b><span class="pr">🔊 maouss → maïss</span></td><td class="fr">souris</td><td><b>a goose → geese</b><span class="pr">🔊 gouss → guîss</span></td><td class="fr">oie(s)</td></tr>
+<tr><td><b>a sheep → sheep</b><span class="pr">🔊 chîp</span></td><td class="fr">mouton(s)</td><td><b>a fish → fish</b><span class="pr">🔊 fich</span></td><td class="fr">poisson(s)</td></tr>
+<tr><td><b>a deer → deer</b><span class="pr">🔊 dîr</span></td><td class="fr">cerf(s)</td><td><b>an ox → oxen</b><span class="pr">🔊 oks → ok-seunn</span></td><td class="fr">bœuf(s)</td></tr></table>
+<h2>3️⃣ Toujours au pluriel</h2><p><b>trousers, jeans, glasses, scissors, clothes</b> → My jeans <b>are</b> new. · Où sont mes lunettes ? → Where <b>are</b> my glasses?</p>''',
+ p2='''<h2>⚠️ Les erreurs fréquentes</h2><table class="err">
+<tr><td><span class="bad">❌ Many peoples came. / The peoples is nice.</span><span class="good">✅ Many people came. / The people are nice.</span><span class="ex"><b>people</b> est déjà un pluriel : on dit <b>people are</b>, jamais « peoples ».</span></td></tr>
+<tr><td><span class="bad">❌ I have two childs.</span><span class="good">✅ I have two children.</span><span class="ex">Prononce bien : <b>tchil-dreunn</b>.</span></td></tr>
+<tr><td><span class="bad">❌ The informations are useful.</span><span class="good">✅ The information is useful.</span><span class="ex"><b>information, advice, furniture, news</b> ne prennent jamais de -s : a piece of advice, some news.</span></td></tr></table>
+<h2>✍️ À toi de jouer</h2><p>Écris le pluriel :</p><table>
+<tr><td class="n">1</td><td>one woman → two ______</td><td class="n">5</td><td>one box → two ______</td></tr>
+<tr><td class="n">2</td><td>one tooth → two ______</td><td class="n">6</td><td>one baby → two ______</td></tr>
+<tr><td class="n">3</td><td>one sheep → two ______</td><td class="n">7</td><td>one knife → two ______</td></tr>
+<tr><td class="n">4</td><td>one foot → two ______</td><td class="n">8</td><td>one person → two ______</td></tr></table>
+<p class="mu">Réponses : 1. women · 2. teeth · 3. sheep · 4. feet · 5. boxes · 6. babies · 7. knives · 8. people</p>
+<h2>💡 Astuce</h2><p>Retiens-les par paires qui riment : <b>foot → feet, tooth → teeth, goose → geese</b> (le « oo » devient « ee »).</p>'''))
+co=[("Barber","Hi there! What can I do for you today?","haï zèr ! wot kèn aï dou for you tou-déï ?","Bonjour ! Qu'est-ce que je peux faire pour vous ?"),
+("Ryan","I'd like a haircut, please.","aïd laïk eu hèr-keut, plîz","J'aimerais une coupe, s'il vous plaît."),
+("Barber","Sure. How would you like it?","chour. haou woud you laïk it ?","Bien sûr. Comment la voulez-vous ?"),
+("Ryan","Short on the sides and a bit longer on top.","chort onn zeu saïdz ènd eu bit lon-gueur onn top","Court sur les côtés et un peu plus long sur le dessus."),
+("Barber","Number two on the sides?","neum-beur tou onn zeu saïdz ?","Sabot numéro deux sur les côtés ?"),
+("Ryan","Yes, perfect. And just a trim on top.","yèss, peur-fikt. ènd djeust eu trim onn top","Oui, parfait. Et juste rafraîchir le dessus."),
+("Barber","Would you like me to trim your beard too?","woud you laïk mi tou trim yor bîrd tou ?","Voulez-vous que je taille aussi votre barbe ?"),
+("Ryan","Yes, please. Not too short.","yèss, plîz. not tou chort","Oui, s'il vous plaît. Pas trop court."),
+("Barber","Okay. Do you want me to wash your hair?","o-kéï. dou you wont mi tou woch yor hèr ?","D'accord. Voulez-vous que je vous lave les cheveux ?"),
+("Ryan","No, thanks. That's fine.","no, ssènks. zèts faïn","Non merci, ça ira."),
+("Barber","All done! Have a look in the mirror.","ôl deunn ! hèv eu louk inn zeu mi-reur","C'est fini ! Regardez dans le miroir."),
+("Ryan","Wow, it looks great! How much do I owe you?","waou, it louks gréït ! haou meutch dou aï o you ?","Waouh, c'est super ! Je vous dois combien ?"),
+("Barber","That's twenty pounds, please.","zèts twèn-ti paoundz, plîz","Ça fait vingt livres, s'il vous plaît."),
+("Ryan","Here you are. Keep the change!","hîr you âr. kîp zeu tchéïndj !","Voilà. Gardez la monnaie !")]
+D.append(dict(slug='dialogue-coiffeur',date='2027-01-08',title="Chez le coiffeur",sub="un dialogue complet, avec la prononciation",emoji='💇',
+ tip="Lis le dialogue à deux : une personne fait Ryan, l'autre fait le coiffeur. Puis change la coupe (very short, just a trim, braids…) et recommence !",
+ p1=diat(co[:8]),p2=diat(co[8:])+'''<h2>📌 Les mots à retenir</h2><table>
+<tr><td><b>a haircut</b> (hèr-keut) = une coupe</td><td><b>a trim</b> (trim) = rafraîchir, égaliser</td></tr>
+<tr><td><b>a fringe</b> 🇬🇧 / <b>bangs</b> 🇺🇸 = une frange</td><td><b>a beard</b> (bîrd) = une barbe</td></tr>
+<tr><td><b>braids</b> (bréïdz) = des tresses</td><td><b>to dye</b> (daï) = teindre</td></tr></table>
+<h2>⚠️ Le piège</h2><table class="err"><tr><td><span class="bad">❌ I cut my hair yesterday. (= je les ai coupés moi-même)</span><span class="good">✅ I had my hair cut yesterday.</span><span class="ex">Quand quelqu'un le fait pour toi : <b>have + chose + participe</b>. « My hair », jamais « my hairs ».</span></td></tr></table>'''))
+av=[("I think…","aï ssink…","Je pense que…"),("In my opinion,…","inn maï o-pi-nieunn","À mon avis,…"),("Personally, I feel…","peur-seu-neu-li, aï fîl…","Personnellement, j'ai l'impression que…"),("As far as I'm concerned,…","az fâr az aïm keunn-seurnd","En ce qui me concerne,…"),("What do you think?","wot dou you ssink ?","Qu'en penses-tu ?"),
+("I agree with you.","aï eu-grî wiz you","Je suis d'accord avec toi."),("Exactly! / Absolutely!","ig-zèkt-li ! / èb-seu-lout-li !","Exactement ! / Tout à fait !"),("That's a good point.","zèts eu goud poïnt","C'est un bon argument."),
+("I'm not sure about that.","aïm not chour eu-baout zèt","Je n'en suis pas sûr."),("I see what you mean, but…","aï sî wot you mîn, beut…","Je vois ce que tu veux dire, mais…"),("I'm afraid I disagree.","aïm eu-fréïd aï di-seu-grî","Je crains de ne pas être d'accord."),("It depends.","it di-pèndz","Ça dépend."),
+("On the one hand… on the other hand…","onn zeu weunn hènd… onn zi eu-zeur hènd","D'un côté… de l'autre…"),("To be honest,…","tou bi o-nist","Pour être honnête,…"),("Let's agree to disagree.","lèts eu-grî tou di-seu-grî","Restons-en là, chacun son avis.")]
+D.append(dict(slug='donner-son-avis',date='2027-01-09',title="Donner ton avis",sub="15 phrases pour dire ce que tu penses",emoji='💭',
+ tip="En réunion, en cours ou entre amis : savoir dire <b>« je pense que… »</b> et <b>« je ne suis pas d'accord »</b> poliment, c'est ce qui te fait passer de l'écoute à la conversation.",
+ p1='<h2>💭 Donner ton avis</h2>'+table(av[:5])+'<h2>👍 Être d\'accord</h2>'+table(av[5:8],start=6)+'<h2>🤔 Ne pas être d\'accord (poliment)</h2>'+table(av[8:12],start=9),
+ p2='<h2>⚖️ Nuancer</h2>'+table(av[12:],start=13)+'''<h2>⚠️ Les erreurs des francophones</h2><table class="err">
+<tr><td><span class="bad">❌ I am agree. / Are you agree?</span><span class="good">✅ I agree. / Do you agree?</span><span class="ex"><b>agree</b> est un verbe : pas de « am ». Négatif : <b>I don't agree</b>.</span></td></tr>
+<tr><td><span class="bad">❌ According to me,…</span><span class="good">✅ In my opinion,… / I think…</span><span class="ex">« According to » s'utilise pour les autres : according to the news, according to Emma.</span></td></tr></table>
+<h2>🎬 Mini-dialogue</h2><div class="ex2" style="font-size:10pt;line-height:1.55"><b>Emma:</b> I think English is easier than French. What do you think?<br><b>Jack:</b> I see what you mean, but the pronunciation is really hard!<br><b>Emma:</b> That's a good point. It depends on the person, I guess.</div>
+<h2>✍️ Traduis en anglais</h2><p>1. Je suis d'accord avec toi. · 2. À mon avis, c'est une bonne idée. · 3. Ça dépend.</p><p class="mu">Réponses : 1. I agree with you. · 2. In my opinion, it's a good idea. · 3. It depends.</p>'''))
+at=[("I have ___ idea!","a","an","the","B"),("She's ___ honest woman.","a","an","—","B"),("He's ___ university student.","a","an","the","A"),("I love ___ music. (en général)","the","a","—","C"),("Can you close ___ door, please?","a","the","—","B"),("I play ___ piano.","the","a","—","A"),("___ sun is very hot today.","A","The","—","B"),("I go to work by ___ bus.","the","a","—","C"),
+("She's ___ engineer.","a","an","—","B"),("It's ___ European city.","a","an","the","A"),("I had ___ breakfast at 7.","a","the","—","C"),("He lives in ___ United States.","—","the","a","B"),("I'm reading ___ good book. ___ book is about London.","a / The","the / A","a / A","A"),("I'll be back in ___ hour.","a","an","the","B"),("___ life is beautiful.","The","A","—","C")]
+ata=' · '.join(f'{i+1}. {r[4]}' for i,r in enumerate(at))
+D.append(dict(slug='quiz-a-an-the',date='2027-01-10',title="Quiz : a, an ou the ?",sub="15 questions sur les articles",emoji='🔤',
+ tip="Les articles semblent faciles… mais ils piègent même les bons élèves ! Réponds aux 15 questions sans regarder, puis lis les règles en page 2.",
+ p1=quizt(at[:9],1),p2=quizt(at[9:],10)+f'''<p class="mu">Réponses : {ata}</p>
+<h2>💡 Les 4 règles à retenir</h2><table>
+<tr><td><b>a</b> devant un <b>son</b> consonne</td><td class="fr">a book, a <b>u</b>niversity (you-ni…), a <b>E</b>uropean city</td></tr>
+<tr><td><b>an</b> devant un <b>son</b> voyelle</td><td class="fr">an idea, an engineer, an <b>h</b>onest man (h muet), an <b>h</b>our</td></tr>
+<tr><td><b>the</b> = chose précise ou unique</td><td class="fr">the door (celle-ci), the sun, the piano (instrument), the USA</td></tr>
+<tr><td><b>rien</b> = idée générale</td><td class="fr">I love music. Life is beautiful. by bus, at work, breakfast</td></tr></table>
+<h2>📊 Ton résultat</h2><p><b>0 à 7</b> : relis les règles 💪 · <b>8 à 12</b> : bon niveau 🎯 · <b>13 à 15</b> : excellent 🔥</p>'''))
+D.append(dict(slug='cv-en-anglais',date='2027-01-11',title="Ton CV en anglais",sub="le modèle + les mots clés",emoji='📄',
+ tip="Un CV en anglais (<b>CV</b> 🇬🇧 / <b>résumé</b> 🇺🇸) tient sur <b>1 page</b>, commence par l'expérience la plus récente et utilise des <b>verbes d'action</b> au passé.",
+ p1='''<h2>📄 Le modèle à copier</h2><div class="ex2" style="font-size:9.6pt;line-height:1.45;background:#fff;border:2px solid #2F3480">
+<b style="font-size:13pt;color:#2F3480">SARAH MITCHELL</b><br>Customer Service Assistant · sarah.mitchell@email.com · +44 7700 900123 · Manchester, UK<br><br>
+<b style="color:#B83A35">PROFILE</b><br>Friendly and organised customer service assistant with 3 years of experience. Good at solving problems and working in a team.<br><br>
+<b style="color:#B83A35">WORK EXPERIENCE</b><br><b>Customer Service Assistant</b> – City Bank, Manchester (2024 – present)<br>• Answered 50+ customer calls a day<br>• Trained 4 new team members<br>
+<b>Sales Assistant</b> – Green Market, Leeds (2022 – 2024)<br>• Managed the till and handled customer complaints<br><br>
+<b style="color:#B83A35">EDUCATION</b><br>BA in Business – University of Leeds (2022)<br><br>
+<b style="color:#B83A35">SKILLS</b><br>Microsoft Office · Customer care · Teamwork<br><br>
+<b style="color:#B83A35">LANGUAGES</b><br>French (native) · English (fluent / B2)</div>
+<h2>🧩 Les rubriques</h2><table>
+<tr><td><b>Profile / Summary</b></td><td class="fr">Profil (2-3 lignes sur toi)</td><td><b>Work experience</b></td><td class="fr">Expérience professionnelle</td></tr>
+<tr><td><b>Education</b></td><td class="fr">Formation, diplômes</td><td><b>Skills</b></td><td class="fr">Compétences</td></tr></table>''',
+ p2='''<h2>🚀 12 verbes d'action (au passé)</h2><table>
+<tr><td><b>managed</b> 🔊 mè-nidjd</td><td class="fr">ai géré</td><td><b>led</b> 🔊 lèd</td><td class="fr">ai dirigé</td></tr>
+<tr><td><b>created</b> 🔊 kri-éï-tid</td><td class="fr">ai créé</td><td><b>improved</b> 🔊 im-prouvd</td><td class="fr">ai amélioré</td></tr>
+<tr><td><b>trained</b> 🔊 tréïnd</td><td class="fr">ai formé</td><td><b>organised</b> 🔊 or-gueu-naïzd</td><td class="fr">ai organisé</td></tr>
+<tr><td><b>increased</b> 🔊 inn-krîst</td><td class="fr">ai augmenté</td><td><b>handled</b> 🔊 hèn-deuld</td><td class="fr">ai traité, géré</td></tr>
+<tr><td><b>supported</b> 🔊 seu-por-tid</td><td class="fr">ai aidé, soutenu</td><td><b>developed</b> 🔊 di-vè-leupt</td><td class="fr">ai développé</td></tr>
+<tr><td><b>achieved</b> 🔊 eu-tchîvd</td><td class="fr">ai atteint</td><td><b>launched</b> 🔊 lôntcht</td><td class="fr">ai lancé</td></tr></table>
+<h2>🌍 Ton niveau de langue</h2><p><b>native</b> (langue maternelle) · <b>fluent</b> (courant) · <b>intermediate</b> (intermédiaire) · <b>basic</b> (notions)</p>
+<h2>⚠️ Les erreurs à éviter</h2><table class="err">
+<tr><td><span class="bad">❌ « I am a person very serious and dynamic. »</span><span class="good">✅ Reliable and hard-working assistant…</span><span class="ex">Pas de « I » dans un CV en anglais, et des faits plutôt que des adjectifs.</span></td></tr>
+<tr><td><span class="bad">❌ Photo, âge, situation familiale</span><span class="good">✅ Nom, contact, expérience, formation, compétences</span><span class="ex">Au Royaume-Uni et aux États-Unis, on ne met en général <b>ni photo ni date de naissance</b>.</span></td></tr></table>'''))
+ia=[("Let sleeping dogs lie.","lèt slî-ping dogz laï","Ne réveille pas le chat qui dort."),("I'm as busy as a bee.","aïm az bi-zi az eu bî","Je suis très occupé."),("Don't let the cat out of the bag!","dount lèt zeu kèt aout ov zeu bèg !","Ne vends pas la mèche !"),("He's a night owl.","hîz eu naït aoul","C'est un oiseau de nuit (il se couche tard)."),("I'm an early bird.","aïm eunn eur-li beurd","Je suis du matin."),("It's the elephant in the room.","its zi è-li-feunt inn zeu roum","C'est le sujet que tout le monde évite."),("Kill two birds with one stone.","kil tou beurdz wiz weunn stoun","Faire d'une pierre deux coups."),
+("I could eat a horse!","aï koud ît eu horss !","J'ai une faim de loup !"),("Hold your horses!","hould yor hor-siz !","Doucement ! Pas si vite !"),("When pigs fly!","wèn pigz flaï !","Quand les poules auront des dents !"),("She's a cold fish.","chîz eu kould fich","Elle est froide, distante."),("I've got butterflies in my stomach.","aïv got beu-teur-flaïz inn maï steu-meuk","J'ai le trac."),("He's the black sheep of the family.","hîz zeu blèk chîp ov zeu fè-mi-li","C'est le mouton noir de la famille."),("It's a dog's life.","its eu dogz laïf","C'est une vie de chien."),("Curiosity killed the cat.","kyou-ri-o-si-ti kild zeu kèt","La curiosité est un vilain défaut.")]
+D.append(dict(slug='idioms-animaux',date='2027-01-12',title="15 idioms avec les animaux",sub="les expressions imagées des natifs",emoji='🐘',
+ tip="Les idioms ne se traduisent <b>jamais mot à mot</b> ! Apprends-les comme un tout, avec leur équivalent français. Choisis-en 3 et place-les dans une conversation cette semaine.",
+ p1='<h2>🐾 Les 15 idioms</h2>'+table(ia[:8]),
+ p2=table(ia[8:],start=9)+'''<h2>🎬 Mini-dialogue</h2><div class="ex2" style="font-size:10pt;line-height:1.55"><b>Lucy:</b> Are you coming to the party tonight?<br><b>Tom:</b> No, I'm as busy as a bee. And you know I'm an early bird!<br><b>Lucy:</b> Okay. But don't let the cat out of the bag: it's a surprise for Emma!</div>
+<h2>✍️ Trouve l'idiom</h2><p>1. J'ai une faim de loup ! · 2. Faire d'une pierre deux coups. · 3. Je suis du matin. · 4. Quand les poules auront des dents !</p><p class="mu">Réponses : 1. I could eat a horse! · 2. Kill two birds with one stone. · 3. I'm an early bird. · 4. When pigs fly!</p>'''))
