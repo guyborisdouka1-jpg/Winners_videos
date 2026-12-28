@@ -25,6 +25,16 @@ window.ELEVES = [
   { h: "35e23c698049f826aa1667316b270ebe4992470fcbdde8781647ff35ad34fc1a", nom: "L’équipe Winners’ (test)", prog: "a1a2", email: "" },
 {h:'75b8eb9ed978f705f0d59c36f1e436993d142c4756ccd28a805d289f2b00c291',nom:'Future speaker',prog:'speaking',email:'',exp:'2027-01-03T23:59:59Z',essai:1},
 {h:'06729897b30428d0a5a91c6f6cd78867e044e7635c02f97694c9b9723bf70f20',nom:'Future traveller',prog:'voyage',email:'',exp:'2027-01-03T23:59:59Z',essai:1},
+{h:'051065bb6038ab643ec8c08a3ab056ee379d118bf81bcdbb2e847c037ddf1cc6',nom:'Little learner',prog:'kids',email:'',jours:3,essai:1},
+{h:'462727036062a25cc6884d7777960aae454789252af45c36f94aa737a334ae7d',nom:'Primary pupil',prog:'primaire',email:'',jours:3,essai:1},
+{h:'861b01c49d308077e7d7cb25d2b53f7d0a827b7f93b76fa272e4224b9eae8d42',nom:'Secondary student',prog:'secondaire',email:'',jours:3,essai:1},
+{h:'2b18e59d6a044989b80e375d3f9571c98f064371e96b7f3d268b9ac2b5e1b7d1',nom:'Oral candidate',prog:'oral',email:'',jours:3,essai:1},
+{h:'c6c3c84286b6a5246fc69a7467bdd96924ecb78bf9fd7f58e1107c2cbc189451',nom:'Future speaker',prog:'speaking',email:'',jours:3,essai:1},
+{h:'2ef322d882669fc54a6018c6f90ea920d199bf1c39e4872f51724314579a44d8',nom:'Future traveller',prog:'voyage',email:'',jours:3,essai:1},
+{h:'839aee8067265e8524ca992eb0fb4e9aed7057238e051f515a96ae650f24dd90',nom:'English learner',prog:'a1a2',email:'',jours:3,essai:1},
+{h:'4ea87fbc231e1d82c3fdca77dd04069faac8af263091ec393016811d6150bb32',nom:'Business learner',prog:'pro',email:'',jours:3,essai:1},
+{h:'f9b2b9c89a5b5fcf3eac49537a82142b19c2685dfb4a707fa857104b711adc27',nom:'French learner',prog:'fr1',email:'',jours:3,essai:1},
+{h:'b3c69d11430e0cd4fc0858ced52d861d97b8f429fa7269b4b1339aefbb6821e2',nom:'French learner',prog:'fr2',email:'',jours:3,essai:1},
 {h:'b0edc8d281a622bdc9286c134d63e0291a9eb1ef14dfa1566ca54fb53fb6d020',nom:'French learner',prog:'fr1',email:'',exp:'2027-01-03T23:59:59Z',essai:1},
 {h:'61885c67677e1404ac8d93642c9e144f18075299306ec1e575b3b5717f096206',nom:'French learner',prog:'fr2',email:'',exp:'2027-01-03T23:59:59Z',essai:1}
 ];
