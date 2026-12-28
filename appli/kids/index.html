@@ -22,7 +22,7 @@ video{width:100%;border-radius:14px;background:#000}table{width:100%;border-coll
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 
 #app label{display:block;font-weight:700;margin:10px 0 0;font-size:15px}#app label input,#app label select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:12px;border:2px solid #d9dcef;border-radius:12px;font:inherit;font-weight:400;background:#fff}
-</style></head><body><script src="/appli/offline.js"></script>
+</style><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/img/icon-192.png"><meta name="theme-color" content="#2F3480"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){})</script></head><body><script src="/appli/offline.js"></script>
 <div class="top"><span>🦜 English for Preschoolers</span><a href="/appli/">🏠 Appli</a></div>
 <div class="w" id="app"></div>
 <script src="/essai.js"></script><script src="/programmes.js"></script>
