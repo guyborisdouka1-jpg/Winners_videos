@@ -31,7 +31,12 @@ E.units['1ere']=[
  {t:'Natural Resources',fr:'Les ressources naturelles',e:'🌍',lessons:['1ere_u2_l1','1ere_u2_l2','1ere_u2_l3','1ere_u2_l4','1ere_u2_l5','1ere_u2_l6','1ere_u2_rev']},
  {t:'Deadly Viruses and Diseases',fr:'Virus et maladies mortels',e:'🦠',lessons:['1ere_u3_l1','1ere_u3_l2','1ere_u3_l3','1ere_u3_l4','1ere_u3_l5','1ere_u3_l6','1ere_u3_rev']},
  {t:'Crime and Violence',fr:'Crime et violence',e:'⚖️',lessons:['1ere_u4_l1','1ere_u4_l2','1ere_u4_l3','1ere_u4_l4','1ere_u4_l5','1ere_u4_l6','1ere_u4_rev']},
- {t:'Human Rights',fr:'Les droits humains',e:'🕊️',lessons:['1ere_u5_l1','1ere_u5_l2','1ere_u5_l3','1ere_u5_l4','1ere_u5_l5','1ere_u5_l6','1ere_u5_rev']}
+ {t:'Human Rights',fr:'Les droits humains',e:'🕊️',lessons:['1ere_u5_l1','1ere_u5_l2','1ere_u5_l3','1ere_u5_l4','1ere_u5_l5','1ere_u5_l6','1ere_u5_rev']},
+ {t:'Technology and Our Lives',fr:'La technologie et nos vies',e:'💻',lessons:['1ere_u6_l1','1ere_u6_l2','1ere_u6_l3','1ere_u6_l4','1ere_u6_l5','1ere_u6_l6','1ere_u6_rev']},
+ {t:'Political Change',fr:'Le changement politique',e:'🗳️',lessons:['1ere_u7_l1','1ere_u7_l2','1ere_u7_l3','1ere_u7_l4','1ere_u7_l5','1ere_u7_l6','1ere_u7_rev']},
+ {t:'Cultural Heritage',fr:'Le patrimoine culturel',e:'🎭',lessons:['1ere_u8_l1','1ere_u8_l2','1ere_u8_l3','1ere_u8_l4','1ere_u8_l5','1ere_u8_l6','1ere_u8_rev']},
+ {t:'Our Consumer Society',fr:'Notre société de consommation',e:'🛍️',lessons:['1ere_u9_l1','1ere_u9_l2','1ere_u9_l3','1ere_u9_l4','1ere_u9_l5','1ere_u9_l6','1ere_u9_rev']},
+ {t:'Friends, Dating and Entertainment',fr:'Amis, relations et loisirs',e:'🤝',lessons:['1ere_u10_l1','1ere_u10_l2','1ere_u10_l3','1ere_u10_l4','1ere_u10_l5','1ere_u10_l6','1ere_u10_rev']}
 ];
 
 /* ======================= UNIT 1 : TRAVEL AND WORLD TOURISM ======================= */
